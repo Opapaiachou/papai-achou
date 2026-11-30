@@ -162,10 +162,18 @@ def converter(linha, mapa):
 
 def com_afiliado(link):
     """Garante o seu ID de afiliado no link da Shopee. Devolve None se não houver como garantir."""
-    if "affiliate_id=" in link or "s.shopee.com.br/" in link:
-        return link  # link curto de afiliado ou já com o ID
-    if "an_redir" in link and config.SHOPEE_AFFILIATE_ID:
+    if "affiliate_id=" in link:
+        return link  # já tem o ID
+    if "s.shopee.com.br/" in link and "an_redir" not in link:
+        return link  # link curto de afiliado
+    if not config.SHOPEE_AFFILIATE_ID:
+        return None
+    if "an_redir" in link:
         return link + ("&" if "?" in link else "?") + "affiliate_id=" + config.SHOPEE_AFFILIATE_ID
+    if "shopee.com.br/" in link:  # link simples de produto: passa pelo redirecionador de afiliado
+        from urllib.parse import quote
+        return ("https://s.shopee.com.br/an_redir?origin_link=" + quote(link, safe="")
+                + "&affiliate_id=" + config.SHOPEE_AFFILIATE_ID + "&sub_id=papaiachou")
     return None
 
 
