@@ -6,5 +6,6 @@ window.PAPAI_ACHOU = {
   tiktok: "https://www.tiktok.com/@opapaiachou",
   // Google Analytics 4: cole aqui o "ID da métrica" (G-XXXXXXX). Vazio = sem medição.
   ga4: "",
-  blackFriday: "2026-11-27T00:00:00-03:00"
+  blackFriday: "2026-11-27T00:00:00-03:00",
+  natal: "2026-12-25T00:00:00-03:00"
 };

@@ -2,7 +2,7 @@
   var CATEGORIAS = ["Todos", "Fitness", "Casa e cozinha", "Escola", "Crianças", "Moda", "Maquiagem e beleza", "Tecnologia útil", "Gamer", "Presentes"];
   var pagina = document.body.getAttribute("data-pagina");
   var cfg = window.PAPAI_ACHOU || {};
-  var estado = { ofertas: [], categoria: "Todos", busca: "", ordem: "melhores" };
+  var estado = { ofertas: [], categoria: "Todos", busca: "", ordem: "melhores", teto: 0 };
 
   // ---------- Medição (Google Analytics 4) ----------
   // Liga sozinho quando o config.js tiver o código ga4 ("G-..."). Sem código, nada é enviado.
@@ -26,15 +26,18 @@
     if (url && url !== "#") { a.href = url; a.target = "_blank"; a.rel = "noopener"; }
     a.addEventListener("click", function () { medir("clique_rede", { rede: a.getAttribute("data-link"), pagina: pagina }); });
   });
-  // Faixa da Black Friday some sozinha depois da data.
-  document.querySelectorAll("[data-ate]").forEach(function (el) {
-    if (new Date().toISOString().slice(0, 10) > el.getAttribute("data-ate")) el.remove();
+  // Faixas de campanha aparecem e somem sozinhas pela data (horário de Brasília).
+  var hoje = new Date(Date.now() - 3 * 36e5).toISOString().slice(0, 10);
+  document.querySelectorAll("[data-ate],[data-de]").forEach(function (el) {
+    var ate = el.getAttribute("data-ate"), de = el.getAttribute("data-de");
+    if ((ate && hoje > ate) || (de && hoje < de)) el.remove();
   });
   var ano = document.getElementById("ano");
   if (ano) ano.textContent = new Date().getFullYear();
 
   if (pagina === "black-friday") iniciarContagem();
-  if (pagina !== "inicio" && pagina !== "black-friday") return;
+  if (pagina === "natal") iniciarContagem(cfg.natal || "2026-12-25T00:00:00-03:00", "É Natal!", "Feliz Natal");
+  if (pagina !== "inicio" && pagina !== "black-friday" && pagina !== "natal") return;
 
   var grade = document.getElementById("grade");
   var contagem = document.getElementById("contagem");
@@ -134,6 +137,7 @@
     if (pagina === "black-friday") estado.ofertas.sort(function (a, b) { return (b.desconto || 0) - (a.desconto || 0); });
     else estado.ofertas.sort(function (a, b) { return (b.data || "").localeCompare(a.data || ""); });
     montarChips();
+    montarFaixasPreco();
     desenhar();
   });
 
@@ -150,6 +154,24 @@
         desenhar();
       });
       chips.appendChild(b);
+    });
+  }
+
+  // Natal: atalhos por faixa de preço ("presente até R$ 50", etc.).
+  function montarFaixasPreco() {
+    var caixa = document.getElementById("faixas-preco");
+    if (!caixa) return;
+    [[0, "Todos os preços"], [50, "Até R$ 50"], [100, "Até R$ 100"], [200, "Até R$ 200"]].forEach(function (f) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "chip"; b.textContent = f[1];
+      b.setAttribute("aria-pressed", f[0] === estado.teto ? "true" : "false");
+      b.addEventListener("click", function () {
+        estado.teto = f[0];
+        caixa.querySelectorAll(".chip").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        medir("filtro_preco", { teto: f[0], pagina: pagina });
+        desenhar();
+      });
+      caixa.appendChild(b);
     });
   }
 
@@ -336,7 +358,8 @@
     var lista = intercalar(estado.ofertas.filter(function (o) {
       var okCat = estado.categoria === "Todos" || o.categoria === estado.categoria;
       var okBusca = !estado.busca || semAcento(o.nome + " " + o.categoria).indexOf(estado.busca) >= 0;
-      return okCat && okBusca;
+      var okPreco = !estado.teto || (Number(o.preco) || 0) <= estado.teto;
+      return okCat && okBusca && okPreco;
     }));
     grade.innerHTML = "";
     if (!estado.ofertas.length) {
@@ -368,13 +391,13 @@
     if (d && !desenhar.rolou) { desenhar.rolou = true; var alvo = grade.querySelector(".destaque"); if (alvo) alvo.scrollIntoView({ block: "center" }); }
   }
 
-  function iniciarContagem() {
-    var alvo = new Date(cfg.blackFriday || "2026-11-27T00:00:00-03:00").getTime();
+  function iniciarContagem(data, textoDia, rotulo) {
+    var alvo = new Date(data || cfg.blackFriday || "2026-11-27T00:00:00-03:00").getTime();
     var caixa = document.getElementById("regressiva");
     if (!caixa) return;
     function tick() {
       var falta = alvo - Date.now();
-      if (falta <= 0) { caixa.innerHTML = "<div><b>É hoje!</b>Black Friday</div>"; return; }
+      if (falta <= 0) { caixa.innerHTML = "<div><b>" + (textoDia || "É hoje!") + "</b>" + (rotulo || "Black Friday") + "</div>"; return; }
       var d = Math.floor(falta / 864e5), h = Math.floor(falta / 36e5) % 24, m = Math.floor(falta / 6e4) % 60;
       caixa.innerHTML = "<div><b>" + d + "</b>dias</div><div><b>" + h + "</b>horas</div><div><b>" + m + "</b>min</div>";
     }
