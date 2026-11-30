@@ -2,14 +2,15 @@
   // Central de Postagem: leva as ofertas do robô para o grupo do WhatsApp em 2 toques,
   // pela tela de compartilhar do celular (caminho oficial, sem automação no WhatsApp).
   var CHAVE_FEITOS = "papaiAchouPostados";
-  // O WhatsApp não mostra Canais na tela de compartilhar de outros apps. Por isso o botão principal
-  // copia o texto, salva a foto no celular e abre o Canal: lá é só anexar a última foto e colar.
-  var CANAL = "https://whatsapp.com/channel/0029Vb9k12lICVfgIsD2LN0r";
+  // Botão secundário: copia o texto, salva a foto no celular e abre o grupo: lá é só anexar a última foto e colar.
+  var CANAL = "https://chat.whatsapp.com/DjBtUd5zrtuJMhDo0gltvJ";  // grupo de ofertas
   var IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   var fotosProntas = {};
   var feitos = {};
   try { feitos = JSON.parse(localStorage.getItem(CHAVE_FEITOS) || "{}"); } catch (e) { feitos = {}; }
-  var estado = { ofertas: [], filtro: "pendentes" };
+  var estado = { ofertas: [], filtro: "hoje" };
+  var HOJE = new Date(Date.now() - 3 * 36e5).toISOString().slice(0, 10);
+  function deHoje(o) { return o.data && new Date(new Date(o.data).getTime() - 3 * 36e5).toISOString().slice(0, 10) === HOJE; }
   var lista = document.getElementById("lista");
   var chips = document.getElementById("chips");
   var contagem = document.getElementById("contagem");
@@ -27,7 +28,7 @@
   }
   function marcar(o, valor) {
     if (valor) feitos[o.chave] = new Date().toISOString(); else delete feitos[o.chave];
-    salvarFeitos(); desenhar();
+    salvarFeitos(); montarFiltros(); desenhar();
   }
 
   function baixarFoto(o) {
@@ -46,18 +47,18 @@
 
   function abrirCanal() { setTimeout(function () { location.href = CANAL; }, 900); }
 
-  // Botão principal: copia o texto, guarda a foto no celular e abre o Canal.
+  // Botão secundário: copia o texto, guarda a foto no celular e abre o grupo.
   function prepararCanal(o, botao) {
     var texto = o.post || o.nome;
     copiar(texto);  // copia já no toque (o celular só deixa copiar durante o toque)
     var pronta = fotosProntas[o.chave];
     if (IOS && pronta && navigator.share && navigator.canShare && navigator.canShare({ files: [pronta] })) {
-      // iPhone: abre o compartilhar só com a foto; toque em "Salvar Imagem" e o Canal abre em seguida.
+      // iPhone: abre o compartilhar só com a foto; toque em "Salvar Imagem" e o grupo abre em seguida.
       navigator.share({ files: [pronta] }).then(function () {
-        marcar(o, true); aviso("Foto salva e texto copiado. Abrindo o Canal…"); abrirCanal();
+        marcar(o, true); aviso("Foto salva e texto copiado. Abrindo o grupo…"); abrirCanal();
       }).catch(function (erro) {
         if (erro && erro.name === "AbortError") return;
-        aviso("Texto copiado. Use Baixar foto e depois abra o Canal.");
+        aviso("Texto copiado. Use Baixar foto e depois abra o grupo.");
       });
       return;
     }
@@ -74,10 +75,10 @@
         setTimeout(function () { URL.revokeObjectURL(link.href); }, 5000);
       }
       marcar(o, true);
-      aviso(arquivo ? "Foto salva e texto copiado. Abrindo o Canal…" : "Texto copiado. Abrindo o Canal…");
+      aviso(arquivo ? "Foto salva e texto copiado. Abrindo o grupo…" : "Texto copiado. Abrindo o grupo…");
       abrirCanal();
     }).finally(function () {
-      if (botao.textContent === "Salvando a foto…") { botao.disabled = false; botao.textContent = "Postar no Canal"; }
+      if (botao.textContent === "Salvando a foto…") { botao.disabled = false; botao.textContent = "Abrir o grupo"; }
     });
   }
 
@@ -123,7 +124,7 @@
     var b = document.createElement("button"); b.type = "button"; b.className = "botao principal"; b.textContent = "📲 Postar no grupo";
     b.addEventListener("click", function () { postar(o, b); });
     acoes.appendChild(b);
-    var z = document.createElement("button"); z.type = "button"; z.className = "botao mini"; z.textContent = "Postar no Canal";
+    var z = document.createElement("button"); z.type = "button"; z.className = "botao mini"; z.textContent = "Abrir o grupo";
     z.addEventListener("click", function () { prepararCanal(o, z); });
     acoes.appendChild(z);
     var c = document.createElement("button"); c.type = "button"; c.className = "botao mini"; c.textContent = "Copiar texto";
@@ -141,12 +142,13 @@
     return li;
   }
 
-  // Filtros: "Para postar", "Todas" e uma por loja que existir nas ofertas (com a quantidade).
+  // Filtros: "Novas de hoje", "Para postar", "Todas" e uma por loja que existir nas ofertas (com a quantidade).
   function montarFiltros() {
     var porLoja = {};
     estado.ofertas.forEach(function (o) { var l = o.plataforma || "Shopee"; porLoja[l] = (porLoja[l] || 0) + 1; });
     var lojas = Object.keys(porLoja).sort(function (a, b) { return porLoja[b] - porLoja[a]; });
-    var filtros = [["pendentes", "Para postar"], ["todas", "Todas (" + estado.ofertas.length + ")"]]
+    var novas = estado.ofertas.filter(function (o) { return deHoje(o) && !feitos[o.chave]; }).length;
+    var filtros = [["hoje", "Novas de hoje (" + novas + ")"], ["pendentes", "Para postar"], ["todas", "Todas (" + estado.ofertas.length + ")"]]
       .concat(lojas.map(function (l) { return [l, l + " (" + porLoja[l] + ")"]; }));
     chips.innerHTML = "";
     filtros.forEach(function (par) {
@@ -161,15 +163,15 @@
     });
   }
 
-  // Mistura (cross) de produtos: os melhores primeiro, sem a mesma loja em sequência (quando houver
-  // outra) e sem repetir a categoria dos últimos 3 cards. Mesma ideia da vitrine do site.
+  // Mistura (cross) de produtos: os mais novos e melhores primeiro, sem a mesma loja em sequência (quando houver
+  // outra) e sem repetir a categoria dos últimos 3 cards.
   function pontos(o) {
     var p = Math.min(o.desconto || 0, 60);
     if (o.nota) p += (o.nota - 4) * 20;
     var prova = (o.avaliacoes || 0) + (o.vendas || 0);
     if (prova) p += Math.min(Math.log10(prova) * 5, 15);
     var dias = o.data ? (Date.now() - new Date(o.data).getTime()) / 864e5 : 3;
-    return p - Math.max(dias, 0) * 6;
+    return p - Math.max(dias, 0) * 40;  // mais novas primeiro
   }
   function misturar(lista) {
     var fila = lista.slice().sort(function (a, b) { return pontos(b) - pontos(a); }), resultado = [];
@@ -191,6 +193,7 @@
 
   function desenhar() {
     var itens = estado.ofertas.filter(function (o) {
+      if (estado.filtro === "hoje") return deHoje(o) && !feitos[o.chave];
       if (estado.filtro === "pendentes") return !feitos[o.chave];
       if (estado.filtro === "todas") return true;
       return (o.plataforma || "Shopee") === estado.filtro;
@@ -221,6 +224,7 @@
 
   fetch("ofertas.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (dados) {
     estado.ofertas = dados || [];
+    if (!estado.ofertas.some(function (o) { return deHoje(o) && !feitos[o.chave]; })) estado.filtro = "pendentes";
     montarFiltros();
     desenhar();
   }).catch(function () { contagem.textContent = "Não consegui carregar as ofertas. Tente de novo em instantes."; });
