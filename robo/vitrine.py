@@ -18,6 +18,11 @@ def _carregar(arquivo):
         return json.load(f)
 
 
+def chaves_atuais(arquivo=ARQUIVO):
+    """Chaves dos achados que já estão no site."""
+    return {o.get("chave") for o in _carregar(arquivo)}
+
+
 def _revisar_antiga(item):
     """Aplica as regras atuais aos achados que já estavam no site. Devolve None se não vale mais."""
     link = item.get("link") or ""
@@ -49,9 +54,18 @@ def atualizar(escolhidas, arquivo=ARQUIVO, agora=None):
 
     chaves_novas = {o["chave"] for o in novas}
     limite = (agora - timedelta(days=config.VITRINE_DIAS)).isoformat()
-    antigas = [o for o in _carregar(arquivo) if o.get("chave") not in chaves_novas and o.get("data", "") >= limite]
+    atuais = _carregar(arquivo)
+    # Quem já estava no site guarda a data em que entrou: o preço atualiza, mas não vira "Novo" de novo
+    # e sai depois de VITRINE_DIAS, abrindo vaga para achados novos.
+    entrada = {o.get("chave"): o.get("data") for o in atuais}
+    for item in novas:
+        if entrada.get(item["chave"]):
+            item["data"] = entrada[item["chave"]]
+    novas = [o for o in novas if o.get("data", "") >= limite]
+    antigas = [o for o in atuais if o.get("chave") not in chaves_novas and o.get("data", "") >= limite]
     antigas = [o for o in map(_revisar_antiga, antigas) if o]
-    lista = semelhanca.sem_repetidos(novas + antigas)[: config.VITRINE_MAXIMO]
+    todas = sorted(novas + antigas, key=lambda o: o.get("data", ""), reverse=True)
+    lista = semelhanca.sem_repetidos(todas)[: config.VITRINE_MAXIMO]
 
     # Central de Postagem: cada oferta com o post pronto e uma foto que o celular consegue baixar.
     for item in lista:

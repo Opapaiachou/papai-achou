@@ -104,7 +104,14 @@ def rodada(demo=False, teste=False, de_planilha=False):
     if barradas:
         print("Awin barradas na curadoria: " + ", ".join(f"{k} {v}" for k, v in barradas.items()))
     escolhidas = curadoria.equilibrar_lojas(aprovadas, config.OFERTAS_POR_RODADA)
-    da_vitrine = curadoria.equilibrar_lojas(aprovadas, config.VITRINE_POR_RODADA)
+    # Vitrine: primeiro o que ainda não está no site (assim ela se renova), depois o resto.
+    no_site = vitrine.chaves_atuais()
+    novas = [o for o in aprovadas if o["chave"] not in no_site]
+    da_vitrine = curadoria.equilibrar_lojas(novas, config.VITRINE_POR_RODADA)
+    if len(da_vitrine) < config.VITRINE_POR_RODADA:
+        da_vitrine += curadoria.equilibrar_lojas([o for o in aprovadas if o["chave"] in no_site],
+                                                 config.VITRINE_POR_RODADA - len(da_vitrine))
+    print(f"Vitrine: {len([o for o in da_vitrine if o['chave'] not in no_site])} achados novos nesta rodada.")
     print(f"{len(nos)} produtos analisados, {len(aprovadas)} aprovados, {len(escolhidas)} para o Telegram, {len(da_vitrine)} para a vitrine.")
 
     if demo:

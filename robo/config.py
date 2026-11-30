@@ -125,3 +125,26 @@ LOJAS_AUTOMATICAS = ["Magalu", "Awin", "Shopee"]
 # Seu ID de afiliado da Shopee (aparece no painel de afiliados e em todo link que você compartilha;
 # não é segredo). O robô coloca esse ID nos links do feed que vierem sem ele. Vazio = esses links ficam de fora.
 SHOPEE_AFFILIATE_ID = ""
+
+# ---------- Natal ----------
+# Buscas extras de presentes, usadas até a data abaixo (somadas às PALAVRAS_CHAVE).
+NATAL_ATE = "2026-12-24"
+PALAVRAS_NATAL = {
+    "presente para pai": "Presentes", "presente para mae": "Presentes", "presente para namorada": "Presentes",
+    "presente para namorado": "Presentes", "presente amigo secreto": "Presentes", "kit presente masculino": "Presentes",
+    "kit presente feminino": "Presentes", "caneca personalizada": "Presentes", "kit churrasco": "Presentes",
+    "kit vinho": "Presentes", "perfume importado": "Maquiagem e beleza", "kit skincare presente": "Maquiagem e beleza",
+    "kit maquiagem presente": "Maquiagem e beleza", "secador de cabelo": "Maquiagem e beleza", "chapinha": "Maquiagem e beleza",
+    "boneca": "Crianças", "carrinho de controle remoto": "Crianças", "lego": "Crianças", "pista hot wheels": "Crianças",
+    "bicicleta infantil": "Crianças", "patinete infantil": "Crianças", "jogo educativo": "Crianças", "pelucia": "Crianças",
+    "massinha play doh": "Crianças", "kit pintura infantil": "Crianças", "fone bluetooth infantil": "Crianças",
+    "smartwatch infantil": "Tecnologia útil", "echo dot": "Tecnologia útil", "kindle": "Tecnologia útil",
+    "caixa de som jbl": "Tecnologia útil", "fone de ouvido sem fio": "Tecnologia útil", "power bank": "Tecnologia útil",
+    "camera instantanea": "Tecnologia útil", "air fryer": "Casa e cozinha", "cafeteira expresso": "Casa e cozinha",
+    "panela de pressao eletrica": "Casa e cozinha", "jogo de taças": "Casa e cozinha", "conjunto de facas": "Casa e cozinha",
+    "arvore de natal": "Casa e cozinha", "pisca pisca natal": "Casa e cozinha", "enfeite de natal": "Casa e cozinha",
+    "toalha de mesa natal": "Casa e cozinha", "mochila de viagem": "Moda", "carteira masculina": "Moda",
+    "relogio feminino": "Moda", "bolsa feminina couro": "Moda", "tenis casual": "Moda", "pijama familia": "Moda",
+    "kit academia": "Fitness", "smartband": "Fitness", "garrafa termica stanley": "Fitness",
+    "controle ps5": "Gamer", "headset gamer": "Gamer", "cadeira gamer": "Gamer",
+}

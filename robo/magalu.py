@@ -9,6 +9,7 @@ buscar e montar as ofertas sozinho, sem planilha.
 import json
 import re
 import time
+from datetime import datetime
 
 import requests
 
@@ -93,7 +94,11 @@ def buscar(palavra, categoria, sessao=None):
 def coletar():
     sessao = requests.Session()
     nos, falhas = [], 0
-    for palavra, categoria in config.PALAVRAS_CHAVE.items():
+    buscas = dict(config.PALAVRAS_CHAVE)
+    if datetime.now().strftime("%Y-%m-%d") <= getattr(config, "NATAL_ATE", ""):
+        for palavra, categoria in config.PALAVRAS_NATAL.items():
+            buscas.setdefault(palavra, categoria)
+    for palavra, categoria in buscas.items():
         try:
             achados = buscar(palavra, categoria, sessao)
             nos += achados
@@ -101,7 +106,7 @@ def coletar():
             falhas += 1
             print(f"Aviso Magalu: falha ao buscar '{palavra}': {erro}")
         time.sleep(config.MAGALU_PAUSA)
-    print(f"Magalu: {len(nos)} produtos lidos em {len(config.PALAVRAS_CHAVE)} buscas ({falhas} falhas).")
+    print(f"Magalu: {len(nos)} produtos lidos em {len(buscas)} buscas ({falhas} falhas).")
     return nos
 
 
