@@ -330,9 +330,17 @@ ACESSORIO_FRACO = r"\bcapa|capinha|pel[ií]cula|\bcase\b|^para |adesiv"
 
 
 def dia_30():
-    pasta = os.path.join(SAIDA, "post_semana-30-11")
-    carrossel(pasta, "CYBER MONDAY", "Tecnologia *em promoção*", "Fone, relógio, acessórios e mais",
+    # Cyber Monday + começo do Natal: 3 carrosséis (10h, 12h30, 18h) e 1 vídeo para o TikTok.
+    p1 = os.path.join(SAIDA, "post_30-11-1-cyber-tecnologia")
+    carrossel(p1, "CYBER MONDAY", "Tecnologia *em promoção*", "Fone, relógio, gamer e mais",
               escolher(6, categorias={"Tecnologia útil", "Gamer"}, excluir=ACESSORIO_FRACO), "Tem filtro *Tecnologia* no site")
+    p2 = os.path.join(SAIDA, "post_30-11-2-natal-ate-100")
+    carrossel(p2, "PRESENTES DE NATAL", "Presente *até R$ 100*", "Conferidos pelo Papai, com desconto de verdade",
+              escolher(6, categorias={"Crianças", "Presentes", "Maquiagem e beleza", "Casa e cozinha", "Moda", "Fitness"},
+                       preco_max=100, min_desc=25), "Mais presentes *no site*")
+    p3 = os.path.join(SAIDA, "post_30-11-3-cyber-ultimas-horas")
+    carrossel(p3, "ÚLTIMAS HORAS", "Cyber Monday *acaba hoje*", "Os maiores descontos que o Papai achou",
+              escolher(6, categorias=SEM_GAMER, min_desc=40), "Natal com *preço conferido* no site")
     video(os.path.join(SAIDA_V, "tiktok-30-11.mp4"), "CYBER MONDAY", "de desconto em *tecnologia*",
           "Saibe mândei: tecnologia mais barata!", escolher(3, categorias={"Gamer", "Tecnologia útil"}, min_desc=15, excluir=ACESSORIO_FRACO),
           "Cyber Monday *no site do Papai*", ["Tem muito mais tecnologia no site do Papai.", "Link na bio!"])
@@ -345,7 +353,7 @@ def atracao():
 
 LOTE = {"23-11": dia_23, "24-11": dia_24, "25-11": dia_25, "26-11": dia_26, "atracao": atracao,
         "27-11": dia_27, "28-11": dia_28, "30-11": dia_30}
-PADRAO = ["27-11", "28-11", "30-11"]  # o que o workflow renderiza a cada push
+PADRAO = ["30-11"]  # o que o workflow renderiza a cada push
 
 
 def main(dias=None):
