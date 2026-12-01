@@ -355,6 +355,9 @@ def dia_01():
     p2 = os.path.join(SAIDA, "post_01-12-2-natal-criancas")
     carrossel(p2, "NATAL DAS CRIANÇAS", "Presente *pra criançada*", "Brinquedos e roupinhas com desconto",
               escolher(6, categorias={"Crianças"}, min_desc=25, excluir=ACESSORIO_FRACO), "Filtro *Crianças* no site")
+    video(os.path.join(SAIDA_V, "tiktok-01-12.mp4"), "PRESENTES DE NATAL", "de desconto em *presentes*",
+          "Presente de Natal mais barato? O Papai achou!", escolher(3, categorias=NATAL, preco_max=120, min_desc=30, excluir=ACESSORIO_FRACO),
+          "Presentes por *faixa de preço* no site", ["No site do Papai tem presente até cinquenta, cem e duzentos reais.", "Link na bio!"])
 
 
 def atracao():
