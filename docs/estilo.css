@@ -149,3 +149,36 @@ main{max-width:1120px;margin:0 auto;padding:24px 16px 48px}
 .menu{width:100%;margin-left:0;flex-wrap:nowrap;justify-content:space-between}
 .menu a{font-size:14px;padding:8px 10px;white-space:nowrap}
 }
+
+/* ===== Natal 2026 (1 a 25/12): luzinhas no topo, neve no herói, detalhes vermelhos ===== */
+:root{--natal:#D62839;--natal-escuro:#9E1B2A}
+.topo{border-bottom:0}
+.topo::after{content:"";display:block;height:10px;
+  background:
+    radial-gradient(circle at 10px 6px,#FFD23F 3.5px,transparent 4.5px) 0 0/80px 10px,
+    radial-gradient(circle at 30px 6px,var(--natal) 3.5px,transparent 4.5px) 0 0/80px 10px,
+    radial-gradient(circle at 50px 6px,var(--limao) 3.5px,transparent 4.5px) 0 0/80px 10px,
+    radial-gradient(circle at 70px 6px,#4CC9F0 3.5px,transparent 4.5px) 0 0/80px 10px,
+    linear-gradient(#1A0B5C,#1A0B5C) 0 1px/100% 2px no-repeat;
+  animation:pisca 2.4s steps(2) infinite}
+@keyframes pisca{50%{filter:brightness(1.35) saturate(1.2)}}
+.heroi{position:relative;overflow:hidden;background:
+  radial-gradient(ellipse at 80% 120%,rgba(214,40,57,.35),transparent 55%),
+  linear-gradient(135deg,var(--violeta) 0%,#4521D9 60%,var(--violeta-escuro) 100%)}
+.heroi::before,.heroi::after{content:"";position:absolute;inset:-40px 0 0 0;pointer-events:none;
+  background-image:radial-gradient(#fff 1.6px,transparent 2.2px),radial-gradient(rgba(255,255,255,.7) 1.1px,transparent 1.8px);
+  background-size:90px 90px,55px 55px;background-position:0 0,25px 35px;animation:neve 14s linear infinite;opacity:.55}
+.heroi::after{background-size:130px 130px,75px 75px;background-position:40px 10px,0 60px;animation-duration:22s;opacity:.35}
+@keyframes neve{to{transform:translateY(90px)}}
+.heroi .dentro{position:relative;z-index:1}
+.heroi img{border-color:var(--natal);box-shadow:0 0 0 4px #fff,0 10px 30px rgba(0,0,0,.25);background:var(--violeta-escuro)}
+.heroi h1 em{color:var(--limao)}
+.heroi .natal-tag{display:inline-block;background:var(--natal);color:#fff;font-weight:800;font-size:13px;letter-spacing:.06em;padding:5px 12px;border-radius:999px;margin-bottom:10px}
+.faixa-bf{background:linear-gradient(90deg,var(--natal-escuro),var(--natal));border-left:6px solid var(--limao)}
+.faixa-bf b{color:#fff;text-decoration:underline}
+.selo{box-shadow:0 2px 0 var(--natal)}
+.chip[aria-pressed="true"]{background:var(--natal);border-color:var(--natal)}
+.rodape{position:relative}
+.rodape::before{content:"";display:block;height:14px;background:
+  radial-gradient(circle at 12px 0,var(--lilas) 12px,transparent 12.5px) 0 0/24px 14px repeat-x}
+@media (prefers-reduced-motion:reduce){.heroi::before,.heroi::after,.topo::after{animation:none}}
