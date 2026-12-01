@@ -41,7 +41,41 @@ def _revisar_antiga(item):
     return item
 
 
-def atualizar(escolhidas, arquivo=ARQUIVO, agora=None):
+def conferir(antigas, vivos, limite_magalu=None):
+    """Tira do site o que saiu do ar ou deixou de ser oferta.
+    vivos: {chave: preço de hoje} de tudo que as lojas mostraram nesta rodada."""
+    from robo import magalu
+    limite_magalu = config.CONFERIR_MAGALU_POR_RODADA if limite_magalu is None else limite_magalu
+    ficam, motivos, checados = [], {}, 0
+    # Os mais antigos primeiro na fila do Magalu (são os que mais chance têm de ter acabado).
+    for item in sorted(antigas, key=lambda o: o.get("data", "")):
+        chave, preco = item.get("chave") or "", item.get("preco") or 0
+        hoje = vivos.get(chave)
+        if chave.startswith("awin-") and chave in awin.CONFERIR:
+            hoje = awin.ENCONTRADOS.get(chave)
+            merchant = chave.split("-")[1]
+            if hoje is None and merchant in awin.MARCAS_LIDAS:
+                motivos["saiu do feed da marca"] = motivos.get("saiu do feed da marca", 0) + 1
+                continue
+        if hoje:
+            if preco and hoje > preco * 1.10:
+                motivos["preço subiu"] = motivos.get("preço subiu", 0) + 1
+                continue
+            if hoje < preco:
+                item["preco"] = hoje
+        elif chave.startswith("magalu-") and checados < limite_magalu:
+            checados += 1
+            if magalu.disponivel(item.get("link") or "") is False:
+                motivos["indisponível no Magalu"] = motivos.get("indisponível no Magalu", 0) + 1
+                continue
+        ficam.append(item)
+    if motivos:
+        print("Conferência da vitrine: saíram " + ", ".join(f"{v} por {k}" for k, v in motivos.items())
+              + f" ({checados} páginas do Magalu checadas).")
+    return ficam
+
+
+def atualizar(escolhidas, arquivo=ARQUIVO, agora=None, vivos=None):
     agora = agora or datetime.now(timezone.utc)
     novas = []
     for oferta in escolhidas:
@@ -64,6 +98,8 @@ def atualizar(escolhidas, arquivo=ARQUIVO, agora=None):
     novas = [o for o in novas if o.get("data", "") >= limite]
     antigas = [o for o in atuais if o.get("chave") not in chaves_novas and o.get("data", "") >= limite]
     antigas = [o for o in map(_revisar_antiga, antigas) if o]
+    if vivos is not None:
+        antigas = conferir(antigas, vivos)
     todas = sorted(novas + antigas, key=lambda o: o.get("data", ""), reverse=True)
     lista = semelhanca.sem_repetidos(todas)[: config.VITRINE_MAXIMO]
 

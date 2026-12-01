@@ -110,6 +110,32 @@ def coletar():
     return nos
 
 
+def disponivel(link, sessao=None):
+    """Confere se o produto do Magalu ainda está à venda: False (saiu), True (à venda) ou None (não deu para saber)."""
+    sessao = sessao or requests.Session()
+    try:
+        resposta = sessao.get(link, headers=CABECALHOS, timeout=30, allow_redirects=True)
+    except Exception:
+        return None
+    if resposta.status_code in (404, 410):
+        return False
+    if resposta.status_code != 200:
+        return None
+    achado = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', resposta.text, re.S)
+    if not achado:
+        return None
+    try:
+        dados = json.loads(achado.group(1))["props"]["pageProps"]["data"]
+        produto = dados.get("product") or {}
+    except (KeyError, TypeError, ValueError):
+        return None
+    if not produto:
+        return False if "/busca/" in resposta.url or resposta.url.rstrip("/").endswith(config.MAGALU_LOJA) else None
+    if produto.get("available") is False:
+        return False
+    return True
+
+
 if __name__ == "__main__":
     # Teste rápido: python -m robo.magalu
     teste = buscar("garrafa termica", "Casa e cozinha")

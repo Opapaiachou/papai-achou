@@ -60,10 +60,12 @@ def registrar_preco(historico, chave, nome, preco):
     return item
 
 
-def menor_preco(item):
-    """Menor preço visto nos dias anteriores (as leituras de hoje não contam)."""
+def menor_preco(item, dias=None):
+    """Menor preço visto nos dias anteriores (as leituras de hoje não contam).
+    Com `dias`, olha só essa janela (ex.: marcas da Awin, cujo preço da Black Friday não volta)."""
     hoje = agora().astimezone(BRASILIA).strftime("%Y-%m-%d")
-    anteriores = [p["preco"] for p in item["precos"] if _dia(p["em"]) != hoje]
+    inicio = (agora() - timedelta(days=dias)).isoformat() if dias else ""
+    anteriores = [p["preco"] for p in item["precos"] if _dia(p["em"]) != hoje and p["em"] >= inicio]
     return min(anteriores) if anteriores else None
 
 

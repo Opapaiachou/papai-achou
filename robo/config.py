@@ -103,6 +103,11 @@ DIAS_SEM_REPETIR = 7
 
 # Considera "preço de verdade" se estiver até 5% acima do menor preço já visto.
 TOLERANCIA_MENOR_PRECO = 1.05
+# Marcas da Awin (Nike, adidas, Mizuno...): compara só com os últimos dias. Elas não informam vendas e
+# o preço da Black Friday não volta; comparar com ele tirava quase todas as marcas do site.
+DIAS_MENOR_PRECO_AWIN = 3
+# Conferência da vitrine: quantos produtos do Magalu checar por rodada se ainda estão à venda.
+CONFERIR_MAGALU_POR_RODADA = 60
 
 # Endpoint oficial da API de afiliados da Shopee Brasil.
 SHOPEE_ENDPOINT = "https://open-api.affiliate.shopee.com.br/graphql"

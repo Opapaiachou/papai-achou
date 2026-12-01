@@ -152,7 +152,8 @@ def escolher(nos, hist):
             continue
         if historico.enviado_recentemente(item, config.DIAS_SEM_REPETIR):
             continue
-        menor = historico.menor_preco(item)
+        janela = config.DIAS_MENOR_PRECO_AWIN if oferta["chave"].startswith("awin-") else None
+        menor = historico.menor_preco(item, janela)
         oferta["menor_preco_visto"] = menor
         oferta["preco_conferido"] = menor is not None
         if menor is not None and oferta["preco"] > menor * config.TOLERANCIA_MENOR_PRECO:

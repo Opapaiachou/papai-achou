@@ -89,7 +89,19 @@ def rodada(demo=False, teste=False, de_planilha=False):
             print("Nenhuma planilha nova na pasta entrada.")
             return []
     else:
+        # Chaves da Awin que estão no site: a leitura dos feeds confere se ainda existem e em estoque.
+        awin.CONFERIR = {c for c in vitrine.chaves_atuais() if (c or "").startswith("awin-")}
         nos = coletar_reais()
+    vivos = None
+    if not (demo or teste or de_planilha):
+        vivos = {}
+        for no in nos:
+            try:
+                oferta = curadoria.normalizar(no)
+                if oferta["preco"]:
+                    vivos[oferta["chave"]] = oferta["preco"]
+            except Exception:
+                continue
     aprovadas = curadoria.escolher(nos, hist)
     por_loja = {}
     for oferta in aprovadas:
@@ -149,7 +161,7 @@ def rodada(demo=False, teste=False, de_planilha=False):
             continue
         historico.marcar_enviado(hist, oferta["chave"])
     historico.salvar(hist)
-    vitrine.atualizar(da_vitrine)
+    vitrine.atualizar(da_vitrine, vivos=vivos)
     if de_planilha:
         planilha.arquivar()
     return escolhidas

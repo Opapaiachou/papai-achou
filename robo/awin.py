@@ -26,7 +26,16 @@ import requests
 from robo import config, monitor
 
 # Até quantos produtos de cada marca entram por rodada (para a vitrine não virar uma loja só).
-POR_MARCA = 12
+POR_MARCA = 20
+# Marcas cujo feed muitas vezes traz o "preço de" igual ao preço atual (ou não traz): nesses casos o robô
+# anota o preço todo dia e o produto vira oferta quando cai de verdade frente ao nosso histórico.
+# (C&A e Dafiti ficam de fora desse acompanhamento: são centenas de milhares de produtos.)
+MARCAS_ACOMPANHADAS = ("nike", "adidas", "mizuno", "olympikus", "lego", "kabum")
+# Conferência da vitrine: o main preenche CONFERIR com as chaves da Awin que estão no site; a leitura do
+# feed devolve em ENCONTRADOS o preço de hoje de cada uma (em estoque) e em MARCAS_LIDAS as marcas lidas inteiras.
+CONFERIR = set()
+ENCONTRADOS = {}
+MARCAS_LIDAS = set()
 # Desconto mínimo para um produto da Awin entrar (as marcas não informam vendas nem nota).
 DESCONTO_MINIMO_AWIN = 15
 # Desconto acima disso na Awin quase sempre é "preço de" inflado pela loja (ex.: bolsa de R$ 1.599 por R$ 269).
@@ -99,13 +108,41 @@ def _num(valor):
         return None
 
 
-def converter(linha):
-    """Linha do feed da Awin -> mesmo formato que o robô usa para as outras lojas."""
+def _preco_base(valor):
+    """base_price vem em formatos diferentes por marca ("123.49 BRL", "R$ 219,99"); parcelas não valem."""
+    texto = str(valor or "")
+    if not texto or "install" in texto.lower() or "parcel" in texto.lower():
+        return None
+    achado = re.search(r"R\$\s*([\d.,]+)", texto) or re.match(r"\s*([\d.,]+)\s*(BRL)?\s*$", texto)
+    return _num(achado.group(1)) if achado else None
+
+
+def _acompanhada(linha):
+    marca = _sem_acento(html.unescape(linha.get("merchant_name") or ""))
+    return any(m in marca for m in MARCAS_ACOMPANHADAS)
+
+
+def precos_da_linha(linha):
+    """(por, de) da linha, olhando os campos que cada marca usa."""
     por = _num(linha.get("search_price")) or _num(linha.get("store_price"))
     de = _num(linha.get("product_price_old")) or _num(linha.get("rrp_price"))
+    base = _preco_base(linha.get("base_price"))
+    if por and base:
+        if base < por * 0.98:      # Nike (2º feed): search_price é o preço cheio e base_price o promocional
+            de, por = max(de or 0, por), base
+        elif base > por * 1.02 and not (de and de > por):  # Mizuno: base_price é o "preço de"
+            de = base
     economia = _num(linha.get("savings_percent"))
     if por and not de and economia and 0 < economia < 90:  # alguns feeds só trazem o % de desconto
         de = round(por / (1 - economia / 100), 2)
+    return por, de
+
+
+def converter(linha):
+    """Linha do feed da Awin -> mesmo formato que o robô usa para as outras lojas."""
+    por, de = precos_da_linha(linha)
+    if por and de and de <= por and _acompanhada(linha):
+        de = None  # "preço de" igual ao atual: acompanha o preço (vira oferta quando cair de verdade)
     sem_referencia = bool(por) and not de  # feed sem "preço de" (ex.: Kabum): vai para o acompanhamento
     if not por or (de and de <= por):
         return None
@@ -155,8 +192,7 @@ def converter(linha):
 
 def _motivo(linha):
     """Por que a linha ficou de fora (só para o diagnóstico no log)."""
-    por = _num(linha.get("search_price")) or _num(linha.get("store_price"))
-    de = _num(linha.get("product_price_old")) or _num(linha.get("rrp_price"))
+    por, de = precos_da_linha(linha)
     economia = _num(linha.get("savings_percent"))
     if not por:
         return "sem preço"
@@ -228,8 +264,16 @@ def coletar():
     for marca_feed, url_feed in fontes:
         try:
             lidas = 0
+            merchants = set()
             for linha in _baixar(url_feed):
                 lidas += 1
+                if CONFERIR:
+                    chave_site = f"awin-{linha.get('merchant_id') or 'awin'}-{linha.get('aw_product_id') or linha.get('merchant_product_id')}"
+                    merchants.add(linha.get("merchant_id") or "awin")
+                    if chave_site in CONFERIR:
+                        estoque = str(linha.get("in_stock", "1")).strip().lower() not in ("0", "false", "no", "nao", "não")
+                        if estoque:
+                            ENCONTRADOS[chave_site] = precos_da_linha(linha)[0]
                 if lidas <= 2:  # amostra dos campos de preço no log
                     amostra = {c: linha.get(c) for c in CAMPOS_PRECO if linha.get(c) not in (None, "")}
                     print(f"Awin amostra: {marca_feed} | {(linha.get('product_name') or '')[:40]} | {amostra}")
@@ -252,6 +296,8 @@ def coletar():
                     chave = (marca, _motivo(linha))
                     motivos[chave] = motivos.get(chave, 0) + 1
             total += lidas
+            if lidas > 50:  # feed lido inteiro: o que não apareceu nele saiu do ar
+                MARCAS_LIDAS.update(merchants)
             print(f"Awin: {marca_feed} com {lidas} produtos no feed.")
         except Exception as erro:  # uma marca com problema não derruba as outras
             print(f"Aviso Awin: falha no feed de {marca_feed}: {erro}")
