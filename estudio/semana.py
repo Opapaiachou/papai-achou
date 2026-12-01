@@ -346,14 +346,25 @@ def dia_30():
           "Cyber Monday *no site do Papai*", ["Tem muito mais tecnologia no site do Papai.", "Link na bio!"])
 
 
+def dia_01():
+    # 1/12: começo do Natal. 2 carrosséis (12h30 e 18h).
+    NATAL = {"Crianças", "Presentes", "Maquiagem e beleza", "Casa e cozinha", "Moda", "Fitness", "Tecnologia útil"}
+    p1 = os.path.join(SAIDA, "post_01-12-1-natal-ate-50")
+    carrossel(p1, "PRESENTES DE NATAL", "Presente *até R$ 50*", "Lembrancinha boa sem gastar muito",
+              escolher(6, categorias=NATAL, preco_max=50, min_desc=30, excluir=ACESSORIO_FRACO), "Mais presentes *no site*")
+    p2 = os.path.join(SAIDA, "post_01-12-2-natal-criancas")
+    carrossel(p2, "NATAL DAS CRIANÇAS", "Presente *pra criançada*", "Brinquedos e roupinhas com desconto",
+              escolher(6, categorias={"Crianças"}, min_desc=25, excluir=ACESSORIO_FRACO), "Filtro *Crianças* no site")
+
+
 def atracao():
     import atracao as a
     a.gerar()
 
 
 LOTE = {"23-11": dia_23, "24-11": dia_24, "25-11": dia_25, "26-11": dia_26, "atracao": atracao,
-        "27-11": dia_27, "28-11": dia_28, "30-11": dia_30}
-PADRAO = ["30-11"]  # o que o workflow renderiza a cada push
+        "27-11": dia_27, "28-11": dia_28, "30-11": dia_30, "01-12": dia_01}
+PADRAO = ["01-12"]  # o que o workflow renderiza a cada push
 
 
 def main(dias=None):
