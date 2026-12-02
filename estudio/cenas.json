@@ -3,5 +3,10 @@
  {"segmento": "presentes", "ambiente": "rua de compras enfeitada", "acao": "andando com sacolas", "arquivo": "Man_walking_with_shopping_bags_f5104089.mp4", "data": "2026-12-01"},
  {"segmento": "criancas", "ambiente": "sala com árvore", "acao": "pegando ursinho de pelúcia", "arquivo": "Man_picking_up_teddy_bear_6e379b8e.mp4", "data": "2026-12-01"},
  {"segmento": "geral", "ambiente": "sala com árvore", "acao": "acenando e mexendo no celular", "arquivo": "Man_filming_video_with_smartphone_af4a99c3.mp4", "data": "2026-12-01"},
- {"segmento": "geral", "ambiente": "sala com árvore", "acao": "apontando para o produto", "arquivo": "Man_pointing_at_product_bcfadf32.mp4", "data": "2026-12-01"}
+ {"segmento": "geral", "ambiente": "sala com árvore", "acao": "apontando para o produto", "arquivo": "Man_pointing_at_product_bcfadf32.mp4", "data": "2026-12-01"},
+ {"segmento": "cozinha", "ambiente": "cozinha moderna", "acao": "virando a comida na frigideira (comida voando)", "arquivo": "midia/cenas/cozinha_frigideira_66f542f3.mp4", "data": "2026-12-02"},
+ {"segmento": "esporte", "ambiente": "quadra de basquete de rua", "acao": "arremessando a bola e comemorando", "arquivo": "midia/cenas/esporte_basquete_767ef85b.mp4", "data": "2026-12-02"},
+ {"segmento": "tecnologia", "ambiente": "sala com árvore de Natal", "acao": "comemorando com os braços para cima jogando videogame", "arquivo": "midia/cenas/gamer_videogame_0265d135.mp4", "data": "2026-12-02"},
+ {"segmento": "presentes", "ambiente": "sala com árvore de Natal", "acao": "entregando caixa de presente para a câmera (cobre a lente: mask transition)", "arquivo": "midia/cenas/presentes_entregando_caixa_fa818719.mp4", "data": "2026-12-02"},
+ {"segmento": "presentes", "ambiente": "sala com árvore de Natal", "acao": "segurando presentes e sorrindo", "arquivo": "midia/cenas/presentes_segurando_presentes_513da984.mp4", "data": "2026-12-02"}
 ]
