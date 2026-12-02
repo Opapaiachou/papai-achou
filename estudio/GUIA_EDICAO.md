@@ -4,6 +4,10 @@ Todo vídeo novo (Reels e TikTok, 9:16, 15 a 30 s) usa este cardápio. A regra �
 nunca repetir a mesma combinação do vídeo anterior e sempre testar pelo menos 1 recurso novo,
 mantendo o que deu mais retenção. Cada vídeo publicado é anotado em `estudio/historico_edicao.json`.
 
+## Público e voz
+- O Papai Achou é para a **família toda** (mãe, pai, filhos, avós, quem cozinha, quem treina, o gamer da casa), não só para pais. Nada de títulos "pai atleta", "pai gamer": use "pra quem ama esporte", "pro gamer da casa", "presente pra família toda".
+- Locução com **voz neural natural** gerada pelo workflow "Locução (voz natural)" (`.github/workflows/voz.yml`, voz pt-BR-AntonioNeural, +8%): uma frase por arquivo em `midia/voz/<nome>/01.mp3...`, para sincronizar cada cartão com a fala. Não usar mais a voz robótica antiga (Kokoro).
+
 ## Estrutura de um vídeo (ritmo)
 - **0 a 1,5 s – gancho:** o Papai realista (rosto do Bruno, físico atlético, gorro de Natal, camiseta roxa) em movimento + 1 frase forte com palavra-destaque (ex.: "Presente de MARCA por menos de R$ 100").
 - **1,5 a 20 s – produtos:** 3 a 5 produtos, cada um com 3 a 5 s; cartão de preço entra junto com a fala do locutor.
