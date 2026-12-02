@@ -10,6 +10,24 @@ mantendo o que deu mais retenção. Cada vídeo publicado é anotado em `estudio
 - **Últimos 3 s – chamada:** "Link na bio / opapaiachou.com.br" + handle @opapaiachou.
 - Troca de plano a cada 1,5 a 3 s. O Papai não fala na tela; quem anuncia é o locutor.
 
+## Identidade visual (OBRIGATÓRIO – não inventar cores)
+A paleta é fixa. Toda arte, vídeo, carrossel e página usa SÓ estas cores:
+
+| Papel | Cor | Uso |
+|---|---|---|
+| Principal | Violeta **#5B2EFF** | fundos, faixas, botões |
+| Profundidade | Violeta escuro **#1A0B5C** | degradês (violeta → violeta escuro), contornos de texto, rodapé |
+| Destaque | Limão **#C6F432** | palavra-destaque, preço, botão principal, selos |
+| Apoio claro | Lilás **#F4F1FF** | fundos claros, cartões, texto secundário sobre escuro |
+| Texto | Branco **#FFFFFF** | textos sobre violeta |
+
+- Fonte: **Outfit ExtraBold/Black** nos títulos e preços; Inter nos textos corridos.
+- Natal: o vermelho aparece SÓ no gorro do Papai/mascote e em detalhes pequenos (no máximo 5% da tela). Nada de fundo, faixa, título ou preço vermelho.
+- Proibido: laranja, amarelo, azul, verde-escuro, rosa ou qualquer cor fora da tabela em textos, fundos, light leak e brilhos.
+- Efeitos com cor seguem a paleta: light leak e glow em **lilás/violeta claro ou limão** (nunca laranja); flash em branco ou lilás; preço "de" riscado em lilás/branco com risco limão ou branco.
+- Degradê padrão: violeta #5B2EFF em cima → violeta escuro #1A0B5C embaixo.
+- Melhorias são bem-vindas DENTRO da paleta: variações de opacidade, degradês entre as cores da marca, contraste, sombras em violeta escuro, cartões lilás. Teste uma melhoria por vez e anote o resultado no histórico.
+
 ## Cenas do Papai por segmento (cada vídeo em um ambiente diferente)
 Nada de repetir o mesmo cenário e o mesmo gesto. O ambiente e a ação do Papai seguem o tipo de produto do vídeo.
 Padrão do personagem em todas: o Papai realista (rosto do Bruno), físico atlético, camiseta roxa (no esporte pode ser
@@ -49,14 +67,14 @@ Regras:
 ## Texto com palavra-destaque
 A frase inteira aparece, mas UMA palavra recebe cor, tamanho ou animação diferente.
 Exemplo: *O segredo é a* **CONSTÂNCIA**. No Papai Achou: *Presente bom e* **BARATO**; *Tênis Nike por* **R$ 151**.
-Cores da palavra-destaque: limão #C6F432 sobre violeta #5B2EFF, ou vermelho de Natal #D62839. Nunca sobre o rosto.
+Cor da palavra-destaque: limão #C6F432 (sobre violeta ou com contorno violeta escuro). Nunca sobre o rosto.
 
 ## Animações de entrada de texto (1 principal + 1 de apoio por vídeo)
 Scale up (cresce até o tamanho final) · Word-by-word (palavra por palavra) · Tracking animation (letras afastadas que se aproximam) · Mask reveal (revelado por máscara) · Blur reveal (de desfocado a nítido) · Bounce (entra com pequeno salto) · Typewriter (como se fosse digitado) · Slide in (desliza pela tela) · Pop in (surge rápido aumentando) · Fade in (aparece suavemente).
 Sugestão: preço com Pop in ou Bounce; gancho com Word-by-word; nome do produto com Slide in.
 
 ## Efeitos visuais (2 a 4 por vídeo, sem exagero)
-Tracking de texto (o texto acompanha a pessoa ou objeto) · Outline (contorno numa palavra ou objeto) · Freeze frame (congela um momento) · Flash frame (quadro branco muito rápido) · Light leak (vazamento de luz, combina com Natal) · Glow (brilho suave, bom em preço e luzinhas) · Film grain (textura de filme) · Motion blur (desfoque em movimento rápido) · Camera shake (tremor curto para enfatizar o preço) · Zoom punch (aproximação rápida numa palavra ou no preço).
+Tracking de texto (o texto acompanha a pessoa ou objeto) · Outline (contorno numa palavra ou objeto) · Freeze frame (congela um momento) · Flash frame (quadro branco muito rápido) · Light leak (vazamento de luz em lilás/limão, nunca laranja) · Glow (brilho suave em limão no preço) · Film grain (textura de filme) · Motion blur (desfoque em movimento rápido) · Camera shake (tremor curto para enfatizar o preço) · Zoom punch (aproximação rápida numa palavra ou no preço).
 
 ## Como fazer na prática
 - **No Flow (Veo):** peça na cena os movimentos que geram a transição: "o Papai passa uma caixa de presente na frente da câmera" (mask), "gira o corpo rápido" (spin), "aponta para a direita" (cut on action), "câmera aproxima rápido" (zoom punch). Varie gestos: nada de repetir o movimento do vídeo anterior.
