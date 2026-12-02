@@ -1,0 +1,20 @@
+[
+ {
+  "data": "2026-12-01",
+  "video": "reels_natal50_01-12",
+  "tema": "Presente de Natal até R$ 50",
+  "transicoes": ["cortes secos"],
+  "texto": ["cartões de preço com entrada simples"],
+  "efeitos": [],
+  "observacoes": "Base inicial: Papai realista no Flow, locução Kokoro tratada, cartões sincronizados com a fala."
+ },
+ {
+  "data": "2026-12-01",
+  "video": "reels_criancas_01-12",
+  "tema": "Natal das crianças",
+  "transicoes": ["cortes secos"],
+  "texto": ["cartões de preço com entrada simples"],
+  "efeitos": [],
+  "observacoes": "Mesmo padrão do natal50."
+ }
+]
