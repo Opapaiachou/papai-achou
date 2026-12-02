@@ -29,7 +29,8 @@ def _forma(oferta):
 ONDE = {"Magalu": "Agora, no Magalu!", "Mercado Livre": "Agora, no Mercado Livre!", "Shopee": "Agora, na Shopee!",
         "Amazon": "Agora, na Amazon!", "Kabum": "Agora, na KaBuM!", "KaBuM": "Agora, na KaBuM!",
         "Dafiti": "Agora, na Dafiti!", "C&A": "Agora, na C&A!", "Nike": "Agora, na Nike!", "adidas": "Agora, na adidas!",
-        "Olympikus": "Agora, na Olympikus!", "Lego": "Agora, na LEGO!", "Arno": "Agora, na Arno!"}
+        "Olympikus": "Agora, na Olympikus!", "Lego": "Agora, na LEGO!", "Arno": "Agora, na Arno!",
+        "Mizuno": "Agora, na Mizuno!"}
 # /zap leva ao site com utm_source=whatsapp (docs/zap/index.html), para o Analytics contar o Canal.
 CHAMADA_SITE = "🛍️ Para mais ofertas acesse o site: www.opapaiachou.com.br/zap"
 
@@ -40,6 +41,11 @@ def _moeda_curta(valor):
     return "R$" + (texto[:-3] if texto.endswith(",00") else texto)
 
 
+# Palavras que não podem ficar soltas no fim de um nome cortado ("Cafeteira Inox com 600ml de").
+PALAVRAS_SOLTAS = {"de", "da", "do", "das", "dos", "com", "e", "para", "pra", "p/", "em", "no", "na", "nos", "nas",
+                   "por", "sem", "a", "o", "ao", "+", "–", "&", "|", "-"}
+
+
 def _nome_curto(nome, limite=60):
     """Nome direto: sem código HTML, sem ™/®, cortado numa vírgula ou palavra inteira."""
     nome = _limpar_nome(html.unescape(nome or ""), limite=200).replace("™", "").replace("®", "").rstrip("…").strip()
@@ -48,7 +54,10 @@ def _nome_curto(nome, limite=60):
     corte = max(nome.rfind(", ", 0, limite), nome.rfind(" - ", 0, limite))
     if corte >= 25:
         return nome[:corte].strip()
-    return nome[:limite].rsplit(" ", 1)[0].rstrip(" ,-|")
+    palavras = nome[:limite].rsplit(" ", 1)[0].rstrip(" ,-|").split()
+    while len(palavras) > 3 and palavras[-1].lower() in PALAVRAS_SOLTAS:  # não termina em "de", "com", "e"...
+        palavras.pop()
+    return " ".join(palavras).rstrip(" ,-|+–")
 
 
 def texto_canal(oferta):
