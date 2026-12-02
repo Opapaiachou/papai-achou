@@ -6,7 +6,7 @@ mantendo o que deu mais retenção. Cada vídeo publicado é anotado em `estudio
 
 ## Público e voz
 - O Papai Achou é para a **família toda** (mãe, pai, filhos, avós, quem cozinha, quem treina, o gamer da casa), não só para pais. Nada de títulos "pai atleta", "pai gamer": use "pra quem ama esporte", "pro gamer da casa", "presente pra família toda".
-- Locução com **voz neural natural** gerada pelo workflow "Locução (voz natural)" (`.github/workflows/voz.yml`, voz pt-BR-AntonioNeural, +8%): uma frase por arquivo em `midia/voz/<nome>/01.mp3...`, para sincronizar cada cartão com a fala. Não usar mais a voz robótica antiga (Kokoro).
+- **Voz padrão das campanhas (a mesma de 01/12): Papai Noel do Kokoro** — voz `pm_santa`, `speed=1.12`, `lang="pt-br"` (kokoro-onnx, o estúdio já baixa o modelo no workflow). Tratamento: reamostrar para 44,1 kHz, `highpass=f=70`, `acompressor=threshold=0.08:ratio=3:attack=5:release=80`, `volume=6dB`. Gere uma frase por cartão (pausa de 0,2 s entre frases) para sincronizar os preços com a fala. NÃO trocar por outra voz (neural/edge-tts, Antonio, voz feminina) sem o Bruno pedir.
 
 ## Carrossel do Instagram (padrão aprovado – OBRIGATÓRIO)
 Nunca publicar carrossel só com as fotos dos produtos. Todo carrossel segue o padrão abaixo (1080x1350):
