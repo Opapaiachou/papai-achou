@@ -104,3 +104,6 @@ if __name__ == "__main__":
         cta(5, T, "26/11 às 21h: lista prévia *só no Canal*", "ENTRA NO CANAL", "Canal do WhatsApp • é de graça"),
     ], "saida/post_20-11")
     print("ok")
+    # capa e fechamento com o Papai realista no carrossel do dia (padrão aprovado)
+    import capas_papai
+    capas_papai.gerar()
