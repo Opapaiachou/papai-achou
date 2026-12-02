@@ -1,0 +1,59 @@
+name: Locução (voz natural)
+
+# Gera a locução dos vídeos com voz neural em português do Brasil.
+# Cada frase separada por | vira um arquivo (01.mp3, 02.mp3...) para sincronizar os cartões com a fala.
+on:
+  workflow_dispatch:
+    inputs:
+      nome:
+        description: "Pasta de saída (ex.: 02-12-familia)"
+        required: true
+      texto:
+        description: "Frases separadas por |"
+        required: true
+      voz:
+        description: "pt-BR-AntonioNeural, pt-BR-FranciscaNeural ou pt-BR-ThalitaMultilingualNeural"
+        default: "pt-BR-AntonioNeural"
+      velocidade:
+        description: "Ex.: +8%"
+        default: "+8%"
+
+permissions:
+  contents: write
+
+jobs:
+  voz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install edge-tts
+      - name: Gerar frases
+        env:
+          NOME: ${{ inputs.nome }}
+          TEXTO: ${{ inputs.texto }}
+          VOZ: ${{ inputs.voz }}
+          VEL: ${{ inputs.velocidade }}
+        run: |
+          python - <<'PY'
+          import os, asyncio, edge_tts
+          pasta = os.path.join("midia", "voz", os.environ["NOME"].strip().replace("/", "-"))
+          os.makedirs(pasta, exist_ok=True)
+          frases = [f.strip() for f in os.environ["TEXTO"].split("|") if f.strip()]
+          async def main():
+              for i, f in enumerate(frases, 1):
+                  await edge_tts.Communicate(f, os.environ["VOZ"], rate=os.environ["VEL"]).save(f"{pasta}/{i:02d}.mp3")
+                  print("ok", i, f)
+          asyncio.run(main())
+          PY
+      - name: Salvar
+        run: |
+          git config user.name "robo-papai-achou"
+          git config user.email "robo@users.noreply.github.com"
+          git add midia/voz
+          git commit -m "Locução: ${{ inputs.nome }}"
+          git pull --rebase
+          git push
