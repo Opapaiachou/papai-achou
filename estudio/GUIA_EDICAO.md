@@ -8,6 +8,14 @@ mantendo o que deu mais retenção. Cada vídeo publicado é anotado em `estudio
 - O Papai Achou é para a **família toda** (mãe, pai, filhos, avós, quem cozinha, quem treina, o gamer da casa), não só para pais. Nada de títulos "pai atleta", "pai gamer": use "pra quem ama esporte", "pro gamer da casa", "presente pra família toda".
 - Locução com **voz neural natural** gerada pelo workflow "Locução (voz natural)" (`.github/workflows/voz.yml`, voz pt-BR-AntonioNeural, +8%): uma frase por arquivo em `midia/voz/<nome>/01.mp3...`, para sincronizar cada cartão com a fala. Não usar mais a voz robótica antiga (Kokoro).
 
+## Carrossel do Instagram (padrão aprovado – OBRIGATÓRIO)
+Nunca publicar carrossel só com as fotos dos produtos. Todo carrossel segue o padrão abaixo (1080x1350):
+- **Slide 1 – capa:** foto do Papai realista (quadro de uma cena de `midia/cenas/` do mesmo segmento), logo "papai achou" no topo, selo limão com o tema (ex.: PRESENTE DE MARCA), título em branco + segunda linha em limão, subtítulo e "arrasta pro lado".
+- **Slides de produto (5 a 7):** fundo violeta com pontinhos, logo Papai Achou + @opapaiachou e paginação no topo, cartão branco com a foto, pílula da loja, selo limão "-XX% OFF", nome, "de R$ X" riscado, "R$ Y" grande em violeta, "Preço conferido em DD/MM • pode mudar" e o botão "link na bio > opapaiachou.com.br".
+- **Último slide – fechamento:** foto do Papai, chamada (ex.: "Filtro por marca / no site do Papai"), botão limão "VER TODOS NO SITE", site e "links de afiliado".
+- Como gerar: `estudio/semana.py` (função `carrossel()` com os produtos de `docs/ofertas.json`) para os cartões e `estudio/capas_papai.py` (`trocar()`) para capa e fechamento com o Papai. O workflow do estúdio publica em `midia/posts/post_<data>-<tema>/`; use esses arquivos (raw.githubusercontent.com) no Metricool.
+- Só use produtos que ainda estão no `docs/ofertas.json` na hora de gerar (o robô tira do site o que saiu do ar ou subiu de preço).
+
 ## Estrutura de um vídeo (ritmo)
 - **0 a 1,5 s – gancho:** o Papai realista (rosto do Bruno, físico atlético, gorro de Natal, camiseta roxa) em movimento + 1 frase forte com palavra-destaque (ex.: "Presente de MARCA por menos de R$ 100").
 - **1,5 a 20 s – produtos:** 3 a 5 produtos, cada um com 3 a 5 s; cartão de preço entra junto com a fala do locutor.
