@@ -1,0 +1,7 @@
+[
+ {"segmento": "presentes", "ambiente": "sala com árvore de Natal", "acao": "segurando caixas de presente", "arquivo": "Man_holding_gift_boxes_cb74a017.mp4", "data": "2026-12-01"},
+ {"segmento": "presentes", "ambiente": "rua de compras enfeitada", "acao": "andando com sacolas", "arquivo": "Man_walking_with_shopping_bags_f5104089.mp4", "data": "2026-12-01"},
+ {"segmento": "criancas", "ambiente": "sala com árvore", "acao": "pegando ursinho de pelúcia", "arquivo": "Man_picking_up_teddy_bear_6e379b8e.mp4", "data": "2026-12-01"},
+ {"segmento": "geral", "ambiente": "sala com árvore", "acao": "acenando e mexendo no celular", "arquivo": "Man_filming_video_with_smartphone_af4a99c3.mp4", "data": "2026-12-01"},
+ {"segmento": "geral", "ambiente": "sala com árvore", "acao": "apontando para o produto", "arquivo": "Man_pointing_at_product_bcfadf32.mp4", "data": "2026-12-01"}
+]
