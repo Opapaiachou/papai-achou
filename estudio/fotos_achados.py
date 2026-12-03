@@ -8,9 +8,11 @@ from PIL import Image
 AQUI = os.path.dirname(os.path.abspath(__file__))
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36"}
 CHAVES = [
-    "magalu-magalu-180883200", "magalu-magalu-cckf6j9cea", "awin-79926-47026375136",
-    "awin-51271-39253782293", "awin-51271-42317947047", "shopee-58211736942",
-    "awin-17729-36997716912", "awin-30511-33153922645", "awin-17697-46911106111",
+    "shopee-58264863200", "magalu-magalu-ded631k4h8", "magalu-magalu-217546600",
+    "awin-17729-38657632186", "magalu-magalu-cedba4jdjf", "shopee-20397786258",
+    "awin-17697-46419102360", "awin-17697-46991075407", "magalu-magalu-gehfjb5389",
+    "shopee-58266689128", "shopee-55813452549", "magalu-magalu-kd84e0kd11",
+    "awin-17697-46134944223", "shopee-22995173604", "shopee-58220917080",
 ]
 
 
