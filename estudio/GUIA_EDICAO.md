@@ -8,6 +8,12 @@ mantendo o que deu mais retenção. Cada vídeo publicado é anotado em `estudio
 - O Papai Achou é para a **família toda** (mãe, pai, filhos, avós, quem cozinha, quem treina, o gamer da casa), não só para pais. Nada de títulos "pai atleta", "pai gamer": use "pra quem ama esporte", "pro gamer da casa", "presente pra família toda".
 - **Voz padrão das campanhas (a mesma de 01/12): Papai Noel do Kokoro** — voz `pm_santa`, `speed=1.12`, `lang="pt-br"` (kokoro-onnx, o estúdio já baixa o modelo no workflow). Tratamento: reamostrar para 44,1 kHz, `highpass=f=70`, `acompressor=threshold=0.08:ratio=3:attack=5:release=80`, `volume=6dB`. Gere uma frase por cartão (pausa de 0,2 s entre frases) para sincronizar os preços com a fala. NÃO trocar por outra voz (neural/edge-tts, Antonio, voz feminina) sem o Bruno pedir.
 
+## Produção do dia a dia: vídeos por pedido (OBRIGATÓRIO para economizar)
+- Vídeos de achados, Reels/TikTok e Stories são feitos pelo **gerador por pedido** (`estudio/mg/`, instruções em `estudio/mg/PEDIDOS.md`): crie `estudio/pedidos/<AAAA-MM-DD>.json` pela API do GitHub e o próprio workflow renderiza tudo (voz padrão, trilha na batida, preços do `docs/ofertas.json`) em `midia/videos/<nome>.mp4`. Sem navegador e sem créditos.
+- Estilos: `moderno` (legendas editoriais: serifa itálica Instrument Serif/Playfair + Inter Tight, fundos cotelê/quadriculado, grão), `A` tipografia cinética, `B` objeto contínuo, `C` top 3, `story` (1 achado, 8 s, "TOQUE NO LINK").
+- Flow (créditos) só para cenas novas do Papai em movimento; as cenas ficam em `midia/cenas/` e o gerador reaproveita os quadros.
+- Links com UTM por conteúdo: `https://opapaiachou.com.br/?achado=<id>&utm_source=<instagram|tiktok|whatsapp>&utm_medium=<story|reels|video|grupo>&utm_campaign=natal_<DDMM>&utm_content=<nome>` (o `<id>` é o hash `idDo` de `docs/app.js` sobre a chave do produto). Stories saem com autoPublish=false para o Bruno colar o link no adesivo.
+
 ## Carrossel do Instagram (padrão aprovado – OBRIGATÓRIO)
 Nunca publicar carrossel só com as fotos dos produtos. Todo carrossel segue o padrão abaixo (1080x1350):
 - **Slide 1 – capa:** foto do Papai realista (quadro de uma cena de `midia/cenas/` do mesmo segmento), logo "papai achou" no topo, selo limão com o tema (ex.: PRESENTE DE MARCA), título em branco + segunda linha em limão, subtítulo e "arrasta pro lado".
