@@ -1,5 +1,5 @@
 """Carrosséis 1080x1350 do Papai Achou."""
-import os
+import os, sys
 from PIL import Image, ImageDraw, ImageFilter
 import motor as m
 
@@ -110,3 +110,7 @@ if __name__ == "__main__":
     # fotos dos achados para os modelos de motion graphics
     import fotos_achados
     fotos_achados.gerar()
+    # vídeos por pedido (estudio/pedidos/*.json) -> midia/videos/<nome>.mp4
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "mg"))
+    import gerar as mg_gerar
+    mg_gerar.gerar()
