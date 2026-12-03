@@ -115,6 +115,14 @@ def trocar(pasta, capa_args, fecho_args):
 
 
 def gerar():
+    import dia_0312
+    dia_0312.gerar()  # carrossel do dia (cartões de produto) antes de trocar capa e fechamento
+    pasta = os.path.join(AQUI, "saida", "post_03-12-amigo-secreto")
+    if os.path.isdir(pasta):
+        trocar(pasta,
+               (quadro("presentes_entregando_caixa_fa818719.mp4", 1), "AMIGO SECRETO", "Até R$ 50", "no amigo secreto",
+                "Presente bom pra família toda"),
+               (quadro("gamer_videogame_0265d135.mp4", 5), "Achou o presente?", "Tem mais no site"))
     pasta = os.path.join(AQUI, "saida", "post_02-12-marcas")
     if not os.path.isdir(pasta):
         return
