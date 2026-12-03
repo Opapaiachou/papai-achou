@@ -54,5 +54,23 @@
    "film grain"
   ],
   "observacoes": "Versão 'tipos de pai' com voz Kokoro foi reprovada por Bruno (dublagem ruim e foco só em pai). Refeito com voz neural pt-BR-AntonioNeural (voz.yml) e tema família. Paleta fixa da marca."
+ },
+ {
+  "data": "2026-12-03",
+  "video": "carrossel_amigo-secreto_03-12",
+  "tema": "Amigo secreto até R$ 50 (família toda)",
+  "formato": "carrossel 8 slides + story com a capa",
+  "midia": "midia/posts/post_03-12-amigo-secreto/",
+  "cenas": [
+   "presentes_entregando_caixa (capa)",
+   "gamer_videogame comemorando (fechamento)"
+  ],
+  "melhoria": "risco do preço 'de' em violeta (antes rosa/vermelho), dentro da paleta",
+  "status": "programado",
+  "metricool": {
+   "carrossel": "03/12 10:00",
+   "story": "03/12 18:00"
+  },
+  "observacoes": "Gerado por estudio/dia_0312.py + capas_papai.py. Duas fotos do Magalu não baixaram no workflow e o script completou com 2 ofertas da Shopee até R$ 50."
  }
 ]
