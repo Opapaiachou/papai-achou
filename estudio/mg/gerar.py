@@ -1,0 +1,276 @@
+"""Gerador de vídeos por pedido (motion graphics, sem créditos do Flow).
+
+Como usar (agentes): crie estudio/pedidos/<AAAA-MM-DD>.json e faça commit. O workflow do estúdio roda,
+e cada vídeo do pedido sai em midia/videos/<nome>.mp4 (URL pública: raw.githubusercontent.com/...),
+com o resultado (preços usados, produtos que saíram do site) em midia/posts/post_pedido-<arquivo>/resultado.json.
+
+Formato do pedido:
+{
+ "videos": [
+  {"nome": "04-12_parece_caro", "estilo": "moderno",          # moderno | A | B | C | story
+   "papai": ["presentes_segurando_presentes_513da984", 2],    # cena de midia/cenas e segundo (abertura)
+   "papai_fecho": ["presentes_entregando_caixa_fa818719", 2], # (moderno) foto do fecho
+   "gancho": {"linha": "presentes que parecem", "destaque": "caros", "sub": "(mas custam <b><u>bem menos</u></b>)"},
+   "fecho": {"linha": "ninguém precisa saber", "destaque": "quanto custou"},
+   "fala_gancho": "Presentes que parecem caros, mas custam bem menos. O Papai achou!",
+   "fala_fecho": "Ninguém precisa saber quanto custou. Link na bio!",
+   "itens": [
+     {"chave": "magalu-magalu-kd84e0kd11", "nome_tela": "relógio Champion dourado", "nome_fala": "relógio Champion dourado",
+      "prefixo": "pra ela, parece de", "palavra": "joalheria", "fonte": "serif", "rotulo": "PRA ELA"}
+   ]}
+ ]
+}
+- O preço e o desconto vêm SEMPRE do docs/ofertas.json na hora de renderizar (a fala do preço é gerada sozinha).
+- Produto fora do site: o vídeo não é gerado e o motivo vai no resultado.json.
+- Estilo A/B/C: use "gancho" {"palavras": [["PRESENTE",0],["ÚTIL",1],...]} (A) ou {"linhas": ["PRO GAMER","DA CASA"]} (B/C).
+- Story: 1 item, sem gancho/fecho (fala só do produto).
+"""
+import asyncio, base64, glob, io, json, os, re, shutil, subprocess, sys, urllib.request
+import numpy as np, soundfile as sf
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+RAIZ = os.path.abspath(os.path.join(AQUI, "..", ".."))
+SAIDA_V = os.path.join(AQUI, "..", "saida3")
+SAIDA_R = os.path.join(AQUI, "..", "saida")
+SR, BPM = 44100, 120
+BEAT = 60 / BPM
+UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36"}
+VOZ = os.path.join(AQUI, "..", "voz")
+
+# ---------- números por extenso ----------
+_U = "zero um dois três quatro cinco seis sete oito nove dez onze doze treze quatorze quinze dezesseis dezessete dezoito dezenove".split()
+_D = "_ _ vinte trinta quarenta cinquenta sessenta setenta oitenta noventa".split()
+_C = "_ cento duzentos trezentos quatrocentos quinhentos seiscentos setecentos oitocentos novecentos".split()
+
+
+def extenso(n):
+    n = int(n)
+    if n < 20: return _U[n]
+    if n < 100: return _D[n // 10] + ("" if n % 10 == 0 else " e " + _U[n % 10])
+    if n == 100: return "cem"
+    if n < 1000: return _C[n // 100] + ("" if n % 100 == 0 else " e " + extenso(n % 100))
+    mil = "mil" if n // 1000 == 1 else extenso(n // 1000) + " mil"
+    r = n % 1000
+    return mil if not r else mil + (" e " if r < 100 or r % 100 == 0 else " ") + extenso(r)
+
+
+def reais(v):
+    return extenso(round(v)) + " reais"
+
+
+# ---------- recursos ----------
+def preparar_fontes():
+    pasta = os.path.join(AQUI, "fontes")
+    if os.path.exists(os.path.join(pasta, "instrument-serif-latin-400-italic.woff2")):
+        return
+    os.makedirs(pasta, exist_ok=True)
+    tmp = os.path.join(AQUI, "_npm")
+    os.makedirs(tmp, exist_ok=True)
+    subprocess.run(["npm", "pack", "@fontsource/instrument-serif", "@fontsource/playfair-display", "@fontsource/inter-tight"], cwd=tmp, check=True,
+                   stdout=subprocess.DEVNULL)
+    for tgz in glob.glob(os.path.join(tmp, "*.tgz")):
+        subprocess.run(["tar", "xzf", tgz, "-C", tmp], check=True)
+        for f in glob.glob(os.path.join(tmp, "package", "files", "*latin-*.woff2")):
+            if "-ext-" not in f:
+                shutil.copy(f, pasta)
+        shutil.rmtree(os.path.join(tmp, "package"))
+
+
+def quadro(cena, seg, destino):
+    arq = os.path.join(RAIZ, "midia", "cenas", cena + ".mp4")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", str(seg), "-i", arq, "-frames:v", "1",
+                    "-vf", "crop=540:960:90:162,scale=720:1280", destino], check=True)
+
+
+def foto(url, destino, chave=None):
+    from PIL import Image
+    if chave:  # reaproveita foto já baixada pelo estúdio
+        for f in glob.glob(os.path.join(RAIZ, "midia", "posts", "post_fotos-*", chave + ".jpg")):
+            shutil.copy(f, destino); return True
+    for _ in range(3):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
+                im = Image.open(io.BytesIO(r.read())).convert("RGB")
+            im.thumbnail((1000, 1000))
+            im.save(destino, quality=90)
+            return True
+        except Exception as e:
+            print("foto falhou", url[:60], e)
+    return False
+
+
+# ---------- áudio: voz padrão (Kokoro pm_santa 1.12 tratada) + trilha 120 BPM ----------
+_kokoro = None
+
+
+def voz(frase, arq):
+    global _kokoro
+    if _kokoro is None:
+        from kokoro_onnx import Kokoro
+        _kokoro = Kokoro(os.path.join(VOZ, "kokoro-v1.0.onnx"), os.path.join(VOZ, "voices-v1.0.bin"))
+    a, sr = _kokoro.create(frase, voice="pm_santa", speed=1.12, lang="pt-br")
+    sf.write(arq + ".raw.wav", a, sr)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", arq + ".raw.wav", "-af",
+                    f"aresample={SR},highpass=f=70,acompressor=threshold=0.08:ratio=3:attack=5:release=80,volume=6dB",
+                    "-ac", "1", arq], check=True)
+    return sf.read(arq)[0]
+
+
+def trilha(dur):
+    n = int(dur * SR); out = np.zeros(n); rng = np.random.default_rng(1)
+    acordes = [(261.6, 329.6, 392.0), (220.0, 261.6, 329.6), (174.6, 220.0, 261.6), (196.0, 246.9, 293.7)]
+    for b in range(int(dur / BEAT) + 1):
+        s = int(b * BEAT * SR); m = int(0.25 * SR); tt = np.arange(m) / SR
+        kick = np.sin(2 * np.pi * (50 + 90 * np.exp(-tt * 30)) * tt) * np.exp(-tt * 9)
+        e = min(n, s + m); out[s:e] += 0.55 * kick[:e - s]
+        s2 = int((b + 0.5) * BEAT * SR); m2 = int(0.06 * SR)
+        hat = np.diff(rng.standard_normal(m2) * np.exp(-np.arange(m2) / SR * 60), prepend=0)
+        if s2 < n: e2 = min(n, s2 + m2); out[s2:e2] += 0.10 * hat[:e2 - s2]
+        if b % 2 == 1:
+            m3 = int(0.12 * SR); cl = rng.standard_normal(m3) * np.exp(-np.arange(m3) / SR * 25)
+            e3 = min(n, s + m3); out[s:e3] += 0.16 * cl[:e3 - s]
+    for c in range(int(dur / (4 * BEAT)) + 1):
+        s = int(c * 4 * BEAT * SR); e = min(n, s + int(4 * BEAT * SR))
+        if s >= n: break
+        tt = np.arange(e - s) / SR; ac = acordes[c % 4]
+        env = np.minimum(1, tt / 0.05) * np.exp(-tt * 0.5)
+        pad = sum(np.sin(2 * np.pi * f * tt) + 0.3 * np.sin(4 * np.pi * f * tt) for f in ac) / 3
+        out[s:e] += (0.12 * pad + 0.10 * np.sign(np.sin(2 * np.pi * ac[0] / 2 * tt)) * 0.25) * env
+        mb = int(0.5 * SR); tb = np.arange(mb) / SR
+        sino = sum(np.sin(2 * np.pi * f * tb) for f in (ac[2] * 4, ac[2] * 6)) * np.exp(-tb * 7) * 0.05
+        eb = min(n, s + mb); out[s:eb] += sino[:eb - s]
+    return out / (np.abs(out).max() + 1e-9)
+
+
+def audio(falas, pasta, minimo=2.0):
+    partes = [voz(f, os.path.join(pasta, f"v{i}.wav")) for i, f in enumerate(falas)]
+    cenas, t = [], 0.5
+    for a in partes:
+        d = len(a) / SR
+        dur = max(minimo, np.ceil((d + 0.35) / (2 * BEAT)) * 2 * BEAT)
+        cenas.append({"ini": round(t, 3), "fim": round(t + dur, 3), "fala": round(d, 3)})
+        t += dur
+    total = t + 1.0
+    mix = 0.13 * trilha(total)
+    for c, a in zip(cenas, partes):
+        s = int((c["ini"] + 0.05) * SR); mix[s:s + len(a)] += 0.9 * a / (np.abs(a).max() + 1e-9)
+    for i, f in enumerate(falas):
+        if " por " in f:
+            cenas[i]["preco"] = round(cenas[i]["ini"] + 0.05 + cenas[i]["fala"] * f.rindex(" por ") / len(f) + 0.12, 3)
+    sf.write(os.path.join(pasta, "audio.wav"), mix / (np.abs(mix).max() + 1e-9) * 0.95, SR)
+    json.dump({"bpm": BPM, "total": round(total, 3), "cenas": cenas}, open(os.path.join(pasta, "linha.json"), "w"))
+    return total
+
+
+# ---------- render (Playwright + Chrome) ----------
+def garantir_playwright():
+    try:
+        import playwright  # noqa
+    except ImportError:
+        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "playwright"], check=True)
+
+
+def chrome():
+    for c in ("/usr/bin/google-chrome", "/usr/bin/google-chrome-stable", "/usr/bin/chromium"):
+        if os.path.exists(c): return c
+    return None
+
+
+async def gravar(html, d, saida, w, h, fps=30):
+    from playwright.async_api import async_playwright
+    async with async_playwright() as p:
+        exe = chrome()
+        b = await p.chromium.launch(executable_path=exe, args=["--allow-file-access-from-files"]) if exe else await p.chromium.launch(args=["--allow-file-access-from-files"])
+        pg = await b.new_page(viewport={"width": w, "height": h})
+        await pg.goto(f"file://{AQUI}/{html}?d={d}")
+        total = await pg.evaluate("window.ready")
+        ff = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "image2pipe", "-framerate", str(fps), "-c:v", "mjpeg", "-i", "-",
+                               "-i", os.path.join(AQUI, d, "audio.wav"), "-vf", "scale=720:1280", "-c:v", "libx264", "-preset", "veryfast",
+                               "-b:v", "1100k", "-maxrate", "1300k", "-bufsize", "2600k", "-pix_fmt", "yuv420p",
+                               "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", saida], stdin=subprocess.PIPE)
+        canvas = html == "motor.html"
+        for i in range(int(total * fps)):
+            if canvas:
+                dd = await pg.evaluate(f"(draw({i / fps}), document.getElementById('c').toDataURL('image/jpeg', .92))")
+                ff.stdin.write(base64.b64decode(dd.split(",", 1)[1]))
+            else:
+                await pg.evaluate(f"draw({i / fps})")
+                ff.stdin.write(await pg.screenshot(type="jpeg", quality=88))
+        ff.stdin.close(); ff.wait(); await b.close()
+
+
+# ---------- pedido ----------
+def gerar_video(v, ofertas, data):
+    nome = v["nome"]; estilo = v.get("estilo", "moderno")
+    d = os.path.join("work", nome); pasta = os.path.join(AQUI, d); os.makedirs(pasta, exist_ok=True)
+    itens = []
+    for i, it in enumerate(v["itens"]):
+        o = ofertas.get(it["chave"])
+        if not o or not o.get("preco") or not o.get("preco_antigo"):
+            return {"nome": nome, "ok": False, "motivo": f"produto fora do site: {it['chave']}"}
+        if not foto(o["foto"], os.path.join(pasta, f"p{i}.jpg"), it["chave"]):
+            return {"nome": nome, "ok": False, "motivo": f"foto não baixou: {it['chave']}"}
+        itens.append(dict(it, preco=o["preco"], preco_antigo=o["preco_antigo"], desconto=o.get("desconto") or 0,
+                          plataforma=o["plataforma"], nome_tela=it.get("nome_tela") or o["nome"][:40], curto=o.get("curto")))
+    falas_itens = []
+    for it in itens:
+        pre = it.get("prefixo_fala") or (f"{it['prefixo']} {it['palavra']}:" if estilo == "moderno" else "")
+        fala = (pre + " " if pre else "") + f"{it.get('nome_fala') or it['nome_tela']}, de {reais(it['preco_antigo'])}, por {reais(it['preco'])}."
+        falas_itens.append(fala[0].upper() + fala[1:])
+    if estilo == "story":
+        falas = [falas_itens[0].rstrip(".") + "!"]
+    else:
+        falas = [v["fala_gancho"]] + falas_itens + [v["fala_fecho"]]
+    if v.get("papai"):
+        quadro(v["papai"][0], v["papai"][1], os.path.join(pasta, "papai.jpg"))
+    if v.get("papai_fecho"):
+        quadro(v["papai_fecho"][0], v["papai_fecho"][1], os.path.join(pasta, "papai2.jpg"))
+    elif v.get("papai"):
+        shutil.copy(os.path.join(pasta, "papai.jpg"), os.path.join(pasta, "papai2.jpg"))
+    audio(falas, pasta, minimo=7.5 if estilo == "story" else 2.0)
+    cfg = {"estilo": {"A": "A", "B": "B", "C": "C", "story": "S"}.get(estilo, "M"), "base": "../../docs/img",
+           "papai": bool(v.get("papai")), "itens": itens, "gancho": v.get("gancho", {}), "fecho": v.get("fecho", {}), "data": data}
+    if estilo in ("A",):
+        cfg["gancho"] = [[p, d_] for p, d_ in v["gancho"]["palavras"]]
+    if estilo in ("B", "C"):
+        cfg["gancho2"] = v["gancho"]["linhas"]
+    json.dump(cfg, open(os.path.join(pasta, "cfg.json"), "w"), ensure_ascii=False)
+    os.makedirs(SAIDA_V, exist_ok=True)
+    saida = os.path.join(SAIDA_V, nome + ".mp4")
+    if estilo == "moderno":
+        asyncio.run(gravar("moderno.html", d, saida, 1080, 1920))
+    else:
+        asyncio.run(gravar("motor.html", d, saida, 720, 1280))
+    return {"nome": nome, "ok": True, "arquivo": f"midia/videos/{nome}.mp4",
+            "url": f"https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/midia/videos/{nome}.mp4",
+            "produtos": [{"chave": i["chave"], "nome": i["nome_tela"], "preco": i["preco"], "preco_antigo": i["preco_antigo"],
+                          "loja": i["plataforma"], "curto": i["curto"]} for i in itens]}
+
+
+def gerar():
+    pedidos = sorted(glob.glob(os.path.join(AQUI, "..", "pedidos", "*.json")))
+    if not pedidos:
+        return
+    ofertas = {o["chave"]: o for o in json.load(open(os.path.join(RAIZ, "docs", "ofertas.json"), encoding="utf-8"))}
+    preparar_fontes(); garantir_playwright()
+    for arq in pedidos:
+        ped = json.load(open(arq, encoding="utf-8"))
+        base = os.path.splitext(os.path.basename(arq))[0]
+        data = "/".join(reversed(base.split("-")[1:3])) if re.match(r"\d{4}-\d\d-\d\d", base) else ""
+        res = []
+        for v in ped.get("videos", []):
+            if os.path.exists(os.path.join(RAIZ, "midia", "videos", v["nome"] + ".mp4")) and not v.get("refazer"):
+                continue  # já renderizado
+            try:
+                r = gerar_video(v, ofertas, data)
+            except Exception as e:
+                r = {"nome": v.get("nome"), "ok": False, "motivo": repr(e)[:300]}
+            print(r); res.append(r)
+        if res:
+            pasta = os.path.join(SAIDA_R, f"post_pedido-{base}")
+            os.makedirs(pasta, exist_ok=True)
+            json.dump(res, open(os.path.join(pasta, "resultado.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+
+if __name__ == "__main__":
+    gerar()

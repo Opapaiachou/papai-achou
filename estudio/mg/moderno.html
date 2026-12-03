@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:IS;src:url(fontes/instrument-serif-latin-400-italic.woff2);font-style:italic}
+@font-face{font-family:PF;src:url(fontes/playfair-display-latin-900-italic.woff2);font-style:italic;font-weight:900}
+@font-face{font-family:IT;src:url(fontes/inter-tight-latin-300-normal.woff2);font-weight:300}
+@font-face{font-family:IT;src:url(fontes/inter-tight-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:IT;src:url(fontes/inter-tight-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:IT;src:url(fontes/inter-tight-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:IT;src:url(fontes/inter-tight-latin-700-italic.woff2);font-weight:700;font-style:italic}
+:root{--vio:#5B2EFF;--esc:#1A0B5C;--lim:#C6F432;--lil:#F4F1FF}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:IT;color:#fff}
+.cena{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+.cotele{background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 70%,rgba(0,0,0,.35)),
+  repeating-linear-gradient(90deg,#1A0B5C 0 9px,#2A1580 9px 12px,#1E0D68 12px 20px,#12073F 20px 22px)}
+.cotele::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 20%,rgba(91,46,255,.35),transparent 60%)}
+.grade{background-color:var(--lil);color:var(--esc);background-image:linear-gradient(rgba(91,46,255,.13) 2px,transparent 2px),linear-gradient(90deg,rgba(91,46,255,.13) 2px,transparent 2px);background-size:72px 72px}
+.foto img.bg{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 0%}
+.foto .esc{position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,11,92,.3) 0%,rgba(26,11,92,0) 25%,rgba(26,11,92,.1) 45%,rgba(26,11,92,.88) 66%,rgba(26,11,92,.97) 100%)}
+#grao{position:absolute;inset:-100px;z-index:90;pointer-events:none;opacity:.2;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+#flash{position:absolute;inset:0;background:var(--lil);z-index:80;opacity:0}
+#wipe{position:absolute;inset:0;z-index:70;background:var(--lim);clip-path:inset(100% 0 0 0)}
+.t{position:absolute;left:0;right:0;text-align:center;will-change:transform,opacity}
+.k{font-weight:700;letter-spacing:-3px;line-height:1.02}
+.serif{font-family:IS;font-style:italic;letter-spacing:-5px;line-height:.85}
+.pf{font-family:PF;font-style:italic;font-weight:900;letter-spacing:-4px;line-height:.85}
+.fino{font-weight:300;letter-spacing:-1px}
+.fino b{font-weight:700}
+.lim{color:var(--lim)} .vio{color:var(--vio)} .dk{color:var(--esc)}
+.sombra{text-shadow:0 8px 34px rgba(26,11,92,.6)}
+.w{display:inline-block}
+.card{position:absolute;left:250px;width:580px;background:#fff;border-radius:44px;box-shadow:0 40px 90px rgba(26,11,92,.45);overflow:hidden}
+.card img{width:100%;height:500px;object-fit:contain;padding:30px;background:#fff}
+.selo{position:absolute;top:24px;right:24px;background:var(--lim);color:var(--esc);font-weight:800;font-size:44px;border-radius:40px;padding:10px 24px}
+.era{position:relative;display:inline-block}
+.era .risco{position:absolute;left:0;top:52%;height:5px;background:var(--lim);width:0}
+.grade .era .risco{background:var(--vio)}
+.marca{position:absolute;left:60px;top:110px;z-index:60;display:flex;align-items:center;gap:16px;font-weight:700;font-size:40px}
+.marca img{width:70px;height:70px;border-radius:50%}
+.marca span{font-weight:800;color:var(--lim)}
+.pill{display:inline-block;background:var(--lim);color:var(--esc);font-weight:800;font-size:52px;letter-spacing:-1px;padding:28px 52px;border-radius:80px}
+u{text-decoration-thickness:4px;text-underline-offset:10px}
+</style></head><body>
+<div class="marca" id="marca"><img id="icone">papai <span>achou</span></div>
+
+<div id="cenas"></div>
+<div id="wipe"></div><div id="flash"></div><div id="grao"></div>
+
+<script>
+
+const Q=new URLSearchParams(location.search),D=Q.get('d');let CFG;
+const brl=v=>'R$ '+v.toFixed(2).replace('.',',');
+function montar(){
+  const g=CFG.gancho,f=CFG.fecho;let h='';
+  h+=`<div class="cena foto" id="c0"><img class="bg" id="c0img" src="${D}/papai.jpg"><div class="esc"></div>
+  <div class="t k sombra" id="c0a" style="top:1130px;font-size:${g.tam_linha||96}px">${g.linha.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ')}</div>
+  <div class="t pf lim sombra" id="c0b" style="top:1240px;font-size:${g.tam_destaque||330}px;white-space:nowrap">${g.destaque}</div>
+  <div class="t fino sombra" id="c0c" style="top:1560px;font-size:64px">${g.sub||''}</div></div>`;
+  CFG.itens.forEach((p,i)=>{const k=i+1,esc=k%2===0,cls=esc?'grade':'cotele',corP=esc?'vio':'lim',fonte=p.fonte==='pf'?'pf':'serif';
+   h+=`<div class="cena ${cls}" id="c${k}">
+    <div class="t k ${esc?'dk':''}" id="c${k}a" style="top:300px;font-size:${p.tam_prefixo||84}px">${p.prefixo}</div>
+    <div class="t ${fonte} ${corP}" id="c${k}b" style="top:400px;font-size:${p.tam_palavra||240}px;white-space:nowrap">${p.palavra}</div>
+    <div class="card" id="c${k}card" style="top:720px"><img src="${D}/p${i}.jpg"><div class="selo" id="c${k}selo">-${Math.round(p.desconto)}%</div></div>
+    <div class="t fino ${esc?'dk':''}" id="c${k}c" style="top:1340px;font-size:52px">${p.nome_tela} · <span class="era">era ${brl(p.preco_antigo)}<span class="risco" id="c${k}r"></span></span></div>
+    <div class="t k ${corP}" id="c${k}p" style="top:1430px;font-size:190px">${brl(p.preco)}</div></div>`});
+  const n=CFG.itens.length+1;
+  h+=`<div class="cena foto" id="c${n}"><img class="bg" id="c${n}img" src="${D}/papai2.jpg"><div class="esc"></div>
+  <div class="t k sombra" id="c${n}a" style="top:1150px;font-size:${f.tam_linha||92}px">${f.linha}</div>
+  <div class="t serif lim sombra" id="c${n}b" style="top:1250px;font-size:${f.tam_destaque||185}px;white-space:nowrap">${f.destaque}</div>
+  <div class="t" id="c${n}c" style="top:1520px"><div class="pill" id="c${n}pill">link na bio → opapaiachou.com.br</div></div>
+  <div class="t fino sombra" id="c${n}d" style="top:1680px;font-size:38px">preços conferidos em ${CFG.data} • <b>links de afiliado</b></div></div>`;
+  document.getElementById('cenas').innerHTML=h;document.getElementById('icone').src=CFG.base+'/icone-natal.png';}
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const oCub=x=>1-Math.pow(1-cl(x),3), ioCub=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const oBack=x=>{x=cl(x);const c1=1.7,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const oElas=x=>{x=cl(x);if(x===0||x===1)return x;return Math.pow(2,-10*x)*Math.sin((x*10-.75)*2*Math.PI/3)+1};
+let L;
+function set(el,{x=0,y=0,s=1,r=0,o=1,blur=0,clip=null}){el.style.transform=`translate(${x}px,${y}px) scale(${s}) rotate(${r}deg)`;el.style.opacity=o;el.style.filter=blur?`blur(${blur}px)`:'none';if(clip!==null)el.style.clipPath=clip}
+// entradas
+const slideUp=(el,t,t0,d=.45,dist=80)=>{const e=oCub((t-t0)/d);set(el,{y:(1-e)*dist,o:e})};
+const tracking=(el,t,t0,d=.6)=>{const e=oCub((t-t0)/d);el.style.letterSpacing=(-3+(1-e)*40)+'px';set(el,{o:e})};
+const blurIn=(el,t,t0,d=.5)=>{const e=oCub((t-t0)/d);set(el,{o:e,blur:(1-e)*24,s:1.15-.15*e})};
+const mask=(el,t,t0,d=.55)=>{const e=ioCub((t-t0)/d);set(el,{clip:`inset(0 ${100-e*100}% 0 0)`,x:(1-e)*-40})};
+const pop=(el,t,t0,d=.45)=>{const e=oBack((t-t0)/d);set(el,{s:Math.max(0,e),o:t>t0?1:0})};
+function draw(t){
+  const C=L.cenas,N=C.length;let k=0;for(let i=1;i<N;i++)if(t>=C[i].ini)k=i;
+  for(let i=0;i<N;i++)$('c'+i).style.visibility=i===k?'visible':'hidden';
+  const c=C[k],x=t-(k===0?0:c.ini);
+  $('marca').style.opacity=(k>0&&k<N-1&&k%2===0)?0:1;
+  // grão tremendo
+  const f=Math.floor(t*24);$('grao').style.transform=`translate(${(f*37)%60-30}px,${(f*53)%60-30}px)`;
+  // flash e cortina limão nas trocas
+  let fl=0,wp=100;for(let i=1;i<N;i++){const d=t-C[i].ini;if(d>=-.25&&d<0)wp=100-(d+.25)/.25*100;if(d>=0&&d<.25){wp=0;$('wipe').style.clipPath=`inset(0 0 ${d/.25*100}% 0)`}if(d>=0&&d<.2)fl=(1-d/.2)*.5}
+  if(wp>0)$('wipe').style.clipPath=`inset(${wp}% 0 0 0)`;$('flash').style.opacity=fl;
+  if(k===0){
+    const z=1.03+.1*ioCub(t/C[1].ini);$('c0img').style.transform=`scale(${z})`;
+    [...$('c0a').children].forEach((w,i)=>{const e=oBack((t-.4-i*.22)/.4);w.style.transform=`translateY(${(1-e)*60}px)`;w.style.opacity=cl((t-.4-i*.22)/.15)});
+    blurIn($('c0b'),t,1.2,.6);
+    slideUp($('c0c'),t,2.0,.5,40);
+  } else if(k<N-1){
+    const p=k;const fr=L.cenas[k];const tp=fr.preco;
+    tracking($('c'+p+'a'),t,c.ini+.1,.6);
+    mask($('c'+p+'b'),t,c.ini+.55,.6);
+    const e=oBack((t-c.ini-.3)/.7);set($('c'+p+'card'),{y:(1-e)*900,r:(1-e)*14+(p%2?3:-3)+Math.sin(t*1.6)*1.2,o:t>c.ini+.3?1:0});
+    slideUp($('c'+p+'c'),t,tp-1.4,.45,40);
+    $('c'+p+'r').style.width=(oCub((t-tp+.5)/.4)*100)+'%';
+    const ep=oElas((t-tp)/.8);set($('c'+p+'p'),{s:Math.max(0,ep),o:t>tp?1:0});
+    pop($('c'+p+'selo'),t,tp+.15,.5);
+    // zoom punch no preço
+    const zp=t>tp&&t<tp+.25?1.04-.04*(t-tp)/.25:1;$('c'+p).style.transform=`scale(${zp})`;
+  } else {
+    const z=1.03+.08*ioCub(x/4);$('c'+k+'img').style.transform=`scale(${z})`;
+    tracking($('c'+k+'a'),t,c.ini+.1,.6);mask($('c'+k+'b'),t,c.ini+.6,.6);
+    const pul=1+.04*Math.sin(t*Math.PI*4);const e=oBack((t-c.ini-1.3)/.5);set($('c'+k+'pill'),{s:Math.max(0,e)*pul,o:t>c.ini+1.3?1:0});
+    slideUp($('c'+k+'d'),t,c.ini+1.7,.4,30);
+  }
+}
+window.draw=draw;
+window.ready=(async()=>{CFG=await (await fetch(D+'/cfg.json')).json();montar();L=await (await fetch(D+'/linha.json')).json();await document.fonts.ready;
+  await Promise.all([...document.images].map(i=>i.decode().catch(()=>0)));return L.total})();
+</script></body></html>
