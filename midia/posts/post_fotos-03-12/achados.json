@@ -1,92 +1,112 @@
 [
  {
-  "chave": "magalu-magalu-180883200",
-  "nome": "Massinha Play-Doh Festa da Pizza",
-  "preco": 38.7,
-  "preco_antigo": 114.9,
-  "desconto": 66.0,
-  "plataforma": "Magalu",
-  "categoria": "Crianças",
-  "curto": "gdsa31l"
- },
- {
-  "chave": "magalu-magalu-cckf6j9cea",
-  "nome": "Secador de Cabelo Portatil Bivolt 1200W Compacto Dobravel com Ar Frio, 2 Veloci…",
-  "preco": 67.54,
-  "preco_antigo": 199.9,
-  "desconto": 66.0,
-  "plataforma": "Magalu",
-  "categoria": "Maquiagem e beleza",
-  "curto": "2b18x7e"
- },
- {
-  "chave": "awin-79926-47026375136",
-  "nome": "Camiseta Adicolor Classics 3-stripes Homem adidas",
-  "preco": 69.99,
-  "preco_antigo": 179.99,
-  "desconto": 61.0,
-  "plataforma": "adidas",
-  "categoria": "Moda",
-  "curto": "n3xwz74"
- },
- {
-  "chave": "awin-51271-39253782293",
-  "nome": "Chuteira Futsal Mizuno Monarcida Neo III Select IN 39 Branco",
-  "preco": 199.99,
-  "preco_antigo": 499.99,
-  "desconto": 60.0,
-  "plataforma": "Mizuno",
-  "categoria": "Fitness",
-  "curto": "2ki4nce"
- },
- {
-  "chave": "awin-51271-42317947047",
-  "nome": "Camiseta de Corrida Mizuno High 3 Masculina G Azul",
-  "preco": 99.99,
-  "preco_antigo": 239.99,
-  "desconto": 58.0,
-  "plataforma": "Mizuno",
-  "categoria": "Fitness",
-  "curto": "20a5ey0"
- },
- {
-  "chave": "shopee-58211736942",
-  "nome": "Óculos de Ciclismo KAPVOE UV400, Óculos Esportivos da Moda, Óculos de Sol para…",
-  "preco": 57.0,
-  "preco_antigo": 190.0,
-  "desconto": 70.0,
+  "chave": "shopee-58264863200",
+  "nome": "Frigideira 7 Buracos Antiaderente Ovos Fritos Panela Para Hambúrguer Molde Para…",
+  "preco": 41.98,
+  "preco_antigo": 125.9,
+  "desconto": 67.0,
   "plataforma": "Shopee",
-  "categoria": "Fitness",
-  "curto": "2pkzmjd"
+  "categoria": "Casa e cozinha",
+  "curto": "dy59hf4"
  },
  {
-  "chave": "awin-17729-36997716912",
-  "nome": "Jogo God of War Ragnarök, Edição Standard, PS4",
+  "chave": "awin-17729-38657632186",
+  "nome": "Jogo Gran Turismo 7 Edição Standart, PS4",
   "preco": 106.02,
-  "preco_antigo": 316.11,
+  "preco_antigo": 315.85,
   "desconto": 66.0,
   "plataforma": "Kabum",
   "categoria": "Gamer",
-  "curto": "2lkisdz"
+  "curto": "s08kl2c"
  },
  {
-  "chave": "awin-30511-33153922645",
-  "nome": "LEGO® DOTS - Extra - Série 6",
-  "preco": 19.99,
-  "preco_antigo": 39.99,
-  "desconto": 50.0,
-  "plataforma": "Lego",
-  "categoria": "Crianças",
-  "curto": "qabl3xp"
+  "chave": "shopee-20397786258",
+  "nome": "A31 Fone de Ouvido Bluetooth Sem Fio – Graves Potentes, Cancelamento de Ruído &…",
+  "preco": 23.99,
+  "preco_antigo": 75.99,
+  "desconto": 68.0,
+  "plataforma": "Shopee",
+  "categoria": "Gamer",
+  "curto": "u4eunbq"
  },
  {
-  "chave": "awin-17697-46911106111",
-  "nome": "Óculos de Sol Unissex Oversize Quadrado Lente Alta Degradê Fashion Verde",
-  "preco": 70.0,
-  "preco_antigo": 229.99,
+  "chave": "awin-17697-46419102360",
+  "nome": "Bolsa de Mão Willibags Pequena com Alça Transversal - Gelo",
+  "preco": 32.9,
+  "preco_antigo": 109.9,
   "desconto": 70.0,
   "plataforma": "Dafiti",
   "categoria": "Moda",
-  "curto": "2qzn4zh"
+  "curto": "zyaokhc"
+ },
+ {
+  "chave": "awin-17697-46991075407",
+  "nome": "Tênis Feminino GiGiL Casual Street Style Solado Robusto Recorte Confortável Ter…",
+  "preco": 49.99,
+  "preco_antigo": 167.99,
+  "desconto": 70.0,
+  "plataforma": "Dafiti",
+  "categoria": "Moda",
+  "curto": "nku0nse"
+ },
+ {
+  "chave": "shopee-58266689128",
+  "nome": "VESTIDO MENINA BOLSINHA DE UNICORNIO SUPER FOFO 2 AO 12",
+  "preco": 99.9,
+  "preco_antigo": 333.0,
+  "desconto": 70.0,
+  "plataforma": "Shopee",
+  "categoria": "Crianças",
+  "curto": "2qmj38c"
+ },
+ {
+  "chave": "shopee-55813452549",
+  "nome": "MODUS Garrafa Térmica Grande Capacidade 1.7L Inox 304 Para Academia Outdoor Via…",
+  "preco": 99.99,
+  "preco_antigo": 299.0,
+  "desconto": 67.0,
+  "plataforma": "Shopee",
+  "categoria": "Fitness",
+  "curto": "1fh2199"
+ },
+ {
+  "chave": "magalu-magalu-kd84e0kd11",
+  "nome": "Relógio Feminino Champion Dourado Analógico Prova D'agua CN29409D",
+  "preco": 274.08,
+  "preco_antigo": 499.0,
+  "desconto": 45.0,
+  "plataforma": "Magalu",
+  "categoria": "Presentes",
+  "curto": "28tp2hj"
+ },
+ {
+  "chave": "awin-17697-46134944223",
+  "nome": "Calça Jeans Feminina Flare Grafite Cintura Alta Tecido Premium Marmorizada Mode…",
+  "preco": 89.99,
+  "preco_antigo": 299.9,
+  "desconto": 70.0,
+  "plataforma": "Dafiti",
+  "categoria": "Moda",
+  "curto": "1pyd78z"
+ },
+ {
+  "chave": "shopee-22995173604",
+  "nome": "ANA1108 Conjunto 28 Pincéis De Maquiagem Profissional com esponja de maquiagem",
+  "preco": 32.99,
+  "preco_antigo": 90.0,
+  "desconto": 63.0,
+  "plataforma": "Shopee",
+  "categoria": "Maquiagem e beleza",
+  "curto": "1cahcl8"
+ },
+ {
+  "chave": "shopee-58220917080",
+  "nome": "Pote Lancheira Marmita 3 Compartimentos Vertical Tampa Alça 1100ML",
+  "preco": 49.9,
+  "preco_antigo": 139.96,
+  "desconto": 64.0,
+  "plataforma": "Shopee",
+  "categoria": "Escola",
+  "curto": "etwh1fo"
  }
 ]
