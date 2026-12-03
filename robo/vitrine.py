@@ -7,6 +7,9 @@ from datetime import datetime, timedelta, timezone
 from robo import awin, config, curadoria, fotos, links, post, semelhanca
 
 ARQUIVO = os.path.join(os.path.dirname(os.path.dirname(__file__)), "docs", "ofertas.json")
+# Vagas guardadas para as marcas da Awin (Nike, adidas, Mizuno, LEGO...): sem isso, as 80 novas de
+# Shopee/Magalu por rodada empurravam as marcas para fora do site em menos de um dia.
+MARCAS_MAXIMO = 90
 CAMPOS = ("chave", "preco", "preco_antigo", "desconto", "nota", "vendas", "avaliacoes", "forma_preco", "categoria", "loja",
           "foto", "link")
 
@@ -101,7 +104,12 @@ def atualizar(escolhidas, arquivo=ARQUIVO, agora=None, vivos=None):
     if vivos is not None:
         antigas = conferir(antigas, vivos)
     todas = sorted(novas + antigas, key=lambda o: o.get("data", ""), reverse=True)
-    lista = semelhanca.sem_repetidos(todas)[: config.VITRINE_MAXIMO]
+    unicas = semelhanca.sem_repetidos(todas)
+    # Marcas (Awin) têm vaga garantida até MARCAS_MAXIMO; o resto do limite vai para os mais novos.
+    marcas = [o for o in unicas if str(o.get("chave", "")).startswith("awin-")][:MARCAS_MAXIMO]
+    guardadas = {o.get("chave") for o in marcas}
+    demais = [o for o in unicas if o.get("chave") not in guardadas][: config.VITRINE_MAXIMO - len(marcas)]
+    lista = sorted(marcas + demais, key=lambda o: o.get("data", ""), reverse=True)
 
     # Central de Postagem: cada oferta com o post pronto e uma foto que o celular consegue baixar.
     for item in lista:
