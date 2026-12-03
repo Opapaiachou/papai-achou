@@ -107,3 +107,6 @@ if __name__ == "__main__":
     # capa e fechamento com o Papai realista no carrossel do dia (padrão aprovado)
     import capas_papai
     capas_papai.gerar()
+    # fotos dos achados para os modelos de motion graphics
+    import fotos_achados
+    fotos_achados.gerar()
