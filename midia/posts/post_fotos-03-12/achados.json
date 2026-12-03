@@ -1,0 +1,92 @@
+[
+ {
+  "chave": "magalu-magalu-180883200",
+  "nome": "Massinha Play-Doh Festa da Pizza",
+  "preco": 38.7,
+  "preco_antigo": 114.9,
+  "desconto": 66.0,
+  "plataforma": "Magalu",
+  "categoria": "Crianças",
+  "curto": "gdsa31l"
+ },
+ {
+  "chave": "magalu-magalu-cckf6j9cea",
+  "nome": "Secador de Cabelo Portatil Bivolt 1200W Compacto Dobravel com Ar Frio, 2 Veloci…",
+  "preco": 67.54,
+  "preco_antigo": 199.9,
+  "desconto": 66.0,
+  "plataforma": "Magalu",
+  "categoria": "Maquiagem e beleza",
+  "curto": "2b18x7e"
+ },
+ {
+  "chave": "awin-79926-47026375136",
+  "nome": "Camiseta Adicolor Classics 3-stripes Homem adidas",
+  "preco": 69.99,
+  "preco_antigo": 179.99,
+  "desconto": 61.0,
+  "plataforma": "adidas",
+  "categoria": "Moda",
+  "curto": "n3xwz74"
+ },
+ {
+  "chave": "awin-51271-39253782293",
+  "nome": "Chuteira Futsal Mizuno Monarcida Neo III Select IN 39 Branco",
+  "preco": 199.99,
+  "preco_antigo": 499.99,
+  "desconto": 60.0,
+  "plataforma": "Mizuno",
+  "categoria": "Fitness",
+  "curto": "2ki4nce"
+ },
+ {
+  "chave": "awin-51271-42317947047",
+  "nome": "Camiseta de Corrida Mizuno High 3 Masculina G Azul",
+  "preco": 99.99,
+  "preco_antigo": 239.99,
+  "desconto": 58.0,
+  "plataforma": "Mizuno",
+  "categoria": "Fitness",
+  "curto": "20a5ey0"
+ },
+ {
+  "chave": "shopee-58211736942",
+  "nome": "Óculos de Ciclismo KAPVOE UV400, Óculos Esportivos da Moda, Óculos de Sol para…",
+  "preco": 57.0,
+  "preco_antigo": 190.0,
+  "desconto": 70.0,
+  "plataforma": "Shopee",
+  "categoria": "Fitness",
+  "curto": "2pkzmjd"
+ },
+ {
+  "chave": "awin-17729-36997716912",
+  "nome": "Jogo God of War Ragnarök, Edição Standard, PS4",
+  "preco": 106.02,
+  "preco_antigo": 316.11,
+  "desconto": 66.0,
+  "plataforma": "Kabum",
+  "categoria": "Gamer",
+  "curto": "2lkisdz"
+ },
+ {
+  "chave": "awin-30511-33153922645",
+  "nome": "LEGO® DOTS - Extra - Série 6",
+  "preco": 19.99,
+  "preco_antigo": 39.99,
+  "desconto": 50.0,
+  "plataforma": "Lego",
+  "categoria": "Crianças",
+  "curto": "qabl3xp"
+ },
+ {
+  "chave": "awin-17697-46911106111",
+  "nome": "Óculos de Sol Unissex Oversize Quadrado Lente Alta Degradê Fashion Verde",
+  "preco": 70.0,
+  "preco_antigo": 229.99,
+  "desconto": 70.0,
+  "plataforma": "Dafiti",
+  "categoria": "Moda",
+  "curto": "2qzn4zh"
+ }
+]
