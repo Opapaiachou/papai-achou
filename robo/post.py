@@ -69,6 +69,8 @@ def texto_canal(oferta):
     linhas += [f"*{_nome_curto(oferta['nome'])}*", ""]
     if oferta.get("preco_antigo"):
         linhas.append(f"De ~{_moeda_curta(oferta['preco_antigo'])}~")
+    elif oferta.get("preco_mercado"):
+        linhas.append(f"✅ Preço bom: na {oferta.get('loja_mercado') or 'outra loja'} sai {_moeda_curta(oferta['preco_mercado'])}")
     linhas += [f"Por *{_moeda_curta(oferta['preco'])}* 🔥{_forma(oferta)}", ""]
     linhas += ["👉 *Pegar promoção:*", links.url(oferta), ""]  # link curto no domínio do Papai Achou
     plataforma = oferta.get("plataforma") or "Shopee"

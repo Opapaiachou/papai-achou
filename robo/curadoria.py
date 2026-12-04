@@ -57,6 +57,8 @@ def normalizar(no):
         "nome": (no.get("productName") or "").strip(),
         "preco": preco,
         "preco_antigo": preco_antigo,
+        "preco_mercado": _opcional(no.get("_precoMercado")),
+        "loja_mercado": no.get("_lojaMercado"),
         "desconto": desconto,
         "nota": _opcional(no.get("ratingStar")),
         "vendas": None if _opcional(no.get("sales")) is None else int(_num(no.get("sales"))),
@@ -92,10 +94,17 @@ def motivo_reprovacao(oferta):
     return None
 
 
+def _economia_mercado(oferta):
+    """% mais barato que o menor preço achado em outra loja (produtos "preço bom", sem desconto)."""
+    m = oferta.get("preco_mercado")
+    return max(0, (1 - oferta["preco"] / m) * 100) if m and not oferta.get("desconto") else 0
+
+
 def pontuar(oferta):
     """Nota de 0 a ~100: vendas e desconto pesam mais, depois avaliação e comissão."""
     return round(
         (oferta["desconto"] or 0) * 0.8
+        + (_economia_mercado(oferta) * 0.8)
         + ((oferta["nota"] or 4.5) - 4.0) * 20
         + math.log10(max(oferta["vendas"] or (oferta.get("avaliacoes") or 0) * 10 or 1, 1)) * 8
         + (oferta["comissao_taxa"] or 0) * 100 * 0.5

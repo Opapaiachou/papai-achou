@@ -23,7 +23,7 @@ from datetime import datetime, timedelta
 
 import requests
 
-from robo import config, monitor
+from robo import config, mercado, monitor
 
 # Até quantos produtos de cada marca entram por rodada (para a vitrine não virar uma loja só).
 POR_MARCA = 20
@@ -260,6 +260,7 @@ def coletar():
     total = 0
     por_marca, motivos = {}, {}
     acompanhados, em_queda = 0, 0
+    sem_promocao = []  # marcas acompanhadas fora de promoção: candidatas a "preço bom" (comparação com a Magalu)
     precos = monitor.carregar()
     for marca_feed, url_feed in fontes:
         try:
@@ -284,7 +285,10 @@ def coletar():
                     chave = f"awin-{no['shopId']}-{no['itemId']}"
                     tipico = monitor.registrar(precos, chave, no["productName"], no["priceMin"])
                     desconto = monitor.em_queda(no["priceMin"], tipico)
-                    if not desconto or desconto > DESCONTO_MAXIMO_AWIN:  # queda absurda: "preço típico" errado na loja
+                    if not desconto:
+                        sem_promocao.append(no)
+                        continue
+                    if desconto > DESCONTO_MAXIMO_AWIN:  # queda absurda: "preço típico" errado na loja
                         continue
                     em_queda += 1
                     no["_precoAntigo"] = round(tipico, 2)
@@ -308,9 +312,16 @@ def coletar():
             print(f"Awin exemplo: {marca} | {no['productName'][:50]} | R$ {no['priceMin']} de {no['_precoAntigo']} | {no['_categoria']}")
     nos = []
     for marca, lista in por_marca.items():
-        lista.sort(key=lambda n: n["priceDiscountRate"], reverse=True)
+        lista.sort(key=lambda n: n["priceDiscountRate"] or 0, reverse=True)
         nos += lista[:POR_MARCA]
     monitor.salvar(precos)
+    try:
+        bons = mercado.aprovar(sem_promocao)
+    except Exception as erro:  # comparação é bônus: falha não derruba a coleta
+        print(f"Aviso mercado: {erro}")
+        bons = []
+    vistos = {(n["shopId"], n["itemId"]) for n in nos}
+    nos += [n for n in bons if (n["shopId"], n["itemId"]) not in vistos]
     if acompanhados:
         print(f"Awin acompanhamento: {acompanhados} produtos sem 'preço de' com preço anotado, {em_queda} em queda real hoje.")
     print(f"Awin: {total} produtos lidos, {len(nos)} no nicho e com desconto, de {len(por_marca)} marcas.")

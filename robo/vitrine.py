@@ -10,7 +10,7 @@ ARQUIVO = os.path.join(os.path.dirname(os.path.dirname(__file__)), "docs", "ofer
 # Vagas guardadas para as marcas da Awin (Nike, adidas, Mizuno, LEGO...): sem isso, as 80 novas de
 # Shopee/Magalu por rodada empurravam as marcas para fora do site em menos de um dia.
 MARCAS_MAXIMO = 90
-CAMPOS = ("chave", "preco", "preco_antigo", "desconto", "nota", "vendas", "avaliacoes", "forma_preco", "categoria", "loja",
+CAMPOS = ("chave", "preco", "preco_antigo", "desconto", "preco_mercado", "loja_mercado", "nota", "vendas", "avaliacoes", "forma_preco", "categoria", "loja",
           "foto", "link")
 
 
