@@ -4,7 +4,7 @@ import json
 import os
 from datetime import datetime, timedelta, timezone
 
-from robo import awin, config, curadoria, fotos, links, post, semelhanca
+from robo import awin, config, curadoria, fotos, links, post, regras, semelhanca
 
 ARQUIVO = os.path.join(os.path.dirname(os.path.dirname(__file__)), "docs", "ofertas.json")
 # Vagas guardadas para as marcas da Awin (Nike, adidas, Mizuno, LEGO...): sem isso, as 80 novas de
@@ -123,4 +123,51 @@ def atualizar(escolhidas, arquivo=ARQUIVO, agora=None, vivos=None):
     os.makedirs(os.path.dirname(arquivo), exist_ok=True)
     with open(arquivo, "w", encoding="utf-8") as f:
         json.dump(lista, f, ensure_ascii=False, indent=1)
+    return lista
+
+
+# ---------- Páginas de marca ----------
+# dados/marcas.json: catálogo de cada marca (com preço cheio também), lido só pela página marca.html.
+# dados/marcas-lista.json: só os nomes das marcas, para o menu "Marca" da vitrine (arquivo leve).
+# Ficam em dados/ porque a rodada automática já salva essa pasta; o site lê pelo raw.githubusercontent.com.
+PASTA_DADOS = os.path.join(os.path.dirname(os.path.dirname(__file__)), "dados")
+ARQUIVO_MARCAS = os.path.join(PASTA_DADOS, "marcas.json")
+ARQUIVO_LISTA_MARCAS = os.path.join(PASTA_DADOS, "marcas-lista.json")
+
+
+def _sem_tamanho(nome):
+    """Mesmo produto em tamanhos/cores diferentes vira um só no catálogo."""
+    return semelhanca._sem_acento(post.TAMANHO_NO_NOME.sub("", nome or "").lower()).strip()
+
+
+def salvar_marcas(catalogo, agora=None, arquivo=ARQUIVO_MARCAS, arquivo_lista=ARQUIVO_LISTA_MARCAS, ofertas=ARQUIVO):
+    """Grava o catálogo das marcas. Marca que não veio nesta rodada (feed fora do ar) mantém o que já tinha."""
+    agora = (agora or datetime.now(timezone.utc)).isoformat()
+    novos, vistos = [], set()
+    for marca, por_categoria in (catalogo or {}).items():
+        for itens in por_categoria.values():
+            for item in itens:
+                if regras.motivo_bloqueio(item["nome"]):
+                    continue
+                assinatura = (marca, _sem_tamanho(item["nome"]))
+                if assinatura in vistos:
+                    continue
+                vistos.add(assinatura)
+                item = dict(item)
+                item["nome"] = post._limpar_nome(item["nome"], limite=80)
+                item["categoria"] = curadoria.categoria_final(item["nome"], item.get("categoria"))
+                item["data"] = agora
+                novos.append(item)
+    marcas_novas = {i["plataforma"] for i in novos}
+    antigos = [i for i in _carregar(arquivo) if i.get("plataforma") not in marcas_novas]
+    lista = novos + antigos
+    if lista:
+        os.makedirs(os.path.dirname(arquivo), exist_ok=True)
+        with open(arquivo, "w", encoding="utf-8") as f:
+            json.dump(lista, f, ensure_ascii=False, separators=(",", ":"))
+    # Menu: marcas do catálogo + lojas que têm ofertas no site (Shopee, Magalu...).
+    nomes = {i["plataforma"] for i in lista} | {o.get("plataforma") for o in _carregar(ofertas) if o.get("plataforma")}
+    with open(arquivo_lista, "w", encoding="utf-8") as f:
+        json.dump(sorted(nomes, key=lambda n: semelhanca._sem_acento(n.lower())), f, ensure_ascii=False)
+    print(f"Páginas de marca: {len(novos)} produtos de {len(marcas_novas)} marcas nesta rodada, {len(lista)} no total.")
     return lista

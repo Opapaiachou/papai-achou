@@ -162,6 +162,11 @@ def rodada(demo=False, teste=False, de_planilha=False):
         historico.marcar_enviado(hist, oferta["chave"])
     historico.salvar(hist)
     vitrine.atualizar(da_vitrine, vivos=vivos)
+    if not de_planilha:
+        try:  # páginas de marca (catálogo com preço cheio): falha aqui não atrapalha a vitrine
+            vitrine.salvar_marcas(awin.CATALOGO)
+        except Exception as erro:
+            print(f"Aviso páginas de marca: {erro}")
     if de_planilha:
         planilha.arquivar()
     return escolhidas
