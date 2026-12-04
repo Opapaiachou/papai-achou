@@ -53,7 +53,7 @@
    ]
   },
   {
-   "nome": "reels_todas_marcas_04-12",
+   "nome": "reels_marcas_destaque_04-12",
    "estilo": "moderno",
    "papai": [
     "presentes_segurando_presentes_513da984",
@@ -65,8 +65,7 @@
    ],
    "gancho": {
     "linha": "novidade no site: agora você busca por",
-    "destaque": "marca",
-    "sub": "<span style=\"font-size:46px;line-height:1.35\">Nike · adidas · Mizuno · Olympikus · LEGO · KaBuM<br>Dafiti · C&amp;A · Arno · Magalu · Shopee</span>"
+    "destaque": "marca"
    },
    "fecho": {
     "linha": "11 marcas e lojas no site",
@@ -103,7 +102,29 @@
      "fonte": "pf",
      "rotulo": "PRO GAMER"
     }
-   ]
+   ],
+   "marcas": [
+    [
+     "Nike",
+     "adidas",
+     "Mizuno",
+     "Olympikus"
+    ],
+    [
+     "LEGO",
+     "KaBuM",
+     "Dafiti",
+     "C&A"
+    ],
+    [
+     "Arno",
+     "Magalu",
+     "Shopee"
+    ]
+   ],
+   "marcas_fala": {
+    "C&A": "C e A"
+   }
   }
  ]
 }

@@ -24,6 +24,9 @@ Formato do pedido:
 - Produto fora do site: o vídeo não é gerado e o motivo vai no resultado.json.
 - Estilo A/B/C: use "gancho" {"palavras": [["PRESENTE",0],["ÚTIL",1],...]} (A) ou {"linhas": ["PRO GAMER","DA CASA"]} (B/C).
 - Story: 1 item, sem gancho/fecho (fala só do produto).
+- (moderno) "marcas": [["Nike","adidas"],["LEGO","KaBuM"]] = linhas de marcas na abertura; cada marca acende
+  (pop + brilho limão + sublinhado) na hora em que a "fala_gancho" a cita. A narração não muda: as marcas precisam
+  estar escritas na fala_gancho; "marcas_fala": {"C&A": "C e A"} diz como a marca aparece na fala.
 """
 import asyncio, base64, glob, io, json, os, re, shutil, subprocess, sys, urllib.request
 import numpy as np, soundfile as sf
@@ -142,8 +145,58 @@ def trilha(dur):
     return out / (np.abs(out).max() + 1e-9)
 
 
-def audio(falas, pasta, minimo=2.0):
+def _fonemas(texto):
+    """Quantos fonemas o Kokoro fala no texto (pontuação e espaços não contam)."""
+    voz("a", os.path.join(VOZ, "_aquecer.wav")) if _kokoro is None else None
+    return len(re.sub(r"[\s,.;:!?ˈˌ]", "", _kokoro.tokenizer.phonemize(texto, lang="pt-br")))
+
+
+def tempos_marcas(fala, marcas, a):
+    """Em que segundo da narração (já gravada, `a`) cada marca começa.
+    1) acha a pausa entre a frase de abertura e a lista (a mais perto do ponto esperado pelos fonemas);
+    2) divide o trecho da lista entre as marcas pela quantidade de fonemas. A narração não muda."""
+    posicoes, pos = [], 0
+    for m in marcas:
+        i = fala.find(m, pos)
+        posicoes.append(i if i >= 0 else None)
+        pos = i + len(m) if i >= 0 else pos
+    validas = [p for p in posicoes if p is not None]
+    if not validas:
+        return [None] * len(marcas)
+    win = int(0.01 * SR)
+    env = np.array([np.sqrt(np.mean(a[k * win:(k + 1) * win] ** 2)) for k in range(len(a) // win)])
+    falando = np.where(env >= 0.04 * env.max())[0]
+    ini_fala, fim_fala = falando[0] / 100, (falando[-1] + 1) / 100
+    lista_txt = fala[validas[0]:]
+    f_intro, f_lista = _fonemas(fala[:validas[0]]), _fonemas(lista_txt)
+    previsto = ini_fala + (fim_fala - ini_fala) * f_intro / max(1, f_intro + f_lista)
+    pausas, k = [], 0
+    quieto = env < 0.04 * env.max()
+    while k < len(env):
+        if quieto[k]:
+            j = k
+            while j < len(env) and quieto[j]:
+                j += 1
+            if j - k >= 4 and ini_fala < k / 100 and j / 100 < fim_fala:
+                pausas.append(j / 100)
+            k = j
+        else:
+            k += 1
+    ini_lista = min(pausas, key=lambda x: abs(x - previsto)) if pausas else previsto
+    if abs(ini_lista - previsto) > 0.6:
+        ini_lista = previsto
+    tempos = []
+    for p in posicoes:
+        if p is None:
+            tempos.append(None); continue
+        frac = _fonemas(fala[validas[0]:p]) / max(1, f_lista)
+        tempos.append(round(ini_lista + (fim_fala - ini_lista) * frac, 3))
+    return tempos
+
+
+def audio(falas, pasta, minimo=2.0, marcas=None):
     partes = [voz(f, os.path.join(pasta, f"v{i}.wav")) for i, f in enumerate(falas)]
+    marcas_t = tempos_marcas(falas[0], marcas, partes[0]) if marcas else None
     cenas, t = [], 0.5
     for a in partes:
         d = len(a) / SR
@@ -158,7 +211,10 @@ def audio(falas, pasta, minimo=2.0):
         if " por " in f:
             cenas[i]["preco"] = round(cenas[i]["ini"] + 0.05 + cenas[i]["fala"] * f.rindex(" por ") / len(f) + 0.12, 3)
     sf.write(os.path.join(pasta, "audio.wav"), mix / (np.abs(mix).max() + 1e-9) * 0.95, SR)
-    json.dump({"bpm": BPM, "total": round(total, 3), "cenas": cenas}, open(os.path.join(pasta, "linha.json"), "w"))
+    linha = {"bpm": BPM, "total": round(total, 3), "cenas": cenas}
+    if marcas_t is not None:
+        linha["marcas_t"] = [round(cenas[0]["ini"] + 0.05 + x, 3) if x is not None else None for x in marcas_t]
+    json.dump(linha, open(os.path.join(pasta, "linha.json"), "w"))
     return total
 
 
@@ -227,9 +283,14 @@ def gerar_video(v, ofertas, data):
         quadro(v["papai_fecho"][0], v["papai_fecho"][1], os.path.join(pasta, "papai2.jpg"))
     elif v.get("papai"):
         shutil.copy(os.path.join(pasta, "papai.jpg"), os.path.join(pasta, "papai2.jpg"))
-    audio(falas, pasta, minimo=7.5 if estilo == "story" else 2.0)
+    marcas_faladas = None
+    if v.get("marcas") and estilo != "story":
+        fala_m = v.get("marcas_fala", {})
+        marcas_faladas = [fala_m.get(m, m) for linha in v["marcas"] for m in linha]
+    audio(falas, pasta, minimo=7.5 if estilo == "story" else 2.0, marcas=marcas_faladas)
     cfg = {"estilo": {"A": "A", "B": "B", "C": "C", "story": "S"}.get(estilo, "M"), "base": "../../docs/img",
-           "papai": bool(v.get("papai")), "itens": itens, "gancho": v.get("gancho", {}), "fecho": v.get("fecho", {}), "data": data}
+           "papai": bool(v.get("papai")), "itens": itens, "gancho": v.get("gancho", {}), "fecho": v.get("fecho", {}), "data": data,
+           "marcas": v.get("marcas") or []}
     if estilo in ("A",):
         cfg["gancho"] = [[p, d_] for p, d_ in v["gancho"]["palavras"]]
     if estilo in ("B", "C"):
