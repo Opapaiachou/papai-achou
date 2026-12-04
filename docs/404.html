@@ -48,13 +48,22 @@ a.botao{display:inline-block;background:#C6F432;color:#1A0B5C;font-weight:800;te
     return;
   }
   var cod = m[1].toLowerCase(), tentativas = 0, foi = false;
+  // Origem do clique (?z=8h, ?z=21h...): vai para o Analytics e, nos links da Awin, também como clickref (aparece no relatório da Awin).
+  var origem = new URLSearchParams(location.search).get("z") || "";
+  if (!/^[0-9a-z-]{1,20}$/i.test(origem)) origem = "";
+  function comOrigem(link) {
+    if (!origem || !/awin1\.com\//.test(link) || /[?&]clickref=/.test(link)) return link;
+    return link + (link.indexOf("?") >= 0 ? "&" : "?") + "clickref=zap-" + origem;
+  }
   function ir(d) {
+    d = { link: comOrigem(d.link), loja: d.loja, nome: d.nome, preco: d.preco };
     titulo.textContent = "Abrindo a oferta" + (d.loja ? " (" + d.loja + ")" : "") + "…";
     texto.textContent = d.nome || "";
     acao.innerHTML = '<a class="botao" rel="sponsored nofollow" href="' + d.link.replace(/"/g, "&quot;") + '">Toque aqui se não abrir</a>';
     function seguir() { if (!foi) { foi = true; location.replace(d.link); } }
     try {
       gtag("event", "clique_oferta", { codigo: cod, loja: d.loja || "", produto: (d.nome || "").slice(0, 90),
+        origem: origem || "direto",
         value: Number(d.preco) || 0, currency: "BRL", event_callback: seguir, event_timeout: 700 });
     } catch (e) {}
     setTimeout(seguir, 800);
