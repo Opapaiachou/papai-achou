@@ -1,0 +1,49 @@
+[
+ {
+  "nome": "story_nike_05-12",
+  "ok": true,
+  "arquivo": "midia/videos/story_nike_05-12.mp4",
+  "url": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/midia/videos/story_nike_05-12.mp4",
+  "produtos": [
+   {
+    "chave": "awin-17652-43655608728",
+    "nome": "Camiseta Nike Dri-FIT",
+    "preco": 104.49,
+    "preco_antigo": 349.99,
+    "loja": "Nike",
+    "curto": "z80sq6y"
+   }
+  ]
+ },
+ {
+  "nome": "story_robo_05-12",
+  "ok": true,
+  "arquivo": "midia/videos/story_robo_05-12.mp4",
+  "url": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/midia/videos/story_robo_05-12.mp4",
+  "produtos": [
+   {
+    "chave": "shopee-58269915069",
+    "nome": "Cachorro Robô Interativo",
+    "preco": 189.99,
+    "preco_antigo": 599.0,
+    "loja": "Shopee",
+    "curto": "2eizkkr"
+   }
+  ]
+ },
+ {
+  "nome": "story_relogio_05-12",
+  "ok": false,
+  "motivo": "foto não baixou: magalu-magalu-da8aej9f8a"
+ },
+ {
+  "nome": "06-12_parece_caro",
+  "ok": false,
+  "motivo": "foto não baixou: magalu-magalu-abb20k1j7c"
+ },
+ {
+  "nome": "06-12_criancas_ate70",
+  "ok": false,
+  "motivo": "foto não baixou: magalu-magalu-183870400"
+ }
+]
