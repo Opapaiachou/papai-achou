@@ -22,6 +22,8 @@ BLOQUEADOS = {
                           r"\binibidor de apetite\b", r"\btira fome\b"],
     "produto proibido": [r"\bmedicamento\b", r"\bcigarro eletronico\b", r"\bvape\b", r"\bpod descartavel\b",
                          r"\bsoco ingles\b", r"\bsimulacro\b"],
+    "conteúdo adulto (canal para a família toda)": [r"\bvibrador", r"\blubrificante\b.*\bintimo\b", r"\bgel intimo\b",
+                         r"\bsex ?shop\b", r"\berotic", r"\bsexy\b", r"\bponto g\b", r"\bhot ice\b"],
 }
 
 # Exageros que saem do nome do produto antes de ir para o post.

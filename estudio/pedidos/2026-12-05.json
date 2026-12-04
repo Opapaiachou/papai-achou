@@ -1,0 +1,33 @@
+{"videos": [
+ {"nome": "story_nike_05-12", "estilo": "story",
+  "itens": [{"chave": "awin-17652-43655608728", "nome_tela": "Camiseta Nike Dri-FIT", "nome_fala": "camiseta Nike Dri-FIT", "rotulo": "MARCA -70%"}]},
+ {"nome": "story_robo_05-12", "estilo": "story",
+  "itens": [{"chave": "shopee-58269915069", "nome_tela": "Cachorro Robô Interativo", "nome_fala": "cachorro robô interativo", "rotulo": "PRAS CRIANÇAS"}]},
+ {"nome": "story_relogio_05-12", "estilo": "story",
+  "itens": [{"chave": "magalu-magalu-da8aej9f8a", "nome_tela": "Smartwatch com chamadas", "nome_fala": "smartwatch que faz chamadas", "rotulo": "PRESENTE TECH"}]},
+ {"nome": "06-12_parece_caro", "estilo": "moderno",
+  "papai": ["presentes_segurando_presentes_513da984", 2],
+  "papai_fecho": ["presentes_entregando_caixa_fa818719", 2],
+  "gancho": {"linha": "presentes que parecem", "destaque": "caros", "sub": "(mas custam <b><u>bem menos</u></b>)"},
+  "fecho": {"linha": "ninguém precisa saber", "destaque": "quanto custou"},
+  "fala_gancho": "Presentes que parecem caros, mas custam bem menos. O Papai achou!",
+  "fala_fecho": "Ninguém precisa saber quanto custou. Link na bio!",
+  "itens": [
+   {"chave": "awin-17697-44883718546", "nome_tela": "brinco prata cravejado", "nome_fala": "brinco prata cravejado",
+    "prefixo": "pra ela, parece de", "palavra": "joalheria", "fonte": "serif", "rotulo": "PRA ELA"},
+   {"chave": "shopee-42433025476", "nome_tela": "relógio clássico quadrado", "nome_fala": "relógio clássico à prova d'água",
+    "prefixo": "pra ele, parece de", "palavra": "grife", "fonte": "pf", "rotulo": "PRA ELE"},
+   {"chave": "magalu-magalu-abb20k1j7c", "nome_tela": "kit lavabo âmbar", "nome_fala": "kit lavabo âmbar",
+    "prefixo": "pra casa, parece de", "palavra": "hotel", "fonte": "serif", "rotulo": "PRA CASA"}
+  ]},
+ {"nome": "06-12_criancas_ate70", "estilo": "A",
+  "papai": ["presentes_entregando_caixa_fa818719", 2],
+  "gancho": {"palavras": [["NATAL", 0], ["DAS", 0], ["CRIANÇAS", 1], ["ATÉ", 0], ["R$ 70", 1]]},
+  "fala_gancho": "Natal das crianças até setenta reais? O Papai achou!",
+  "fala_fecho": "Tem muito mais presente no link da bio!",
+  "itens": [
+   {"chave": "magalu-magalu-183870400", "nome_tela": "Play-Doh Tortas Divertidas", "nome_fala": "massinha Play-Doh Tortas Divertidas", "rotulo": "-71% OFF"},
+   {"chave": "shopee-22293713254", "nome_tela": "Mini blocos de montar", "nome_fala": "mini blocos de montar", "rotulo": "-63% OFF"},
+   {"chave": "magalu-magalu-180618300", "nome_tela": "Boneca LOL Surprise", "nome_fala": "boneca LOL Surprise", "rotulo": "-60% OFF"}
+  ]}
+]}
