@@ -43,9 +43,9 @@
   estiloMarca.textContent = ".linha-ordem{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px}.linha-ordem select{max-width:100%}" +
     ".divisoria-marca{grid-column:1/-1;list-style:none;padding:18px 4px 4px;border-top:2px dashed var(--borda)}" +
     ".divisoria-marca h2{font-family:Outfit,sans-serif;font-size:22px;margin:0 0 4px;color:var(--violeta-escuro)}" +
-    ".divisoria-marca p{margin:0;color:var(--cinza);font-size:15px}.heroi-marca{padding:28px 0 8px}.heroi-marca h1{margin:0}.heroi-marca a{font-weight:600}";
+    ".divisoria-marca p{margin:0;color:var(--cinza);font-size:15px}.heroi-marca{padding:28px 0 8px}.heroi-marca h1{margin:0}.heroi-marca a{font-weight:600}.ver-mais{border-top:0;text-align:center;padding:8px 0 24px}";
   document.head.appendChild(estiloMarca);
-  // Página de marca (marca.html?m=Nike): ofertas da marca primeiro + catálogo com preço cheio (dados/marcas.json).
+  // Página de marca (marca.html?m=Nike): ofertas da marca primeiro + catálogo completo com preço cheio (ramo "catalogo").
   var marcaAtual = pagina === "marca" ? (new URLSearchParams(location.search).get("m") || "") : "";
   if (pagina === "marca") {
     if (!marcaAtual) { location.replace("index.html"); return; }
@@ -133,14 +133,33 @@
       .filter(function (c) { return c.palavras.length; });
   });
 
-  // Catálogo das páginas de marca: gravado pelo robô na pasta dados/ do repositório.
+  // Catálogo completo das marcas (todos os produtos da Awin): o robô publica no ramo "catalogo" do GitHub,
+  // um índice leve + arquivos de até 2.000 produtos por marca. Só a página da marca baixa os produtos.
   var DADOS = "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/dados/";
+  var CATALOGO = "https://raw.githubusercontent.com/Opapaiachou/papai-achou/catalogo/marcas/";
+  function carregarCatalogo(indice) {
+    var info = pagina === "marca" && indice && indice.marcas && indice.marcas[marcaAtual];
+    if (!info) return Promise.resolve([]);
+    var pedidos = [];
+    for (var n = 1; n <= info.partes; n++) pedidos.push(carregar(CATALOGO + encodeURIComponent(info.slug) + "/" + n + ".json", "json"));
+    return Promise.all(pedidos).then(function (partes) {
+      var itens = [];
+      partes.forEach(function (lista) {
+        (lista || []).forEach(function (l) {
+          itens.push({ chave: l[0], nome: l[1], preco: l[2], preco_antigo: l[3], desconto: l[4], categoria: l[5],
+            foto: l[6], link: l[7], plataforma: marcaAtual, data: indice.atualizado, catalogo: true });
+        });
+      });
+      return itens;
+    });
+  }
+  var pedidoIndice = carregar(CATALOGO + "indice.json", "json");
   Promise.all([carregar("ofertas.json", "json"), carregar("manuais.csv", "texto"), pedidoCupons,
-    pagina === "marca" ? carregar(DADOS + "marcas.json", "json") : Promise.resolve([]),
-    carregar(DADOS + "marcas-lista.json", "json")]).then(function (res) {
+    pedidoIndice.then(carregarCatalogo),
+    carregar(DADOS + "marcas-lista.json", "json"), pedidoIndice]).then(function (res) {
     var manuais = lerCSV(res[1] || "").map(manualParaOferta).filter(Boolean);
     estado.ofertas = (res[0] || []).concat(manuais);
-    montarMenuMarcas(res[4] || []);
+    montarMenuMarcas((res[4] || []).concat(Object.keys((res[5] && res[5].marcas) || {})));
     // "Novo" vale pela rodada mais recente do site inteiro (calculado antes de filtrar a marca).
     estado.maisRecente = estado.ofertas.reduce(function (m, o) { var t = new Date(o.data || 0).getTime(); return t > m ? t : m; }, 0);
     if (pagina === "marca") {
@@ -148,9 +167,8 @@
       var jaTem = {};
       estado.ofertas.forEach(function (o) { jaTem[o.chave] = true; });
       // Catálogo: entra o que não está nas ofertas. Fica marcado para não ganhar "Novo" nem passar à frente das ofertas.
-      (res[3] || []).forEach(function (o) {
-        if (o.plataforma === marcaAtual && !jaTem[o.chave]) { o.catalogo = true; estado.ofertas.push(o); }
-      });
+      (res[3] || []).forEach(function (o) { if (!jaTem[o.chave]) estado.ofertas.push(o); });
+      if (estado.ofertas.some(function (o) { return o.categoria === "Outros"; })) CATEGORIAS.push("Outros");
     }
     // Produtos gamer (Kabum e outras lojas) ficam na categoria Gamer, mesmo os que já estavam no site.
     var gamer = /\b(gamer|gaming|headset|xbox|playstation|ps4|ps5|nintendo|dualsense|joystick|console|controle sem fio|placa de v[ií]deo|rtx|radeon|geforce|ddr4|ddr5|mem[oó]ria ram|ssd|nvme|water ?cooler|mousepad|teclado mec[aâ]nico|cadeira gamer|hyperx|redragon|razer)\b/i;
@@ -413,13 +431,24 @@
     }
     return resultado;
   }
-  function desenhar() {
-    var lista = intercalar(estado.ofertas.filter(function (o) {
+  // Página de marca: mostra POR_VEZ produtos e o botão "Ver mais" (o catálogo pode ter milhares).
+  var POR_VEZ = 60;
+  estado.limite = POR_VEZ;
+  function desenhar(mais) {
+    if (mais !== true) estado.limite = POR_VEZ;
+    var filtrados = estado.ofertas.filter(function (o) {
       var okCat = estado.categoria === "Todos" || o.categoria === estado.categoria;
       var okBusca = !estado.busca || semAcento(o.nome + " " + o.categoria).indexOf(estado.busca) >= 0;
       var okPreco = !estado.teto || (Number(o.preco) || 0) <= estado.teto;
       return okCat && okBusca && okPreco;
-    }));
+    });
+    var lista;
+    if (pagina === "marca") {
+      var doCatalogo = filtrados.filter(function (o) { return o.catalogo; })
+        .sort(COMPARAR[estado.ordem] || COMPARAR.melhores);
+      lista = intercalar(filtrados.filter(function (o) { return !o.catalogo; }));
+      lista = estado.ordem === "menor" ? lista.concat(doCatalogo).sort(COMPARAR.menor) : lista.concat(doCatalogo);
+    } else lista = intercalar(filtrados);
     grade.innerHTML = "";
     if (!estado.ofertas.length) {
       grade.innerHTML = '<li class="vazio"><h2>Os primeiros achados estão chegando</h2><p>Enquanto isso, entre no canal para receber as ofertas assim que o papai achar.</p></li>';
@@ -430,7 +459,8 @@
     var hora = ultima ? new Date(ultima) : null;
     var emOferta = lista.filter(function (o) { return !o.catalogo; }).length;
     contagem.textContent = (pagina === "marca"
-      ? (emOferta === 1 ? "1 oferta conferida" : emOferta + " ofertas conferidas") + (lista.length > emOferta ? " · " + lista.length + " produtos" : "")
+      ? (emOferta ? (emOferta === 1 ? "1 oferta conferida" : emOferta + " ofertas conferidas") + (lista.length > emOferta ? " · " : "") : "") +
+        (lista.length > emOferta ? (lista.length === 1 ? "1 produto" : lista.length.toLocaleString("pt-BR") + " produtos") : "")
       : (lista.length === 1 ? "1 achado" : lista.length + " achados")) +
       (hora && !isNaN(hora) ? " · atualizado " + (hora.toDateString() === new Date().toDateString() ? "hoje às " : "em " + dataCurta(ultima) + " às ") +
         hora.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) : "");
@@ -445,7 +475,8 @@
     }
     var d = estado.destaque;
     if (d && lista.indexOf(d) >= 0) { lista.splice(lista.indexOf(d), 1); lista.unshift(d); }
-    var divisoria = false;
+    var divisoria = false, total = lista.length;
+    if (pagina === "marca" && total > estado.limite) lista = lista.slice(0, estado.limite);
     lista.forEach(function (o) {
       // Página de marca: separa as ofertas conferidas do resto do catálogo (preço cheio da loja).
       if (pagina === "marca" && o.catalogo && !divisoria && emOferta && estado.ordem !== "menor") {
@@ -458,6 +489,13 @@
       if (o === d) c.classList.add("destaque");
       grade.appendChild(c);
     });
+    if (pagina === "marca" && total > lista.length) {
+      var maisLi = document.createElement("li"); maisLi.className = "divisoria-marca ver-mais";
+      var botaoMais = document.createElement("button"); botaoMais.type = "button"; botaoMais.className = "botao violeta";
+      botaoMais.textContent = "Ver mais produtos (" + (total - lista.length).toLocaleString("pt-BR") + " restantes)";
+      botaoMais.addEventListener("click", function () { estado.limite += POR_VEZ; desenhar(true); medir("ver_mais_marca", { marca: marcaAtual }); });
+      maisLi.appendChild(botaoMais); grade.appendChild(maisLi);
+    }
     if (d && !desenhar.rolou) { desenhar.rolou = true; var alvo = grade.querySelector(".destaque"); if (alvo) alvo.scrollIntoView({ block: "center" }); }
   }
 
