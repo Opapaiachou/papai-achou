@@ -60,11 +60,25 @@ def _nome_curto(nome, limite=60):
     return " ".join(palavras).rstrip(" ,-|+–")
 
 
+# A partir deste desconto o "preço de" costuma ser inflado pela loja: o post não grita a porcentagem.
+DESCONTO_SUSPEITO = 65
+
+# Tamanho único no fim do nome ("Camiseta Mizuno Masculina G Azul"): o post avisa para ninguém se frustrar.
+TAMANHO_NO_NOME = re.compile(r"\b(PP|P|M|G|GG|XG|XGG|EG|EGG)\b(\s+[A-ZÀ-Ú][a-zà-ú]+){0,2}\s*$")
+
+
+def tamanho_unico(nome):
+    achado = TAMANHO_NO_NOME.search(html.unescape(nome or "").strip())
+    return achado.group(1) if achado else None
+
+
 def texto_canal(oferta):
     """Post no padrão dos canais de ofertas (WhatsApp e Telegram aceitam *negrito*, _itálico_ e ~riscado~)."""
     linhas = []
     desconto = oferta.get("desconto") or 0
-    if desconto >= 40:
+    if desconto >= DESCONTO_SUSPEITO:
+        linhas += ["🔥 *Preço baixo!*", ""]
+    elif desconto >= 40:
         linhas += [f"🚨 *{desconto:.0f}% OFF!*", ""]
     linhas += [f"*{_nome_curto(oferta['nome'])}*", ""]
     if oferta.get("preco_antigo"):
@@ -72,6 +86,9 @@ def texto_canal(oferta):
     elif oferta.get("preco_mercado"):
         linhas.append(f"✅ Preço bom: na {oferta.get('loja_mercado') or 'outra loja'} sai {_moeda_curta(oferta['preco_mercado'])}")
     linhas += [f"Por *{_moeda_curta(oferta['preco'])}* 🔥{_forma(oferta)}", ""]
+    tamanho = tamanho_unico(oferta.get("nome"))
+    if tamanho:
+        linhas += [f"📏 Atenção: oferta no tamanho {tamanho}", ""]
     linhas += ["👉 *Pegar promoção:*", links.url(oferta), ""]  # link curto no domínio do Papai Achou
     plataforma = oferta.get("plataforma") or "Shopee"
     linhas.append(ONDE.get(plataforma, f"Loja oficial {plataforma}!"))

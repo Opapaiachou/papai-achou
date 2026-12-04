@@ -14,8 +14,26 @@ GAMER = re.compile(
 )
 
 
+# Correções pelo nome, valendo para todas as lojas (o feed às vezes classifica errado).
+# A primeira que bater vale; Gamer continua tendo prioridade.
+CORRECOES_CATEGORIA = [
+    (re.compile(r"\blego\b|pok[eé]mon", re.IGNORECASE), "Crianças"),
+    (re.compile(r"\b(motocicleta|moto|bicicleta)\b.*\b(suporte|celular|telefone)\b|"
+                r"\b(suporte|celular|telefone)\b.*\b(motocicleta|moto)\b", re.IGNORECASE), "Tecnologia útil"),
+    (re.compile(r"\b(automotiv[oa]s?|pl[aá]sticos)\b", re.IGNORECASE), "Presentes"),
+    (re.compile(r"\b(comedouro|bebedouro|ra[cç][aã]o|pets?|para c[aã]es|c[aã]es e gatos|para (cachorros?|gatos?))\b", re.IGNORECASE), "Casa e cozinha"),
+    (re.compile(r"\bferro\s+(a|de)\s+(vapor|seco|passar)\b", re.IGNORECASE), "Casa e cozinha"),
+    (re.compile(r"\b(touca|gorro|cachecol)\b", re.IGNORECASE), "Moda"),
+]
+
+
 def categoria_final(nome, categoria):
-    return "Gamer" if GAMER.search(nome or "") else (categoria or "Presentes")
+    if GAMER.search(nome or ""):
+        return "Gamer"
+    for padrao, certa in CORRECOES_CATEGORIA:
+        if padrao.search(nome or ""):
+            return certa
+    return categoria or "Presentes"
 
 
 def _num(valor, padrao=0.0):
