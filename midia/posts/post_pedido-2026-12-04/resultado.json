@@ -1,0 +1,98 @@
+[
+ {
+  "nome": "casa_04-12",
+  "ok": true,
+  "arquivo": "midia/videos/casa_04-12.mp4",
+  "url": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/midia/videos/casa_04-12.mp4",
+  "produtos": [
+   {
+    "chave": "shopee-58263991144",
+    "nome": "Jogo de Bowl Inox 10 Peças",
+    "preco": 99.89,
+    "preco_antigo": 319.98,
+    "loja": "Shopee",
+    "curto": "13vvwvv"
+   },
+   {
+    "chave": "magalu-magalu-ded631k4h8",
+    "nome": "Kit de Facas Churrasco Inox 8 Peças",
+    "preco": 70.59,
+    "preco_antigo": 139.9,
+    "loja": "Magalu",
+    "curto": "2rhxyvy"
+   },
+   {
+    "chave": "shopee-58267043168",
+    "nome": "Organizador de Pratos 3 Camadas",
+    "preco": 119.0,
+    "preco_antigo": 399.0,
+    "loja": "Shopee",
+    "curto": "1zff5k4"
+   }
+  ]
+ },
+ {
+  "nome": "gamer_04-12",
+  "ok": true,
+  "arquivo": "midia/videos/gamer_04-12.mp4",
+  "url": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/midia/videos/gamer_04-12.mp4",
+  "produtos": [
+   {
+    "chave": "awin-17729-39600704491",
+    "nome": "Headset Gamer Force One 7.1",
+    "preco": 89.99,
+    "preco_antigo": 255.5,
+    "loja": "Kabum",
+    "curto": "l1wg4m2"
+   },
+   {
+    "chave": "shopee-13598087355",
+    "nome": "Mouse Gamer LED 4800 DPI",
+    "preco": 31.04,
+    "preco_antigo": 99.0,
+    "loja": "Shopee",
+    "curto": "1hlvu3b"
+   },
+   {
+    "chave": "shopee-22392944227",
+    "nome": "Fita LED RGB 5 Metros",
+    "preco": 53.9,
+    "preco_antigo": 170.0,
+    "loja": "Shopee",
+    "curto": "1oyarip"
+   }
+  ]
+ },
+ {
+  "nome": "story_massinha_04-12",
+  "ok": true,
+  "arquivo": "midia/videos/story_massinha_04-12.mp4",
+  "url": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/midia/videos/story_massinha_04-12.mp4",
+  "produtos": [
+   {
+    "chave": "magalu-magalu-183870400",
+    "nome": "Massinha Play-Doh Tortas Divertidas",
+    "preco": 29.0,
+    "preco_antigo": 99.9,
+    "loja": "Magalu",
+    "curto": "niv5wwm"
+   }
+  ]
+ },
+ {
+  "nome": "story_robo_04-12",
+  "ok": true,
+  "arquivo": "midia/videos/story_robo_04-12.mp4",
+  "url": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/midia/videos/story_robo_04-12.mp4",
+  "produtos": [
+   {
+    "chave": "shopee-58269915069",
+    "nome": "Cachorro Robô Interativo",
+    "preco": 189.99,
+    "preco_antigo": 599.0,
+    "loja": "Shopee",
+    "curto": "2eizkkr"
+   }
+  ]
+ }
+]
