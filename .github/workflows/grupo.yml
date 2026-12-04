@@ -1,0 +1,52 @@
+name: Fila do grupo do WhatsApp
+
+# Perto de cada horário do grupo (8h, 12h, 18h e 21h de Brasília) o robô atualiza a fila
+# (dados/grupo.json, troca o que saiu do site) e avisa no Telegram com o botão do bloco.
+# Roda 17 min antes e de novo 13 min depois de cada horário: se o GitHub atrasar ou pular
+# uma execução, a outra avisa. O mesmo bloco nunca é avisado duas vezes.
+on:
+  schedule:
+    - cron: "43 10,14,20,23 * * *"
+    - cron: "13 11,15,21,0 * * *"
+  workflow_dispatch:
+    inputs:
+      bloco:
+        description: "Bloco para avisar agora (8h, 12h, 18h ou 21h). Vazio = o da vez."
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: robo-papai-achou
+  cancel-in-progress: false
+
+jobs:
+  aviso:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install -r requirements.txt
+
+      - name: Atualizar a fila e avisar no Telegram
+        run: python -m robo.grupo --avisar "${{ github.event.inputs.bloco }}"
+
+      - name: Salvar a fila
+        run: |
+          git config user.name "robo-papai-achou"
+          git config user.email "robo@users.noreply.github.com"
+          git add dados/grupo.json dados/grupo_enviados.json dados/links_curtos.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Fila do grupo: atualização e aviso"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 10; done
+          exit 1
