@@ -1,0 +1,24 @@
+{"videos": [
+ {"nome": "casa_04-12", "estilo": "A",
+  "papai": ["cozinha_frigideira_66f542f3", 2],
+  "gancho": {"palavras": [["PRESENTE", 0], ["ÚTIL", 1], ["PRA", 0], ["CASA", 0]]},
+  "fala_gancho": "Presente útil pra casa? O Papai achou!",
+  "fala_fecho": "Tem muito mais no link da bio!",
+  "itens": [
+   {"chave": "shopee-58263991144", "nome_tela": "Jogo de Bowl Inox 10 Peças", "nome_fala": "jogo de bowls de inox", "rotulo": "PRA QUEM COZINHA"},
+   {"chave": "magalu-magalu-ded631k4h8", "nome_tela": "Kit de Facas Churrasco Inox 8 Peças", "nome_fala": "kit de facas pra churrasco", "rotulo": "PRO CHURRASCO"},
+   {"chave": "shopee-58267043168", "nome_tela": "Organizador de Pratos 3 Camadas", "nome_fala": "organizador de pratos de três camadas", "rotulo": "PRA ORGANIZAR"}]},
+ {"nome": "gamer_04-12", "estilo": "B",
+  "papai": ["gamer_videogame_0265d135", 5],
+  "gancho": {"linhas": ["PRO GAMER", "DA CASA"]},
+  "fala_gancho": "Presente pro gamer da casa? O Papai achou!",
+  "fala_fecho": "Link na bio!",
+  "itens": [
+   {"chave": "awin-17729-39600704491", "nome_tela": "Headset Gamer Force One 7.1", "nome_fala": "headset gamer Force One", "rotulo": "HEADSET"},
+   {"chave": "shopee-13598087355", "nome_tela": "Mouse Gamer LED 4800 DPI", "nome_fala": "mouse gamer com LED", "rotulo": "MOUSE"},
+   {"chave": "shopee-22392944227", "nome_tela": "Fita LED RGB 5 Metros", "nome_fala": "fita de LED RGB de cinco metros", "rotulo": "SETUP"}]},
+ {"nome": "story_massinha_04-12", "estilo": "story",
+  "itens": [{"chave": "magalu-magalu-183870400", "nome_tela": "Massinha Play-Doh Tortas Divertidas", "nome_fala": "massinha Play-Doh Tortas Divertidas", "rotulo": "PRAS CRIANÇAS"}]},
+ {"nome": "story_robo_04-12", "estilo": "story",
+  "itens": [{"chave": "shopee-58269915069", "nome_tela": "Cachorro Robô Interativo", "nome_fala": "cachorro robô interativo", "rotulo": "PRAS CRIANÇAS"}]}
+]}
