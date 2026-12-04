@@ -36,6 +36,48 @@ MARCAS_ACOMPANHADAS = ("nike", "adidas", "mizuno", "olympikus", "lego", "kabum")
 CONFERIR = set()
 ENCONTRADOS = {}
 MARCAS_LIDAS = set()
+# Catálogo das páginas de marca (docs/marcas.json): produtos da marca em estoque, com ou sem desconto.
+# Só aparece na página de cada marca; a vitrine de ofertas continua só com descontos reais.
+CATALOGO = {}               # marca -> {categoria -> [itens]}
+CATALOGO_POR_CATEGORIA = 15  # por marca e categoria (as marcas grandes têm centenas de milhares de produtos)
+CATALOGO_PRECO_MAXIMO = 1500.0
+
+
+def _guardar_no_catalogo(linha):
+    """Guarda a linha no catálogo da marca (preço cheio ou com desconto), sem passar pelo filtro de oferta."""
+    por, de = precos_da_linha(linha)
+    if not por or not config.PRECO_MINIMO <= por <= CATALOGO_PRECO_MAXIMO:
+        return
+    if str(linha.get("in_stock", "1")).strip().lower() in ("0", "false", "no", "nao", "não"):
+        return
+    if (linha.get("currency") or "BRL").upper() != "BRL" or not linha.get("aw_deep_link"):
+        return
+    nome = html.unescape(linha.get("product_name") or "").strip()
+    categoria = categoria_de(nome, linha.get("merchant_category"), linha.get("category_name"))
+    if not nome or not categoria:
+        return
+    marca = html.unescape(linha.get("merchant_name") or "").replace(" BR", "").strip()
+    if not marca:
+        return
+    fila = CATALOGO.setdefault(marca, {}).setdefault(categoria, [])
+    if len(fila) >= CATALOGO_POR_CATEGORIA:
+        return
+    desconto = round((1 - por / de) * 100) if de and de > por else 0
+    if not 5 <= desconto <= DESCONTO_MAXIMO_AWIN:  # sem desconto (ou "preço de" inflado): mostra o preço cheio
+        de, desconto = None, 0
+    fila.append({
+        "chave": f"awin-{linha.get('merchant_id') or 'awin'}-{linha.get('aw_product_id') or linha.get('merchant_product_id')}",
+        "nome": nome,
+        "preco": por,
+        "preco_antigo": de,
+        "desconto": desconto,
+        "categoria": categoria,
+        "foto": linha.get("merchant_image_url") or linha.get("aw_image_url") or "",
+        "link": linha.get("aw_deep_link"),
+        "plataforma": marca,
+    })
+
+
 # Desconto mínimo para um produto da Awin entrar (as marcas não informam vendas nem nota).
 DESCONTO_MINIMO_AWIN = 15
 # Desconto acima disso na Awin quase sempre é "preço de" inflado pela loja (ex.: bolsa de R$ 1.599 por R$ 269).
@@ -248,6 +290,7 @@ def coletar():
     if not url:
         print("Awin fora desta rodada: ainda sem o segredo AWIN_FEED_URL (lista de feeds).")
         return []
+    CATALOGO.clear()
     if "feedList" in url:
         fontes, limite = [], datetime.now() - timedelta(days=DIAS_FEED_MAXIMO)
         for marca, url_feed, atualizado in _feeds_ativos(url):
@@ -278,6 +321,10 @@ def coletar():
                 if lidas <= 2:  # amostra dos campos de preço no log
                     amostra = {c: linha.get(c) for c in CAMPOS_PRECO if linha.get(c) not in (None, "")}
                     print(f"Awin amostra: {marca_feed} | {(linha.get('product_name') or '')[:40]} | {amostra}")
+                try:
+                    _guardar_no_catalogo(linha)
+                except Exception:  # catálogo é bônus: uma linha estranha não atrapalha as ofertas
+                    pass
                 no = converter(linha)
                 if no and no.get("_semReferencia"):
                     # Sem "preço de" no feed: anota o preço e só vira oferta se caiu frente ao nosso histórico.
