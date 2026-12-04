@@ -3,6 +3,11 @@
   var pagina = document.body.getAttribute("data-pagina");
   var cfg = window.PAPAI_ACHOU || {};
   var estado = { ofertas: [], categoria: "Todos", busca: "", ordem: "melhores", teto: 0 };
+  // Faixa de preço pelo link (?de=30&ate=60), usada pelas listas "Escala de valor" do grupo do WhatsApp.
+  var paramsFaixa = new URLSearchParams(location.search);
+  estado.piso = Number(paramsFaixa.get("de")) || 0;
+  if (Number(paramsFaixa.get("ate"))) estado.teto = Number(paramsFaixa.get("ate"));
+  estado.faixaLink = !!(estado.piso || Number(paramsFaixa.get("ate")));
 
   // ---------- Medição (Google Analytics 4) ----------
   // Liga sozinho quando o config.js tiver o código ga4 ("G-..."). Sem código, nada é enviado.
@@ -203,6 +208,29 @@
       });
       chips.appendChild(b);
     });
+  }
+
+  // Aviso da faixa que veio pelo link do grupo, com o botão para ver todos os preços.
+  function mostrarFaixaLink() {
+    var caixa = document.getElementById("faixa-link");
+    if (!estado.faixaLink) { if (caixa) caixa.remove(); return; }
+    if (!caixa) {
+      caixa = document.createElement("div"); caixa.id = "faixa-link"; caixa.className = "faixa-link";
+      caixa.style.cssText = "display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;background:#fff;border:2px solid var(--limao);border-radius:var(--raio);padding:10px 14px;margin:0 0 12px;font-weight:600;color:var(--violeta-escuro)";
+      grade.parentNode.insertBefore(caixa, grade);
+    }
+    var rot = estado.piso && estado.teto ? "de R$ " + estado.piso + " a R$ " + estado.teto
+      : estado.teto ? "até R$ " + estado.teto : "acima de R$ " + estado.piso;
+    caixa.innerHTML = "";
+    var t = document.createElement("span"); t.textContent = "💰 Achados " + rot; caixa.appendChild(t);
+    var b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = "Ver todos os preços";
+    b.addEventListener("click", function () {
+      estado.piso = 0; estado.teto = 0; estado.faixaLink = false;
+      try { history.replaceState(null, "", location.pathname); } catch (e) {}
+      medir("filtro_preco", { teto: 0, pagina: pagina });
+      desenhar();
+    });
+    caixa.appendChild(b);
   }
 
   // Natal: atalhos por faixa de preço ("presente até R$ 50", etc.).
@@ -439,7 +467,7 @@
     var filtrados = estado.ofertas.filter(function (o) {
       var okCat = estado.categoria === "Todos" || o.categoria === estado.categoria;
       var okBusca = !estado.busca || semAcento(o.nome + " " + o.categoria).indexOf(estado.busca) >= 0;
-      var okPreco = !estado.teto || (Number(o.preco) || 0) <= estado.teto;
+      var okPreco = (!estado.teto || (Number(o.preco) || 0) <= estado.teto) && (!estado.piso || (Number(o.preco) || 0) > estado.piso);
       return okCat && okBusca && okPreco;
     });
     var lista;
@@ -449,6 +477,7 @@
       lista = intercalar(filtrados.filter(function (o) { return !o.catalogo; }));
       lista = estado.ordem === "menor" ? lista.concat(doCatalogo).sort(COMPARAR.menor) : lista.concat(doCatalogo);
     } else lista = intercalar(filtrados);
+    mostrarFaixaLink();
     grade.innerHTML = "";
     if (!estado.ofertas.length) {
       grade.innerHTML = '<li class="vazio"><h2>Os primeiros achados estão chegando</h2><p>Enquanto isso, entre no canal para receber as ofertas assim que o papai achar.</p></li>';
