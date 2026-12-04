@@ -14,7 +14,7 @@ import sys
 
 import requests
 
-from robo import awin, config, curadoria, historico, links, magalu, planilha, post, shopee, shopee_feed, telegram, vitrine
+from robo import awin, config, curadoria, grupo, historico, links, magalu, planilha, post, shopee, shopee_feed, telegram, vitrine
 
 PASTA = os.path.dirname(os.path.dirname(__file__))
 
@@ -167,6 +167,10 @@ def rodada(demo=False, teste=False, de_planilha=False):
             vitrine.salvar_marcas(awin.CATALOGO)
         except Exception as erro:
             print(f"Aviso páginas de marca: {erro}")
+        try:  # fila do grupo do WhatsApp (dados/grupo.json): troca o que saiu do site
+            grupo.atualizar()
+        except Exception as erro:
+            print(f"Aviso fila do grupo: {erro}")
     if de_planilha:
         planilha.arquivar()
     return escolhidas
