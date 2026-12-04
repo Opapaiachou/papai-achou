@@ -36,35 +36,41 @@ MARCAS_ACOMPANHADAS = ("nike", "adidas", "mizuno", "olympikus", "lego", "kabum")
 CONFERIR = set()
 ENCONTRADOS = {}
 MARCAS_LIDAS = set()
-# Catálogo das páginas de marca (docs/marcas.json): produtos da marca em estoque, com ou sem desconto.
-# Só aparece na página de cada marca; a vitrine de ofertas continua só com descontos reais.
-CATALOGO = {}               # marca -> {categoria -> [itens]}
-CATALOGO_POR_CATEGORIA = 15  # por marca e categoria (as marcas grandes têm centenas de milhares de produtos)
-CATALOGO_PRECO_MAXIMO = 1500.0
+# Catálogo das páginas de marca: TODOS os produtos da marca em estoque, com ou sem desconto.
+# Só aparece na página de cada marca (robo/catalogo.py publica no ramo "catalogo"); a vitrine de ofertas
+# continua só com descontos reais. Marcas gigantes (Dafiti, C&A) têm centenas de milhares de produtos:
+# acima de CATALOGO_MAXIMO por marca, ficam primeiro os com desconto (para a página abrir no celular).
+CATALOGO = {}               # marca -> {"com": [...], "sem": [...], "vistos": set()}
+CATALOGO_MAXIMO = 20000
 
 
 def _guardar_no_catalogo(linha):
     """Guarda a linha no catálogo da marca (preço cheio ou com desconto), sem passar pelo filtro de oferta."""
     por, de = precos_da_linha(linha)
-    if not por or not config.PRECO_MINIMO <= por <= CATALOGO_PRECO_MAXIMO:
+    if not por or por <= 0:
         return
     if str(linha.get("in_stock", "1")).strip().lower() in ("0", "false", "no", "nao", "não"):
         return
     if (linha.get("currency") or "BRL").upper() != "BRL" or not linha.get("aw_deep_link"):
         return
     nome = html.unescape(linha.get("product_name") or "").strip()
-    categoria = categoria_de(nome, linha.get("merchant_category"), linha.get("category_name"))
-    if not nome or not categoria:
-        return
     marca = html.unescape(linha.get("merchant_name") or "").replace(" BR", "").strip()
-    if not marca:
+    if not nome or not marca:
         return
-    fila = CATALOGO.setdefault(marca, {}).setdefault(categoria, [])
-    if len(fila) >= CATALOGO_POR_CATEGORIA:
+    cat = CATALOGO.setdefault(marca, {"com": [], "sem": [], "vistos": set()})
+    # Mesmo produto em vários tamanhos/cores aparece uma vez só (fica o primeiro).
+    assinatura = re.sub(r"\b(PP|P|M|G|GG|XG|XGG|EG|EGG|\d{2})\b(\s+[A-ZÀ-Ú][a-zà-ú]+){0,2}\s*$", "", nome)
+    assinatura = _sem_acento(assinatura).strip()
+    if assinatura in cat["vistos"]:
         return
     desconto = round((1 - por / de) * 100) if de and de > por else 0
     if not 5 <= desconto <= DESCONTO_MAXIMO_AWIN:  # sem desconto (ou "preço de" inflado): mostra o preço cheio
         de, desconto = None, 0
+    fila = cat["com"] if desconto else cat["sem"]
+    if len(fila) >= CATALOGO_MAXIMO:
+        return
+    cat["vistos"].add(assinatura)
+    categoria = categoria_de(nome, linha.get("merchant_category"), linha.get("category_name")) or "Outros"
     fila.append({
         "chave": f"awin-{linha.get('merchant_id') or 'awin'}-{linha.get('aw_product_id') or linha.get('merchant_product_id')}",
         "nome": nome,
@@ -76,6 +82,12 @@ def _guardar_no_catalogo(linha):
         "link": linha.get("aw_deep_link"),
         "plataforma": marca,
     })
+
+
+def catalogo_da_marca(marca):
+    """Lista final da marca: com desconto primeiro, até CATALOGO_MAXIMO."""
+    cat = CATALOGO.get(marca) or {"com": [], "sem": []}
+    return (cat["com"] + cat["sem"])[:CATALOGO_MAXIMO]
 
 
 # Desconto mínimo para um produto da Awin entrar (as marcas não informam vendas nem nota).
