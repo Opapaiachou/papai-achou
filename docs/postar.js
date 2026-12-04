@@ -28,7 +28,7 @@
   }
   function marcar(o, valor) {
     if (valor) feitos[o.chave] = new Date().toISOString(); else delete feitos[o.chave];
-    salvarFeitos(); montarFiltros(); desenhar();
+    salvarFeitos(); montarFiltros(); desenhar(); desenharFila();
   }
 
   function baixarFoto(o) {
@@ -102,9 +102,9 @@
     }).finally(function () { botao.disabled = false; botao.textContent = "📲 Postar no grupo"; });
   }
 
-  function cartao(o) {
+  function cartao(o, prefixo) {
     var li = document.createElement("li"); li.className = "post" + (feitos[o.chave] ? " feito" : "");
-    li.id = "o-" + encodeURIComponent(o.chave);
+    li.id = (prefixo || "o-") + encodeURIComponent(o.chave);
     var foto = document.createElement("div"); foto.className = "foto";
     var img = document.createElement("img"); img.src = o.foto_post || o.foto; img.alt = ""; img.loading = "lazy";
     foto.appendChild(img);
@@ -220,6 +220,145 @@
       aviso("Essa oferta ainda está chegando no site. Atualize a página em 2 minutinhos.");
     }
   }
+  // ---------- Fila do grupo (dados/grupo.json, montada pelo robô) ----------
+  var FILA_URL = "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/dados/grupo.json?t=";
+  var fila = null;
+  var blocoPedido = new URLSearchParams(location.search).get("bloco");
+  var caixaBlocos = document.getElementById("fila-blocos");
+  var resumo = document.getElementById("fila-resumo");
+  var DIAS = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
+
+  function trocarAba(qual) {
+    ["fila", "todas"].forEach(function (n) {
+      document.getElementById(n).hidden = n !== qual;
+      document.getElementById("aba-" + n).setAttribute("aria-selected", n === qual ? "true" : "false");
+    });
+  }
+  document.getElementById("aba-fila").addEventListener("click", function () { trocarAba("fila"); });
+  document.getElementById("aba-todas").addEventListener("click", function () { trocarAba("todas"); });
+
+  function horaBloco(b) { return new Date(fila.data + "T" + b.hora + ":00-03:00"); }
+  function situacao(b) {
+    var min = (Date.now() - horaBloco(b).getTime()) / 6e4;
+    if (min < -30) return "depois";
+    if (min <= 90) return "agora";
+    return "passou";
+  }
+  function chaveLista(b) { return "lista-" + fila.data + "-" + b.id; }
+  function contarFeitos(b) {
+    if (b.tipo === "lista") return { feitos: feitos[chaveLista(b)] ? 1 : 0, total: b.itens.length ? 1 : 0 };
+    return { feitos: b.itens.filter(function (o) { return feitos[o.chave]; }).length, total: b.itens.length };
+  }
+  function faltaTexto(ms) {
+    var m = Math.round(ms / 6e4), h = Math.floor(m / 60);
+    return h ? h + "h" + String(m % 60).padStart(2, "0") : m + " min";
+  }
+
+  function postarLista(b, botao) {
+    copiar(b.texto);
+    if (!navigator.share) { aviso("Texto copiado. Abra o grupo e cole."); return; }
+    botao.disabled = true;
+    navigator.share({ text: b.texto }).then(function () {
+      feitos[chaveLista(b)] = new Date().toISOString(); salvarFeitos(); desenharFila(); aviso("Lista enviada! Marcada como postada.");
+    }).catch(function (erro) {
+      if (!erro || erro.name !== "AbortError") aviso("Não abriu o compartilhar. O texto já está copiado.");
+    }).finally(function () { botao.disabled = false; });
+  }
+
+  function corpoLista(b, dentro) {
+    var mini = document.createElement("div"); mini.className = "miniaturas";
+    b.itens.forEach(function (o) { var i = document.createElement("img"); i.src = o.foto_post || o.foto; i.alt = ""; i.loading = "lazy"; mini.appendChild(i); });
+    dentro.appendChild(mini);
+    var pre = document.createElement("div"); pre.className = "lista-texto"; pre.textContent = b.texto; dentro.appendChild(pre);
+    var acoes = document.createElement("div"); acoes.className = "acoes-lista";
+    var p = document.createElement("button"); p.type = "button"; p.className = "botao principal"; p.textContent = "📲 Postar lista no grupo";
+    p.addEventListener("click", function () { postarLista(b, p); }); acoes.appendChild(p);
+    var c = document.createElement("button"); c.type = "button"; c.className = "botao mini"; c.textContent = "Copiar texto";
+    c.addEventListener("click", function () { copiar(b.texto).then(function () { aviso("Texto copiado."); }); }); acoes.appendChild(c);
+    var g = document.createElement("button"); g.type = "button"; g.className = "botao mini"; g.textContent = "Abrir o grupo";
+    g.addEventListener("click", function () { copiar(b.texto); aviso("Texto copiado. Abrindo o grupo…"); abrirCanal(); }); acoes.appendChild(g);
+    var k = chaveLista(b), m = document.createElement("button"); m.type = "button"; m.className = "botao mini";
+    m.textContent = feitos[k] ? "Desmarcar" : "Já postei";
+    m.addEventListener("click", function () { if (feitos[k]) delete feitos[k]; else feitos[k] = new Date().toISOString(); salvarFeitos(); desenharFila(); });
+    acoes.appendChild(m);
+    dentro.appendChild(acoes);
+  }
+
+  function desenharFila() {
+    if (!fila) return;
+    var abertos = {};
+    caixaBlocos.querySelectorAll("details").forEach(function (d) { abertos[d.id] = d.open; });
+    caixaBlocos.innerHTML = "";
+    var total = 0, prontos = 0, proximo = null;
+    fila.blocos.forEach(function (b) {
+      var c = contarFeitos(b); total += c.total; prontos += c.feitos;
+      var sit = situacao(b), completo = c.total && c.feitos >= c.total;
+      if (!proximo && sit !== "passou" && !completo && b.itens.length) proximo = b;
+      var d = document.createElement("details"); d.id = "bloco-" + b.id;
+      d.className = "bloco" + (sit === "agora" ? " agora" : "");
+      d.open = abertos.hasOwnProperty(d.id) ? abertos[d.id] : (blocoPedido ? blocoPedido === b.id : sit !== "passou" && !completo);
+      var s = document.createElement("summary");
+      var h = document.createElement("span"); h.className = "hora"; h.textContent = b.id; s.appendChild(h);
+      var t = document.createElement("span"); t.className = "tit"; t.textContent = b.titulo; s.appendChild(t);
+      var se = document.createElement("span"); se.className = "situacao";
+      se.textContent = sit === "agora" ? "É agora" : sit === "depois" ? "Mais tarde" : "Horário passou"; s.appendChild(se);
+      var f = document.createElement("span"); f.className = "feitos" + (completo ? " ok" : "");
+      f.textContent = completo ? "✓ Postado" : c.total ? c.feitos + "/" + c.total : "—"; s.appendChild(f);
+      d.appendChild(s);
+      var dentro = document.createElement("div"); dentro.className = "dentro-bloco";
+      if (!b.itens.length) {
+        var v = document.createElement("p"); v.className = "vazio-bloco";
+        v.textContent = sit === "passou" ? "Este bloco começou antes da fila existir hoje." : "Sem produtos novos para este bloco. Pode pular."; dentro.appendChild(v);
+      } else if (b.tipo === "lista") corpoLista(b, dentro);
+      else {
+        var ul = document.createElement("ul"); ul.className = "lista-post";
+        b.itens.forEach(function (o) { ul.appendChild(cartao(o, "f-")); });
+        dentro.appendChild(ul);
+        d.addEventListener("toggle", function () { if (d.open) b.itens.forEach(baixarFoto); });
+      }
+      d.appendChild(dentro);
+      caixaBlocos.appendChild(d);
+    });
+    var hoje = new Date(fila.data + "T12:00:00-03:00");
+    resumo.innerHTML = "";
+    var tt = document.createElement("b");
+    tt.textContent = "Hoje · " + DIAS[hoje.getUTCDay()] + ", " + fila.data.slice(8, 10) + "/" + fila.data.slice(5, 7) + " · " + prontos + " de " + total + " postados";
+    resumo.appendChild(tt);
+    var barra = document.createElement("div"); barra.className = "barra";
+    var i = document.createElement("i"); i.style.width = (total ? Math.round(prontos / total * 100) : 0) + "%"; barra.appendChild(i); resumo.appendChild(barra);
+    var px = document.createElement("div"); px.className = "prox";
+    if (proximo) {
+      var falta = horaBloco(proximo).getTime() - Date.now();
+      px.textContent = (falta > 0 ? "Próximo: " + proximo.id + " · " + proximo.titulo + " (em " + faltaTexto(falta) + ") " : "Agora: " + proximo.id + " · " + proximo.titulo + " ");
+      var a = document.createElement("a"); a.href = "#bloco-" + proximo.id; a.textContent = "Abrir →";
+      a.addEventListener("click", function (e) { e.preventDefault(); var el = document.getElementById("bloco-" + proximo.id); el.open = true; el.scrollIntoView({ block: "start" }); });
+      px.appendChild(a);
+    } else px.textContent = total ? "Fila de hoje concluída. Amanhã tem mais! 🎉" : "A fila de hoje está sendo montada.";
+    resumo.appendChild(px);
+  }
+
+  function irParaBloco() {
+    if (!blocoPedido || !fila) return;
+    var el = document.getElementById("bloco-" + blocoPedido);
+    if (!el) return;
+    el.open = true; el.classList.add("destaque"); el.scrollIntoView({ block: "start" });
+    var b = fila.blocos.filter(function (x) { return x.id === blocoPedido; })[0];
+    if (b && b.tipo !== "lista") b.itens.forEach(baixarFoto);  // fotos prontas para o toque
+  }
+
+  fetch(FILA_URL + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (dados) {
+    if (!dados || !dados.blocos || dados.data !== HOJE) {
+      resumo.textContent = "A fila de hoje ainda não foi montada. Ela sai na primeira rodada do dia; enquanto isso, use Todas as ofertas.";
+      if (!blocoPedido) trocarAba(location.hash ? "todas" : "fila");
+      return;
+    }
+    fila = dados;
+    trocarAba(location.hash && !blocoPedido ? "todas" : "fila");
+    desenharFila();
+    irParaBloco();
+    setInterval(desenharFila, 60000);  // atualiza "É agora" e o tempo até o próximo bloco
+  }).catch(function () { resumo.textContent = "Não consegui carregar a fila. Tente de novo em instantes."; trocarAba(location.hash ? "todas" : "fila"); });
+
   window.addEventListener("hashchange", desenhar);
 
   fetch("ofertas.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (dados) {

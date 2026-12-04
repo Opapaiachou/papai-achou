@@ -31,6 +31,34 @@
 .botao.mini{background:var(--lilas);color:var(--violeta-escuro);border:1px solid var(--borda)}
 .estado{font-size:13px;font-weight:700;color:#15803d}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--violeta-escuro);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;z-index:20;max-width:90vw;text-align:center}
+.abas{display:flex;gap:6px;background:#fff;border:1px solid var(--borda);border-radius:999px;padding:4px;margin:0 0 14px}
+.abas button{flex:1;min-height:44px;border:0;border-radius:999px;background:transparent;font:600 15px Inter,sans-serif;color:var(--violeta-escuro);cursor:pointer}
+.abas button[aria-selected="true"]{background:var(--violeta);color:#fff}
+.fila-resumo{background:var(--violeta);color:#fff;border-radius:var(--raio);padding:14px 16px;margin-bottom:14px}
+.fila-resumo b{font-family:Outfit,sans-serif;font-size:20px;display:block}
+.fila-resumo .barra{height:8px;background:rgba(255,255,255,.25);border-radius:99px;margin:10px 0 8px;overflow:hidden}
+.fila-resumo .barra i{display:block;height:100%;background:var(--limao);border-radius:99px}
+.fila-resumo .prox{font-size:14px}
+.fila-resumo .prox a{color:var(--limao);font-weight:700}
+.bloco{background:#fff;border:1px solid var(--borda);border-radius:var(--raio);margin-bottom:14px;overflow:hidden}
+.bloco.agora{border:3px solid var(--limao)}
+.bloco.destaque{outline:3px solid var(--violeta);outline-offset:2px}
+.bloco summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 14px;flex-wrap:wrap}
+.bloco summary::-webkit-details-marker{display:none}
+.bloco .hora{font-family:Outfit,sans-serif;font-weight:800;font-size:18px;background:var(--lilas);color:var(--violeta);border-radius:10px;padding:4px 10px}
+.bloco .tit{font-weight:700;flex:1;min-width:160px}
+.bloco .situacao{font-size:12px;font-weight:700;border-radius:99px;padding:3px 10px;background:var(--lilas);color:var(--violeta-escuro)}
+.bloco.agora .situacao{background:var(--limao)}
+.bloco .feitos{font-size:13px;font-weight:700;color:var(--cinza)}
+.bloco .feitos.ok{color:#15803d}
+.bloco .dentro-bloco{padding:0 12px 14px}
+.lista-texto{white-space:pre-wrap;font:14px/1.45 Inter,sans-serif;background:var(--lilas);border-radius:12px;padding:12px;max-height:300px;overflow:auto;margin:10px 0}
+.miniaturas{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.miniaturas img{width:56px;height:56px;object-fit:cover;border-radius:10px;border:1px solid var(--borda);flex:none;background:#fff}
+.acoes-lista{display:flex;gap:8px;flex-wrap:wrap}
+.acoes-lista .botao{min-height:44px;font-size:15px;padding:0 14px}
+.acoes-lista .principal{background:#25D366;color:#fff;flex:1 1 100%;justify-content:center}
+.vazio-bloco{color:var(--cinza);font-size:14px;margin:0}
 @media (max-width:420px){.post{grid-template-columns:96px 1fr}}
 </style>
 </head>
@@ -41,17 +69,27 @@
 </div></header>
 <main id="conteudo">
 <div class="aviso">
-<b>Como postar no grupo em 2 toques</b>
+<b>Como postar no grupo</b>
 <ol>
-<li>Toque em <b>📲 Postar no grupo</b>.</li>
-<li>Escolha <b>WhatsApp</b>, depois o grupo <b>Papai Achou</b>, e envie (vai foto + texto).</li>
+<li>Na <b>Fila do grupo</b>, abra o bloco do horário (o Telegram avisa na hora certa).</li>
+<li>Toque em <b>📲 Postar no grupo</b>, escolha <b>WhatsApp</b> → grupo <b>Papai Achou</b> e envie.</li>
 </ol>
 O texto também fica copiado: se a legenda não aparecer, é só colar.
 </div>
+<div id="abas" class="abas" role="tablist" aria-label="O que mostrar">
+<button type="button" role="tab" id="aba-fila" aria-controls="fila" aria-selected="true">📅 Fila do grupo</button>
+<button type="button" role="tab" id="aba-todas" aria-controls="todas" aria-selected="false">Todas as ofertas</button>
+</div>
+<section id="fila" role="tabpanel" aria-labelledby="aba-fila">
+<div id="fila-resumo" class="fila-resumo" aria-live="polite">Carregando a fila de hoje…</div>
+<div id="fila-blocos"></div>
+</section>
+<section id="todas" role="tabpanel" aria-labelledby="aba-todas" hidden>
 <div id="chips" class="chips" role="group" aria-label="Filtro"></div>
 <p id="contagem" class="contagem" aria-live="polite"></p>
 <ul id="lista" class="lista-post"></ul>
+</section>
 </main>
-<script src="postar.js?v=5"></script>
+<script src="postar.js?v=6"></script>
 </body>
 </html>
