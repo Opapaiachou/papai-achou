@@ -1,9 +1,9 @@
 [
  {
-  "nome": "reels_busca_marca_04-12",
+  "nome": "reels_todas_marcas_04-12",
   "ok": true,
-  "arquivo": "midia/videos/reels_busca_marca_04-12.mp4",
-  "url": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/midia/videos/reels_busca_marca_04-12.mp4",
+  "arquivo": "midia/videos/reels_todas_marcas_04-12.mp4",
+  "url": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/midia/videos/reels_todas_marcas_04-12.mp4",
   "produtos": [
    {
     "chave": "awin-17652-42453119066",
@@ -14,20 +14,20 @@
     "curto": "qd3ibvm"
    },
    {
-    "chave": "awin-79926-47026375136",
-    "nome": "camiseta adidas Adicolor",
-    "preco": 69.99,
-    "preco_antigo": 179.99,
-    "loja": "adidas",
-    "curto": "n3xwz74"
-   },
-   {
     "chave": "awin-30511-44635236246",
     "nome": "LEGO Animal Crossing",
     "preco": 199.99,
     "preco_antigo": 279.99,
     "loja": "Lego",
     "curto": "ah5myd5"
+   },
+   {
+    "chave": "awin-17729-42493830292",
+    "nome": "mouse gamer Redragon",
+    "preco": 139.99,
+    "preco_antigo": 185.9,
+    "loja": "Kabum",
+    "curto": "2lpzs0v"
    }
   ]
  }
