@@ -51,6 +51,59 @@
      "rotulo": "PRAS CRIANÇAS"
     }
    ]
+  },
+  {
+   "nome": "reels_todas_marcas_04-12",
+   "estilo": "moderno",
+   "papai": [
+    "presentes_segurando_presentes_513da984",
+    2
+   ],
+   "papai_fecho": [
+    "esporte_basquete_767ef85b",
+    5
+   ],
+   "gancho": {
+    "linha": "novidade no site: agora você busca por",
+    "destaque": "marca",
+    "sub": "<span style=\"font-size:46px;line-height:1.35\">Nike · adidas · Mizuno · Olympikus · LEGO · KaBuM<br>Dafiti · C&amp;A · Arno · Magalu · Shopee</span>"
+   },
+   "fecho": {
+    "linha": "11 marcas e lojas no site",
+    "destaque": "escolha a sua",
+    "tam_destaque": 150
+   },
+   "fala_gancho": "Novidade no site do Papai: agora você busca por marca! Nike, adidas, Mizuno, Olympikus, LEGO, KaBuM, Dafiti, C e A, Arno, Magalu e Shopee!",
+   "fala_fecho": "Escolha a sua marca no site. Link na bio!",
+   "itens": [
+    {
+     "chave": "awin-17652-42453119066",
+     "nome_tela": "camiseta Nike SB M90",
+     "nome_fala": "camiseta Nike SB",
+     "prefixo": "na página da",
+     "palavra": "Nike",
+     "fonte": "serif",
+     "rotulo": "NIKE"
+    },
+    {
+     "chave": "awin-30511-44635236246",
+     "nome_tela": "LEGO Animal Crossing",
+     "nome_fala": "LEGO Animal Crossing",
+     "prefixo": "na página da",
+     "palavra": "LEGO",
+     "fonte": "serif",
+     "rotulo": "PRAS CRIANÇAS"
+    },
+    {
+     "chave": "awin-17729-42493830292",
+     "nome_tela": "mouse gamer Redragon",
+     "nome_fala": "mouse gamer Redragon de Harry Potter",
+     "prefixo": "na página da",
+     "palavra": "KaBuM",
+     "fonte": "pf",
+     "rotulo": "PRO GAMER"
+    }
+   ]
   }
  ]
 }
