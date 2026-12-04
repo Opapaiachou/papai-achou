@@ -37,7 +37,22 @@
 
   if (pagina === "black-friday") iniciarContagem();
   if (pagina === "natal") iniciarContagem(cfg.natal || "2026-12-25T00:00:00-03:00", "É Natal!", "Feliz Natal");
-  if (pagina !== "inicio" && pagina !== "black-friday" && pagina !== "natal") return;
+  if (pagina !== "inicio" && pagina !== "black-friday" && pagina !== "natal" && pagina !== "marca") return;
+  // Estilo do menu "Marca" e da página de marca.
+  var estiloMarca = document.createElement("style");
+  estiloMarca.textContent = ".linha-ordem{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px}.linha-ordem select{max-width:100%}" +
+    ".divisoria-marca{grid-column:1/-1;list-style:none;padding:18px 4px 4px;border-top:2px dashed var(--borda)}" +
+    ".divisoria-marca h2{font-family:Outfit,sans-serif;font-size:22px;margin:0 0 4px;color:var(--violeta-escuro)}" +
+    ".divisoria-marca p{margin:0;color:var(--cinza);font-size:15px}.heroi-marca{padding:28px 0 8px}.heroi-marca h1{margin:0}.heroi-marca a{font-weight:600}";
+  document.head.appendChild(estiloMarca);
+  // Página de marca (marca.html?m=Nike): ofertas da marca primeiro + catálogo com preço cheio (dados/marcas.json).
+  var marcaAtual = pagina === "marca" ? (new URLSearchParams(location.search).get("m") || "") : "";
+  if (pagina === "marca") {
+    if (!marcaAtual) { location.replace("index.html"); return; }
+    document.title = marcaAtual + " | Papai Achou";
+    var tituloMarca = document.getElementById("titulo-marca");
+    if (tituloMarca) tituloMarca.textContent = marcaAtual;
+  }
 
   var grade = document.getElementById("grade");
   var contagem = document.getElementById("contagem");
@@ -118,16 +133,31 @@
       .filter(function (c) { return c.palavras.length; });
   });
 
-  Promise.all([carregar("ofertas.json", "json"), carregar("manuais.csv", "texto"), pedidoCupons]).then(function (res) {
+  // Catálogo das páginas de marca: gravado pelo robô na pasta dados/ do repositório.
+  var DADOS = "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/dados/";
+  Promise.all([carregar("ofertas.json", "json"), carregar("manuais.csv", "texto"), pedidoCupons,
+    pagina === "marca" ? carregar(DADOS + "marcas.json", "json") : Promise.resolve([]),
+    carregar(DADOS + "marcas-lista.json", "json")]).then(function (res) {
     var manuais = lerCSV(res[1] || "").map(manualParaOferta).filter(Boolean);
     estado.ofertas = (res[0] || []).concat(manuais);
+    montarMenuMarcas(res[4] || []);
+    // "Novo" vale pela rodada mais recente do site inteiro (calculado antes de filtrar a marca).
+    estado.maisRecente = estado.ofertas.reduce(function (m, o) { var t = new Date(o.data || 0).getTime(); return t > m ? t : m; }, 0);
+    if (pagina === "marca") {
+      estado.ofertas = estado.ofertas.filter(function (o) { return (o.plataforma || "Shopee") === marcaAtual; });
+      var jaTem = {};
+      estado.ofertas.forEach(function (o) { jaTem[o.chave] = true; });
+      // Catálogo: entra o que não está nas ofertas. Fica marcado para não ganhar "Novo" nem passar à frente das ofertas.
+      (res[3] || []).forEach(function (o) {
+        if (o.plataforma === marcaAtual && !jaTem[o.chave]) { o.catalogo = true; estado.ofertas.push(o); }
+      });
+    }
     // Produtos gamer (Kabum e outras lojas) ficam na categoria Gamer, mesmo os que já estavam no site.
     var gamer = /\b(gamer|gaming|headset|xbox|playstation|ps4|ps5|nintendo|dualsense|joystick|console|controle sem fio|placa de v[ií]deo|rtx|radeon|geforce|ddr4|ddr5|mem[oó]ria ram|ssd|nvme|water ?cooler|mousepad|teclado mec[aâ]nico|cadeira gamer|hyperx|redragon|razer)\b/i;
     estado.ofertas.forEach(function (o) { if (gamer.test(o.nome || "")) o.categoria = "Gamer"; });
     // Marcas da Awin com desconto acima de 70% costumam ter "preço de" inflado: não aparecem.
     estado.ofertas = estado.ofertas.filter(function (o) { return !(/awin1\.com/.test(o.link || "") && (o.desconto || 0) > 70); });
     // Achado aberto por um link compartilhado (?achado=...): vai para o topo, em destaque.
-    estado.maisRecente = estado.ofertas.reduce(function (m, o) { var t = new Date(o.data || 0).getTime(); return t > m ? t : m; }, 0);
     var pedido = new URLSearchParams(location.search).get("achado");
     if (pedido) {
       estado.destaque = estado.ofertas.filter(function (o) { return idDo(o) === pedido; })[0] || null;
@@ -175,6 +205,25 @@
     });
   }
 
+  // Menu "Marca": leva para a página da marca (marca.html?m=...). "Todas as marcas" volta para a vitrine.
+  function montarMenuMarcas(nomes) {
+    var menu = document.getElementById("menu-marca");
+    if (!menu) return;
+    var lista = {};
+    (nomes || []).forEach(function (n) { if (n) lista[n] = true; });
+    estado.ofertas.forEach(function (o) { lista[o.plataforma || "Shopee"] = true; });
+    if (marcaAtual) lista[marcaAtual] = true;
+    Object.keys(lista).sort(function (a, b) { return semAcento(a).localeCompare(semAcento(b)); }).forEach(function (n) {
+      var op = document.createElement("option"); op.value = n; op.textContent = n === "Lego" ? "LEGO" : n;
+      menu.appendChild(op);
+    });
+    menu.value = marcaAtual;
+    menu.addEventListener("change", function () {
+      medir("filtro_marca", { marca: menu.value || "todas", pagina: pagina });
+      location.href = menu.value ? "marca.html?m=" + encodeURIComponent(menu.value) : "index.html";
+    });
+  }
+
   var seletor = document.getElementById("ordem");
   if (pagina === "black-friday") estado.ordem = "desconto";
   if (seletor) {
@@ -194,7 +243,8 @@
     return h.toString(36);
   }
   function linkDoAchado(o) {
-    return location.origin + location.pathname + "?achado=" + idDo(o) + "&utm_source=compartilhar&utm_medium=social";
+    return location.origin + location.pathname + "?" + (marcaAtual ? "m=" + encodeURIComponent(marcaAtual) + "&" : "") +
+      "achado=" + idDo(o) + "&utm_source=compartilhar&utm_medium=social";
   }
   function avisar(texto) {
     var t = document.getElementById("aviso");
@@ -283,10 +333,11 @@
     var partes = [];
     var horas = o.data ? (Date.now() - new Date(o.data).getTime()) / 36e5 : 99;
     // "Novo" só para o que entrou na última rodada do robô (até 3h antes da mais recente).
-    if (o.data && estado.maisRecente && estado.maisRecente - new Date(o.data).getTime() < 3 * 36e5) { var novo = document.createElement("span"); novo.className = "novo"; novo.textContent = "Novo"; foto.appendChild(novo); }
+    if (!o.catalogo && o.data && estado.maisRecente && estado.maisRecente - new Date(o.data).getTime() < 3 * 36e5) { var novo = document.createElement("span"); novo.className = "novo"; novo.textContent = "Novo"; foto.appendChild(novo); }
     if (o.nota) partes.push("★ " + String(o.nota).replace(".", ",") + (o.avaliacoes ? " (" + Number(o.avaliacoes).toLocaleString("pt-BR") + ")" : ""));
     if (o.vendas) partes.push(Number(o.vendas).toLocaleString("pt-BR") + " vendidos");
-    if (o.data && horas >= 24) partes.push("achado em " + dataCurta(o.data));
+    if (o.catalogo) partes.push(o.desconto >= 5 ? "promoção da loja" : "preço da loja");
+    else if (o.data && horas >= 24) partes.push("achado em " + dataCurta(o.data));
     det.textContent = partes.join(" · ");
     info.appendChild(det);
     var cp = cupomDo(o);
@@ -329,11 +380,12 @@
     var prova = (o.avaliacoes || 0) + (o.vendas || 0);
     if (prova) p += Math.min(Math.log10(prova) * 5, 15);
     var dias = o.data ? (Date.now() - new Date(o.data).getTime()) / 864e5 : 3;
-    return p - Math.max(dias, 0) * 4;
+    p -= Math.max(dias, 0) * 4;
+    return o.catalogo ? p - 1000 : p;  // página de marca: as ofertas conferidas vêm sempre antes do catálogo
   }
   var COMPARAR = {
     melhores: function (a, b) { return pontos(b) - pontos(a); },
-    desconto: function (a, b) { return (b.desconto || 0) - (a.desconto || 0); },
+    desconto: function (a, b) { return (b.desconto || 0) - (a.desconto || 0) || (a.catalogo ? 1 : 0) - (b.catalogo ? 1 : 0); },
     menor: function (a, b) { return a.preco - b.preco; },
     recentes: function (a, b) { return (b.data || "").localeCompare(a.data || ""); }
   };
@@ -376,7 +428,10 @@
     }
     var ultima = estado.ofertas.reduce(function (m, o) { return (o.data || "") > m ? o.data : m; }, "");
     var hora = ultima ? new Date(ultima) : null;
-    contagem.textContent = (lista.length === 1 ? "1 achado" : lista.length + " achados") +
+    var emOferta = lista.filter(function (o) { return !o.catalogo; }).length;
+    contagem.textContent = (pagina === "marca"
+      ? (emOferta === 1 ? "1 oferta conferida" : emOferta + " ofertas conferidas") + (lista.length > emOferta ? " · " + lista.length + " produtos" : "")
+      : (lista.length === 1 ? "1 achado" : lista.length + " achados")) +
       (hora && !isNaN(hora) ? " · atualizado " + (hora.toDateString() === new Date().toDateString() ? "hoje às " : "em " + dataCurta(ultima) + " às ") +
         hora.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) : "");
     if (!lista.length) {
@@ -390,7 +445,15 @@
     }
     var d = estado.destaque;
     if (d && lista.indexOf(d) >= 0) { lista.splice(lista.indexOf(d), 1); lista.unshift(d); }
+    var divisoria = false;
     lista.forEach(function (o) {
+      // Página de marca: separa as ofertas conferidas do resto do catálogo (preço cheio da loja).
+      if (pagina === "marca" && o.catalogo && !divisoria && emOferta && estado.ordem !== "menor") {
+        divisoria = true;
+        var sep = document.createElement("li"); sep.className = "divisoria-marca";
+        sep.innerHTML = "<h2>Mais produtos " + (marcaAtual === "Lego" ? "LEGO" : marcaAtual).replace(/[<>&]/g, "") + "</h2><p>Preço da própria loja, sem desconto conferido pelo Papai.</p>";
+        grade.appendChild(sep);
+      }
       var c = cartao(o);
       if (o === d) c.classList.add("destaque");
       grade.appendChild(c);
