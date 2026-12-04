@@ -256,6 +256,9 @@
     if (o.desconto >= 5) {
       var selo = document.createElement("span"); selo.className = "selo"; selo.textContent = "-" + Math.round(o.desconto) + "%";
       foto.appendChild(selo);
+    } else if (o.preco_mercado && !o.preco_antigo) {
+      var bom = document.createElement("span"); bom.className = "selo selo-bom"; bom.textContent = "Preço bom";
+      foto.appendChild(bom);
     }
     var tag = document.createElement("span"); tag.className = "loja-tag"; tag.textContent = o.plataforma || "Shopee";
     foto.appendChild(tag);
@@ -271,6 +274,10 @@
       var eco = document.createElement("p"); eco.className = "economia";
       eco.textContent = "Economize " + moeda(o.preco_antigo - o.preco) + (o.forma_preco ? " " + o.forma_preco : "");
       info.appendChild(eco);
+    } else if (!o.preco_antigo && o.preco_mercado && o.preco_mercado - o.preco >= 1) {
+      var cmp = document.createElement("p"); cmp.className = "economia";
+      cmp.textContent = "Na " + (o.loja_mercado || "outra loja") + ": " + moeda(o.preco_mercado);
+      info.appendChild(cmp);
     }
     var det = document.createElement("p"); det.className = "detalhes";
     var partes = [];
