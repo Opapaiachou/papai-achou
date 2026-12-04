@@ -1,0 +1,56 @@
+{
+ "videos": [
+  {
+   "nome": "reels_busca_marca_04-12",
+   "estilo": "moderno",
+   "papai": [
+    "esporte_basquete_767ef85b",
+    2
+   ],
+   "papai_fecho": [
+    "esporte_basquete_767ef85b",
+    5
+   ],
+   "gancho": {
+    "linha": "novidade no site: agora você busca por",
+    "destaque": "marca",
+    "sub": "(e vê <b><u>a loja inteira</u></b> da marca)"
+   },
+   "fecho": {
+    "linha": "escolha sua marca",
+    "destaque": "no site"
+   },
+   "fala_gancho": "Novidade no site do Papai: agora você busca por marca!",
+   "fala_fecho": "Escolha sua marca no site. Link na bio!",
+   "itens": [
+    {
+     "chave": "awin-17652-42453119066",
+     "nome_tela": "camiseta Nike SB M90",
+     "nome_fala": "camiseta Nike SB",
+     "prefixo": "na página da",
+     "palavra": "Nike",
+     "fonte": "serif",
+     "rotulo": "NIKE"
+    },
+    {
+     "chave": "awin-79926-47026375136",
+     "nome_tela": "camiseta adidas Adicolor",
+     "nome_fala": "camiseta adidas Adicolor",
+     "prefixo": "na página da",
+     "palavra": "adidas",
+     "fonte": "pf",
+     "rotulo": "ADIDAS"
+    },
+    {
+     "chave": "awin-30511-44635236246",
+     "nome_tela": "LEGO Animal Crossing",
+     "nome_fala": "LEGO Animal Crossing",
+     "prefixo": "na página da",
+     "palavra": "LEGO",
+     "fonte": "serif",
+     "rotulo": "PRAS CRIANÇAS"
+    }
+   ]
+  }
+ ]
+}
