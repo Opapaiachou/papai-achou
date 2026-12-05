@@ -1,0 +1,50 @@
+{
+ "atualizado": "2026-12-05T17:08:32.294729+00:00",
+ "marcas": {
+  "Arno": {
+   "slug": "arno",
+   "total": 93,
+   "partes": 1
+  },
+  "C&A": {
+   "slug": "c-a",
+   "total": 18409,
+   "partes": 10
+  },
+  "Dafiti": {
+   "slug": "dafiti",
+   "total": 19951,
+   "partes": 10
+  },
+  "Kabum": {
+   "slug": "kabum",
+   "total": 4529,
+   "partes": 3
+  },
+  "Lego": {
+   "slug": "lego",
+   "total": 649,
+   "partes": 1
+  },
+  "Mizuno": {
+   "slug": "mizuno",
+   "total": 1202,
+   "partes": 1
+  },
+  "Nike": {
+   "slug": "nike",
+   "total": 2577,
+   "partes": 2
+  },
+  "Olympikus": {
+   "slug": "olympikus",
+   "total": 615,
+   "partes": 1
+  },
+  "adidas": {
+   "slug": "adidas",
+   "total": 3408,
+   "partes": 2
+  }
+ }
+}
