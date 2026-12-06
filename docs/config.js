@@ -9,3 +9,5 @@ window.PAPAI_ACHOU = {
   blackFriday: "2026-11-27T00:00:00-03:00",
   natal: "2026-12-25T00:00:00-03:00"
 };
+// Convite para o grupo do WhatsApp (botão fixo + convite na vitrine).
+(function () { var s = document.createElement("script"); s.src = "convite.js?v=1"; s.defer = true; document.head.appendChild(s); })();
