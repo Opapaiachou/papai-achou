@@ -1,0 +1,76 @@
+[
+ {
+  "nome": "07-12_top3_ate70",
+  "ok": false,
+  "motivo": "foto não baixou: magalu-magalu-183870400"
+ },
+ {
+  "nome": "07-12_esporte_marcas",
+  "ok": true,
+  "arquivo": "midia/videos/07-12_esporte_marcas.mp4",
+  "url": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/midia/videos/07-12_esporte_marcas.mp4",
+  "produtos": [
+   {
+    "chave": "awin-17652-45285164365",
+    "nome": "Camiseta Nike Essentials",
+    "preco": 49.99,
+    "preco_antigo": 129.99,
+    "loja": "Nike",
+    "curto": "12g9wds"
+   },
+   {
+    "chave": "awin-79926-44054283628",
+    "nome": "Bolsa adidas Tiro",
+    "preco": 59.99,
+    "preco_antigo": 149.99,
+    "loja": "adidas",
+    "curto": "1786cai"
+   },
+   {
+    "chave": "awin-51271-42317947047",
+    "nome": "Camiseta de corrida Mizuno",
+    "preco": 99.99,
+    "preco_antigo": 239.99,
+    "loja": "Mizuno",
+    "curto": "20a5ey0"
+   }
+  ]
+ },
+ {
+  "nome": "story_oculos_07-12",
+  "ok": true,
+  "arquivo": "midia/videos/story_oculos_07-12.mp4",
+  "url": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/midia/videos/story_oculos_07-12.mp4",
+  "produtos": [
+   {
+    "chave": "awin-17697-46911100122",
+    "nome": "Óculos de sol aviador",
+    "preco": 70.0,
+    "preco_antigo": 229.99,
+    "loja": "Dafiti",
+    "curto": "vzhonvs"
+   }
+  ]
+ },
+ {
+  "nome": "story_lavabo_07-12",
+  "ok": false,
+  "motivo": "foto não baixou: magalu-magalu-abb20k1j7c"
+ },
+ {
+  "nome": "story_godofwar_07-12",
+  "ok": true,
+  "arquivo": "midia/videos/story_godofwar_07-12.mp4",
+  "url": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/midia/videos/story_godofwar_07-12.mp4",
+  "produtos": [
+   {
+    "chave": "awin-17729-36997716912",
+    "nome": "God of War Ragnarök PS4",
+    "preco": 106.02,
+    "preco_antigo": 316.11,
+    "loja": "Kabum",
+    "curto": "2lkisdz"
+   }
+  ]
+ }
+]
