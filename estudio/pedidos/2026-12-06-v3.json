@@ -1,0 +1,11 @@
+{"videos": [
+ {"nome": "06-12_beleza_top3_v3", "estilo": "C",
+  "papai": ["presentes_segurando_presentes_513da984", 2],
+  "gancho": {"linhas": ["PRESENTE DE", "BELEZA"]},
+  "fala_gancho": "Top 3 presentes de beleza pra família toda! O Papai achou!",
+  "fala_fecho": "Salva pra lembrar! Link na bio e entra no grupo do Papai!",
+  "itens": [
+   {"chave": "magalu-magalu-kfejd4kjfh", "nome_tela": "Kit 10 Pincéis Real Techniques", "nome_fala": "kit com dez pincéis Real Techniques", "rotulo": "MAQUIAGEM"},
+   {"chave": "magalu-magalu-240294800", "nome_tela": "Chapinha Britânia Titanium 230°", "nome_fala": "chapinha Britânia Titanium", "rotulo": "CABELO"},
+   {"chave": "magalu-magalu-cfadaaf3cd", "nome_tela": "Secador GA.MA Breeze", "nome_fala": "secador Gama Breeze", "rotulo": "SECADOR"}]}
+]}
