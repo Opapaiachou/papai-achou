@@ -14,6 +14,14 @@ mantendo o que deu mais retenção. Cada vídeo publicado é anotado em `estudio
 - Flow (créditos) só para cenas novas do Papai em movimento; as cenas ficam em `midia/cenas/` e o gerador reaproveita os quadros.
 - Links com UTM por conteúdo: `https://opapaiachou.com.br/?achado=<id>&utm_source=<instagram|tiktok|whatsapp>&utm_medium=<story|reels|video|grupo>&utm_campaign=natal_<DDMM>&utm_content=<nome>` (o `<id>` é o hash `idDo` de `docs/app.js` sobre a chave do produto). Stories saem com autoPublish=false para o Bruno colar o link no adesivo.
 
+## Chamadas para o site e o grupo do WhatsApp (OBRIGATÓRIO desde 05/12)
+Baseado no doc "Benchmark de concorrentes – Papai Achou" (https://claude.ai/artifact/2nW5g6rJQh1Fa1L7CMFsau). Todo conteúdo leva a pessoa para o SITE ou para o GRUPO:
+- Legenda de Reels/TikTok: gancho → preços → "👉 Link na bio: opapaiachou.com.br" → "💬 Grupo de ofertas no WhatsApp: opapaiachou.com.br/zap" → pergunta que gere comentário (ex.: "Qual desses você dava de presente? Comenta 1, 2 ou 3 👇") → #publi e "preços podem mudar".
+- Fim do vídeo: cartão "Link na bio" + "Grupo no WhatsApp" com @opapaiachou; a locução fecha com "Link na bio e entra no grupo do Papai!".
+- Stories (por dia): 1 com adesivo para o produto no site (UTM) + 1 "Entra no grupo" com adesivo para https://opapaiachou.com.br/zap?z=story; 1 enquete ou caixinha por dia.
+- Carrossel: última lâmina "VER TODOS NO SITE" + "GRUPO NO WHATSAPP: opapaiachou.com.br/zap".
+- O site tem botão fixo do grupo e convite na vitrine (docs/convite.js). Detalhes completos em estudio/mg/PEDIDOS.md.
+
 ## Carrossel do Instagram (padrão aprovado – OBRIGATÓRIO)
 Nunca publicar carrossel só com as fotos dos produtos. Todo carrossel segue o padrão abaixo (1080x1350):
 - **Slide 1 – capa:** foto do Papai realista (quadro de uma cena de `midia/cenas/` do mesmo segmento), logo "papai achou" no topo, selo limão com o tema (ex.: PRESENTE DE MARCA), título em branco + segunda linha em limão, subtítulo e "arrasta pro lado".
