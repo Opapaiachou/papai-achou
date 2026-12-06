@@ -1,0 +1,28 @@
+{"videos": [
+ {"nome": "07-12_top3_ate70", "estilo": "C",
+  "papai": ["presentes_entregando_caixa_fa818719", 2],
+  "gancho": {"linhas": ["TOP 3", "ATÉ R$ 70"]},
+  "fala_gancho": "Top três presentes até setenta reais. Qual é o número um? O Papai achou!",
+  "fala_fecho": "Salva pra lembrar! Link na bio!",
+  "itens": [
+   {"chave": "magalu-magalu-183870400", "nome_tela": "Massinha Play-Doh Tortas", "nome_fala": "massinha Play-Doh tortas divertidas", "rotulo": "PRAS CRIANÇAS"},
+   {"chave": "magalu-magalu-gehfjb5389", "nome_tela": "Patinete 3 rodas com LED", "nome_fala": "patinete de três rodas com luz de LED", "rotulo": "PRA BRINCAR"},
+   {"chave": "magalu-magalu-ja0k13a949", "nome_tela": "Mouse Gamer Rise Mode RGB", "nome_fala": "mouse gamer Rise Mode", "rotulo": "-82% OFF"}
+  ]},
+ {"nome": "07-12_esporte_marcas", "estilo": "B",
+  "papai": ["esporte_basquete_767ef85b", 2],
+  "gancho": {"linhas": ["PRESENTE", "DE MARCA"]},
+  "fala_gancho": "Presente de marca pra quem ama esporte? O Papai achou!",
+  "fala_fecho": "Tem mais Nike, adidas e Mizuno no link da bio!",
+  "itens": [
+   {"chave": "awin-17652-45285164365", "nome_tela": "Camiseta Nike Essentials", "nome_fala": "camiseta Nike feminina", "rotulo": "PRA ELA"},
+   {"chave": "awin-79926-44054283628", "nome_tela": "Bolsa adidas Tiro", "nome_fala": "bolsa adidas Tiro", "rotulo": "PRA TODOS"},
+   {"chave": "awin-51271-42317947047", "nome_tela": "Camiseta de corrida Mizuno", "nome_fala": "camiseta de corrida Mizuno", "rotulo": "PRA ELE"}
+  ]},
+ {"nome": "story_oculos_07-12", "estilo": "story",
+  "itens": [{"chave": "awin-17697-46911100122", "nome_tela": "Óculos de sol aviador", "nome_fala": "óculos de sol aviador unissex", "rotulo": "PRO VERÃO"}]},
+ {"nome": "story_lavabo_07-12", "estilo": "story",
+  "itens": [{"chave": "magalu-magalu-abb20k1j7c", "nome_tela": "Kit lavabo completo", "nome_fala": "kit lavabo completo", "rotulo": "PRA CASA"}]},
+ {"nome": "story_godofwar_07-12", "estilo": "story",
+  "itens": [{"chave": "awin-17729-36997716912", "nome_tela": "God of War Ragnarök PS4", "nome_fala": "God of War Ragnarök para PS4", "rotulo": "PRO GAMER"}]}
+]}
