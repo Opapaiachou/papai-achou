@@ -1,37 +1,5 @@
 [
  {
-  "nome": "06-12_parece_caro_v2",
-  "ok": true,
-  "arquivo": "midia/videos/06-12_parece_caro_v2.mp4",
-  "url": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/midia/videos/06-12_parece_caro_v2.mp4",
-  "produtos": [
-   {
-    "chave": "awin-17697-44883718546",
-    "nome": "brinco prata cravejado",
-    "preco": 84.24,
-    "preco_antigo": 280.8,
-    "loja": "Dafiti",
-    "curto": "23q2rzq"
-   },
-   {
-    "chave": "magalu-magalu-eeh8ke0k1j",
-    "nome": "garrafa térmica preta e dourada",
-    "preco": 76.62,
-    "preco_antigo": 179.99,
-    "loja": "Magalu",
-    "curto": "11iol6d"
-   },
-   {
-    "chave": "magalu-magalu-aad8ebekk8",
-    "nome": "conjunto 5 taças de vidro",
-    "preco": 29.59,
-    "preco_antigo": 69.9,
-    "loja": "Magalu",
-    "curto": "7re5dbb"
-   }
-  ]
- },
- {
   "nome": "07-12_casa_top3",
   "ok": false,
   "motivo": "foto não baixou: magalu-magalu-hc0jfbd38f"
