@@ -1,0 +1,45 @@
+[
+ {
+  "nome": "06-12_parece_caro_top3_1080",
+  "ok": true,
+  "formato": "1080x1920 9:16 H.264 30fps",
+  "arquivo": "midia/videos/06-12_parece_caro_top3_1080.mp4",
+  "url": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/midia/videos/06-12_parece_caro_top3_1080.mp4",
+  "produtos": [
+   {
+    "chave": "awin-17697-45210880945",
+    "nome": "Bolsa transversal com corrente",
+    "preco": 59.9,
+    "preco_antigo": 199.9,
+    "loja": "Dafiti",
+    "curto": "jhxwso1"
+   },
+   {
+    "chave": "awin-17697-46911100122",
+    "nome": "Óculos de sol aviador unissex",
+    "preco": 70.0,
+    "preco_antigo": 229.99,
+    "loja": "Dafiti",
+    "curto": "vzhonvs"
+   },
+   {
+    "chave": "shopee-41930341830",
+    "nome": "Relógio masculino POEDAGAR",
+    "preco": 122.99,
+    "preco_antigo": 409.0,
+    "loja": "Shopee",
+    "curto": "1iepkx0"
+   }
+  ]
+ },
+ {
+  "nome": "06-12_parece_caro_1080",
+  "ok": false,
+  "motivo": "foto não baixou: magalu-magalu-eeh8ke0k1j"
+ },
+ {
+  "nome": "06-12_beleza_top3_1080",
+  "ok": false,
+  "motivo": "foto não baixou: magalu-magalu-kfejd4kjfh"
+ }
+]
