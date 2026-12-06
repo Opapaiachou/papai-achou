@@ -1,0 +1,11 @@
+{"videos": [
+ {"nome": "06-12_parece_caro_top3_v4", "estilo": "C",
+  "papai": ["presentes_segurando_presentes_513da984", 2],
+  "gancho": {"linhas": ["PARECE CARO", "MAS NÃO É"]},
+  "fala_gancho": "Top 3 presentes que parecem caros, mas não são! O Papai achou!",
+  "fala_fecho": "Ninguém precisa saber quanto custou. Link na bio e entra no grupo do Papai!",
+  "itens": [
+   {"chave": "awin-17697-45210880945", "nome_tela": "Bolsa transversal com corrente", "nome_fala": "bolsa transversal com corrente", "rotulo": "PRA ELA"},
+   {"chave": "awin-17697-46911100122", "nome_tela": "Óculos de sol aviador unissex", "nome_fala": "óculos de sol aviador", "rotulo": "PRA TODOS"},
+   {"chave": "shopee-41930341830", "nome_tela": "Relógio masculino POEDAGAR", "nome_fala": "relógio masculino Poedagar", "rotulo": "PRA ELE"}]}
+]}
