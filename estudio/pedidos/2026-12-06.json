@@ -1,1 +1,43 @@
-{"videos": [{"nome": "07-12_top3_ate70b", "estilo": "C", "papai": ["presentes_entregando_caixa_fa818719", 2], "gancho": {"linhas": ["TOP 3", "ATÉ R$ 70"]}, "fala_gancho": "Top três presentes até setenta reais. Qual é o número um? O Papai achou!", "fala_fecho": "Salva pra lembrar! Link na bio!", "itens": [{"chave": "shopee-58258411861", "nome_tela": "Boné retrô unissex", "nome_fala": "boné retrô unissex", "rotulo": "PRA TODOS"}, {"chave": "shopee-58260927027", "nome_tela": "Cubo labirinto 3D", "nome_fala": "cubo labirinto 3D", "rotulo": "PRAS CRIANÇAS"}, {"chave": "shopee-22592922555", "nome_tela": "Kit teclado + mouse gamer RGB", "nome_fala": "kit teclado e mouse gamer RGB", "rotulo": "-67% OFF"}]}, {"nome": "07-12_esporte_marcas", "estilo": "B", "papai": ["esporte_basquete_767ef85b", 2], "gancho": {"linhas": ["PRESENTE", "DE MARCA"]}, "fala_gancho": "Presente de marca pra quem ama esporte? O Papai achou!", "fala_fecho": "Tem mais Nike, adidas e Mizuno no link da bio!", "itens": [{"chave": "awin-17652-45285164365", "nome_tela": "Camiseta Nike Essentials", "nome_fala": "camiseta Nike feminina", "rotulo": "PRA ELA"}, {"chave": "awin-79926-44054283628", "nome_tela": "Bolsa adidas Tiro", "nome_fala": "bolsa adidas Tiro", "rotulo": "PRA TODOS"}, {"chave": "awin-51271-42317947047", "nome_tela": "Camiseta de corrida Mizuno", "nome_fala": "camiseta de corrida Mizuno", "rotulo": "PRA ELE"}]}, {"nome": "story_oculos_07-12", "estilo": "story", "itens": [{"chave": "awin-17697-46911100122", "nome_tela": "Óculos de sol aviador", "nome_fala": "óculos de sol aviador unissex", "rotulo": "PRO VERÃO"}]}, {"nome": "story_sacolanike_07-12", "estilo": "story", "itens": [{"chave": "awin-17652-36331839760", "nome_tela": "Sacola Nike Brasilia 18L", "nome_fala": "sacola Nike Brasília", "rotulo": "PRA QUEM TREINA"}]}, {"nome": "story_godofwar_07-12", "estilo": "story", "itens": [{"chave": "awin-17729-36997716912", "nome_tela": "God of War Ragnarök PS4", "nome_fala": "God of War Ragnarök para PS4", "rotulo": "PRO GAMER"}]}]}
+{"videos": [
+ {"nome": "06-12_beleza_top3", "estilo": "C",
+  "papai": ["presentes_segurando_presentes_513da984", 2],
+  "gancho": {"linhas": ["PRESENTE DE", "BELEZA"]},
+  "fala_gancho": "Top 3 presentes de beleza pra família toda! O Papai achou!",
+  "fala_fecho": "Salva pra lembrar! Link na bio e entra no grupo do Papai!",
+  "itens": [
+   {"chave": "magalu-magalu-kfejd4kjfh", "nome_tela": "Kit 10 Pincéis Real Techniques", "nome_fala": "kit com dez pincéis Real Techniques", "rotulo": "MAQUIAGEM"},
+   {"chave": "magalu-magalu-226400200", "nome_tela": "Perfume Benetton United Dreams", "nome_fala": "perfume Benetton United Dreams", "rotulo": "PERFUME"},
+   {"chave": "magalu-magalu-cfadaaf3cd", "nome_tela": "Secador GA.MA Breeze", "nome_fala": "secador Gama Breeze", "rotulo": "CABELO"}]},
+ {"nome": "06-12_parece_caro_v2", "estilo": "moderno",
+  "papai": ["presentes_segurando_presentes_513da984", 2],
+  "papai_fecho": ["presentes_entregando_caixa_fa818719", 2],
+  "gancho": {"linha": "presentes que parecem", "destaque": "caros", "sub": "(mas custam <b><u>bem menos</u></b>)"},
+  "fecho": {"linha": "ninguém precisa saber", "destaque": "quanto custou"},
+  "fala_gancho": "Presentes que parecem caros, mas custam bem menos. O Papai achou!",
+  "fala_fecho": "Ninguém precisa saber quanto custou. Link na bio e entra no grupo do Papai!",
+  "itens": [
+   {"chave": "awin-17697-44883718546", "nome_tela": "brinco prata cravejado", "nome_fala": "brinco prata cravejado",
+    "prefixo": "pra ela, parece de", "palavra": "joalheria", "fonte": "serif", "rotulo": "PRA ELA"},
+   {"chave": "magalu-magalu-eeh8ke0k1j", "nome_tela": "garrafa térmica preta e dourada", "nome_fala": "garrafa térmica preta e dourada",
+    "prefixo": "pra quem ama café, parece de", "palavra": "cafeteria", "fonte": "pf", "rotulo": "PRO CAFÉ"},
+   {"chave": "magalu-magalu-aad8ebekk8", "nome_tela": "conjunto 5 taças de vidro", "nome_fala": "conjunto com cinco taças de vidro",
+    "prefixo": "pra ceia, parece de", "palavra": "restaurante", "fonte": "serif", "rotulo": "PRA CEIA"}]},
+ {"nome": "07-12_casa_top3", "estilo": "C",
+  "papai": ["cozinha_frigideira_66f542f3", 2],
+  "gancho": {"linhas": ["TOP 3 PRA", "CASA"]},
+  "fala_gancho": "Top 3 achados pra deixar a casa em dia! O Papai achou!",
+  "fala_fecho": "Comenta qual você levava! Link na bio e entra no grupo do Papai!",
+  "itens": [
+   {"chave": "awin-108626-40352632392", "nome_tela": "Ferro a Vapor Arno Essentialgliss", "nome_fala": "ferro a vapor Arno", "rotulo": "ROUPA"},
+   {"chave": "magalu-magalu-hc0jfbd38f", "nome_tela": "Mop Giratório Perfect Pro 360", "nome_fala": "mop giratório trezentos e sessenta", "rotulo": "LIMPEZA"},
+   {"chave": "shopee-22499697821", "nome_tela": "Lixeira Inteligente 16L com Sensor", "nome_fala": "lixeira inteligente com sensor", "rotulo": "COZINHA"}]},
+ {"nome": "07-12_criancas_ate80", "estilo": "A",
+  "papai": ["presentes_entregando_caixa_fa818719", 2],
+  "gancho": {"palavras": [["NATAL", 0], ["DAS", 0], ["CRIANÇAS", 1], ["ATÉ", 0], ["R$ 80", 1]]},
+  "fala_gancho": "Natal das crianças até oitenta reais? O Papai achou!",
+  "fala_fecho": "Link na bio e entra no grupo do Papai!",
+  "itens": [
+   {"chave": "shopee-58260927027", "nome_tela": "Cubo Labirinto 3D Montessori", "nome_fala": "cubo labirinto em três dimensões", "rotulo": "-70% OFF"},
+   {"chave": "magalu-magalu-180883200", "nome_tela": "Massinha Play-Doh Festa da Pizza", "nome_fala": "massinha Play-Doh Festa da Pizza", "rotulo": "-66% OFF"},
+   {"chave": "shopee-49313334308", "nome_tela": "Paraquedas Gigante de Brincar", "nome_fala": "paraquedas gigante de brincar", "rotulo": "-63% OFF"}]}
+]}
