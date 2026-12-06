@@ -5,6 +5,7 @@
    - `midia/videos/<nome>.mp4` → URL pública `https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/midia/videos/<nome>.mp4` (use no Metricool);
    - `midia/posts/post_pedido-<AAAA-MM-DD>/resultado.json` → preços usados, links curtos e vídeos que NÃO saíram (produto fora do site).
 3. Confira o resultado.json antes de programar. Vídeo já existente não é refeito (use `"refazer": true`).
+4. **Vídeo com `"ok": false` (foto não baixou ou produto fora do site) NUNCA é usado**: não programe, não reaproveite vídeo antigo no lugar e não poste o produto sem foto. Troque o produto por outro do `docs/ofertas.json` com foto válida e gere de novo.
 
 Estilos: `moderno` (legendas editoriais: serifa itálica + sans, cotelê/quadriculado), `A` (tipografia cinética), `B` (objeto contínuo),
 `C` (top 3 com contagem), `story` (1 achado, 8 s, área segura do Instagram, "TOQUE NO LINK").
