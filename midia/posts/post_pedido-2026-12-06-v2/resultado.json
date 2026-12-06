@@ -1,0 +1,71 @@
+[
+ {
+  "nome": "06-12_beleza_top3_v2",
+  "ok": false,
+  "motivo": "foto não baixou: magalu-magalu-eaaef3a800"
+ },
+ {
+  "nome": "06-12_criancas_ate80_v2",
+  "ok": true,
+  "arquivo": "midia/videos/06-12_criancas_ate80_v2.mp4",
+  "url": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/midia/videos/06-12_criancas_ate80_v2.mp4",
+  "produtos": [
+   {
+    "chave": "shopee-58270048411",
+    "nome": "Jogo de Pesca Interativo",
+    "preco": 33.99,
+    "preco_antigo": 109.99,
+    "loja": "Shopee",
+    "curto": "vc986rp"
+   },
+   {
+    "chave": "magalu-magalu-180883200",
+    "nome": "Massinha Play-Doh Festa da Pizza",
+    "preco": 38.7,
+    "preco_antigo": 114.9,
+    "loja": "Magalu",
+    "curto": "gdsa31l"
+   },
+   {
+    "chave": "shopee-49313334308",
+    "nome": "Paraquedas Gigante de Brincar",
+    "preco": 76.57,
+    "preco_antigo": 206.94,
+    "loja": "Shopee",
+    "curto": "1a61b7r"
+   }
+  ]
+ },
+ {
+  "nome": "07-12_top3_ate70_v2",
+  "ok": true,
+  "arquivo": "midia/videos/07-12_top3_ate70_v2.mp4",
+  "url": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/midia/videos/07-12_top3_ate70_v2.mp4",
+  "produtos": [
+   {
+    "chave": "shopee-58258411861",
+    "nome": "Boné retrô unissex",
+    "preco": 28.08,
+    "preco_antigo": 95.0,
+    "loja": "Shopee",
+    "curto": "qy22xms"
+   },
+   {
+    "chave": "shopee-58271873363",
+    "nome": "Kit 3 Squishies Kawaii",
+    "preco": 35.99,
+    "preco_antigo": 120.0,
+    "loja": "Shopee",
+    "curto": "2dl80hy"
+   },
+   {
+    "chave": "shopee-22592922555",
+    "nome": "Kit teclado + mouse gamer RGB",
+    "preco": 53.46,
+    "preco_antigo": 159.99,
+    "loja": "Shopee",
+    "curto": "8z45hnp"
+   }
+  ]
+ }
+]

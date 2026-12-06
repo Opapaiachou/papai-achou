@@ -1,7 +1,34 @@
 [
  {
   "nome": "07-12_casa_top3",
-  "ok": false,
-  "motivo": "foto não baixou: magalu-magalu-hc0jfbd38f"
+  "ok": true,
+  "arquivo": "midia/videos/07-12_casa_top3.mp4",
+  "url": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/midia/videos/07-12_casa_top3.mp4",
+  "produtos": [
+   {
+    "chave": "awin-108626-40352632392",
+    "nome": "Ferro a Vapor Arno Essentialgliss",
+    "preco": 69.99,
+    "preco_antigo": 139.99,
+    "loja": "Arno",
+    "curto": "26k95jx"
+   },
+   {
+    "chave": "magalu-magalu-hc0jfbd38f",
+    "nome": "Mop Giratório Perfect Pro 360",
+    "preco": 59.03,
+    "preco_antigo": 124.8,
+    "loja": "Magalu",
+    "curto": "3n5120j"
+   },
+   {
+    "chave": "shopee-22499697821",
+    "nome": "Lixeira Inteligente 16L com Sensor",
+    "preco": 79.99,
+    "preco_antigo": 199.0,
+    "loja": "Shopee",
+    "curto": "1n9tsd9"
+   }
+  ]
  }
 ]
