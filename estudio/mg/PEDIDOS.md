@@ -20,3 +20,14 @@ Baseado no doc "Benchmark de concorrentes – Papai Achou" (https://claude.ai/ar
 - Carrossel: última lâmina "VER TODOS NO SITE" + "GRUPO NO WHATSAPP: opapaiachou.com.br/zap".
 - Grupo do WhatsApp: 1 vez por dia "Chama alguém pro grupo do Papai 👇 opapaiachou.com.br/zap".
 - O site já tem botão fixo do grupo e convite no meio da vitrine (docs/convite.js); medir clique_rede (rede=whatsapp, local=flutuante|vitrine) no GA4.
+
+## Antes de planejar (OBRIGATÓRIO desde 05/12)
+- Leia a análise mais recente em `estudio/analises/` e o benchmark do dia em `estudio/benchmark/` e aplique as regras.
+  Hoje: 1 vídeo DICA DO PAPAI + 1 TOP 3 em contagem por dia; gancho com pergunta/número; motivo para salvar e compartilhar.
+- Ao fim de cada noite, escreva `estudio/analises/<AAAA-MM-DD>.md` com os números do dia e o que mudar (mesmo formato).
+
+## Programação (Metricool no limite do plano desde 05/12)
+- Não programe no Metricool enquanto o limite não for liberado (os posts falham com "account limit").
+- Programe direto nas plataformas pelo Chrome do Bruno: Instagram em Meta Business Suite > Criar reel (reels_composer) > Programar;
+  TikTok em TikTok Studio > Carregar > Programar, com "Divulgue o conteúdo" + "Conteúdo de marca" e "Conteúdo gerado por IA".
+  Vídeo até ~3,5 MB para subir pelo navegador (comprimir com ffmpeg -crf 26 se precisar).
