@@ -27,6 +27,8 @@ Formato do pedido:
 - (moderno) "marcas": [["Nike","adidas"],["LEGO","KaBuM"]] = linhas de marcas na abertura; cada marca acende
   (pop + brilho limão + sublinhado) na hora em que a "fala_gancho" a cita. A narração não muda: as marcas precisam
   estar escritas na fala_gancho; "marcas_fala": {"C&A": "C e A"} diz como a marca aparece na fala.
+- FORMATO (trava desde 06/12, ver estudio/FORMATO_VIDEO.md): todo vídeo sai em 1080x1920 (9:16), H.264, yuv420p,
+  30 fps; depois do render o validar_video.py confere e, se reprovar, o vídeo não é publicado ("ok": false).
 """
 import asyncio, base64, glob, io, json, os, re, shutil, subprocess, sys, urllib.request
 import numpy as np, soundfile as sf
@@ -241,9 +243,13 @@ async def gravar(html, d, saida, w, h, fps=30):
         await pg.goto(f"file://{AQUI}/{html}?d={d}")
         total = await pg.evaluate("window.ready")
         ff = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "image2pipe", "-framerate", str(fps), "-c:v", "mjpeg", "-i", "-",
-                               "-i", os.path.join(AQUI, d, "audio.wav"), "-vf", "scale=720:1280", "-c:v", "libx264", "-preset", "veryfast",
-                               "-b:v", "1100k", "-maxrate", "1300k", "-bufsize", "2600k", "-pix_fmt", "yuv420p",
-                               "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", saida], stdin=subprocess.PIPE)
+                               "-i", os.path.join(AQUI, d, "audio.wav"),
+                               # PADRÃO FIXO Reels/Stories/TikTok: 1080x1920 (9:16), pixel quadrado, yuv420p faixa TV, 30 fps
+                               "-vf", "scale=1080:1920:flags=lanczos:in_range=auto:out_range=tv,setsar=1,format=yuv420p",
+                               "-r", str(fps), "-c:v", "libx264", "-profile:v", "high", "-level", "4.1", "-preset", "veryfast",
+                               "-b:v", "6M", "-maxrate", "8M", "-bufsize", "12M", "-pix_fmt", "yuv420p", "-color_range", "tv",
+                               "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
+                               "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-ac", "2", "-shortest", "-movflags", "+faststart", saida], stdin=subprocess.PIPE)
         canvas = html == "motor.html"
         for i in range(int(total * fps)):
             if canvas:
@@ -298,11 +304,15 @@ def gerar_video(v, ofertas, data):
     json.dump(cfg, open(os.path.join(pasta, "cfg.json"), "w"), ensure_ascii=False)
     os.makedirs(SAIDA_V, exist_ok=True)
     saida = os.path.join(SAIDA_V, nome + ".mp4")
-    if estilo == "moderno":
-        asyncio.run(gravar("moderno.html", d, saida, 1080, 1920))
-    else:
-        asyncio.run(gravar("motor.html", d, saida, 720, 1280))
-    return {"nome": nome, "ok": True, "arquivo": f"midia/videos/{nome}.mp4",
+    asyncio.run(gravar("moderno.html" if estilo == "moderno" else "motor.html", d, saida, 1080, 1920))
+    # trava de formato: fora do padrão das plataformas = não sai do estúdio
+    sys.path.insert(0, os.path.join(AQUI, ".."))
+    from validar_video import validar
+    ok_fmt, problemas = validar(saida, story=(estilo == "story"))
+    if not ok_fmt:
+        os.remove(saida)
+        return {"nome": nome, "ok": False, "motivo": "fora do padrão 1080x1920: " + "; ".join(problemas)}
+    return {"nome": nome, "ok": True, "formato": "1080x1920 9:16 H.264 30fps", "arquivo": f"midia/videos/{nome}.mp4",
             "url": f"https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/midia/videos/{nome}.mp4",
             "produtos": [{"chave": i["chave"], "nome": i["nome_tela"], "preco": i["preco"], "preco_antigo": i["preco_antigo"],
                           "loja": i["plataforma"], "curto": i["curto"]} for i in itens]}
