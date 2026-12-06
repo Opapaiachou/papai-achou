@@ -1,49 +1,75 @@
 [
  {
-  "nome": "07-12_top3_ate70b",
+  "nome": "06-12_beleza_top3",
   "ok": true,
-  "arquivo": "midia/videos/07-12_top3_ate70b.mp4",
-  "url": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/midia/videos/07-12_top3_ate70b.mp4",
+  "arquivo": "midia/videos/06-12_beleza_top3.mp4",
+  "url": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/midia/videos/06-12_beleza_top3.mp4",
   "produtos": [
    {
-    "chave": "shopee-58258411861",
-    "nome": "Boné retrô unissex",
-    "preco": 28.08,
-    "preco_antigo": 95.0,
-    "loja": "Shopee",
-    "curto": "qy22xms"
+    "chave": "magalu-magalu-kfejd4kjfh",
+    "nome": "Kit 10 Pincéis Real Techniques",
+    "preco": 119.0,
+    "preco_antigo": 219.9,
+    "loja": "Magalu",
+    "curto": "2192v6o"
    },
    {
+    "chave": "magalu-magalu-226400200",
+    "nome": "Perfume Benetton United Dreams",
+    "preco": 161.49,
+    "preco_antigo": 302.99,
+    "loja": "Magalu",
+    "curto": "eh4doer"
+   },
+   {
+    "chave": "magalu-magalu-cfadaaf3cd",
+    "nome": "Secador GA.MA Breeze",
+    "preco": 87.91,
+    "preco_antigo": 229.9,
+    "loja": "Magalu",
+    "curto": "8en295b"
+   }
+  ]
+ },
+ {
+  "nome": "06-12_parece_caro_v2",
+  "ok": false,
+  "motivo": "foto não baixou: magalu-magalu-eeh8ke0k1j"
+ },
+ {
+  "nome": "07-12_casa_top3",
+  "ok": false,
+  "motivo": "foto não baixou: magalu-magalu-hc0jfbd38f"
+ },
+ {
+  "nome": "07-12_criancas_ate80",
+  "ok": true,
+  "arquivo": "midia/videos/07-12_criancas_ate80.mp4",
+  "url": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/midia/videos/07-12_criancas_ate80.mp4",
+  "produtos": [
+   {
     "chave": "shopee-58260927027",
-    "nome": "Cubo labirinto 3D",
+    "nome": "Cubo Labirinto 3D Montessori",
     "preco": 29.9,
     "preco_antigo": 99.0,
     "loja": "Shopee",
     "curto": "2g56rpt"
    },
    {
-    "chave": "shopee-22592922555",
-    "nome": "Kit teclado + mouse gamer RGB",
-    "preco": 53.46,
-    "preco_antigo": 159.99,
-    "loja": "Shopee",
-    "curto": "8z45hnp"
-   }
-  ]
- },
- {
-  "nome": "story_sacolanike_07-12",
-  "ok": true,
-  "arquivo": "midia/videos/story_sacolanike_07-12.mp4",
-  "url": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/midia/videos/story_sacolanike_07-12.mp4",
-  "produtos": [
+    "chave": "magalu-magalu-180883200",
+    "nome": "Massinha Play-Doh Festa da Pizza",
+    "preco": 38.7,
+    "preco_antigo": 114.9,
+    "loja": "Magalu",
+    "curto": "gdsa31l"
+   },
    {
-    "chave": "awin-17652-36331839760",
-    "nome": "Sacola Nike Brasilia 18L",
-    "preco": 99.99,
-    "preco_antigo": 249.99,
-    "loja": "Nike",
-    "curto": "2c5ah7s"
+    "chave": "shopee-49313334308",
+    "nome": "Paraquedas Gigante de Brincar",
+    "preco": 76.57,
+    "preco_antigo": 206.94,
+    "loja": "Shopee",
+    "curto": "1a61b7r"
    }
   ]
  }
