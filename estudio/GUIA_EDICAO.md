@@ -4,6 +4,9 @@ Todo vídeo novo (Reels e TikTok, 9:16, 15 a 30 s) usa este cardápio. A regra �
 nunca repetir a mesma combinação do vídeo anterior e sempre testar pelo menos 1 recurso novo,
 mantendo o que deu mais retenção. Cada vídeo publicado é anotado em `estudio/historico_edicao.json`.
 
+## FORMATO OBRIGATÓRIO (trava desde 06/12) – leia `estudio/FORMATO_VIDEO.md`
+Todo vídeo de Reels, Stories e TikTok: **1080 x 1920 (9:16)**, pixel quadrado, H.264, yuv420p, 30 fps, AAC. Nenhum texto a menos de 60 px da borda. Só programe vídeo com `"ok": true` e `"formato": "1080x1920 9:16 H.264 30fps"` no resultado.json (ou "OK" no `python estudio/validar_video.py <arquivo>`). Vídeos do gerador até 06/12 (720x1280) não podem ser publicados. Para comprimir antes de subir, use o comando de `estudio/mg/PEDIDOS.md` (mantém 1080x1920).
+
 ## Público e voz
 - O Papai Achou é para a **família toda** (mãe, pai, filhos, avós, quem cozinha, quem treina, o gamer da casa), não só para pais. Nada de títulos "pai atleta", "pai gamer": use "pra quem ama esporte", "pro gamer da casa", "presente pra família toda".
 - **Voz padrão das campanhas (a mesma de 01/12): Papai Noel do Kokoro** — voz `pm_santa`, `speed=1.12`, `lang="pt-br"` (kokoro-onnx, o estúdio já baixa o modelo no workflow). Tratamento: reamostrar para 44,1 kHz, `highpass=f=70`, `acompressor=threshold=0.08:ratio=3:attack=5:release=80`, `volume=6dB`. Gere uma frase por cartão (pausa de 0,2 s entre frases) para sincronizar os preços com a fala. NÃO trocar por outra voz (neural/edge-tts, Antonio, voz feminina) sem o Bruno pedir.
@@ -105,7 +108,8 @@ Tracking de texto (o texto acompanha a pessoa ou objeto) · Outline (contorno nu
 ## Como fazer na prática
 - **No Flow (Veo):** peça na cena os movimentos que geram a transição: "o Papai passa uma caixa de presente na frente da câmera" (mask), "gira o corpo rápido" (spin), "aponta para a direita" (cut on action), "câmera aproxima rápido" (zoom punch). Varie gestos: nada de repetir o movimento do vídeo anterior.
 - **Na edição (estudio/, ffmpeg):** flash (`fade` em branco de 2 a 4 quadros), freeze (`tpad=stop_mode=clone` + texto), speed ramp (`setpts` variável), zoom punch (`zoompan`/`scale` rápido), camera shake (`crop` com deslocamento senoidal curto), glitch (deslocamento de canais RGB por 3 a 5 quadros), split screen (`hstack`/`vstack` 540x480), light leak e film grain (sobreposição/`noise`), texto animado (`drawtext` com `alpha`/`fontsize` em função de `t`).
-- Sempre: sem faixas pretas (recorte 540x960 a partir de 720x1280 em `crop=540:960:90:162`), preço legível, locução clara com trilha baixa (0,14), cartões sincronizados com a fala.
+- Sempre: sem faixas pretas (recorte 540x960 a partir de 720x1280 em `crop=540:960:90:162`), preço legível, locução clara com trilha baixa (0,14), cartões sincronizados com a fala. A saída final é SEMPRE 1080x1920 (`scale=1080:1920:flags=lanczos,setsar=1,format=yuv420p`, 30 fps).
 
 ## Checklist antes de liberar
+- [ ] Formato conferido: 1080x1920 9:16, yuv420p, 30 fps (`validar_video.py` OK) e nenhum texto cortado na borda
 1. Gancho em até 1,5 s? 2. Pelo menos 2 transições e 1 recurso novo frente ao vídeo anterior? 3. Palavra-destaque no gancho e no preço? 4. Nenhum texto em cima do rosto? 5. Áudio sem estourar e cartões sincronizados? 6. Chamada final com o site? 7. Registro feito em `historico_edicao.json`.

@@ -31,4 +31,10 @@ Baseado no doc "Benchmark de concorrentes – Papai Achou" (https://claude.ai/ar
 - Não programe no Metricool enquanto o limite não for liberado (os posts falham com "account limit").
 - Programe direto nas plataformas pelo Chrome do Bruno: Instagram em Meta Business Suite > Criar reel (reels_composer) > Programar;
   TikTok em TikTok Studio > Carregar > Programar, com "Divulgue o conteúdo" + "Conteúdo de marca" e "Conteúdo gerado por IA".
-  Vídeo até ~3,5 MB para subir pelo navegador (comprimir com ffmpeg -crf 26 se precisar).
+  Vídeo até ~3,5 MB para subir pelo navegador. Para comprimir, MANTENHA 1080x1920 (nunca reduza o tamanho da tela, nunca corte nem gire):
+  `ffmpeg -i in.mp4 -vf "scale=1080:1920:flags=lanczos,setsar=1,format=yuv420p" -r 30 -c:v libx264 -profile:v high -crf 28 -preset slow -c:a aac -b:a 96k -ar 44100 -movflags +faststart out.mp4`
+  (se ainda passar de 3,5 MB, suba o -crf de 2 em 2 até 32) e rode `python estudio/validar_video.py out.mp4` antes de subir: só suba com "OK".
+
+
+## Formato (trava desde 06/12 – ver estudio/FORMATO_VIDEO.md)
+Todos os estilos saem em 1080x1920 (9:16), H.264, yuv420p, 30 fps. Depois do render o `validar_video.py` confere; se reprovar, o vídeo não é publicado e o `resultado.json` traz `"ok": false` com o motivo. Só programe o que vier com `"ok": true` e `"formato": "1080x1920 9:16 H.264 30fps"`. Ganchos curtos (até ~14 caracteres por linha).
