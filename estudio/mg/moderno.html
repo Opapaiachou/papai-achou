@@ -133,7 +133,13 @@ function draw(t){
     slideUp($('c'+k+'d'),t,c.ini+1.7,.4,30);
   }
 }
+// nenhum texto pode passar da área segura (60 px de cada lado): reduz a fonte até caber
+function caberTela(){const MAX=1080-2*60;document.querySelectorAll('.t').forEach(el=>{
+  const l=el.style.left,r=el.style.right,wd=el.style.width;el.style.left='0';el.style.right='auto';el.style.width='max-content';
+  const w=el.getBoundingClientRect().width;el.style.left=l;el.style.right=r;el.style.width=wd;
+  if(w>MAX){const fs=parseFloat(getComputedStyle(el).fontSize);el.style.fontSize=(fs*MAX/w).toFixed(1)+'px';
+    el.querySelectorAll('[style*="font-size"],.pill,.mlin').forEach(c=>{const f=parseFloat(getComputedStyle(c).fontSize);c.style.fontSize=(f*MAX/w).toFixed(1)+'px'})}})}
 window.draw=draw;
-window.ready=(async()=>{CFG=await (await fetch(D+'/cfg.json')).json();montar();L=await (await fetch(D+'/linha.json')).json();await document.fonts.ready;
+window.ready=(async()=>{CFG=await (await fetch(D+'/cfg.json')).json();montar();L=await (await fetch(D+'/linha.json')).json();await document.fonts.ready;caberTela();
   await Promise.all([...document.images].map(i=>i.decode().catch(()=>0)));return L.total})();
 </script></body></html>

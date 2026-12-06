@@ -5,10 +5,11 @@
 html,body{margin:0;background:#000}
 canvas{display:block}
 </style></head>
-<body><canvas id="c" width="720" height="1280"></canvas>
+<body><canvas id="c" width="1080" height="1920"></canvas>
 <script>
 // Motor de motion graphics do Papai Achou: tudo desenhado a partir do tempo t (sem timers, sem estado entre quadros).
-const W=720,H=1280,cv=document.getElementById('c'),g=cv.getContext('2d');
+// Desenho em coordenadas 720x1280, gravado em 1080x1920 nativo (padrão Reels/TikTok 9:16).
+const W=720,H=1280,cv=document.getElementById('c'),g=cv.getContext('2d'),ESCALA=cv.width/W;
 const VIO='#5B2EFF',ESC='#1A0B5C',LIM='#C6F432',LIL='#F4F1FF',BR='#FFFFFF';
 const Q=new URLSearchParams(location.search);const MODELO=Q.get('m');
 let CFG,LINHA,PROD=[],IMG={};
@@ -41,7 +42,7 @@ function selo(desc,cx,cy,r,esc=1,rot=0){
   g.fillStyle=ESC;g.textAlign='center';g.textBaseline='middle';g.font=font(r*.62,900);g.fillText(`-${Math.round(desc)}%`,0,-r*.12);
   g.font=font(r*.3,900);g.fillText('OFF',0,r*.45);g.restore()}
 function pilula(s,cx,cy,px,fundoC=LIM,cor=ESC,esc=1){
-  g.save();g.translate(cx,cy);g.scale(esc,esc);g.font=font(px,800);const w=g.measureText(s).width+px*1.3,h=px*1.8;
+  g.save();g.translate(cx,cy);g.scale(esc,esc);g.font=font(px,800);let w=g.measureText(s).width+px*1.3;const kf=Math.min(1,(W-70)/w);if(kf<1){g.scale(kf,kf)}const h=px*1.8;
   rr(-w/2,-h/2,w,h,h/2);g.fillStyle=fundoC;g.fill();g.fillStyle=cor;g.textAlign='center';g.textBaseline='middle';g.fillText(s,0,2);g.restore()}
 function marca(x=36,y=40,a=1,escura=false){if(!IMG.icone)return;g.save();g.globalAlpha=a;g.drawImage(IMG.icone,x,y,52,52);
   g.font=font(30,700);g.textAlign='left';g.textBaseline='middle';g.fillStyle=escura?ESC:BR;g.fillText('papai',x+62,y+27);
@@ -110,7 +111,7 @@ function B(t){
     const tt=C[1].ini-.6,gx=(t-tt)/.6;
     // o círculo nasce pequeno, pulsa na batida e engole a tela no fim do gancho (máscara)
     circ(W-120,H-180,gx>0?lerp(46*pul,R,ioCub(gx)):46*pul*oBack(t/.5));
-    if(t>.5&&gx<.3){const e=oBack((t-.5)/.4);g.save();g.translate(W/2,860);g.scale(e,e);txt((CFG.gancho2||['PRA QUEM'])[0],0,0,70,BR,900,'center',0);g.restore()}
+    if(t>.5&&gx<.3){const e=oBack((t-.5)/.4);g.save();g.translate(W/2,860);g.scale(e,e);txt((CFG.gancho2||['PRA QUEM'])[0],0,0,caber((CFG.gancho2||['PRA QUEM'])[0],70,640,900),BR,900,'center',0);g.restore()}
     if(t>.9&&gx<.3){const e=oElas((t-.9)/.8);g.save();g.translate(W/2,960);g.scale(e,e);txt((CFG.gancho2||['','AMA ESPORTE'])[1],0,0,caber((CFG.gancho2||['','AMA ESPORTE'])[1],92,660,900),LIM,900,'center',8);g.restore()}
     if(t>1.8&&gx<.3){txt('O Papai achou!',W/2,190,50,BR,900,'center',0)}
     grao(t);return}
@@ -183,9 +184,9 @@ function S(t){
     pilula('TOQUE NO LINK  ↓',W/2,1062,34,LIM,ESC,e*pul)}
   flash(t,0);grao(t)}
 function ctxGlitch(t){const f=Math.floor(t*30);for(let i=0;i<6;i++){const y=((f*131+i*97)%H),h=20+((f+i)*37)%60,dx=((f*53+i*29)%60)-30;
-  const d=g.getImageData(0,y,W,h);g.putImageData(d,dx,y)}g.save();g.globalAlpha=.25;g.fillStyle=LIM;g.fillRect(0,((f*71)%H),W,6);g.restore()}
+  const d=g.getImageData(0,Math.round(y*ESCALA),cv.width,Math.round(h*ESCALA));g.putImageData(d,Math.round(dx*ESCALA),Math.round(y*ESCALA))}g.save();g.globalAlpha=.25;g.fillStyle=LIM;g.fillRect(0,((f*71)%H),W,6);g.restore()}
 
-window.draw=function(t){g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);({A:A,B:B,C:C3,S:S})[CFG.estilo](t)};
+window.draw=function(t){g.setTransform(ESCALA,0,0,ESCALA,0,0);g.clearRect(0,0,W,H);({A:A,B:B,C:C3,S:S})[CFG.estilo](t)};
 window.ready=(async()=>{
   const D=Q.get('d');CFG=await (await fetch(D+'/cfg.json')).json();LINHA=await (await fetch(D+'/linha.json')).json();
   PROD=CFG.itens.map((p,i)=>Object.assign({i},p));CFG.nomes=PROD.map(p=>p.nome_tela);CFG.rotulos=PROD.map(p=>p.rotulo);
