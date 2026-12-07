@@ -37,7 +37,7 @@ OFFSET = os.path.join(RAIZ, "dados", "telegram_offset.json")
 BRASILIA = timezone(timedelta(hours=-3))
 PADRAO, MAXIMO = 5, 10
 DIAS_SEM_REPETIR = 3
-PEDIDO_VELHO = 60 * 60          # comando com mais de 1 hora (robô parado) é ignorado, para não chegar tudo de uma vez
+PEDIDO_VELHO = 6 * 60 * 60      # comando com mais de 6 horas é ignorado (o agendamento do GitHub às vezes atrasa bastante)
 DESCONTO_MINIMO = 10
 TIPOS = {"descontos": "desconto", "desconto": "desconto", "ofertas": "desconto",
          "precocheio": "cheio", "preco_cheio": "cheio", "cheio": "cheio", "originais": "cheio"}
