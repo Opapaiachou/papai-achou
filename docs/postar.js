@@ -122,7 +122,8 @@
     var linha = document.createElement("div"); linha.className = "linha";
     if (o.preco_antigo) { var ant = document.createElement("span"); ant.className = "antigo"; ant.textContent = moeda(o.preco_antigo); linha.appendChild(ant); }
     var atual = document.createElement("span"); atual.className = "atual"; atual.textContent = moeda(o.preco); linha.appendChild(atual);
-    if (o.desconto) { var d = document.createElement("span"); d.textContent = "-" + Math.round(o.desconto) + "%"; linha.appendChild(d); }
+    if (o.preco_cheio) { var oc = document.createElement("span"); oc.className = "original"; oc.textContent = "Original de marca"; linha.appendChild(oc); }
+    if (o.desconto && !o.preco_cheio) { var d = document.createElement("span"); d.textContent = "-" + Math.round(o.desconto) + "%"; linha.appendChild(d); }
     corpo.appendChild(linha);
     if (feitos[o.chave]) { var e = document.createElement("span"); e.className = "estado"; e.textContent = "✓ Postado"; corpo.appendChild(e); }
 
@@ -154,7 +155,10 @@
     estado.ofertas.forEach(function (o) { var l = o.plataforma || "Shopee"; porLoja[l] = (porLoja[l] || 0) + 1; });
     var lojas = Object.keys(porLoja).sort(function (a, b) { return porLoja[b] - porLoja[a]; });
     var novas = estado.ofertas.filter(function (o) { return deHoje(o) && !feitos[o.chave]; }).length;
-    var filtros = [["hoje", "Novas de hoje (" + novas + ")"], ["pendentes", "Para postar"], ["todas", "Todas (" + estado.ofertas.length + ")"]]
+    var comDesc = estado.ofertas.filter(function (o) { return !o.preco_cheio && (o.desconto || 0) > 0; }).length;
+    var cheios = estado.ofertas.filter(function (o) { return o.preco_cheio; }).length;
+    var filtros = [["hoje", "Novas de hoje (" + novas + ")"], ["pendentes", "Para postar"], ["todas", "Todas (" + estado.ofertas.length + ")"],
+      ["desconto", "🔥 Com desconto (" + comDesc + ")"], ["cheio", "🏷️ Preço cheio (" + cheios + ")"]]
       .concat(lojas.map(function (l) { return [l, l + " (" + porLoja[l] + ")"]; }));
     chips.innerHTML = "";
     filtros.forEach(function (par) {
@@ -172,27 +176,33 @@
   // Mistura (cross) de produtos: os mais novos e melhores primeiro, sem a mesma loja em sequência (quando houver
   // outra) e sem repetir a categoria dos últimos 3 cards.
   function pontos(o) {
-    var p = Math.min(o.desconto || 0, 60);
+    var p = o.preco_cheio ? 30 : Math.min(o.desconto || 0, 60);  // preço cheio entra no meio, para variar
     if (o.nota) p += (o.nota - 4) * 20;
     var prova = (o.avaliacoes || 0) + (o.vendas || 0);
     if (prova) p += Math.min(Math.log10(prova) * 5, 15);
     var dias = o.data ? (Date.now() - new Date(o.data).getTime()) / 864e5 : 3;
     return p - Math.max(dias, 0) * 40;  // mais novas primeiro
   }
+  // Rodízio de lojas: a próxima vaga vai para a melhor oferta de uma loja que não apareceu nos últimos cards
+  // (até 12 lojas para trás), assim todas as marcas aparecem logo no começo da lista.
   function misturar(lista) {
     var fila = lista.slice().sort(function (a, b) { return pontos(b) - pontos(a); }), resultado = [];
     function loja(o) { return o.plataforma || "Shopee"; }
     while (fila.length) {
-      var ant = resultado[resultado.length - 1], rc = resultado.slice(-3), melhor = 0, nota = -1e9;
-      var temOutra = ant && fila.some(function (o) { return loja(o) !== loja(ant); });
+      var restantes = {};
+      fila.forEach(function (o) { restantes[loja(o)] = true; });
+      var janela = Math.min(12, Object.keys(restantes).length - 1), recentes = {};
+      resultado.slice(-Math.max(janela, 0) || resultado.length + 1).forEach(function (o) { recentes[loja(o)] = true; });
+      if (janela <= 0) recentes = {};
+      var rc = resultado.slice(-3), melhor = -1, nota = -1e9;
       for (var j = 0; j < fila.length; j++) {
         var c = fila[j];
-        if (temOutra && loja(c) === loja(ant)) continue;
+        if (recentes[loja(c)]) continue;
         var v = -j;
         rc.forEach(function (r) { if (r.categoria === c.categoria) v -= 40; });
         if (v > nota) { nota = v; melhor = j; }
       }
-      resultado.push(fila.splice(melhor, 1)[0]);
+      resultado.push(fila.splice(melhor < 0 ? 0 : melhor, 1)[0]);
     }
     return resultado;
   }
@@ -202,6 +212,8 @@
       if (estado.filtro === "hoje") return deHoje(o) && !feitos[o.chave];
       if (estado.filtro === "pendentes") return !feitos[o.chave];
       if (estado.filtro === "todas") return true;
+      if (estado.filtro === "desconto") return !o.preco_cheio && (o.desconto || 0) > 0;
+      if (estado.filtro === "cheio") return !!o.preco_cheio;
       return (o.plataforma || "Shopee") === estado.filtro;
     });
     contagem.textContent = itens.length + (itens.length === 1 ? " oferta" : " ofertas") +
@@ -367,8 +379,14 @@
 
   window.addEventListener("hashchange", desenhar);
 
-  fetch("ofertas.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (dados) {
-    estado.ofertas = dados || [];
+  // Ofertas da vitrine (com desconto) + variedade de TODAS as marcas, com e sem desconto (dados/compartilhar.json,
+  // montado por robo/compartilhar.py a partir do catálogo completo das marcas).
+  function json(url) { return fetch(url, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; }); }
+  Promise.all([json("ofertas.json"), json("https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/dados/compartilhar.json?t=" + Date.now())]).then(function (res) {
+    var vistos = {}, dados = [];
+    (res[0] || []).concat(res[1] || []).forEach(function (o) { if (o && o.chave && !vistos[o.chave]) { vistos[o.chave] = true; dados.push(o); } });
+    if (!dados.length) throw new Error("vazio");
+    estado.ofertas = dados;
     if (!estado.ofertas.some(function (o) { return deHoje(o) && !feitos[o.chave]; })) estado.filtro = "pendentes";
     montarFiltros();
     desenhar();
