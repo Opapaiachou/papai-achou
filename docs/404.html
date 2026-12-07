@@ -76,6 +76,10 @@ a.botao{display:inline-block;background:#C6F432;color:#1A0B5C;font-weight:800;te
       if (o) return ir({ link: o.link, loja: o.plataforma, nome: o.nome, preco: o.preco });
       return json("https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/dados/links_curtos.json?" + Date.now()).then(function (reg) {
         if (reg && reg[cod]) return ir(reg[cod]);
+        return json("https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/dados/compartilhar_links.json?" + Date.now());
+      }).then(function (reg) {
+        if (reg === undefined) return;  // já achou acima
+        if (reg && reg[cod]) return ir(reg[cod]);
         if (tentativas < 8) { setTimeout(procurar, 15000); return; }  // oferta acabou de sair do robô: o site leva 1-2 min
         titulo.textContent = "Essa oferta já acabou";
         texto.textContent = "O preço mudou ou o estoque esgotou. Mas tem muito achado novo aqui 👇";
