@@ -45,8 +45,8 @@ jobs:
         run: |
           git config user.name "robo-papai-achou"
           git config user.email "robo@users.noreply.github.com"
-          git add dados/grupo.json dados/grupo_enviados.json dados/links_curtos.json
+          git add dados/grupo.json dados/grupo_enviados.json dados/links_curtos.json dados/cards dados/fotos
           git diff --cached --quiet && exit 0
           git commit -m "Fila do grupo: atualização e aviso"
-          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 10; done
+          for i in 1 2 3; do git pull --rebase -X theirs && git push && exit 0; git rebase --abort 2>/dev/null; sleep 10; done
           exit 1
