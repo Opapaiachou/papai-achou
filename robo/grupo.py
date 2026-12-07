@@ -123,6 +123,17 @@ def _misturar(candidatas, qtd, nota):
         pega = pega or next((o for o in fila if o.get("plataforma") not in lojas), None) or fila[0]
         fila.remove(pega)
         escolhidas.append(pega)
+    # Variedade: pelo menos 1 produto de MARCA a cada 3 (Nike, adidas, Mizuno, Lego, Arno, C&A, Dafiti, Kabum),
+    # quando houver no site. Troca os últimos itens de Shopee/Magalu pelas melhores marcas que sobraram.
+    minimo = -(-len(escolhidas) // 3)
+    marcas_fila = [o for o in fila if o.get("plataforma") in MARCAS]
+    ja_tem = {o.get("plataforma") for o in escolhidas if o.get("plataforma") in MARCAS}
+    marcas_fila.sort(key=lambda o: o.get("plataforma") in ja_tem)  # marca diferente primeiro
+    i = len(escolhidas) - 1
+    while sum(o.get("plataforma") in MARCAS for o in escolhidas) < minimo and marcas_fila and i >= 0:
+        if escolhidas[i].get("plataforma") not in MARCAS:
+            escolhidas[i] = marcas_fila.pop(0)
+        i -= 1
     return escolhidas
 
 
@@ -277,7 +288,7 @@ def avisar(fila, bloco_id=None, agora=None):
         texto = (f"⏰ <b>Hora de postar no grupo · {bloco['id']}</b>\n{bloco['titulo']}\n\n{corpo}\n\n"
                  "Abra o bloco e toque em <b>📲 Postar no grupo</b> em cada post.")
         botoes = [[{"text": f"📲 Abrir o bloco das {bloco['id']}", "url": f"{CENTRAL}?bloco={bloco['id']}"}]]
-        telegram.enviar_post(token, chat_id, None, texto.replace("<b>", "").replace("</b>", ""), botoes=botoes)
+        telegram.enviar_post(token, chat_id, None, texto.replace("<b>", "</b>", ""), botoes=botoes)
         if bloco["tipo"] == "lista":
             telegram.enviar_post(token, chat_id, None, bloco["texto"])
     bloco["avisado"] = True

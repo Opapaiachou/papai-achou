@@ -115,7 +115,13 @@ def rodada(demo=False, teste=False, de_planilha=False):
                 barradas[motivo] = barradas.get(motivo, 0) + 1
     if barradas:
         print("Awin barradas na curadoria: " + ", ".join(f"{k} {v}" for k, v in barradas.items()))
-    escolhidas = curadoria.equilibrar_lojas(aprovadas, config.OFERTAS_POR_RODADA)
+    plataformas_site = {}
+    try:
+        with open(vitrine.ARQUIVO, encoding="utf-8") as f:
+            plataformas_site = {o.get("chave"): o.get("plataforma") for o in json.load(f)}
+    except Exception:
+        pass
+    escolhidas = curadoria.escolher_telegram(aprovadas, hist, config.OFERTAS_POR_RODADA, plataformas_site)
     # Vitrine: primeiro o que ainda não está no site (assim ela se renova), depois o resto.
     no_site = vitrine.chaves_atuais()
     novas = [o for o in aprovadas if o["chave"] not in no_site]

@@ -2,6 +2,7 @@
 
 import math
 import re
+from datetime import datetime, timedelta
 
 from robo import semelhanca, config, historico, regras
 
@@ -189,5 +190,50 @@ def escolher(nos, hist):
         aprovadas.append(oferta)
 
     aprovadas.sort(key=lambda o: o["pontos"], reverse=True)
-    # O mesmo produto em lojas diferentes (ou já mandado nos últimos dias) aparece uma vez só: fica o de mais pontos.
-    return semelhanca.sem_repetidos(aprovadas, historico.nomes_enviados(hist, config.DIAS_SEM_REPETIR))
+    # O mesmo produto em lojas diferentes aparece uma vez só: fica o de mais pontos.
+    # (O "já mandado nos últimos dias" é tratado só na escolha do Telegram: antes ele tirava do SITE os
+    # produtos parecidos com algo já enviado, e as marcas sumiam da vitrine.)
+    return semelhanca.sem_repetidos(aprovadas)
+
+
+def _loja_da_chave(chave, plataformas, marcas_awin):
+    """Loja de um produto pela chave (shopee-..., magalu-..., awin-<id da marca>-...)."""
+    if chave in plataformas:
+        return plataformas[chave]
+    partes = (chave or "").split("-")
+    if partes[0] == "awin" and len(partes) > 1:
+        return marcas_awin.get(partes[1], "awin-" + partes[1])
+    return {"shopee": "Shopee", "magalu": "Magalu"}.get(partes[0], partes[0])
+
+
+def escolher_telegram(aprovadas, hist, limite, plataformas=None, horas=24):
+    """Rodízio de lojas para o Telegram: cada vaga vai para a loja que MENOS apareceu nas últimas `horas`
+    (Nike, adidas, Mizuno, Lego, Arno, C&A, Dafiti, Kabum, Magalu, Shopee...), sem repetir loja na rodada.
+    Dentro da loja, vai a oferta de mais pontos. Nada parecido com o que foi mandado nos últimos dias."""
+    plataformas = dict(plataformas or {})
+    for o in aprovadas:
+        plataformas[o["chave"]] = o["plataforma"]
+    marcas_awin = {c.split("-")[1]: p for c, p in plataformas.items() if c.startswith("awin-") and c.count("-") >= 2}
+    corte = historico.agora() - timedelta(hours=horas)
+    recentes = {}
+    for chave, item in hist.items():
+        quando = item.get("enviado_em")
+        if quando and datetime.fromisoformat(quando) > corte:
+            loja = _loja_da_chave(chave, plataformas, marcas_awin)
+            recentes[loja] = recentes.get(loja, 0) + 1
+    enviados = historico.nomes_enviados(hist, config.DIAS_SEM_REPETIR)
+    candidatas = semelhanca.sem_repetidos(aprovadas, enviados)
+    por_loja = {}
+    for o in candidatas:  # já vem da melhor para a pior
+        por_loja.setdefault(o["plataforma"], []).append(o)
+    escolhidas, usadas = [], {}
+    while por_loja and len(escolhidas) < limite:
+        # 1º lojas que ainda não entraram nesta rodada; entre elas, a que menos apareceu nas últimas horas.
+        loja = min(por_loja, key=lambda l: (usadas.get(l, 0), recentes.get(l, 0), -por_loja[l][0]["pontos"]))
+        escolhidas.append(por_loja[loja].pop(0))
+        usadas[loja] = usadas.get(loja, 0) + 1
+        if not por_loja[loja]:
+            del por_loja[loja]
+    print("Telegram (rodízio de lojas, envios nas últimas 24 h): "
+          + ", ".join(f"{o['plataforma']} ({recentes.get(o['plataforma'], 0)})" for o in escolhidas))
+    return escolhidas
