@@ -23,6 +23,36 @@ CABECALHOS = {
     "Accept-Language": "pt-BR,pt;q=0.9",
 }
 
+# Freio da rodada: se a Magalu começa a recusar ou segurar as conexões do GitHub (07/12 ela passou a
+# responder 403 nas fotos e a demorar nas buscas), o robô desiste dela até a próxima rodada em vez de
+# esperar 30 s por pedido e estourar o limite de 20 minutos do workflow.
+TEMPO_RESPOSTA = 15
+FALHAS_PARA_DESISTIR = 3
+_falhas_seguidas = 0
+BLOQUEADA = False
+
+
+class MagaluFora(Exception):
+    pass
+
+
+def _pedir(sessao, url, **extra):
+    global _falhas_seguidas, BLOQUEADA
+    if BLOQUEADA:
+        raise MagaluFora("Magalu desligada nesta rodada (falhas seguidas)")
+    try:
+        resposta = sessao.get(url, headers=CABECALHOS, timeout=TEMPO_RESPOSTA, **extra)
+        if resposta.status_code in (403, 429) or resposta.status_code >= 500:
+            resposta.raise_for_status()
+    except Exception:
+        _falhas_seguidas += 1
+        if _falhas_seguidas >= FALHAS_PARA_DESISTIR and not BLOQUEADA:
+            BLOQUEADA = True
+            print(f"Aviso Magalu: {FALHAS_PARA_DESISTIR} falhas seguidas; parei de consultar a Magalu nesta rodada.")
+        raise
+    _falhas_seguidas = 0
+    return resposta
+
 
 def _num(valor):
     try:
@@ -81,7 +111,7 @@ def converter(produto, categoria):
 def buscar(palavra, categoria, sessao=None):
     sessao = sessao or requests.Session()
     url = f"{BASE}/{config.MAGALU_LOJA}/busca/{requests.utils.quote(palavra)}/"
-    resposta = sessao.get(url, headers=CABECALHOS, timeout=30)
+    resposta = _pedir(sessao, url)
     resposta.raise_for_status()
     nos = []
     for produto in _produtos_da_pagina(resposta.text):
@@ -99,6 +129,9 @@ def coletar():
         for palavra, categoria in config.PALAVRAS_NATAL.items():
             buscas.setdefault(palavra, categoria)
     for palavra, categoria in buscas.items():
+        if BLOQUEADA:
+            falhas += 1
+            continue
         try:
             achados = buscar(palavra, categoria, sessao)
             nos += achados
@@ -114,7 +147,7 @@ def disponivel(link, sessao=None):
     """Confere se o produto do Magalu ainda está à venda: False (saiu), True (à venda) ou None (não deu para saber)."""
     sessao = sessao or requests.Session()
     try:
-        resposta = sessao.get(link, headers=CABECALHOS, timeout=30, allow_redirects=True)
+        resposta = _pedir(sessao, link, allow_redirects=True)
     except Exception:
         return None
     if resposta.status_code in (404, 410):
