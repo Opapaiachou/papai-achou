@@ -59,23 +59,23 @@ const brl=v=>'R$ '+v.toFixed(2).replace('.',',');
 function montar(){
   const g=CFG.gancho,f=CFG.fecho;let h='';
   h+=`<div class="cena foto" id="c0"><img class="bg" id="c0img" src="${D}/papai.jpg"><div class="esc"></div>
-  <div class="t k sombra" id="c0a" style="top:1130px;font-size:${g.tam_linha||96}px">${g.linha.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ')}</div>
-  <div class="t pf lim sombra" id="c0b" style="top:1240px;font-size:${g.tam_destaque||330}px;white-space:nowrap">${g.destaque}</div>
-  <div class="t fino sombra" id="c0c" style="top:1560px;font-size:64px">${CFG.marcas.length?'':(g.sub||'')}</div>${CFG.marcas.length?
-  `<div class="t" id="c0m" style="top:${g.top_marcas||1590}px">${CFG.marcas.map(l=>`<div class="mlin">${l.map(m=>`<span class="mk"><span class="mt">${m.replace(/&/g,'&amp;')}</span><i class="ms"></i></span>`).join('<b class="mp">·</b>')}</div>`).join('')}</div>`:''}</div>`;
+  <div class="t k sombra" id="c0a" style="top:960px;font-size:${g.tam_linha||96}px">${g.linha.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ')}</div>
+  <div class="t pf lim sombra" id="c0b" style="top:1070px;font-size:${g.tam_destaque||330}px;white-space:nowrap">${g.destaque}</div>
+  <div class="t fino sombra" id="c0c" style="top:1390px;font-size:64px">${CFG.marcas.length?'':(g.sub||'')}</div>${CFG.marcas.length?
+  `<div class="t" id="c0m" style="top:${g.top_marcas||1420}px">${CFG.marcas.map(l=>`<div class="mlin">${l.map(m=>`<span class="mk"><span class="mt">${m.replace(/&/g,'&amp;')}</span><i class="ms"></i></span>`).join('<b class="mp">·</b>')}</div>`).join('')}</div>`:''}</div>`;
   CFG.itens.forEach((p,i)=>{const k=i+1,esc=k%2===0,cls=esc?'grade':'cotele',corP=esc?'vio':'lim',fonte=p.fonte==='pf'?'pf':'serif';
    h+=`<div class="cena ${cls}" id="c${k}">
     <div class="t k ${esc?'dk':''}" id="c${k}a" style="top:300px;font-size:${p.tam_prefixo||84}px">${p.prefixo}</div>
     <div class="t ${fonte} ${corP}" id="c${k}b" style="top:400px;font-size:${p.tam_palavra||240}px;white-space:nowrap">${p.palavra}</div>
     <div class="card" id="c${k}card" style="top:720px"><img src="${D}/p${i}.jpg"><div class="selo" id="c${k}selo">-${Math.round(p.desconto)}%</div></div>
-    <div class="t fino ${esc?'dk':''}" id="c${k}c" style="top:1340px;font-size:52px">${p.nome_tela} · <span class="era">era ${brl(p.preco_antigo)}<span class="risco" id="c${k}r"></span></span></div>
-    <div class="t k ${corP}" id="c${k}p" style="top:1430px;font-size:190px">${brl(p.preco)}</div></div>`});
+    <div class="t fino ${esc?'dk':''}" id="c${k}c" style="top:1300px;font-size:52px">${p.nome_tela} · <span class="era">era ${brl(p.preco_antigo)}<span class="risco" id="c${k}r"></span></span></div>
+    <div class="t k ${corP}" id="c${k}p" style="top:1380px;font-size:190px">${brl(p.preco)}</div></div>`});
   const n=CFG.itens.length+1;
   h+=`<div class="cena foto" id="c${n}"><img class="bg" id="c${n}img" src="${D}/papai2.jpg"><div class="esc"></div>
-  <div class="t k sombra" id="c${n}a" style="top:1150px;font-size:${f.tam_linha||92}px">${f.linha}</div>
-  <div class="t serif lim sombra" id="c${n}b" style="top:1250px;font-size:${f.tam_destaque||185}px;white-space:nowrap">${f.destaque}</div>
-  <div class="t" id="c${n}c" style="top:1520px"><div class="pill" id="c${n}pill">link na bio → opapaiachou.com.br</div></div>
-  <div class="t fino sombra" id="c${n}d" style="top:1680px;font-size:38px">preços conferidos em ${CFG.data} • <b>links de afiliado</b></div></div>`;
+  <div class="t k sombra" id="c${n}a" style="top:980px;font-size:${f.tam_linha||92}px">${f.linha}</div>
+  <div class="t serif lim sombra" id="c${n}b" style="top:1080px;font-size:${f.tam_destaque||185}px;white-space:nowrap">${f.destaque}</div>
+  <div class="t" id="c${n}c" style="top:1330px"><div class="pill" id="c${n}pill">link na bio → opapaiachou.com.br</div></div>
+  <div class="t fino sombra" id="c${n}d" style="top:1470px;font-size:38px">preços conferidos em ${CFG.data} • <b>links de afiliado</b></div></div>`;
   document.getElementById('cenas').innerHTML=h;document.getElementById('icone').src=CFG.base+'/icone-natal.png';}
 const $=id=>document.getElementById(id);
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
@@ -133,8 +133,8 @@ function draw(t){
     slideUp($('c'+k+'d'),t,c.ini+1.7,.4,30);
   }
 }
-// nenhum texto pode passar da área segura (60 px de cada lado): reduz a fonte até caber
-function caberTela(){const MAX=1080-2*60;document.querySelectorAll('.t').forEach(el=>{
+// nenhum texto pode passar da área segura do TikTok/Reels (150 px de cada lado: botões à direita), já contando o zoom da animação
+function caberTela(){const MAX=(1080-2*150)/1.12;document.querySelectorAll('.t').forEach(el=>{
   const l=el.style.left,r=el.style.right,wd=el.style.width;el.style.left='0';el.style.right='auto';el.style.width='max-content';
   const w=el.getBoundingClientRect().width;el.style.left=l;el.style.right=r;el.style.width=wd;
   if(w>MAX){const fs=parseFloat(getComputedStyle(el).fontSize);el.style.fontSize=(fs*MAX/w).toFixed(1)+'px';
