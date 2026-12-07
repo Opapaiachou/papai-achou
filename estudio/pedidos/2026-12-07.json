@@ -1,0 +1,34 @@
+{
+ "obs": "Gerente 07/12 (manhã): substitui os Reels e Stories de 07/12 em 720x1280 (bloqueados). Vídeo 1 = receita R01 da fila (preço no 1º segundo). Vídeo 2 = roteiro do Diretor 07-12_dica_cilada_1080 (DICA DO PAPAI).",
+ "videos": [
+  {
+   "nome": "07-12_preco_primeiro",
+   "estilo": "C",
+   "papai": ["presentes_entregando_caixa_fa818719", 2],
+   "gancho": {"linhas": ["R$ 20,99?!", "O PAPAI ACHOU"]},
+   "fala_gancho": "Vinte e noventa e nove?! O Papai achou! Top 3 presentes baratinhos!",
+   "fala_fecho": "Salva pra lembrar no amigo secreto! Link na bio e entra no grupo do Papai!",
+   "itens": [
+    {"chave": "shopee-22997357934", "nome_tela": "Fone bluetooth M10 com display", "nome_fala": "fone bluetooth com display", "rotulo": "PRA TODOS"},
+    {"chave": "shopee-23191900536", "nome_tela": "Garrafa térmica inox 600 ml", "nome_fala": "garrafa térmica de inox", "rotulo": "PRA QUEM TREINA"},
+    {"chave": "awin-17729-36997716912", "nome_tela": "God of War Ragnarök PS4", "nome_fala": "God of War Ragnarok pro PS4", "rotulo": "PRO GAMER DA CASA"}
+   ]
+  },
+  {"nome": "07-12_dica_cilada_1080", "estilo": "moderno",
+   "papai": ["gamer_videogame_0265d135", 2],
+   "papai_fecho": ["gamer_videogame_0265d135", 4],
+   "gancho": {"linha": "desconto de verdade ou", "destaque": "cilada?", "sub": "(o Papai <b><u>ensina</u></b> em 2 passos)"},
+   "fecho": {"linha": "cupom do 12.12 tá no", "destaque": "grupo do Papai"},
+   "fala_gancho": "Desconto de verdade ou cilada? O Papai ensina!",
+   "fala_fecho": "Cupom do doze doze? Link na bio e entra no grupo do Papai!",
+   "itens": [
+    {"chave": "awin-30511-46968765199", "nome_tela": "LEGO Star Wars Robô Clone", "nome_fala": "Primeiro: compara com outra loja. LEGO Star Wars", "prefixo": "1. compara com", "palavra": "outra loja", "fonte": "serif", "rotulo": "PASSO 1"},
+    {"chave": "awin-17729-46858149354", "nome_tela": "Caixa de som Redragon Orpheus", "nome_fala": "Segundo: confere a data. Caixa de som Redragon", "prefixo": "2. confere a", "palavra": "data", "fonte": "serif", "rotulo": "PASSO 2"},
+    {"chave": "awin-30511-46093728111", "nome_tela": "LEGO Friends flores com rosas", "nome_fala": "LEGO de flores", "prefixo": "pra quem ama", "palavra": "flor", "fonte": "pf", "rotulo": "PRA QUEM AMA FLOR"}
+   ]
+  },
+  {"nome": "story_bolsa_07-12", "estilo": "story", "itens": [{"chave": "awin-17697-46419102360", "nome_tela": "Bolsa transversal Willibags", "nome_fala": "bolsa transversal pequena", "rotulo": "PRA ELA"}]},
+  {"nome": "story_relogio_07-12", "estilo": "story", "itens": [{"chave": "shopee-22994046973", "nome_tela": "Relógio Curren pulseira de couro", "nome_fala": "relógio Curren com pulseira de couro", "rotulo": "PRA ELE"}]},
+  {"nome": "story_lego_dots_07-12", "estilo": "story", "itens": [{"chave": "awin-30511-33153922645", "nome_tela": "LEGO DOTS Extra Série 6", "nome_fala": "LEGO DOTS", "rotulo": "PRAS CRIANÇAS"}]}
+ ]
+}
