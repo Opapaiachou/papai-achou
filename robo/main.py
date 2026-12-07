@@ -14,9 +14,10 @@ import sys
 
 import requests
 
-from robo import awin, cartao, compartilhar, config, curadoria, grupo, historico, links, magalu, planilha, post, shopee, shopee_feed, telegram, vitrine
+from robo import awin, cartao, comandos, compartilhar, config, curadoria, grupo, historico, links, magalu, planilha, post, shopee, shopee_feed, telegram, vitrine
 
 PASTA = os.path.dirname(os.path.dirname(__file__))
+CHEIO_POR_RODADA = 2  # originais de marca (preço cheio) no Telegram, além das ofertas com desconto
 
 
 def _variavel(nome):
@@ -169,6 +170,11 @@ def rodada(demo=False, teste=False, de_planilha=False):
             continue
         historico.marcar_enviado(hist, oferta["chave"])
     historico.salvar(hist)
+    if not de_planilha and CHEIO_POR_RODADA:
+        try:  # + originais de marca (preço cheio), com o mesmo cartão e texto padrão: mais coisa para compartilhar
+            comandos.mandar("cheio", CHEIO_POR_RODADA, token, chat_id)
+        except Exception as erro:
+            print(f"Aviso preço cheio no Telegram: {erro}")
     vitrine.atualizar(da_vitrine, vivos=vivos)
     if not de_planilha:
         try:  # páginas de marca (catálogo com preço cheio): falha aqui não atrapalha a vitrine
@@ -176,7 +182,8 @@ def rodada(demo=False, teste=False, de_planilha=False):
         except Exception as erro:
             print(f"Aviso páginas de marca: {erro}")
         try:  # produtos de preço cheio das marcas (variedade no grupo): dados/preco_cheio.json
-            grupo.salvar_preco_cheio(awin.CATALOGO, vitrine.chaves_atuais())
+            cheios = grupo.salvar_preco_cheio(awin.CATALOGO, vitrine.chaves_atuais())
+            links.gerar(cheios)  # link curto /o/... de todos os produtos de preço cheio (Telegram, grupo, Stories)
         except Exception as erro:
             print(f"Aviso preço cheio: {erro}")
         try:  # fila do grupo do WhatsApp (dados/grupo.json): troca o que saiu do site
