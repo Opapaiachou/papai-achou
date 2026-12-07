@@ -1,0 +1,57 @@
+{
+ "obs": "Fiscal 07/12 17:50: os 3 produtos Shopee do v3 saíram do site. Troca: lanterna → garrafa térmica inox; boné → fone bluetooth Q71; jogo corda → LEGO DOTS Esporte (Lego, fora da Magalu).",
+ "videos": [
+  {
+   "nome": "07-12_dica_amigo_secreto_v4",
+   "estilo": "moderno",
+   "papai": [
+    "gamer_videogame_0265d135",
+    2
+   ],
+   "papai_fecho": [
+    "gamer_videogame_0265d135",
+    4
+   ],
+   "gancho": {
+    "linha": "amigo secreto sem",
+    "destaque": "errar?",
+    "sub": "(o Papai <b><u>ensina</u></b> em 2 passos)"
+   },
+   "fecho": {
+    "linha": "salva essa dica e entra no",
+    "destaque": "grupo do Papai"
+   },
+   "fala_gancho": "Amigo secreto sem errar? O Papai ensina em dois passos!",
+   "fala_fecho": "Salva essa dica! Link na bio e entra no grupo do Papai!",
+   "itens": [
+    {
+     "chave": "shopee-22195065855",
+     "nome_tela": "Garrafa térmica inox",
+     "nome_fala": "Primeiro: escolhe algo útil. Garrafa térmica de inox",
+     "prefixo": "1. escolhe algo",
+     "palavra": "útil",
+     "fonte": "serif",
+     "rotulo": "PASSO 1"
+    },
+    {
+     "chave": "shopee-45115952036",
+     "nome_tela": "Fone bluetooth sem fio",
+     "nome_fala": "Segundo: fica até cinquenta reais. Fone bluetooth sem fio",
+     "prefixo": "2. fica até",
+     "palavra": "R$ 50",
+     "fonte": "serif",
+     "rotulo": "PASSO 2"
+    },
+    {
+     "chave": "awin-30511-34318765967",
+     "nome_tela": "LEGO DOTS Esporte",
+     "nome_fala": "LEGO DOTS de esporte",
+     "prefixo": "pra família",
+     "palavra": "toda",
+     "fonte": "pf",
+     "rotulo": "PRA FAMÍLIA TODA"
+    }
+   ]
+  }
+ ]
+}
