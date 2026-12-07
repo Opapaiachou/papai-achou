@@ -68,14 +68,21 @@ def coletar_exemplo():
         return json.load(f)
 
 
-def _enviar(token, chat_id, oferta, posicao, total):
-    """Duas mensagens: os bastidores (só para você) e o post pronto para o canal."""
+class SemCartao(Exception):
+    pass
+
+
+def _enviar(token, chat_id, oferta, posicao, total, teste=False):
+    """Duas mensagens: os bastidores (só para você) e o post pronto para o canal.
+    Imagem = cartão do Papai Achou (logo, loja, selo, de/por). Sem cartão não vai (padrão de 07/12);
+    só o modo --teste (produtos de exemplo, sem foto de verdade) usa a foto do exemplo."""
+    imagem = cartao.garantir(oferta, local=True) or (oferta["foto"] if teste else None)
+    if not imagem:
+        raise SemCartao(oferta["chave"])
     telegram.enviar_texto(token, chat_id, post.legenda_aprovacao(oferta, posicao, total))
     texto = post.texto_canal(oferta)
     com_foto = [{"text": "📲 Postar com foto", "url": post.link_central(oferta["chave"])}]
     so_texto = [{"text": "💬 Abrir no WhatsApp", "url": post.link_whatsapp(texto)}]
-    # Imagem = cartão do Papai Achou (logo, loja, selo, de/por); se não der, a foto do produto.
-    imagem = cartao.garantir(oferta, local=True) or oferta["foto"]
     try:
         telegram.enviar_post(token, chat_id, imagem, texto, botoes=[com_foto, so_texto])
     except RuntimeError:  # se o Telegram recusar o link longo do WhatsApp, vai só o botão da Central
@@ -84,6 +91,8 @@ def _enviar(token, chat_id, oferta, posicao, total):
 
 def rodada(demo=False, teste=False, de_planilha=False):
     hist = {} if (demo or teste) else historico.carregar()
+    if not (demo or teste):
+        cartao.sincronizar()  # cartões já publicados (ramo "cartoes"): não refaz o que existe
     if demo or teste:
         nos = coletar_exemplo()
     elif de_planilha:
@@ -124,7 +133,8 @@ def rodada(demo=False, teste=False, de_planilha=False):
             plataformas_site = {o.get("chave"): o.get("plataforma") for o in json.load(f)}
     except Exception:
         pass
-    escolhidas = curadoria.escolher_telegram(aprovadas, hist, config.OFERTAS_POR_RODADA, plataformas_site)
+    # Reserva: quem não tiver cartão (foto bloqueada pela loja) dá lugar ao seguinte.
+    escolhidas = curadoria.escolher_telegram(aprovadas, hist, config.OFERTAS_POR_RODADA * 3, plataformas_site)
     # Vitrine: primeiro o que ainda não está no site (assim ela se renova), depois o resto.
     no_site = vitrine.chaves_atuais()
     novas = [o for o in aprovadas if o["chave"] not in no_site]
@@ -154,20 +164,27 @@ def rodada(demo=False, teste=False, de_planilha=False):
     if teste:
         telegram.enviar_texto(token, chat_id, "🧪 <b>Teste do robô Papai Achou</b>\nProdutos de exemplo, links falsos. Se você está lendo isto, o envio está funcionando.")
         telegram.enviar_texto(token, chat_id, post.INSTRUCOES_WHATSAPP)
-        for i, oferta in enumerate(escolhidas, 1):
-            _enviar(token, chat_id, oferta, i, len(escolhidas))
+        for i, oferta in enumerate(escolhidas[: config.OFERTAS_POR_RODADA], 1):
+            _enviar(token, chat_id, oferta, i, config.OFERTAS_POR_RODADA, teste=True)
         print("Teste enviado para o Telegram.")
         return escolhidas
     if not escolhidas:
         telegram.enviar_texto(token, chat_id, "🔎 Rodada sem ofertas que passaram no filtro. Tento de novo na próxima.")
     elif de_planilha:
         telegram.enviar_texto(token, chat_id, post.INSTRUCOES_WHATSAPP)
-    for i, oferta in enumerate(escolhidas, 1):
+    enviadas = 0
+    for oferta in escolhidas:
+        if enviadas >= config.OFERTAS_POR_RODADA:
+            break
         try:
-            _enviar(token, chat_id, oferta, i, len(escolhidas))
-        except RuntimeError as erro:  # uma oferta com problema não derruba a rodada nem a vitrine
-            print(f"Aviso: não consegui mandar a oferta {i} para o Telegram: {erro}")
+            _enviar(token, chat_id, oferta, enviadas + 1, config.OFERTAS_POR_RODADA)
+        except SemCartao:
+            print(f"Sem cartão (sem foto), ficou fora do Telegram: {oferta['chave']}")
             continue
+        except RuntimeError as erro:  # uma oferta com problema não derruba a rodada nem a vitrine
+            print(f"Aviso: não consegui mandar a oferta {oferta['chave']} para o Telegram: {erro}")
+            continue
+        enviadas += 1
         historico.marcar_enviado(hist, oferta["chave"])
     historico.salvar(hist)
     if not de_planilha and CHEIO_POR_RODADA:
@@ -194,7 +211,7 @@ def rodada(demo=False, teste=False, de_planilha=False):
             compartilhar.rodar()
         except Exception as erro:
             print(f"Aviso Central de Postagem: {erro}")
-    cartao.limpar()
+    cartao.publicar()  # ramo "cartoes" (fora do histórico do main)
     if de_planilha:
         planilha.arquivar()
     return escolhidas

@@ -176,10 +176,13 @@ def texto_lista(itens, faixa, bloco="21h"):
 
 
 def _item(o, bloco):
+    """Item da fila com o cartão do Papai Achou. Sem cartão (sem foto) devolve None: não vai para o grupo."""
     o = dict(o)
     if not o.get("foto_post") and o.get("foto"):
         o["foto_post"] = fotos.garantir(o["chave"], o["foto"])
-    o["foto_card"] = cartao.garantir(o) or o.get("foto_card")
+    o["foto_card"] = cartao.garantir(o)
+    if not o["foto_card"]:
+        return None
     item = {c: o.get(c) for c in CAMPOS if o.get(c) not in (None, "")}
     item["curto"] = links.codigo(o["chave"])
     item["post"] = texto_post(o, bloco)
@@ -229,23 +232,26 @@ def faixa_do_dia(dia, disponiveis):
 
 
 def _com_cheio(escolhidas, cheios, qtd):
-    """Troca o último item por 1 produto original de marca (preço cheio), quando houver."""
-    if not cheios or any(o.get("preco_cheio") for o in escolhidas):
+    """Põe 1 produto original de marca (preço cheio) na última vaga do bloco (posição qtd); o resto vira reserva."""
+    if not cheios or any(o.get("preco_cheio") for o in escolhidas[:qtd]):
         return escolhidas
-    usadas = {o.get("plataforma") for o in escolhidas}
+    usadas = {o.get("plataforma") for o in escolhidas[: qtd - 1]}
     cheio = next((o for o in cheios if o.get("plataforma") not in usadas), cheios[0])
-    return (escolhidas[: qtd - 1] if len(escolhidas) >= qtd else escolhidas) + [cheio]
+    pos = min(qtd - 1, len(escolhidas))
+    return escolhidas[:pos] + [cheio] + escolhidas[pos:]
 
 
-def _escolher(bloco, livres, qtd, faixa=None, cheios=()):
+def _escolher(bloco, livres, qtd, faixa=None, cheios=(), reserva=1):
+    """Escolhe qtd produtos (+ reserva: qtd * reserva no total, para trocar quem ficar sem cartão)."""
+    total = qtd * reserva
     if bloco["tipo"] == "descontos":
-        return _misturar([o for o in livres if (o.get("desconto") or 0) >= 15 and o.get("preco_antigo")], qtd, nota_desconto)
+        return _misturar([o for o in livres if (o.get("desconto") or 0) >= 15 and o.get("preco_antigo")], total, nota_desconto)
     if bloco["tipo"] == "melhores":
-        return _com_cheio(_misturar(livres, qtd, nota_melhor), list(cheios), qtd)
+        return _com_cheio(_misturar(livres, total, nota_melhor), list(cheios), qtd)
     na_faixa = [o for o in livres if _na_faixa(o, faixa)]
     if bloco["tipo"] == "faixa":
-        return _com_cheio(_misturar(na_faixa, qtd, nota_lista), [o for o in cheios if _na_faixa(o, faixa)], qtd)
-    return _misturar(na_faixa, qtd, nota_lista)
+        return _com_cheio(_misturar(na_faixa, total, nota_lista), [o for o in cheios if _na_faixa(o, faixa)], qtd)
+    return _misturar(na_faixa, total, nota_lista)
 
 
 def atualizar(ofertas=None, agora=None):
@@ -285,8 +291,9 @@ def atualizar(ofertas=None, agora=None):
         ficam = []
         for item in bloco["itens"]:
             atual = disponiveis.get(item["chave"])
-            if atual:
-                ficam.append(_item(atual, bloco["id"]))
+            novo = _item(atual, bloco["id"]) if atual else None
+            if novo:
+                ficam.append(novo)
             elif passou:
                 ficam.append(item)  # bloco já postado: guarda como foi
             else:
@@ -296,11 +303,16 @@ def atualizar(ofertas=None, agora=None):
             livres = [o for c, o in no_site.items() if c not in enviados and c not in usados]
             cheios = [o for c, o in cheios_todos.items() if c not in enviados and c not in usados]
             ja = [disponiveis[i["chave"]] for i in ficam if i["chave"] in disponiveis]
-            extras = _escolher(bloco, livres, bloco["qtd"], fila["faixa"], cheios)
-            extras = [o for o in semelhanca.sem_repetidos(ja + extras)[len(ja):]][: bloco["qtd"] - len(ficam)]
-            ficam += [_item(o, bloco["id"]) for o in extras]
+            # Reserva (x3): quem não ganhar cartão (foto bloqueada pela loja) dá lugar ao seguinte.
+            extras = _escolher(bloco, livres, bloco["qtd"], fila["faixa"], cheios, reserva=3)
+            extras = [o for o in semelhanca.sem_repetidos(ja + extras)[len(ja):]]
             for o in extras:
-                enviados[o["chave"]] = hoje
+                if len(ficam) >= bloco["qtd"]:
+                    break
+                novo = _item(o, bloco["id"])
+                if novo:
+                    ficam.append(novo)
+                    enviados[o["chave"]] = hoje
         bloco["itens"] = ficam
         if bloco["tipo"] == "faixa":
             bloco["faixa"] = fila["faixa"]
@@ -364,6 +376,7 @@ def avisar(fila, bloco_id=None, agora=None):
 
 
 if __name__ == "__main__":
+    cartao.sincronizar()  # cartões já publicados no ramo "cartoes"
     fila = atualizar()
     if "--avisar" in sys.argv:
         pos = sys.argv.index("--avisar")
@@ -377,3 +390,4 @@ if __name__ == "__main__":
             else:
                 for i in b["itens"]:
                     print("\n" + i["post"])
+    cartao.publicar()  # cartões novos da fila -> ramo "cartoes" (fora do histórico do main)

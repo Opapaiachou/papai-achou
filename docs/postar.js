@@ -31,10 +31,12 @@
     salvarFeitos(); montarFiltros(); desenhar(); desenharFila();
   }
 
-  // Imagem do post: o CARTÃO do Papai Achou (logo, loja, selo, de/por); se ainda não existir, a foto do produto.
-  function imagemDe(o) { return o.foto_card || o.foto_post || o.foto; }
+  // Imagem do post: SEMPRE o CARTÃO do Papai Achou (logo, loja, selo, de/por). Padrão de 07/12: produto sem
+  // cartão não aparece aqui (nada é compartilhado com a foto crua do produto).
+  function imagemDe(o) { return o.foto_card; }
+  function temCartao(o) { return !!(o && o.foto_card); }
   function baixarFoto(o) {
-    var urls = [o.foto_card, o.foto_post, o.foto].filter(Boolean);
+    var urls = [o.foto_card].filter(Boolean);
     if (!urls.length) return Promise.resolve(null);
     if (fotosProntas[o.chave]) return Promise.resolve(fotosProntas[o.chave]);
     function tenta(i) {
@@ -112,7 +114,7 @@
     var li = document.createElement("li"); li.className = "post" + (feitos[o.chave] ? " feito" : "");
     li.id = (prefixo || "o-") + encodeURIComponent(o.chave);
     var foto = document.createElement("div"); foto.className = "foto";
-    var img = document.createElement("img"); img.src = imagemDe(o); img.onerror = function () { if (img.src !== (o.foto_post || o.foto)) img.src = o.foto_post || o.foto; }; img.alt = ""; img.loading = "lazy";
+    var img = document.createElement("img"); img.src = imagemDe(o); img.alt = ""; img.loading = "lazy";
     foto.appendChild(img);
     var tag = document.createElement("span"); tag.className = "loja-tag"; tag.textContent = o.plataforma || "Shopee"; foto.appendChild(tag);
     li.appendChild(foto);
@@ -371,6 +373,7 @@
       return;
     }
     fila = dados;
+    fila.blocos.forEach(function (b) { if (b.tipo !== "lista") b.itens = (b.itens || []).filter(temCartao); });
     trocarAba(location.hash && !blocoPedido ? "todas" : "fila");
     desenharFila();
     irParaBloco();
@@ -384,7 +387,7 @@
   function json(url) { return fetch(url, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; }); }
   Promise.all([json("ofertas.json"), json("https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/dados/compartilhar.json?t=" + Date.now())]).then(function (res) {
     var vistos = {}, dados = [];
-    (res[0] || []).concat(res[1] || []).forEach(function (o) { if (o && o.chave && !vistos[o.chave]) { vistos[o.chave] = true; dados.push(o); } });
+    (res[0] || []).concat(res[1] || []).forEach(function (o) { if (temCartao(o) && o.chave && !vistos[o.chave]) { vistos[o.chave] = true; dados.push(o); } });
     if (!dados.length) throw new Error("vazio");
     estado.ofertas = dados;
     if (!estado.ofertas.some(function (o) { return deHoje(o) && !feitos[o.chave]; })) estado.filtro = "pendentes";
