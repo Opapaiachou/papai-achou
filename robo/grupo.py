@@ -288,7 +288,7 @@ def avisar(fila, bloco_id=None, agora=None):
         texto = (f"⏰ <b>Hora de postar no grupo · {bloco['id']}</b>\n{bloco['titulo']}\n\n{corpo}\n\n"
                  "Abra o bloco e toque em <b>📲 Postar no grupo</b> em cada post.")
         botoes = [[{"text": f"📲 Abrir o bloco das {bloco['id']}", "url": f"{CENTRAL}?bloco={bloco['id']}"}]]
-        telegram.enviar_post(token, chat_id, None, texto.replace("<b>", "</b>", ""), botoes=botoes)
+        telegram.enviar_post(token, chat_id, None, texto.replace("<b>", "").replace("</b>", ""), botoes=botoes)
         if bloco["tipo"] == "lista":
             telegram.enviar_post(token, chat_id, None, bloco["texto"])
     bloco["avisado"] = True
