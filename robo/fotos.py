@@ -10,6 +10,7 @@ import hashlib
 import io
 import os
 import time
+from urllib.parse import urlparse
 
 import requests
 
@@ -21,6 +22,21 @@ CABECALHOS = {
                   "Chrome/131.0 Safari/537.36",
     "Referer": "https://www.magazinevoce.com.br/",
 }
+
+
+# Proteção da rodada: se um site de imagens começa a recusar tudo (a Magalu passou a responder 403
+# para o GitHub em 07/12), o robô para de insistir nele até a próxima rodada. Sem isso, 3 tentativas
+# com pausa para centenas de fotos estouravam o limite de 20 minutos do workflow.
+FALHAS_PARA_DESISTIR = 4          # falhas seguidas no mesmo site
+TEMPO_MAXIMO_FOTOS = 240          # segundos por rodada baixando fotos novas
+_falhas_seguidas = {}
+_bloqueados = set()
+_inicio = None
+REFERERS = ("https://www.magazinevoce.com.br/", "https://www.magazineluiza.com.br/", None)
+
+
+def _site(url):
+    return urlparse(url).netloc.lower()
 
 
 def nome_arquivo(chave):
@@ -35,11 +51,24 @@ def garantir(chave, url):
     caminho = os.path.join(PASTA, arquivo)
     if not os.path.exists(caminho):
         from PIL import Image
+        global _inicio
+        site = _site(url)
+        if site in _bloqueados:
+            return None
+        if _inicio is None:
+            _inicio = time.monotonic()
+        if time.monotonic() - _inicio > TEMPO_MAXIMO_FOTOS:
+            return None
         ultimo_erro = None
-        for tentativa in range(3):  # a Magalu às vezes recusa quando pedimos muitas fotos seguidas
+        for tentativa, referer in enumerate(REFERERS):
             try:
-                time.sleep(0.3 + tentativa * 1.5)
-                resposta = requests.get(url, headers=CABECALHOS, timeout=25)
+                time.sleep(0.2 + tentativa * 0.8)
+                cabecalhos = dict(CABECALHOS)
+                if referer:
+                    cabecalhos["Referer"] = referer
+                else:
+                    cabecalhos.pop("Referer", None)
+                resposta = requests.get(url, headers=cabecalhos, timeout=12)
                 resposta.raise_for_status()
                 imagem = Image.open(io.BytesIO(resposta.content)).convert("RGB")
                 imagem.thumbnail((LADO_MAXIMO, LADO_MAXIMO))
@@ -50,8 +79,15 @@ def garantir(chave, url):
             except Exception as erro:  # foto com problema não derruba a rodada
                 ultimo_erro = erro
         if ultimo_erro is not None:
-            print(f"Aviso: não consegui guardar a foto de {chave}: {ultimo_erro}")
+            _falhas_seguidas[site] = _falhas_seguidas.get(site, 0) + 1
+            if _falhas_seguidas[site] >= FALHAS_PARA_DESISTIR:
+                _bloqueados.add(site)
+                print(f"Aviso: {site} recusou {FALHAS_PARA_DESISTIR} fotos seguidas ({ultimo_erro}); "
+                      f"parei de baixar fotos desse site nesta rodada.")
+            else:
+                print(f"Aviso: não consegui guardar a foto de {chave}: {ultimo_erro}")
             return None
+        _falhas_seguidas[site] = 0
     return URL_PUBLICA.format(arquivo=arquivo)
 
 
