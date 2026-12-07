@@ -31,18 +31,24 @@
     salvarFeitos(); montarFiltros(); desenhar(); desenharFila();
   }
 
+  // Imagem do post: o CARTÃO do Papai Achou (logo, loja, selo, de/por); se ainda não existir, a foto do produto.
+  function imagemDe(o) { return o.foto_card || o.foto_post || o.foto; }
   function baixarFoto(o) {
-    var url = o.foto_post || o.foto;
-    if (!url) return Promise.resolve(null);
+    var urls = [o.foto_card, o.foto_post, o.foto].filter(Boolean);
+    if (!urls.length) return Promise.resolve(null);
     if (fotosProntas[o.chave]) return Promise.resolve(fotosProntas[o.chave]);
-    return fetch(url, { cache: "force-cache" }).then(function (r) {
-      if (!r.ok) throw new Error("foto");
-      return r.blob();
-    }).then(function (b) {
-      var arq = new File([b], "papai-achou.jpg", { type: b.type && b.type.indexOf("image") === 0 ? b.type : "image/jpeg" });
-      fotosProntas[o.chave] = arq;
-      return arq;
-    }).catch(function () { return null; });
+    function tenta(i) {
+      if (i >= urls.length) return Promise.resolve(null);
+      return fetch(urls[i], { cache: "force-cache" }).then(function (r) {
+        if (!r.ok) throw new Error("foto");
+        return r.blob();
+      }).then(function (b) {
+        var arq = new File([b], "papai-achou.jpg", { type: b.type && b.type.indexOf("image") === 0 ? b.type : "image/jpeg" });
+        fotosProntas[o.chave] = arq;
+        return arq;
+      }).catch(function () { return tenta(i + 1); });
+    }
+    return tenta(0);
   }
 
   function abrirCanal() { setTimeout(function () { location.href = CANAL; }, 900); }
@@ -106,7 +112,7 @@
     var li = document.createElement("li"); li.className = "post" + (feitos[o.chave] ? " feito" : "");
     li.id = (prefixo || "o-") + encodeURIComponent(o.chave);
     var foto = document.createElement("div"); foto.className = "foto";
-    var img = document.createElement("img"); img.src = o.foto_post || o.foto; img.alt = ""; img.loading = "lazy";
+    var img = document.createElement("img"); img.src = imagemDe(o); img.onerror = function () { if (img.src !== (o.foto_post || o.foto)) img.src = o.foto_post || o.foto; }; img.alt = ""; img.loading = "lazy";
     foto.appendChild(img);
     var tag = document.createElement("span"); tag.className = "loja-tag"; tag.textContent = o.plataforma || "Shopee"; foto.appendChild(tag);
     li.appendChild(foto);
@@ -131,7 +137,7 @@
     c.addEventListener("click", function () { copiar(o.post || o.nome).then(function () { aviso("Texto copiado."); }); });
     acoes.appendChild(c);
     var f = document.createElement("a"); f.className = "botao mini"; f.textContent = "Baixar foto";
-    f.href = o.foto_post || o.foto; f.download = "papai-achou.jpg"; f.target = "_blank"; f.rel = "noopener";
+    f.href = imagemDe(o); f.download = "papai-achou.jpg"; f.target = "_blank"; f.rel = "noopener";
     acoes.appendChild(f);
     var m = document.createElement("button"); m.type = "button"; m.className = "botao mini";
     m.textContent = feitos[o.chave] ? "Desmarcar" : "Já postei";
@@ -267,7 +273,7 @@
 
   function corpoLista(b, dentro) {
     var mini = document.createElement("div"); mini.className = "miniaturas";
-    b.itens.forEach(function (o) { var i = document.createElement("img"); i.src = o.foto_post || o.foto; i.alt = ""; i.loading = "lazy"; mini.appendChild(i); });
+    b.itens.forEach(function (o) { var i = document.createElement("img"); i.src = imagemDe(o); i.alt = ""; i.loading = "lazy"; mini.appendChild(i); });
     dentro.appendChild(mini);
     var pre = document.createElement("div"); pre.className = "lista-texto"; pre.textContent = b.texto; dentro.appendChild(pre);
     var acoes = document.createElement("div"); acoes.className = "acoes-lista";
