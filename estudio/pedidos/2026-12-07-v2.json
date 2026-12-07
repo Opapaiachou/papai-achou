@@ -1,0 +1,18 @@
+{
+ "obs": "07-12_dica_cilada_1080 não saiu: o gerador exige preco_antigo e os produtos do roteiro só têm preco_mercado (outra loja). Substituto no formato vencedor DICA DO PAPAI (estilo moderno), produtos com preço de/por.",
+ "videos": [
+  {"nome": "07-12_dica_amigo_secreto", "estilo": "moderno",
+   "papai": ["gamer_videogame_0265d135", 2],
+   "papai_fecho": ["gamer_videogame_0265d135", 4],
+   "gancho": {"linha": "amigo secreto sem", "destaque": "errar?", "sub": "(o Papai <b><u>ensina</u></b> em 2 passos)"},
+   "fecho": {"linha": "salva essa dica e entra no", "destaque": "grupo do Papai"},
+   "fala_gancho": "Amigo secreto sem errar? O Papai ensina em dois passos!",
+   "fala_fecho": "Salva essa dica! Link na bio e entra no grupo do Papai!",
+   "itens": [
+    {"chave": "shopee-19797605378", "nome_tela": "Mini lanterna LED recarregável", "nome_fala": "Primeiro: escolhe algo útil. Mini lanterna de LED recarregável", "prefixo": "1. escolhe algo", "palavra": "útil", "fonte": "serif", "rotulo": "PASSO 1"},
+    {"chave": "shopee-52961002943", "nome_tela": "Boné five panel aba curta", "nome_fala": "Segundo: fica até cinquenta reais. Boné five panel", "prefixo": "2. fica até", "palavra": "R$ 50", "fonte": "serif", "rotulo": "PASSO 2"},
+    {"chave": "shopee-58206970260", "nome_tela": "Jogo de desafio corda e nós", "nome_fala": "jogo de desafio de corda e nós", "prefixo": "pra família", "palavra": "toda", "fonte": "pf", "rotulo": "PRA FAMÍLIA TODA"}
+   ]
+  }
+ ]
+}
