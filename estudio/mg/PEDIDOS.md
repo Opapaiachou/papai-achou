@@ -35,10 +35,6 @@ Baseado no doc "Benchmark de concorrentes – Papai Achou" (https://claude.ai/ar
   `ffmpeg -i in.mp4 -vf "scale=1080:1920:flags=lanczos,setsar=1,format=yuv420p" -r 30 -c:v libx264 -profile:v high -crf 28 -preset slow -c:a aac -b:a 96k -ar 44100 -movflags +faststart out.mp4`
   (se ainda passar de 3,5 MB, suba o -crf de 2 em 2 até 32) e rode `python estudio/validar_video.py out.mp4` antes de subir: só suba com "OK".
 
-## Produto fora do site = sai NA HORA (OBRIGATÓRIO desde 07/12, ordem do Bruno: "não peça autorização")
-- Todo post programado nas plataformas entra em `estudio/agenda.json` (quando, vídeo, redes, início da legenda, chaves dos produtos).
-- Antes de cada janela (e na hora de planejar) confira as chaves contra `docs/ofertas.json`. Se QUALQUER produto saiu do site: exclua o agendamento no Instagram e no TikTok (TikTok: perfil @opapaiachou > abrir o vídeo agendado > Excluir) e programe no mesmo horário um vídeo "ok": true com produtos válidos (re-render com substitutos se preciso). Não pergunte, só faça e avise o Bruno depois.
-- Área segura: nenhum texto pode ficar nos 150 px laterais nem embaixo (legenda/botões do TikTok e Reels). O estilo moderno já ajusta sozinho desde 07/12; confira o quadro do gancho e do fecho antes de programar.
 
 ## Formato (trava desde 06/12 – ver estudio/FORMATO_VIDEO.md)
 Todos os estilos saem em 1080x1920 (9:16), H.264, yuv420p, 30 fps. Depois do render o `validar_video.py` confere; se reprovar, o vídeo não é publicado e o `resultado.json` traz `"ok": false` com o motivo. Só programe o que vier com `"ok": true` e `"formato": "1080x1920 9:16 H.264 30fps"`. Ganchos curtos (até ~14 caracteres por linha).
@@ -48,3 +44,12 @@ Pedido do Bruno: pegar o que mais engaja nos concorrentes e replicar no nosso mo
 - Todo dia, 1 dos 2 vídeos vem da `estudio/benchmark/fila_replicar.json`: a primeira receita com `"status": "testar"` e prazo válido (use o `pedido_modelo`, trocando a data e os produtos se algum saiu do site ou está sem foto). O outro vídeo é o melhor formato da tabela "Formatos vencedores" (controle).
 - Depois de programar, mude a receita para `"status": "em_teste"` e preencha `"no_ar": {"data": "AAAA-MM-DD", "video": "<nome>", "redes": ["instagram", "tiktok"]}` (commit pequeno). O Analista mede 48 h depois.
 - Stories (`tipo: story`) e chamadas (`tipo: chamada`) da fila entram junto, se couberem no dia. `precisa_bruno` só com o OK dele.
+
+## Stories do dia em IMAGEM: 10 achados + grupo (OBRIGATÓRIO desde 08/12, pedido do Bruno)
+Economia de créditos: os Stories de produto são imagens 1080x1920 geradas pelo estúdio (`estudio/stories_dia.py`), sem vídeo e sem Flow.
+1. Logo cedo, crie `estudio/stories/<AAAA-MM-DD>.json` com `{"qtd": 10}` (ou `"chaves": [...]` para escolher produtos; o resto é completado sozinho) e faça commit pela API.
+2. Em ~10 min sai `midia/posts/post_stories-<data>/`: `01.jpg`…`10.jpg` (produtos, lojas intercaladas) + `11.jpg` (entra no grupo) e `links.json` (horário e o link com UTM de cada um).
+3. Programe no **Meta Business Suite** pelo Chrome do Bruno: Criar story → imagem → **adesivo de Link** com o `link` do links.json, posicionado logo abaixo da seta do "TOQUE NO LINK" → Programar no `horario` (blocos 8h30, 12h30, 19h30; o do grupo às 19h50). Horário que já passou: use o próximo bloco.
+4. Se o Business Suite não oferecer o adesivo de link ao programar, NÃO poste sem link: avise o Bruno com a página `https://opapaiachou.com.br/stories.html?d=<data>` (ele baixa e cola o link pelo celular).
+5. Enquete/caixinha: 1 por dia, só pelo app (Bruno). Stories em vídeo só quando forem receita da fila de replicação.
+6. No relatório, liste os 11 horários programados e, no dia seguinte, os toques no link (Insights do Story) e as sessões com utm_medium=story no GA4.

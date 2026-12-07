@@ -110,6 +110,12 @@ if __name__ == "__main__":
     # fotos dos achados para os modelos de motion graphics
     import fotos_achados
     fotos_achados.gerar()
+    # stories do dia em imagem (estudio/stories/*.json) -> midia/posts/post_stories-<data>/
+    try:
+        import stories_dia
+        stories_dia.gerar()
+    except Exception as e:
+        print("stories do dia falharam:", repr(e)[:300])
     # vídeos por pedido (estudio/pedidos/*.json) -> midia/videos/<nome>.mp4
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "mg"))
     import gerar as mg_gerar
