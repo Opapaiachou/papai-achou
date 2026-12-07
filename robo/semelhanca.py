@@ -72,10 +72,14 @@ def parecidos(nome_a, nome_b, minimo=SIMILARIDADE_MINIMA):
     return comuns / len(a | b) >= minimo
 
 
-def sem_repetidos(ofertas, ja_vistos=()):
-    """Mantém a primeira de cada grupo de produtos parecidos (a lista já deve vir da melhor para a pior)."""
+def sem_repetidos(ofertas, ja_vistos=(), limite=None):
+    """Mantém a primeira de cada grupo de produtos parecidos (a lista já deve vir da melhor para a pior).
+    limite: para assim que tiver essa quantidade (a comparação é de todos contra todos, então em listas
+    de milhares de produtos, como o catálogo de uma marca, pedir só os primeiros evita minutos de rodada)."""
     escolhidas, nomes = [], list(ja_vistos)
     for oferta in ofertas:
+        if limite is not None and len(escolhidas) >= limite:
+            break
         if any(parecidos(oferta["nome"], outro) for outro in nomes):
             continue
         escolhidas.append(oferta)

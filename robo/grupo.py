@@ -206,7 +206,7 @@ def salvar_preco_cheio(catalogo, chaves_site=(), arquivo=PRECO_CHEIO, agora=None
                 continue
             candidatos.append(o)
         candidatos.sort(key=lambda o: hashlib.sha1(f"{dia}|{o['chave']}".encode()).hexdigest())  # muda todo dia
-        for o in semelhanca.sem_repetidos(candidatos)[:CHEIO_POR_MARCA]:
+        for o in semelhanca.sem_repetidos(candidatos, limite=CHEIO_POR_MARCA):
             saida.append(dict(o, preco_antigo=None, desconto=0, preco_cheio=True, data=agora.isoformat()))
     if not saida:
         print("Preço cheio: catálogo vazio nesta rodada; mantive a lista anterior.")
