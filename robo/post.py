@@ -76,6 +76,17 @@ def texto_canal(oferta):
     """Post no padrão dos canais de ofertas (WhatsApp e Telegram aceitam *negrito*, _itálico_ e ~riscado~)."""
     linhas = []
     desconto = oferta.get("desconto") or 0
+    if oferta.get("preco_cheio"):
+        # Produto original de marca, sem desconto: post honesto, sem falar em promoção.
+        plataforma = oferta.get("plataforma") or "a marca"
+        linhas += [f"🏷️ *Original {plataforma}*", "", f"*{_nome_curto(oferta['nome'])}*", "",
+                   f"*{_moeda_curta(oferta['preco'])}*{_forma(oferta)} na loja oficial", ""]
+        tamanho = tamanho_unico(oferta.get("nome"))
+        if tamanho:
+            linhas += [f"📏 Atenção: link do tamanho {tamanho}", ""]
+        linhas += ["👉 *Ver na loja oficial:*", links.url(oferta), "",
+                   "_🔗 Link de afiliado · o preço pode mudar a qualquer momento_", "", CHAMADA_SITE]
+        return "\n".join(linhas)
     if desconto >= DESCONTO_SUSPEITO:
         linhas += ["🔥 *Preço baixo!*", ""]
     elif desconto >= 40:

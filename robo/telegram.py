@@ -1,6 +1,7 @@
 """Envio das ofertas para o seu chat privado pelo robô oficial do Telegram."""
 
 import json
+import os
 import time
 
 import requests
@@ -9,11 +10,17 @@ API = "https://api.telegram.org/bot{token}/{metodo}"
 LIMITE_LEGENDA = 1024
 
 
-def _chamar(token, metodo, dados, tentativas=3):
-    """Chama a API do Telegram. Se ele demorar ou cair, tenta de novo antes de desistir."""
+def _chamar(token, metodo, dados, tentativas=3, arquivo=None):
+    """Chama a API do Telegram. Se ele demorar ou cair, tenta de novo antes de desistir.
+    arquivo: (campo, caminho) para mandar uma imagem que está só no disco (ex.: o cartão recém-criado)."""
     for tentativa in range(1, tentativas + 1):
         try:
-            resposta = requests.post(API.format(token=token, metodo=metodo), data=dados, timeout=60)
+            if arquivo:
+                with open(arquivo[1], "rb") as f:
+                    resposta = requests.post(API.format(token=token, metodo=metodo), data=dados,
+                                             files={arquivo[0]: (os.path.basename(arquivo[1]), f, "image/jpeg")}, timeout=60)
+            else:
+                resposta = requests.post(API.format(token=token, metodo=metodo), data=dados, timeout=60)
             corpo = resposta.json()
         except (requests.RequestException, ValueError) as erro:
             if tentativa == tentativas:
@@ -35,14 +42,17 @@ def enviar_post(token, chat_id, foto, texto, botoes=None):
     botoes: lista de linhas de botões com link, ex.: [[{"text": "Abrir", "url": "https://..."}]].
     """
     extra = {"reply_markup": json.dumps({"inline_keyboard": botoes})} if botoes else {}
+    local = bool(foto) and not str(foto).startswith("http") and os.path.exists(str(foto))
+    base = {"chat_id": chat_id} if local else {"chat_id": chat_id, "photo": foto}
+    arquivo = ("photo", foto) if local else None
     if foto and len(texto) <= LIMITE_LEGENDA:
         try:
-            return _chamar(token, "sendPhoto", {"chat_id": chat_id, "photo": foto, "caption": texto, **extra})
+            return _chamar(token, "sendPhoto", {**base, "caption": texto, **extra}, arquivo=arquivo)
         except RuntimeError:
             pass
     elif foto:
         try:
-            _chamar(token, "sendPhoto", {"chat_id": chat_id, "photo": foto})
+            _chamar(token, "sendPhoto", base, arquivo=arquivo)
         except RuntimeError:
             pass
     return _chamar(token, "sendMessage", {"chat_id": chat_id, "text": texto, "disable_web_page_preview": "true", **extra})
