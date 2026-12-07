@@ -107,8 +107,10 @@
    "receita": {"titulos": ["Presentes até R$ 50", "Chega Antes do Natal", "Preço Conferido Hoje"], "descricao": "padrão: benefício + prova + chamada"},
    "adaptacao": "Gestor de campanhas troca títulos/descrições sem aumentar verba; sem nome de loja de terceiros.",
    "meta": "CTR acima do atual",
-   "status": "testar",
-   "resultado": null
+   "status": "em_teste",
+   "no_ar": {"data": "2026-12-07", "onde": "Google Ads, anúncio responsivo da campanha 'Natal 2026 - Pesquisa - Presentes'", "mudanca": "+3 títulos: 'Preço Conferido Hoje', 'Escolha Já Antes do Natal', 'Achados de Natal Conferidos' ('Presentes Até R$ 50' já existia; sem 'Chega Antes do Natal' para não prometer prazo); descrição 1 -> 'Presentes até R$ 50, 100 e 200 com preço conferido hoje no histórico. Veja as ideias!'", "ctr_antes": "0,75% (01-06/12: 93 cliques / 12.366 impr., CPC méd. R$ 0,18)"},
+   "resultado": null,
+   "medicao_07-12": "Medir CTR do anúncio em 09-10/12 vs 0,75%. Obs.: no mesmo dia entraram 14 negativas e 4 palavras 'prendas' foram pausadas (também podem subir o CTR)."
   },
   {
    "id": "R09",
@@ -121,7 +123,8 @@
    "meta": "CTR acima do atual",
    "prazo": "2026-12-18",
    "status": "testar",
-   "resultado": null
+   "resultado": null,
+   "nota_07-12": "Sem campanha Meta ativa (impulsionamento 'Presente de Natal até R$ 50' concluído em 04/12: R$ 17,82, 72 cliques no link, CTR 2,07%, CPC R$ 0,25). Testar exige verba nova -> precisa aprovação do Bruno. Base para comparar: CTR 2,07%."
   }
  ]
 }
