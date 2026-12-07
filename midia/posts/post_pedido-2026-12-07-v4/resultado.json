@@ -1,0 +1,35 @@
+[
+ {
+  "nome": "07-12_dica_amigo_secreto_v4",
+  "ok": true,
+  "formato": "1080x1920 9:16 H.264 30fps",
+  "arquivo": "midia/videos/07-12_dica_amigo_secreto_v4.mp4",
+  "url": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/midia/videos/07-12_dica_amigo_secreto_v4.mp4",
+  "produtos": [
+   {
+    "chave": "shopee-22195065855",
+    "nome": "Garrafa térmica inox",
+    "preco": 29.99,
+    "preco_antigo": 100.0,
+    "loja": "Shopee",
+    "curto": "2pu2jli"
+   },
+   {
+    "chave": "shopee-45115952036",
+    "nome": "Fone bluetooth sem fio",
+    "preco": 32.99,
+    "preco_antigo": 80.0,
+    "loja": "Shopee",
+    "curto": "tt5blze"
+   },
+   {
+    "chave": "awin-30511-34318765967",
+    "nome": "LEGO DOTS Esporte",
+    "preco": 19.99,
+    "preco_antigo": 39.99,
+    "loja": "Lego",
+    "curto": "1m7ii1h"
+   }
+  ]
+ }
+]
