@@ -13,7 +13,7 @@
    "pedido_modelo": {"nome": "<DD-MM>_preco_primeiro", "estilo": "C", "papai": ["presentes_segurando_presentes_513da984", 2], "gancho": {"linhas": ["R$ 19,99?!", "O PAPAI ACHOU"]}, "fala_gancho": "Dezenove e noventa e nove?! O Papai achou! Top 3 presentes baratinhos!", "fala_fecho": "Salva pra lembrar! Link na bio e entra no grupo do Papai!", "itens": ["<3 chaves do docs/ofertas.json, a mais barata como nº 3, com foto>"]},
    "meta": "pulo nos 3 s abaixo de 50%",
    "prazo": "2026-12-20",
-   "status": "testar",
+   "status": "em_teste", "no_ar": {"data": "2026-12-07", "video": "07-12_preco_primeiro", "redes": ["instagram", "tiktok"]},
    "resultado": null
   },
   {
