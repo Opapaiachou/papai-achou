@@ -1,0 +1,83 @@
+{
+ "como_usar": "Fila de receitas tiradas do que mais engaja nos concorrentes. Método em estudio/benchmark/REPLICAR.md. status: testar -> em_teste -> vencedor | empate | descartado. 'precisa_bruno' = depende de ação manual dele. O Gerente pega a primeira 'testar' com prazo válido; o Analista mede 48 h depois e preenche 'resultado'.",
+ "atualizado": "2026-12-07",
+ "receitas": [
+  {
+   "id": "R01",
+   "nome": "Preço no 1º segundo (anti-pulo)",
+   "tipo": "reels_tiktok",
+   "origem": "Padrão dos perfis de achadinhos que mais crescem: abrem com o preço gigante antes de qualquer título (benchmark 06/12).",
+   "evidencia": "Nossos Reels com título primeiro têm 50% a 86% de pulo nos 3 s; Top 3 até R$ 50 (preço no título) foi o melhor (65 views).",
+   "receita": {"gancho": "preço mais baixo gigante + '?!' no 0-1 s, rosto do Papai junto", "estrutura": "0-1 s preço | 1-2 s 'O Papai achou!' | 3 produtos de 3-4 s | 2 s chamada", "duracao_s": 20, "chamada": "Salva pra lembrar no amigo secreto + grupo"},
+   "adaptacao": "Estilo C com gancho de 2 linhas: a 1ª é o menor preço do vídeo.",
+   "pedido_modelo": {"nome": "<DD-MM>_preco_primeiro", "estilo": "C", "papai": ["presentes_segurando_presentes_513da984", 2], "gancho": {"linhas": ["R$ 19,99?!", "O PAPAI ACHOU"]}, "fala_gancho": "Dezenove e noventa e nove?! O Papai achou! Top 3 presentes baratinhos!", "fala_fecho": "Salva pra lembrar! Link na bio e entra no grupo do Papai!", "itens": ["<3 chaves do docs/ofertas.json, a mais barata como nº 3, com foto>"]},
+   "meta": "pulo nos 3 s abaixo de 50%",
+   "prazo": "2026-12-20",
+   "status": "testar",
+   "resultado": null
+  },
+  {
+   "id": "R02",
+   "nome": "Shopee x Mercado Livre: o Papai comparou (12.12)",
+   "tipo": "reels_tiktok",
+   "origem": "Vídeos de comparação de preço entre lojas estão entre os mais salvos/compartilhados nos perfis de ofertas em datas de cupom.",
+   "evidencia": "Benchmark 06/12: 12.12 na Shopee e no Mercado Livre; comparação gera salvamento (nosso ponto mais fraco: 0 salvos).",
+   "receita": {"gancho": "pergunta 'Shopee ou Mercado Livre?'", "estrutura": "tela dividida com o mesmo produto nas duas lojas, selo 'MAIS BARATO AQUI', 2 a 3 produtos", "duracao_s": 25, "chamada": "Manda pra quem vai comprar no 12.12 + cupons no grupo"},
+   "adaptacao": "Dica do Papai / estilo moderno; só produtos que existem nas duas lojas no docs/ofertas.json.",
+   "meta": "1º vídeo com 3+ salvamentos/compartilhamentos",
+   "prazo": "2026-12-12",
+   "postar_em": "2026-12-11",
+   "status": "testar",
+   "resultado": null
+  },
+  {
+   "id": "R03",
+   "nome": "Contagem regressiva 12.12 (Story)",
+   "tipo": "story",
+   "origem": "Perfis de cupom fazem Story diário 'faltam X dias' com enquete.",
+   "evidencia": "'Faltam 7 dias pra Black Friday' foi nosso melhor TikTok (104 views).",
+   "receita": {"gancho": "número gigante 'FALTAM X DIAS'", "estrutura": "1 Story por dia de 08 a 12/12 + enquete 'Vai comprar o quê?'", "duracao_s": 8, "chamada": "adesivo de link para opapaiachou.com.br/zap?z=story"},
+   "adaptacao": "Estilo story; Papai de gorro apontando para o número.",
+   "meta": "toques no adesivo do grupo",
+   "prazo": "2026-12-12",
+   "status": "testar",
+   "resultado": null
+  },
+  {
+   "id": "R04",
+   "nome": "Chega antes do Natal?",
+   "tipo": "reels_tiktok",
+   "origem": "Varejo e achadinhos puxam urgência de entrega na 2ª semana de dezembro.",
+   "evidencia": "Benchmark 06/12: até ~15/12 é o prazo para chegar antes do Natal.",
+   "receita": {"gancho": "pergunta 'Chega antes do Natal?'", "estrutura": "selo limão 'CHEGA ANTES DO NATAL' + Top 3 com entrega rápida", "duracao_s": 20, "chamada": "Compra até 15/12"},
+   "adaptacao": "Estilo C; conferir prazo de entrega de cada loja antes; não prometer data.",
+   "meta": "views acima da média dos últimos 5",
+   "prazo": "2026-12-15",
+   "status": "testar",
+   "resultado": null
+  },
+  {
+   "id": "R05",
+   "nome": "Comenta PAPAI que eu te mando o link",
+   "tipo": "chamada",
+   "origem": "Chamada mais usada pelos maiores perfis de achadinhos (comentário + link na DM).",
+   "evidencia": "Nossos Reels têm 0 comentários com 'Comenta 1, 2 ou 3'.",
+   "receita": {"chamada": "Comenta PAPAI que eu te mando o link"},
+   "adaptacao": "Só em 1 post e só se o Bruno puder responder à mão nas primeiras 2 h (não há automação grátis).",
+   "status": "precisa_bruno",
+   "resultado": null
+  },
+  {
+   "id": "R06",
+   "nome": "Anúncio de pesquisa com preço e prazo",
+   "tipo": "anuncio_google",
+   "origem": "Anúncios de presentes de Natal que rodam há semanas na Central de Transparência do Google usam preço no título e prazo de entrega.",
+   "evidencia": "A conferir pelo Analista em adstransparency.google.com (anúncios ativos há 14+ dias).",
+   "receita": {"titulos": ["Presentes até R$ 50", "Chega Antes do Natal", "Preço Conferido Hoje"], "descricao": "padrão: benefício + prova + chamada"},
+   "adaptacao": "Gestor de campanhas troca títulos/descrições sem aumentar verba; sem nome de loja de terceiros.",
+   "meta": "CTR acima do atual",
+   "status": "testar",
+   "resultado": null
+  }
+ ]
+}

@@ -38,3 +38,9 @@ Baseado no doc "Benchmark de concorrentes – Papai Achou" (https://claude.ai/ar
 
 ## Formato (trava desde 06/12 – ver estudio/FORMATO_VIDEO.md)
 Todos os estilos saem em 1080x1920 (9:16), H.264, yuv420p, 30 fps. Depois do render o `validar_video.py` confere; se reprovar, o vídeo não é publicado e o `resultado.json` traz `"ok": false` com o motivo. Só programe o que vier com `"ok": true` e `"formato": "1080x1920 9:16 H.264 30fps"`. Ganchos curtos (até ~14 caracteres por linha).
+
+## Receita da fila de replicação (OBRIGATÓRIO desde 07/12 – ver estudio/benchmark/REPLICAR.md)
+Pedido do Bruno: pegar o que mais engaja nos concorrentes e replicar no nosso modelo.
+- Todo dia, 1 dos 2 vídeos vem da `estudio/benchmark/fila_replicar.json`: a primeira receita com `"status": "testar"` e prazo válido (use o `pedido_modelo`, trocando a data e os produtos se algum saiu do site ou está sem foto). O outro vídeo é o melhor formato da tabela "Formatos vencedores" (controle).
+- Depois de programar, mude a receita para `"status": "em_teste"` e preencha `"no_ar": {"data": "AAAA-MM-DD", "video": "<nome>", "redes": ["instagram", "tiktok"]}` (commit pequeno). O Analista mede 48 h depois.
+- Stories (`tipo: story`) e chamadas (`tipo: chamada`) da fila entram junto, se couberem no dia. `precisa_bruno` só com o OK dele.
