@@ -10,6 +10,7 @@ import os
 import random
 import re
 import statistics
+import time
 import unicodedata
 from datetime import date
 
@@ -19,6 +20,7 @@ from robo import magalu, semelhanca
 
 ARQUIVO = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "dados", "mercado.json")
 CHECAGENS_POR_RODADA = 45     # buscas na Magalu por rodada (cada uma ~1 s)
+TEMPO_MAXIMO = 120            # segundos por rodada nesta etapa (a rodada tem limite de 20 min)
 VALIDADE_DIAS = 3              # depois disso o preço da outra loja é buscado de novo
 FOLGA = 0.97                   # nosso preço precisa ser pelo menos 3% menor que o menor preço da outra loja
 MINIMO_ANUNCIOS = 2            # anúncios parecidos necessários na outra loja
@@ -106,11 +108,12 @@ def aprovar(candidatos):
         escolhidos += lista[:CANDIDATOS_POR_MARCA]
     sessao = requests.Session()
     aprovados, buscas = [], 0
+    inicio = time.monotonic()
     for no in escolhidos:
         chave = f"awin-{no['shopId']}-{no['itemId']}"
         item = cache.get(chave)
         if not item or (hoje - date.fromisoformat(item["em"])).days > VALIDADE_DIAS:
-            if buscas >= CHECAGENS_POR_RODADA:
+            if buscas >= CHECAGENS_POR_RODADA or magalu.BLOQUEADA or time.monotonic() - inicio > TEMPO_MAXIMO:
                 continue
             buscas += 1
             item = {"em": hoje.isoformat(), "ref": referencia(no["productName"], sessao)}
