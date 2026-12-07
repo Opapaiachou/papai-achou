@@ -1,0 +1,9 @@
+{
+ "obs": "Manifesto dos posts programados direto no Instagram (Meta Business Suite) e TikTok (TikTok Studio). Quem programar algo adiciona aqui; o Fiscal de produtos confere as chaves contra docs/ofertas.json antes de cada janela e troca na hora o que saiu do site.",
+ "posts": [
+  {"quando": "2026-12-07 12:30", "video": "07-12_esporte_marcas", "redes": ["instagram", "tiktok"], "legenda_inicio": "⚽ Presente de marca pra quem ama esporte?",
+   "chaves": ["awin-17652-45285164365", "awin-79926-44054283628", "awin-51271-42317947047"]},
+  {"quando": "2026-12-07 19:00", "video": "07-12_dica_amigo_secreto_v3", "redes": ["instagram", "tiktok"], "legenda_inicio": "🎁 Amigo secreto sem errar?",
+   "chaves": ["shopee-19797605378", "shopee-52961002943", "shopee-58206970260"]}
+ ]
+}

@@ -35,6 +35,10 @@ Baseado no doc "Benchmark de concorrentes – Papai Achou" (https://claude.ai/ar
   `ffmpeg -i in.mp4 -vf "scale=1080:1920:flags=lanczos,setsar=1,format=yuv420p" -r 30 -c:v libx264 -profile:v high -crf 28 -preset slow -c:a aac -b:a 96k -ar 44100 -movflags +faststart out.mp4`
   (se ainda passar de 3,5 MB, suba o -crf de 2 em 2 até 32) e rode `python estudio/validar_video.py out.mp4` antes de subir: só suba com "OK".
 
+## Produto fora do site = sai NA HORA (OBRIGATÓRIO desde 07/12, ordem do Bruno: "não peça autorização")
+- Todo post programado nas plataformas entra em `estudio/agenda.json` (quando, vídeo, redes, início da legenda, chaves dos produtos).
+- Antes de cada janela (e na hora de planejar) confira as chaves contra `docs/ofertas.json`. Se QUALQUER produto saiu do site: exclua o agendamento no Instagram e no TikTok (TikTok: perfil @opapaiachou > abrir o vídeo agendado > Excluir) e programe no mesmo horário um vídeo "ok": true com produtos válidos (re-render com substitutos se preciso). Não pergunte, só faça e avise o Bruno depois.
+- Área segura: nenhum texto pode ficar nos 150 px laterais nem embaixo (legenda/botões do TikTok e Reels). O estilo moderno já ajusta sozinho desde 07/12; confira o quadro do gancho e do fecho antes de programar.
 
 ## Formato (trava desde 06/12 – ver estudio/FORMATO_VIDEO.md)
 Todos os estilos saem em 1080x1920 (9:16), H.264, yuv420p, 30 fps. Depois do render o `validar_video.py` confere; se reprovar, o vídeo não é publicado e o `resultado.json` traz `"ok": false` com o motivo. Só programe o que vier com `"ok": true` e `"formato": "1080x1920 9:16 H.264 30fps"`. Ganchos curtos (até ~14 caracteres por linha).
