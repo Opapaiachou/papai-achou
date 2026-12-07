@@ -1,0 +1,57 @@
+{
+ "obs": "Fiscal 07/12 17:57: lanterna (shopee-19797605378) saiu do site e o v4 ficou velho na rodada das 17:49. v5: mouse Logitech M90 (Kabum, estável) + LEGO Friends flores (Lego, estável) + jogo corda e nós (voltou ao site).",
+ "videos": [
+  {
+   "nome": "07-12_dica_amigo_secreto_v5",
+   "estilo": "moderno",
+   "papai": [
+    "gamer_videogame_0265d135",
+    2
+   ],
+   "papai_fecho": [
+    "gamer_videogame_0265d135",
+    4
+   ],
+   "gancho": {
+    "linha": "amigo secreto sem",
+    "destaque": "errar?",
+    "sub": "(o Papai <b><u>ensina</u></b> em 2 passos)"
+   },
+   "fecho": {
+    "linha": "salva essa dica e entra no",
+    "destaque": "grupo do Papai"
+   },
+   "fala_gancho": "Amigo secreto sem errar? O Papai ensina em dois passos!",
+   "fala_fecho": "Salva essa dica! Link na bio e entra no grupo do Papai!",
+   "itens": [
+    {
+     "chave": "awin-17729-30828356441",
+     "nome_tela": "Mouse Logitech M90",
+     "nome_fala": "Primeiro: escolhe algo útil. Mouse Logitech",
+     "prefixo": "1. escolhe algo",
+     "palavra": "útil",
+     "fonte": "serif",
+     "rotulo": "PASSO 1"
+    },
+    {
+     "chave": "awin-30511-46093728111",
+     "nome_tela": "LEGO Friends flores",
+     "nome_fala": "Segundo: fica até cinquenta reais. LEGO de flores com rosas",
+     "prefixo": "2. fica até",
+     "palavra": "R$ 50",
+     "fonte": "serif",
+     "rotulo": "PASSO 2"
+    },
+    {
+     "chave": "shopee-58206970260",
+     "nome_tela": "Jogo de desafio corda e nós",
+     "nome_fala": "jogo de desafio de corda e nós",
+     "prefixo": "pra família",
+     "palavra": "toda",
+     "fonte": "pf",
+     "rotulo": "PRA FAMÍLIA TODA"
+    }
+   ]
+  }
+ ]
+}
