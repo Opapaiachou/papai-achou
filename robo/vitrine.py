@@ -2,9 +2,12 @@
 
 import json
 import os
+import time
 from datetime import datetime, timedelta, timezone
 
 from robo import cartao, awin, config, curadoria, fotos, links, post, semelhanca
+
+TEMPO_CARTOES = 5 * 60  # segundos por rodada fazendo os cartões que faltam
 
 ARQUIVO = os.path.join(os.path.dirname(os.path.dirname(__file__)), "docs", "ofertas.json")
 # Vagas guardadas para as marcas da Awin (Nike, adidas, Mizuno, LEGO...): sem isso, as 80 novas de
@@ -111,18 +114,23 @@ def atualizar(escolhidas, arquivo=ARQUIVO, agora=None, vivos=None):
     demais = [o for o in unicas if o.get("chave") not in guardadas][: config.VITRINE_MAXIMO - len(marcas)]
     lista = sorted(marcas + demais, key=lambda o: o.get("data", ""), reverse=True)
 
-    # Central de Postagem: cada oferta com o post pronto e uma foto que o celular consegue baixar.
+    # Central de Postagem: cada oferta com o post pronto e o CARTÃO do Papai Achou (padrão de tudo que é
+    # compartilhado). Os cartões que faltam são feitos aqui, com limite de tempo; o resto fica para a próxima rodada.
+    inicio = time.monotonic()
     for item in lista:
         item["post"] = post.texto_canal(item)  # sempre no modelo atual, inclusive os achados antigos
         item["curto"] = links.codigo(item["chave"])  # /o/<código> no site
         if not item.get("foto_post"):
             item["foto_post"] = fotos.garantir(item["chave"], item.get("foto"))
-        # Cartão do Papai Achou já feito hoje para esta oferta (Telegram ou fila do grupo), com o preço atual.
         card = os.path.join(cartao.PASTA, cartao.nome_arquivo(item))
+        if not os.path.exists(card) and item.get("foto_post") and time.monotonic() - inicio < TEMPO_CARTOES:
+            cartao.garantir(item)
         if os.path.exists(card):
             item["foto_card"] = cartao.URL_PUBLICA.format(arquivo=os.path.basename(card))
         else:
             item.pop("foto_card", None)
+    com = sum(1 for o in lista if o.get("foto_card"))
+    print(f"Cartões da vitrine: {com} de {len(lista)} achados com cartão ({len(lista) - com} sem foto: não vão para a Central).")
     fotos.limpar(o["chave"] for o in lista)
     links.gerar(lista)  # códigos dos links curtos opapaiachou.com.br/o/... (dados/links_curtos.json)
 

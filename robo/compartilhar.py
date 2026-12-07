@@ -149,6 +149,11 @@ def rodar(pasta_local=None, com_cartao=True):
     if not itens:
         print("Nenhum produto escolhido; mantive a lista anterior.")
         return []
+    if com_cartao:  # padrão: na Central só vai o que tem o cartão do Papai Achou
+        sem = sum(1 for o in itens if not o.get("foto_card"))
+        itens = [o for o in itens if o.get("foto_card")]
+        if sem:
+            print(f"Central de Postagem: {sem} produtos sem cartão ficaram de fora.")
     registrar_links(itens)
     _gravar(SAIDA, itens)
     cartoes = sum(1 for o in itens if o.get("foto_card"))

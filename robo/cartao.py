@@ -4,13 +4,23 @@ Em vez da foto crua do produto, o post sai com a arte da marca: logo, loja, foto
 "de" riscado e "por" grande (ou "ORIGINAL DE MARCA" quando é preço cheio), sempre na paleta
 violeta #5B2EFF / violeta escuro #1A0B5C / limão #C6F432 / lilás.
 
-Os cartões ficam em dados/cards/AAAAMMDD-<hash>.jpg (o hash muda quando o preço muda) e são
-apagados depois de DIAS_GUARDAR dias. A Central de Postagem lê pelo raw.githubusercontent.com.
+PADRÃO (07/12): tudo que é compartilhado (Telegram, grupo, Central de Postagem, comandos) sai com o cartão.
+Produto sem cartão (ex.: foto que a loja não deixa baixar) não é compartilhado. Só a vitrine do site usa a foto.
+
+Os cartões ficam em .cartoes/AAAAMMDD-<hash>.jpg (o hash muda quando o preço muda), fora do histórico do
+repositório: são publicados no ramo "cartoes", substituído inteiro a cada publicação (um commit, sem histórico),
+como o catálogo das marcas. Endereço público: raw.githubusercontent.com/.../cartoes/cards/<arquivo>.
+No começo da rodada (e da fila do grupo) sincronizar() traz os cartões já publicados; no fim, publicar()
+junta com o que outra execução publicou no meio-tempo, apaga os de mais de DIAS_GUARDAR dias e publica.
 """
 
 import hashlib
+import io
 import os
 import re
+import subprocess
+import tarfile
+import tempfile
 from datetime import datetime, timedelta, timezone
 
 import requests
@@ -18,12 +28,14 @@ import requests
 from robo import fotos
 
 RAIZ = os.path.dirname(os.path.dirname(__file__))
-PASTA = os.path.join(RAIZ, "dados", "cards")
-URL_PUBLICA = "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/dados/cards/{arquivo}"
+PASTA = os.path.join(RAIZ, ".cartoes")
+ANTIGA = os.path.join(RAIZ, "dados", "cards")  # onde ficavam até 07/12 (no histórico do repositório)
+RAMO = "cartoes"
+URL_PUBLICA = "https://raw.githubusercontent.com/Opapaiachou/papai-achou/cartoes/cards/{arquivo}"
 MASCOTE = os.path.join(RAIZ, "docs", "img", "mascote.png")
 FONTE_URL = "https://github.com/google/fonts/raw/main/ofl/outfit/Outfit%5Bwght%5D.ttf"
 FONTE_CACHE = os.path.join("/tmp", "papai-outfit.ttf")
-DIAS_GUARDAR = 3
+DIAS_GUARDAR = 2
 W, H = 1080, 1350
 BRASILIA = timezone(timedelta(hours=-3))
 
@@ -240,3 +252,89 @@ def limpar(dias=DIAS_GUARDAR):
                 os.remove(os.path.join(PASTA, nome))
             except OSError:
                 pass
+
+
+# ---------- ramo "cartoes" (fora do histórico do main) ----------
+
+def _git(*args, env=None):
+    r = subprocess.run(["git", "-C", RAIZ, *args], capture_output=True, env=env)
+    if r.returncode != 0:
+        raise RuntimeError((r.stderr or b"").decode("utf-8", "replace").strip()[:200])
+    return r.stdout
+
+
+def _trazer_publicados(so_faltando=True):
+    """Copia para PASTA os cartões publicados no ramo (os que ainda não temos). Devolve quantos trouxe."""
+    try:
+        _git("fetch", "-q", "--depth", "1", "origin", RAMO)
+        dados = _git("archive", "--format=tar", "FETCH_HEAD", "cards")
+    except RuntimeError:
+        return 0  # ramo ainda não existe (primeira publicação) ou sem rede
+    os.makedirs(PASTA, exist_ok=True)
+    n = 0
+    with tarfile.open(fileobj=io.BytesIO(dados)) as tar:
+        for m in tar.getmembers():
+            nome = os.path.basename(m.name)
+            if not m.isfile() or not nome.endswith(".jpg"):
+                continue
+            destino = os.path.join(PASTA, nome)
+            if so_faltando and os.path.exists(destino):
+                continue
+            with open(destino, "wb") as f:
+                f.write(tar.extractfile(m).read())
+            n += 1
+    return n
+
+
+def migrar():
+    """Uma vez: tira os cartões antigos de dados/cards (histórico do main) e traz para PASTA."""
+    if not os.path.isdir(ANTIGA):
+        return 0
+    os.makedirs(PASTA, exist_ok=True)
+    n = 0
+    for nome in os.listdir(ANTIGA):
+        if nome.endswith(".jpg"):
+            origem = os.path.join(ANTIGA, nome)
+            if not os.path.exists(os.path.join(PASTA, nome)):
+                os.replace(origem, os.path.join(PASTA, nome))
+            else:
+                os.remove(origem)
+            n += 1
+    return n
+
+
+def sincronizar():
+    """Começo da rodada/fila: traz os cartões já publicados (assim não refaz o que já existe)."""
+    movidos = migrar()
+    trazidos = _trazer_publicados()
+    print(f"Cartões: {trazidos} trazidos do ramo {RAMO}" + (f", {movidos} migrados de dados/cards" if movidos else "") + ".")
+
+
+def publicar():
+    """Fim da rodada/fila: junta com o publicado, limpa os velhos e publica o ramo (um commit, push forçado)."""
+    _trazer_publicados()  # o que a fila/rodada publicou enquanto esta rodava
+    limpar()
+    if not os.path.isdir(PASTA) or not any(n.endswith(".jpg") for n in os.listdir(PASTA)):
+        print("Cartões: nada para publicar.")
+        return 0
+    tmp = tempfile.mkdtemp(prefix="cartoes-")
+    env = dict(os.environ, GIT_INDEX_FILE=os.path.join(tmp, ".indice-git"),
+               GIT_AUTHOR_NAME="robo-papai-achou", GIT_AUTHOR_EMAIL="robo@users.noreply.github.com",
+               GIT_COMMITTER_NAME="robo-papai-achou", GIT_COMMITTER_EMAIL="robo@users.noreply.github.com")
+    try:
+        # índice próprio (não mexe no main): cada cartão vira cards/<arquivo> no ramo
+        for nome in sorted(os.listdir(PASTA)):
+            if not nome.endswith(".jpg"):
+                continue
+            blob = _git("hash-object", "-w", os.path.join(PASTA, nome), env=env).decode().strip()
+            _git("update-index", "--add", "--cacheinfo", f"100644,{blob},cards/{nome}", env=env)
+        arvore = _git("write-tree", env=env).decode().strip()
+        commit = _git("commit-tree", arvore, "-m", "Cartões do Papai Achou (substituído a cada publicação)",
+                      env=env).decode().strip()
+        _git("push", "-q", "--force", "origin", f"{commit}:refs/heads/{RAMO}", env=env)
+    except RuntimeError as erro:
+        print(f"Aviso cartões: não consegui publicar o ramo {RAMO}: {erro}")
+        return 0
+    total = sum(1 for n in os.listdir(PASTA) if n.endswith(".jpg"))
+    print(f"Cartões publicados no ramo {RAMO}: {total}.")
+    return total
