@@ -7,6 +7,12 @@ mantendo o que deu mais retenção. Cada vídeo publicado é anotado em `estudio
 ## FORMATO OBRIGATÓRIO (trava desde 06/12) – leia `estudio/FORMATO_VIDEO.md`
 Todo vídeo de Reels, Stories e TikTok: **1080 x 1920 (9:16)**, pixel quadrado, H.264, yuv420p, 30 fps, AAC. Nenhum texto a menos de 60 px da borda. Só programe vídeo com `"ok": true` e `"formato": "1080x1920 9:16 H.264 30fps"` no resultado.json (ou "OK" no `python estudio/validar_video.py <arquivo>`). Vídeos do gerador até 06/12 (720x1280) não podem ser publicados. Para comprimir antes de subir, use o comando de `estudio/mg/PEDIDOS.md` (mantém 1080x1920).
 
+## REPLICAR O QUE MAIS ENGAJA NOS CONCORRENTES (pedido do Bruno, desde 07/12)
+Método em `estudio/benchmark/REPLICAR.md`; receitas em `estudio/benchmark/fila_replicar.json`.
+- **Diretor de imagens:** o roteiro do dia seguinte (`estudio/roteiros/<data>.md`) tem DOIS vídeos: (A) a primeira receita `"testar"` da fila com prazo válido — fiel à estrutura e ao tipo de gancho que deu engajamento no concorrente, mas 100% na nossa marca — e (B) o melhor formato da tabela "Formatos vencedores" (controle). Em cada roteiro, deixe o bloco de pedido pronto e anote o id da receita (R0X) no `historico_edicao.json`. Na nota dos posts, avalie também se a receita foi seguida.
+- **Gerente de marketing:** produz os dois e marca a receita como `"em_teste"` (regra em `estudio/mg/PEDIDOS.md`).
+- Copiar só o padrão (gancho, estrutura, ritmo, chamada); nunca textos, imagens, músicas ou marcas dos concorrentes.
+
 ## Público e voz
 - O Papai Achou é para a **família toda** (mãe, pai, filhos, avós, quem cozinha, quem treina, o gamer da casa), não só para pais. Nada de títulos "pai atleta", "pai gamer": use "pra quem ama esporte", "pro gamer da casa", "presente pra família toda".
 - **Voz padrão das campanhas (a mesma de 01/12): Papai Noel do Kokoro** — voz `pm_santa`, `speed=1.12`, `lang="pt-br"` (kokoro-onnx, o estúdio já baixa o modelo no workflow). Tratamento: reamostrar para 44,1 kHz, `highpass=f=70`, `acompressor=threshold=0.08:ratio=3:attack=5:release=80`, `volume=6dB`. Gere uma frase por cartão (pausa de 0,2 s entre frases) para sincronizar os preços com a fala. NÃO trocar por outra voz (neural/edge-tts, Antonio, voz feminina) sem o Bruno pedir.
