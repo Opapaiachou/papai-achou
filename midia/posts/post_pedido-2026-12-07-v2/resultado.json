@@ -1,0 +1,35 @@
+[
+ {
+  "nome": "07-12_dica_amigo_secreto",
+  "ok": true,
+  "formato": "1080x1920 9:16 H.264 30fps",
+  "arquivo": "midia/videos/07-12_dica_amigo_secreto.mp4",
+  "url": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/midia/videos/07-12_dica_amigo_secreto.mp4",
+  "produtos": [
+   {
+    "chave": "shopee-19797605378",
+    "nome": "Mini lanterna LED recarregável",
+    "preco": 14.0,
+    "preco_antigo": 39.9,
+    "loja": "Shopee",
+    "curto": "1jc4lba"
+   },
+   {
+    "chave": "shopee-52961002943",
+    "nome": "Boné five panel aba curta",
+    "preco": 39.9,
+    "preco_antigo": 124.6,
+    "loja": "Shopee",
+    "curto": "2i2shkx"
+   },
+   {
+    "chave": "shopee-58206970260",
+    "nome": "Jogo de desafio corda e nós",
+    "preco": 30.9,
+    "preco_antigo": 100.0,
+    "loja": "Shopee",
+    "curto": "dk0bipv"
+   }
+  ]
+ }
+]
