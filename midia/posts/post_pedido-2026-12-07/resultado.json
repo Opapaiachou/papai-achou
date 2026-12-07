@@ -1,0 +1,91 @@
+[
+ {
+  "nome": "07-12_preco_primeiro",
+  "ok": true,
+  "formato": "1080x1920 9:16 H.264 30fps",
+  "arquivo": "midia/videos/07-12_preco_primeiro.mp4",
+  "url": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/midia/videos/07-12_preco_primeiro.mp4",
+  "produtos": [
+   {
+    "chave": "shopee-22997357934",
+    "nome": "Fone bluetooth M10 com display",
+    "preco": 20.99,
+    "preco_antigo": 59.99,
+    "loja": "Shopee",
+    "curto": "14c4ag2"
+   },
+   {
+    "chave": "shopee-23191900536",
+    "nome": "Garrafa térmica inox 600 ml",
+    "preco": 33.9,
+    "preco_antigo": 114.0,
+    "loja": "Shopee",
+    "curto": "1koc8s6"
+   },
+   {
+    "chave": "awin-17729-36997716912",
+    "nome": "God of War Ragnarök PS4",
+    "preco": 106.02,
+    "preco_antigo": 316.11,
+    "loja": "Kabum",
+    "curto": "2lkisdz"
+   }
+  ]
+ },
+ {
+  "nome": "07-12_dica_cilada_1080",
+  "ok": false,
+  "motivo": "produto fora do site: awin-30511-46968765199"
+ },
+ {
+  "nome": "story_bolsa_07-12",
+  "ok": true,
+  "formato": "1080x1920 9:16 H.264 30fps",
+  "arquivo": "midia/videos/story_bolsa_07-12.mp4",
+  "url": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/midia/videos/story_bolsa_07-12.mp4",
+  "produtos": [
+   {
+    "chave": "awin-17697-46419102360",
+    "nome": "Bolsa transversal Willibags",
+    "preco": 32.9,
+    "preco_antigo": 109.9,
+    "loja": "Dafiti",
+    "curto": "zyaokhc"
+   }
+  ]
+ },
+ {
+  "nome": "story_relogio_07-12",
+  "ok": true,
+  "formato": "1080x1920 9:16 H.264 30fps",
+  "arquivo": "midia/videos/story_relogio_07-12.mp4",
+  "url": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/midia/videos/story_relogio_07-12.mp4",
+  "produtos": [
+   {
+    "chave": "shopee-22994046973",
+    "nome": "Relógio Curren pulseira de couro",
+    "preco": 125.99,
+    "preco_antigo": 400.0,
+    "loja": "Shopee",
+    "curto": "sqiv5pz"
+   }
+  ]
+ },
+ {
+  "nome": "story_lego_dots_07-12",
+  "ok": true,
+  "formato": "1080x1920 9:16 H.264 30fps",
+  "arquivo": "midia/videos/story_lego_dots_07-12.mp4",
+  "url": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/midia/videos/story_lego_dots_07-12.mp4",
+  "produtos": [
+   {
+    "chave": "awin-30511-33153922645",
+    "nome": "LEGO DOTS Extra Série 6",
+    "preco": 19.99,
+    "preco_antigo": 39.99,
+    "loja": "Lego",
+    "curto": "qabl3xp"
+   }
+  ]
+ }
+]
