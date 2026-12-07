@@ -44,5 +44,5 @@ jobs:
           git add -A dados docs/ofertas.json
           git diff --cached --quiet && exit 0
           git commit -m "Rodada automática do robô"
-          git pull --rebase
+          git pull --rebase -X theirs
           git push
