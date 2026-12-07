@@ -1,0 +1,35 @@
+[
+ {
+  "nome": "07-12_dica_amigo_secreto_v6",
+  "ok": true,
+  "formato": "1080x1920 9:16 H.264 30fps",
+  "arquivo": "midia/videos/07-12_dica_amigo_secreto_v6.mp4",
+  "url": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/midia/videos/07-12_dica_amigo_secreto_v6.mp4",
+  "produtos": [
+   {
+    "chave": "awin-17729-37126370250",
+    "nome": "Suporte para notebook",
+    "preco": 38.99,
+    "preco_antigo": 44.99,
+    "loja": "Kabum",
+    "curto": "1pth14m"
+   },
+   {
+    "chave": "awin-17652-45285164365",
+    "nome": "Camiseta Nike",
+    "preco": 49.99,
+    "preco_antigo": 129.99,
+    "loja": "Nike",
+    "curto": "12g9wds"
+   },
+   {
+    "chave": "shopee-58206970260",
+    "nome": "Jogo de desafio corda e nós",
+    "preco": 30.9,
+    "preco_antigo": 100.0,
+    "loja": "Shopee",
+    "curto": "dk0bipv"
+   }
+  ]
+ }
+]
