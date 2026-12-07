@@ -218,6 +218,11 @@ def ler_telegram(token, chat_id):
         if cmd:
             pedidos.append(cmd)
     _gravar(OFFSET, estado)
+    if resposta.get("result"):  # confirma a leitura no próprio Telegram: o mesmo pedido nunca é atendido duas vezes
+        try:
+            telegram._chamar(token, "getUpdates", {"offset": estado["offset"], "limit": 1, "timeout": 0})
+        except RuntimeError as erro:
+            print(f"Aviso ao confirmar leitura: {erro}")
     if not pedidos:
         print("Nenhum comando novo.")
     for tipo, qtd in pedidos[:4]:  # no máximo 4 pedidos por vez
