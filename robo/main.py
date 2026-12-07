@@ -14,7 +14,7 @@ import sys
 
 import requests
 
-from robo import awin, config, curadoria, grupo, historico, links, magalu, planilha, post, shopee, shopee_feed, telegram, vitrine
+from robo import awin, cartao, config, curadoria, grupo, historico, links, magalu, planilha, post, shopee, shopee_feed, telegram, vitrine
 
 PASTA = os.path.dirname(os.path.dirname(__file__))
 
@@ -73,10 +73,12 @@ def _enviar(token, chat_id, oferta, posicao, total):
     texto = post.texto_canal(oferta)
     com_foto = [{"text": "📲 Postar com foto", "url": post.link_central(oferta["chave"])}]
     so_texto = [{"text": "💬 Abrir no WhatsApp", "url": post.link_whatsapp(texto)}]
+    # Imagem = cartão do Papai Achou (logo, loja, selo, de/por); se não der, a foto do produto.
+    imagem = cartao.garantir(oferta, local=True) or oferta["foto"]
     try:
-        telegram.enviar_post(token, chat_id, oferta["foto"], texto, botoes=[com_foto, so_texto])
+        telegram.enviar_post(token, chat_id, imagem, texto, botoes=[com_foto, so_texto])
     except RuntimeError:  # se o Telegram recusar o link longo do WhatsApp, vai só o botão da Central
-        telegram.enviar_post(token, chat_id, oferta["foto"], texto, botoes=[com_foto])
+        telegram.enviar_post(token, chat_id, imagem, texto, botoes=[com_foto])
 
 
 def rodada(demo=False, teste=False, de_planilha=False):
@@ -173,10 +175,15 @@ def rodada(demo=False, teste=False, de_planilha=False):
             vitrine.salvar_marcas(awin.CATALOGO)
         except Exception as erro:
             print(f"Aviso páginas de marca: {erro}")
+        try:  # produtos de preço cheio das marcas (variedade no grupo): dados/preco_cheio.json
+            grupo.salvar_preco_cheio(awin.CATALOGO, vitrine.chaves_atuais())
+        except Exception as erro:
+            print(f"Aviso preço cheio: {erro}")
         try:  # fila do grupo do WhatsApp (dados/grupo.json): troca o que saiu do site
             grupo.atualizar()
         except Exception as erro:
             print(f"Aviso fila do grupo: {erro}")
+    cartao.limpar()
     if de_planilha:
         planilha.arquivar()
     return escolhidas

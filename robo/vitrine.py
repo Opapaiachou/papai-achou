@@ -4,7 +4,7 @@ import json
 import os
 from datetime import datetime, timedelta, timezone
 
-from robo import awin, config, curadoria, fotos, links, post, semelhanca
+from robo import cartao, awin, config, curadoria, fotos, links, post, semelhanca
 
 ARQUIVO = os.path.join(os.path.dirname(os.path.dirname(__file__)), "docs", "ofertas.json")
 # Vagas guardadas para as marcas da Awin (Nike, adidas, Mizuno, LEGO...): sem isso, as 80 novas de
@@ -117,6 +117,12 @@ def atualizar(escolhidas, arquivo=ARQUIVO, agora=None, vivos=None):
         item["curto"] = links.codigo(item["chave"])  # /o/<código> no site
         if not item.get("foto_post"):
             item["foto_post"] = fotos.garantir(item["chave"], item.get("foto"))
+        # Cartão do Papai Achou já feito hoje para esta oferta (Telegram ou fila do grupo), com o preço atual.
+        card = os.path.join(cartao.PASTA, cartao.nome_arquivo(item))
+        if os.path.exists(card):
+            item["foto_card"] = cartao.URL_PUBLICA.format(arquivo=os.path.basename(card))
+        else:
+            item.pop("foto_card", None)
     fotos.limpar(o["chave"] for o in lista)
     links.gerar(lista)  # códigos dos links curtos opapaiachou.com.br/o/... (dados/links_curtos.json)
 

@@ -1,10 +1,12 @@
 """Fila do grupo do WhatsApp: o que postar em cada horário do dia.
 
-Escala combinada (horário de Brasília):
-  8h  🔥 Maiores descontos   3 posts com foto
-  12h ⭐ Melhores produtos    3 posts com foto (nota, vendas, marcas, "preço bom")
-  18h 🔥 Maiores descontos   3 posts com foto
-  21h 💰 Escala de valor      1 lista com 10 produtos de uma faixa de preço (a faixa muda a cada dia)
+Escala combinada (horário de Brasília). Todo post sai com o CARTÃO do Papai Achou (robo/cartao.py) + o texto padrão:
+  8h  🔥 Maiores descontos   3 posts
+  12h ⭐ Melhores produtos    3 posts (nota, vendas, marcas, "preço bom") · 1 deles original de marca (preço cheio)
+  18h 🔥 Maiores descontos   3 posts
+  21h 💰 Achados da faixa     4 posts de uma faixa de preço (muda a cada dia) · 1 deles original de marca
+  (a lista só de texto das 21h foi aposentada em 07/12 a pedido do Bruno)
+Preço cheio: produtos das marcas da Awin sem desconto (dados/preco_cheio.json, montado pelo robô), para variar.
 
 A fila sai dos achados que estão no site (docs/ofertas.json) e fica em dados/grupo.json, que a
 Central de Postagem (docs/postar.html) lê. Produto que entrou na fila não volta por DIAS_SEM_REPETIR dias.
@@ -25,12 +27,16 @@ import os
 import sys
 from datetime import datetime, timedelta, timezone
 
-from robo import links, post, semelhanca
+import hashlib
+
+from robo import cartao, fotos, links, post, regras, semelhanca
 
 RAIZ = os.path.dirname(os.path.dirname(__file__))
 OFERTAS = os.path.join(RAIZ, "docs", "ofertas.json")
 FILA = os.path.join(RAIZ, "dados", "grupo.json")
 ENVIADOS = os.path.join(RAIZ, "dados", "grupo_enviados.json")
+PRECO_CHEIO = os.path.join(RAIZ, "dados", "preco_cheio.json")
+CHEIO_POR_MARCA = 10
 BRASILIA = timezone(timedelta(hours=-3))
 SITE = "https://opapaiachou.com.br"
 CENTRAL = SITE + "/postar.html"
@@ -45,7 +51,7 @@ BLOCOS = [
     {"id": "8h", "hora": "08:00", "tipo": "descontos", "titulo": "🔥 Maiores descontos", "qtd": 3},
     {"id": "12h", "hora": "12:00", "tipo": "melhores", "titulo": "⭐ Melhores produtos", "qtd": 3},
     {"id": "18h", "hora": "18:00", "tipo": "descontos", "titulo": "🔥 Maiores descontos", "qtd": 3},
-    {"id": "21h", "hora": "21:00", "tipo": "lista", "titulo": "💰 Escala de valor", "qtd": ITENS_LISTA},
+    {"id": "21h", "hora": "21:00", "tipo": "faixa", "titulo": "💰 Achados da faixa", "qtd": 4},
 ]
 
 # Escala de valor: uma faixa por dia, em rodízio. "atalho" é a página curta do site já filtrada.
@@ -58,7 +64,8 @@ FAIXAS = [
 ]
 NUMEROS = ["1️⃣", "2️⃣", "3️⃣", "4️⃣", "5️⃣", "6️⃣", "7️⃣", "8️⃣", "9️⃣", "🔟"]
 CAMPOS = ("chave", "nome", "preco", "preco_antigo", "desconto", "preco_mercado", "loja_mercado", "forma_preco",
-          "categoria", "plataforma", "foto", "foto_post", "curto", "link", "nota", "avaliacoes", "vendas")
+          "categoria", "plataforma", "foto", "foto_post", "foto_card", "curto", "link", "nota", "avaliacoes", "vendas",
+          "preco_cheio")
 
 
 # ---------- leitura e gravação ----------
@@ -169,10 +176,44 @@ def texto_lista(itens, faixa, bloco="21h"):
 
 
 def _item(o, bloco):
+    o = dict(o)
+    if not o.get("foto_post") and o.get("foto"):
+        o["foto_post"] = fotos.garantir(o["chave"], o["foto"])
+    o["foto_card"] = cartao.garantir(o) or o.get("foto_card")
     item = {c: o.get(c) for c in CAMPOS if o.get(c) not in (None, "")}
     item["curto"] = links.codigo(o["chave"])
     item["post"] = texto_post(o, bloco)
     return item
+
+
+# ---------- preço cheio (produtos originais de marca, sem desconto) ----------
+
+def salvar_preco_cheio(catalogo, chaves_site=(), arquivo=PRECO_CHEIO, agora=None):
+    """Separa, de cada marca da Awin, até CHEIO_POR_MARCA produtos de preço cheio (rodízio diário),
+    em faixa de preço de presente e fora do que já está no site com desconto."""
+    agora = agora or agora_brasilia()
+    dia = agora.date().isoformat()
+    site = set(chaves_site or ())
+    saida = []
+    for marca, cat in (catalogo or {}).items():
+        candidatos = []
+        for o in cat.get("sem", []):
+            if o["chave"] in site or not o.get("foto") or not o.get("link"):
+                continue
+            if not 30 <= (o.get("preco") or 0) <= 600 or (o.get("categoria") or "Outros") == "Outros":
+                continue
+            if regras.motivo_bloqueio(o["nome"]):
+                continue
+            candidatos.append(o)
+        candidatos.sort(key=lambda o: hashlib.sha1(f"{dia}|{o['chave']}".encode()).hexdigest())  # muda todo dia
+        for o in semelhanca.sem_repetidos(candidatos)[:CHEIO_POR_MARCA]:
+            saida.append(dict(o, preco_antigo=None, desconto=0, preco_cheio=True, data=agora.isoformat()))
+    if not saida:
+        print("Preço cheio: catálogo vazio nesta rodada; mantive a lista anterior.")
+        return _ler(arquivo, [])
+    _gravar(arquivo, saida)
+    print(f"Preço cheio: {len(saida)} produtos de {len({o['plataforma'] for o in saida})} marcas.")
+    return saida
 
 
 # ---------- montagem da fila ----------
@@ -187,12 +228,24 @@ def faixa_do_dia(dia, disponiveis):
     return FAIXAS[inicio]
 
 
-def _escolher(bloco, livres, qtd, faixa=None):
+def _com_cheio(escolhidas, cheios, qtd):
+    """Troca o último item por 1 produto original de marca (preço cheio), quando houver."""
+    if not cheios or any(o.get("preco_cheio") for o in escolhidas):
+        return escolhidas
+    usadas = {o.get("plataforma") for o in escolhidas}
+    cheio = next((o for o in cheios if o.get("plataforma") not in usadas), cheios[0])
+    return (escolhidas[: qtd - 1] if len(escolhidas) >= qtd else escolhidas) + [cheio]
+
+
+def _escolher(bloco, livres, qtd, faixa=None, cheios=()):
     if bloco["tipo"] == "descontos":
         return _misturar([o for o in livres if (o.get("desconto") or 0) >= 15 and o.get("preco_antigo")], qtd, nota_desconto)
     if bloco["tipo"] == "melhores":
-        return _misturar(livres, qtd, nota_melhor)
-    return _misturar([o for o in livres if _na_faixa(o, faixa)], qtd, nota_lista)
+        return _com_cheio(_misturar(livres, qtd, nota_melhor), list(cheios), qtd)
+    na_faixa = [o for o in livres if _na_faixa(o, faixa)]
+    if bloco["tipo"] == "faixa":
+        return _com_cheio(_misturar(na_faixa, qtd, nota_lista), [o for o in cheios if _na_faixa(o, faixa)], qtd)
+    return _misturar(na_faixa, qtd, nota_lista)
 
 
 def atualizar(ofertas=None, agora=None):
@@ -202,6 +255,8 @@ def atualizar(ofertas=None, agora=None):
     hoje = agora.date().isoformat()
     ofertas = ofertas if ofertas is not None else _ler(OFERTAS, [])
     no_site = {o["chave"]: o for o in ofertas if o.get("chave") and o.get("preco")}
+    cheios_todos = {o["chave"]: o for o in _ler(PRECO_CHEIO, []) if o.get("chave") and o.get("preco")}
+    disponiveis = {**cheios_todos, **no_site}  # o que pode ficar na fila (oferta do site ou preço cheio)
     enviados = _ler(ENVIADOS, {})
     limite = (agora.date() - timedelta(days=DIAS_SEM_REPETIR)).isoformat()
     enviados = {c: d for c, d in enviados.items() if d >= limite}
@@ -210,6 +265,13 @@ def atualizar(ofertas=None, agora=None):
     nova = fila.get("data") != hoje
     if nova:
         fila = {"data": hoje, "blocos": [dict(b, itens=[], avisado=False) for b in BLOCOS]}
+    else:  # fila de hoje feita no modelo antigo (ex.: lista de texto das 21h): troca nos blocos que não passaram
+        modelos = {b["id"]: b for b in BLOCOS}
+        for i, b in enumerate(fila["blocos"]):
+            m = modelos.get(b["id"])
+            hora = datetime.fromisoformat(f"{hoje}T{b['hora']}:00").replace(tzinfo=BRASILIA)
+            if m and b.get("tipo") != m["tipo"] and agora < hora and not b.get("avisado"):
+                fila["blocos"][i] = dict(m, itens=b["itens"][: m["qtd"] - 1], avisado=False)  # 1 vaga para o preço cheio
 
     usados = {i["chave"] for b in fila["blocos"] for i in b["itens"]}
     livres_base = [o for c, o in no_site.items() if c not in enviados and c not in usados]
@@ -222,7 +284,7 @@ def atualizar(ofertas=None, agora=None):
         passou = agora >= hora + timedelta(minutes=90) or bloco.get("avisado") and agora >= hora
         ficam = []
         for item in bloco["itens"]:
-            atual = no_site.get(item["chave"])
+            atual = disponiveis.get(item["chave"])
             if atual:
                 ficam.append(_item(atual, bloco["id"]))
             elif passou:
@@ -232,13 +294,17 @@ def atualizar(ofertas=None, agora=None):
         if not passou and len(ficam) < bloco["qtd"]:
             usados = {i["chave"] for b in fila["blocos"] for i in b["itens"]} | {i["chave"] for i in ficam}
             livres = [o for c, o in no_site.items() if c not in enviados and c not in usados]
-            ja = [no_site[i["chave"]] for i in ficam if i["chave"] in no_site]
-            extras = _escolher(bloco, livres, bloco["qtd"], fila["faixa"])
+            cheios = [o for c, o in cheios_todos.items() if c not in enviados and c not in usados]
+            ja = [disponiveis[i["chave"]] for i in ficam if i["chave"] in disponiveis]
+            extras = _escolher(bloco, livres, bloco["qtd"], fila["faixa"], cheios)
             extras = [o for o in semelhanca.sem_repetidos(ja + extras)[len(ja):]][: bloco["qtd"] - len(ficam)]
             ficam += [_item(o, bloco["id"]) for o in extras]
             for o in extras:
                 enviados[o["chave"]] = hoje
         bloco["itens"] = ficam
+        if bloco["tipo"] == "faixa":
+            bloco["faixa"] = fila["faixa"]
+            bloco["titulo"] = f"💰 Achados {fila['faixa']['rotulo']}"
         if bloco["tipo"] == "lista":
             bloco["faixa"] = fila["faixa"]
             bloco["titulo"] = f"💰 Escala de valor · {fila['faixa']['rotulo']}"
@@ -248,7 +314,7 @@ def atualizar(ofertas=None, agora=None):
     _gravar(FILA, fila)
     _gravar(ENVIADOS, dict(sorted(enviados.items())))
     # Link curto de cada item guardado por 30 dias, mesmo depois de o produto sair do site.
-    links.gerar([no_site[i["chave"]] for b in fila["blocos"] for i in b["itens"] if i["chave"] in no_site])
+    links.gerar([disponiveis[i["chave"]] for b in fila["blocos"] for i in b["itens"] if i["chave"] in disponiveis])
     print(f"Fila do grupo {hoje}: " + ", ".join(f"{b['id']} {len(b['itens'])}" for b in fila["blocos"])
           + f" · faixa {fila['faixa']['rotulo']}" + (f" · {trocas} trocados (saíram do site)" if trocas else ""))
     return fila
