@@ -14,7 +14,7 @@ import sys
 
 import requests
 
-from robo import awin, cartao, config, curadoria, grupo, historico, links, magalu, planilha, post, shopee, shopee_feed, telegram, vitrine
+from robo import awin, cartao, compartilhar, config, curadoria, grupo, historico, links, magalu, planilha, post, shopee, shopee_feed, telegram, vitrine
 
 PASTA = os.path.dirname(os.path.dirname(__file__))
 
@@ -183,6 +183,10 @@ def rodada(demo=False, teste=False, de_planilha=False):
             grupo.atualizar()
         except Exception as erro:
             print(f"Aviso fila do grupo: {erro}")
+        try:  # Central de Postagem: todas as marcas, com e sem desconto (dados/compartilhar.json)
+            compartilhar.rodar()
+        except Exception as erro:
+            print(f"Aviso Central de Postagem: {erro}")
     cartao.limpar()
     if de_planilha:
         planilha.arquivar()
