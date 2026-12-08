@@ -383,7 +383,8 @@
    },
    "resultado": null,
    "medicao_07-12": "Medir CTR do anúncio em 09-10/12 vs 0,75%. Obs.: no mesmo dia entraram 14 negativas e 4 palavras 'prendas' foram pausadas (também podem subir o CTR).",
-   "medicao_08-12": "Só ~24 h no ar: aguardando. Medir CTR em 09-10/12 vs 0,75%."
+   "medicao_08-12": "Só ~24 h no ar: aguardando. Medir CTR em 09-10/12 vs 0,75%.",
+   "medicao_gestor_08-12": "Parcial (dados até 07/12): dia 07/12 = 68 cliques / 9.881 impr. = CTR 0,69% (abaixo de 0,75%, mas é o dia da troca; o Google ainda está aprendendo as combinações). Acumulado 01-07/12: 161 cliques, 22.247 impr., CTR 0,72%, CPC R$ 0,18, R$ 28,80. +9 negativas em 08/12 (navidad, [o natal], mickey, squishy, \"stuffed toy\", nestlé, nestle, \"feito em casa\", \"papai noel quero\"). Medida final segue para 09-10/12."
   },
   {
    "id": "R09",
@@ -412,7 +413,8 @@
    "prazo": "2026-12-18",
    "status": "testar",
    "resultado": null,
-   "nota_07-12": "Sem campanha Meta ativa (impulsionamento 'Presente de Natal até R$ 50' concluído em 04/12: R$ 17,82, 72 cliques no link, CTR 2,07%, CPC R$ 0,25). Testar exige verba nova -> precisa aprovação do Bruno. Base para comparar: CTR 2,07%."
+   "nota_07-12": "Sem campanha Meta ativa (impulsionamento 'Presente de Natal até R$ 50' concluído em 04/12: R$ 17,82, 72 cliques no link, CTR 2,07%, CPC R$ 0,25). Testar exige verba nova -> precisa aprovação do Bruno. Base para comparar: CTR 2,07%.",
+   "nota_08-12": "Meta sem campanha ativa (só o impulsionamento concluído). Segue precisando de aprovação de verba do Bruno."
   }
  ]
 }
