@@ -1,0 +1,7 @@
+[
+ {
+  "nome": "08-12_tour_do_site",
+  "ok": false,
+  "motivo": "KeyError('itens')"
+ }
+]
