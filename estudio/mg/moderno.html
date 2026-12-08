@@ -74,8 +74,8 @@ function montar(){
   h+=`<div class="cena foto" id="c${n}"><img class="bg" id="c${n}img" src="${D}/papai2.jpg"><div class="esc"></div>
   <div class="t k sombra" id="c${n}a" style="top:980px;font-size:${f.tam_linha||92}px">${f.linha}</div>
   <div class="t serif lim sombra" id="c${n}b" style="top:1080px;font-size:${f.tam_destaque||185}px;white-space:nowrap">${f.destaque}</div>
-  <div class="t" id="c${n}c" style="top:1330px"><div class="pill" id="c${n}pill">link na bio → opapaiachou.com.br</div></div>
-  <div class="t fino sombra" id="c${n}d" style="top:1470px;font-size:38px">preços conferidos em ${CFG.data} • <b>links de afiliado</b></div></div>`;
+  <div class="t" id="c${n}c" style="top:1330px"><div class="pill" id="c${n}pill">link na bio → opapaiachou.com.br</div><br><div class="pill" style="margin-top:26px;font-size:40px;padding:20px 40px;background:var(--lil,#F4F1FF)">grupo no WhatsApp → opapaiachou.com.br/zap</div></div>
+  <div class="t fino sombra" id="c${n}d" style="top:1600px;font-size:38px">preços conferidos em ${CFG.data} • <b>links de afiliado</b></div></div>`;
   document.getElementById('cenas').innerHTML=h;document.getElementById('icone').src=CFG.base+'/icone-natal.png';}
 const $=id=>document.getElementById(id);
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
