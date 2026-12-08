@@ -1,0 +1,31 @@
+{
+ "obs": "Pedido do Bruno 08/12: vídeo do Papai apresentando o site (marcas novas, como usar, filtros, compra na loja oficial). Estilo novo 'site' (estudio/mg/site.py): tour gravado no site de verdade.",
+ "videos": [
+  {
+   "nome": "08-12_tour_do_site",
+   "estilo": "site",
+   "url": "https://opapaiachou.com.br/",
+   "cenas": [
+    {"tipo": "papai", "cena": "gamer_videogame_0265d135", "ini": 1.9,
+     "linha": "o site do Papai", "destaque": "CRESCEU", "sub": "mais de 50 mil produtos de marca",
+     "fala": "O site do Papai cresceu! Agora são mais de cinquenta mil produtos de marca."},
+    {"tipo": "site", "roteiro": "marcas", "entra": true,
+     "linha": "marcas novas", "destaque": "no site", "tam_destaque": 120,
+     "novas": ["Calzedonia", "Legale Lover", "Alianças Imperiais", "C&A"],
+     "fala": "Chegaram marcas novas: Calzedonia, Legale Lover, Alianças Imperiais e C e A, junto com Nike, adidas, LEGO e muito mais."},
+    {"tipo": "site", "roteiro": "escolher", "marca": "Calzedonia",
+     "novas": ["Calzedonia", "Legale Lover", "Alianças Imperiais", "C&A"],
+     "linha": "escolha a marca e veja", "destaque": "a loja inteira", "tam_destaque": 108,
+     "fala": "É só tocar em Marca, escolher a sua e ver a loja inteira dela."},
+    {"tipo": "site", "roteiro": "filtros", "busca": "tênis", "categoria": "Crianças",
+     "linha": "busca, categoria e", "destaque": "maior desconto", "tam_destaque": 104,
+     "fala": "Use a busca, as categorias e o Ordenar por maior desconto pra achar rapidinho."},
+    {"tipo": "site", "roteiro": "comprar", "marca": "Nike",
+     "linha": "você compra na", "destaque": "loja oficial", "tam_destaque": 116, "sub": "com o desconto que o Papai achou",
+     "fala": "Achou? Toca em Comprar e finaliza direto na loja oficial, com o desconto que o Papai achou."},
+    {"tipo": "papai", "cena": "esporte_basquete_767ef85b", "ini": 5.3, "fecho": true, "flash": true, "min": 3.0,
+     "fala": "Link na bio e entra no grupo do Papai!"}
+   ]
+  }
+ ]
+}
