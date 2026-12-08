@@ -12,7 +12,9 @@ TEMPO_CARTOES = 5 * 60  # segundos por rodada fazendo os cartões que faltam
 ARQUIVO = os.path.join(os.path.dirname(os.path.dirname(__file__)), "docs", "ofertas.json")
 # Vagas guardadas para as marcas da Awin (Nike, adidas, Mizuno, LEGO...): sem isso, as 80 novas de
 # Shopee/Magalu por rodada empurravam as marcas para fora do site em menos de um dia.
-MARCAS_MAXIMO = 90
+# 08/12: metade da vitrine é das marcas, repartida em rodízio (uma marca não ocupa as vagas das outras),
+# para a página inicial mostrar variedade de lojas e marcas, não só Shopee e Magalu.
+MARCAS_MAXIMO = 150
 CAMPOS = ("chave", "preco", "preco_antigo", "desconto", "preco_mercado", "loja_mercado", "nota", "vendas", "avaliacoes", "forma_preco", "categoria", "loja",
           "foto", "link")
 
@@ -81,6 +83,19 @@ def conferir(antigas, vivos, limite_magalu=None):
     return ficam
 
 
+def _rodizio(itens, limite):
+    """Até `limite` itens, um de cada marca por vez (cada marca na ordem em que veio: os mais novos primeiro)."""
+    filas = {}
+    for o in itens:
+        filas.setdefault(o.get("plataforma") or "", []).append(o)
+    filas, saida = list(filas.values()), []
+    while len(saida) < limite and any(filas):
+        for f in filas:
+            if f and len(saida) < limite:
+                saida.append(f.pop(0))
+    return saida
+
+
 def atualizar(escolhidas, arquivo=ARQUIVO, agora=None, vivos=None):
     agora = agora or datetime.now(timezone.utc)
     novas = []
@@ -109,7 +124,7 @@ def atualizar(escolhidas, arquivo=ARQUIVO, agora=None, vivos=None):
     todas = sorted(novas + antigas, key=lambda o: o.get("data", ""), reverse=True)
     unicas = semelhanca.sem_repetidos(todas)
     # Marcas (Awin) têm vaga garantida até MARCAS_MAXIMO; o resto do limite vai para os mais novos.
-    marcas = [o for o in unicas if str(o.get("chave", "")).startswith("awin-")][:MARCAS_MAXIMO]
+    marcas = _rodizio([o for o in unicas if str(o.get("chave", "")).startswith("awin-")], MARCAS_MAXIMO)
     guardadas = {o.get("chave") for o in marcas}
     demais = [o for o in unicas if o.get("chave") not in guardadas][: config.VITRINE_MAXIMO - len(marcas)]
     lista = sorted(marcas + demais, key=lambda o: o.get("data", ""), reverse=True)
