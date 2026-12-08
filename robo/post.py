@@ -55,7 +55,9 @@ def _nome_curto(nome, limite=60):
     if corte >= 25:
         return nome[:corte].strip()
     palavras = nome[:limite].rsplit(" ", 1)[0].rstrip(" ,-|").split()
-    while len(palavras) > 3 and palavras[-1].lower() in PALAVRAS_SOLTAS:  # não termina em "de", "com", "e"...
+    palavras = [p for i, p in enumerate(palavras) if i == 0 or not p.isalpha() or p.lower() != palavras[i - 1].lower()]  # "Bivolt Bivolt"
+    while len(palavras) > 3 and (palavras[-1].lower() in PALAVRAS_SOLTAS  # não termina em "de", "com", "e"...
+                                 or (palavras[-1].isdigit() and palavras[-2] in {"+", "&"})):  # nem em "+ 1"
         palavras.pop()
     return " ".join(palavras).rstrip(" ,-|+–")
 
