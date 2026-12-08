@@ -11,6 +11,13 @@ Estilos: `moderno` (legendas editoriais: serifa itálica + sans, cotelê/quadric
 `C` (top 3 com contagem), `story` (1 achado, 8 s, área segura do Instagram, "TOQUE NO LINK").
 Voz padrão (Kokoro pm_santa 1.12 tratada), trilha 120 BPM e preços SEMPRE do docs/ofertas.json na hora do render.
 Cenas do Papai para "papai"/"papai_fecho": nomes dos arquivos em midia/cenas (sem .mp4) + segundo do quadro.
+Nos estilos A/B/C o gancho usa 3 s da cena a partir desse segundo (o Papai se mexe); escolha um segundo com gesto.
+
+## Para a nota 8+ (desde 08/12 – régua em `estudio/NOTA_QUALIDADE.md`)
+- Falas curtas: `fala_gancho` até 8 palavras, `nome_fala` até 3 palavras, `fala_fecho` até 8 palavras. O gerador fala só o preço "por" (com centavos); o "de" aparece pequeno e riscado na tela.
+- Marcas: a pronúncia vem de `estudio/mg/pronuncia.py` (Nike = "Náiqui"). Escreva a marca normal na fala; se for uma marca nova, acrescente na tabela antes.
+- Estilo C: a contagem 3-2-1 é automática; `rotulo` é o público ("PRA QUEM TREINA"), curto, e vai na pílula do topo.
+- O fecho dos estilos A/B/C e moderno já mostra o Papai, o site e o GRUPO NO WHATSAPP /zap.
 
 ## Chamadas para o site e o grupo do WhatsApp (OBRIGATÓRIO desde 05/12)
 Baseado no doc "Benchmark de concorrentes – Papai Achou" (https://claude.ai/artifact/2nW5g6rJQh1Fa1L7CMFsau). Todo conteúdo leva a pessoa para o SITE ou para o GRUPO:
