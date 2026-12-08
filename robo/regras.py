@@ -24,6 +24,11 @@ BLOQUEADOS = {
                          r"\bsoco ingles\b", r"\bsimulacro\b"],
     "conteúdo adulto (canal para a família toda)": [r"\bvibrador", r"\blubrificante\b.*\bintimo\b", r"\bgel intimo\b",
                          r"\bsex ?shop\b", r"\berotic", r"\bsexy\b", r"\bponto g\b", r"\bhot ice\b"],
+    "tema impróprio (canal para a família toda)": [r"\blascivia\b", r"\bprostitui", r"\bestupro", r"\bpedofil",
+                         r"\babuso sexual\b", r"\bexploracao sexual\b", r"\bcrimes? sexua", r"\bart\. ?\d+.*\bcp\b"],
+    "não é presente (curso/apostila jurídica)": [r"\bpara concursos?\b", r"\bapostila", r"\bexame da oab\b",
+                         r"\bcodigo penal\b", r"\blegislacao\b", r"\bdireito (penal|civil|constitucional|administrativo|processual)\b",
+                         r"\bescrevente tecnico\b"],
 }
 
 # Exageros que saem do nome do produto antes de ir para o post.
