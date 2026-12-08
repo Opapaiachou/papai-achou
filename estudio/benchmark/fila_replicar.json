@@ -1,7 +1,8 @@
 {
  "como_usar": "Fila de receitas tiradas do que mais engaja nos concorrentes. Método em estudio/benchmark/REPLICAR.md. status: testar -> em_teste -> vencedor | empate | descartado. 'precisa_bruno' = depende de ação manual dele. O Gerente pega a primeira 'testar' com prazo válido; o Analista mede 48 h depois e preenche 'resultado'.",
- "atualizado": "2026-12-07",
+ "atualizado": "2026-12-08",
  "ordem_testar_07-12": "R07 > R04 (até 15/12) > R02 (postar 11/12) > R08 > R03 (story 08-12/12, entra junto) > R06/R09 (anúncios)",
+ "ordem_testar_08-12": "R07 > R04 (até 15/12) > R10 (até 18/12) > R02 (postar 11/12) > R08 > R11 > R03 (story 08-12/12, entra junto) > R06/R09 (anúncios)",
  "receitas": [
   {
    "id": "R01",
@@ -9,15 +10,46 @@
    "tipo": "reels_tiktok",
    "origem": "Padrão dos perfis de achadinhos que mais crescem: abrem com o preço gigante antes de qualquer título (benchmark 06/12).",
    "evidencia": "Nossos Reels com título primeiro têm 50% a 86% de pulo nos 3 s; Top 3 até R$ 50 (preço no título) foi o melhor (65 views).",
-   "receita": {"gancho": "preço mais baixo gigante + '?!' no 0-1 s, rosto do Papai junto", "estrutura": "0-1 s preço | 1-2 s 'O Papai achou!' | 3 produtos de 3-4 s | 2 s chamada", "duracao_s": 20, "chamada": "Salva pra lembrar no amigo secreto + grupo"},
+   "receita": {
+    "gancho": "preço mais baixo gigante + '?!' no 0-1 s, rosto do Papai junto",
+    "estrutura": "0-1 s preço | 1-2 s 'O Papai achou!' | 3 produtos de 3-4 s | 2 s chamada",
+    "duracao_s": 20,
+    "chamada": "Salva pra lembrar no amigo secreto + grupo"
+   },
    "adaptacao": "Estilo C com gancho de 2 linhas: a 1ª é o menor preço do vídeo.",
-   "pedido_modelo": {"nome": "<DD-MM>_preco_primeiro", "estilo": "C", "papai": ["presentes_segurando_presentes_513da984", 2], "gancho": {"linhas": ["R$ 19,99?!", "O PAPAI ACHOU"]}, "fala_gancho": "Dezenove e noventa e nove?! O Papai achou! Top 3 presentes baratinhos!", "fala_fecho": "Salva pra lembrar! Link na bio e entra no grupo do Papai!", "itens": ["<3 chaves do docs/ofertas.json, a mais barata como nº 3, com foto>"]},
+   "pedido_modelo": {
+    "nome": "<DD-MM>_preco_primeiro",
+    "estilo": "C",
+    "papai": [
+     "presentes_segurando_presentes_513da984",
+     2
+    ],
+    "gancho": {
+     "linhas": [
+      "R$ 19,99?!",
+      "O PAPAI ACHOU"
+     ]
+    },
+    "fala_gancho": "Dezenove e noventa e nove?! O Papai achou! Top 3 presentes baratinhos!",
+    "fala_fecho": "Salva pra lembrar! Link na bio e entra no grupo do Papai!",
+    "itens": [
+     "<3 chaves do docs/ofertas.json, a mais barata como nº 3, com foto>"
+    ]
+   },
    "meta": "pulo nos 3 s abaixo de 50%",
    "prazo": "2026-12-20",
    "status": "em_teste",
-   "no_ar": {"data": "2026-12-07", "video": "07-12_preco_primeiro", "redes": ["instagram", "tiktok"]},
+   "no_ar": {
+    "data": "2026-12-07",
+    "video": "07-12_preco_primeiro",
+    "redes": [
+     "instagram",
+     "tiktok"
+    ]
+   },
    "resultado": null,
-   "medicao_07-12": "Aguardando 48 h (no ar 07/12). Medir em 09/12."
+   "medicao_07-12": "Aguardando 48 h (no ar 07/12). Medir em 09/12.",
+   "medicao_08-12": "Só ~24 h no ar: aguardando 48 h. Medir em 09/12 (meta: pulo nos 3 s < 50%)."
   },
   {
    "id": "R05",
@@ -25,7 +57,9 @@
    "tipo": "chamada",
    "origem": "Chamada mais usada pelos maiores perfis de achadinhos (comentário + link na DM).",
    "evidencia": "Nossos Reels têm 0 comentários com 'Comenta 1, 2 ou 3'.",
-   "receita": {"chamada": "Comenta PAPAI que eu te mando o link"},
+   "receita": {
+    "chamada": "Comenta PAPAI que eu te mando o link"
+   },
    "adaptacao": "Só em 1 post e só se o Bruno puder responder à mão nas primeiras 2 h (não há automação grátis).",
    "status": "precisa_bruno",
    "resultado": null
@@ -36,9 +70,50 @@
    "tipo": "reels_tiktok",
    "origem": "Trend de dezembro 'Brr basket' (#burrbasket): cesta de inverno montada objeto por objeto e entregue no final. Formato ligado a data, dura 2-3 semanas.",
    "evidencia": "que.es 01/12/2026 (https://www.que.es/2026/12/01/trends-tiktok-diciembre-2026/): #burrbasket com 39.500 vídeos; trends de formato duram mais que trends de som. Casa com nossa dor: 0 salvamentos (cesta = ideia pra copiar = salvar).",
-   "receita": {"gancho": "cesta vazia + 'Cesta de Natal com R$ X?' no 0-1 s", "estrutura": "0-1,5 s cesta vazia + preço total | 3 itens entrando na cesta, 4 s cada, preço de cada um | 2 s laço/entrega 'pra quem você dava?' | 2 s chamada", "duracao_s": 20, "texto_tela": "preço de cada item entrando + soma no canto", "chamada": "Salva pra montar a sua + manda pra quem faz amigo secreto", "formato": "Reels/TikTok", "tema": "presente de família/amigo secreto, aconchego", "faixa_preco": "itens até R$ 50, cesta até R$ 120"},
+   "receita": {
+    "gancho": "cesta vazia + 'Cesta de Natal com R$ X?' no 0-1 s",
+    "estrutura": "0-1,5 s cesta vazia + preço total | 3 itens entrando na cesta, 4 s cada, preço de cada um | 2 s laço/entrega 'pra quem você dava?' | 2 s chamada",
+    "duracao_s": 20,
+    "texto_tela": "preço de cada item entrando + soma no canto",
+    "chamada": "Salva pra montar a sua + manda pra quem faz amigo secreto",
+    "formato": "Reels/TikTok",
+    "tema": "presente de família/amigo secreto, aconchego",
+    "faixa_preco": "itens até R$ 50, cesta até R$ 120"
+   },
    "adaptacao": "Estilo B (objeto contínuo): a cesta é o objeto que segue na tela; Papai de gorro e camiseta roxa no gancho e na entrega; fundo violeta #5B2EFF, soma em limão #C6F432 com contorno #1A0B5C; voz padrão; 1080x1920; #publi, 'preços podem mudar', rótulo de IA. Sem 'brr basket' nem música do trend embutida. Transição 'limpa a lente' (cesta vazia borrada -> cesta cheia nítida) opcional.",
-   "pedido_modelo": {"nome": "<DD-MM>_cesta_do_papai", "estilo": "B", "papai": ["presentes_entregando_caixa_fa818719", 2], "gancho": {"linhas": ["CESTA DE NATAL", "ATÉ R$ 120?"]}, "fala_gancho": "Uma cesta de Natal completa por menos de cento e vinte reais? O Papai montou!", "fala_fecho": "Salva pra montar a sua! Link na bio e entra no grupo do Papai!", "itens": [{"chave": "shopee-22195065855", "nome_tela": "garrafa térmica inox", "nome_fala": "garrafa térmica de inox"}, {"chave": "magalu-magalu-gcjagg5cfe", "nome_tela": "luminária LED sem fio", "nome_fala": "luminária de LED sem fio"}, {"chave": "magalu-magalu-cb62fj511a", "nome_tela": "jogo Lince pra família", "nome_fala": "jogo Lince pra família toda"}]},
+   "pedido_modelo": {
+    "nome": "<DD-MM>_cesta_do_papai",
+    "estilo": "B",
+    "papai": [
+     "presentes_entregando_caixa_fa818719",
+     2
+    ],
+    "gancho": {
+     "linhas": [
+      "CESTA DE NATAL",
+      "ATÉ R$ 120?"
+     ]
+    },
+    "fala_gancho": "Uma cesta de Natal completa por menos de cento e vinte reais? O Papai montou!",
+    "fala_fecho": "Salva pra montar a sua! Link na bio e entra no grupo do Papai!",
+    "itens": [
+     {
+      "chave": "shopee-22195065855",
+      "nome_tela": "garrafa térmica inox",
+      "nome_fala": "garrafa térmica de inox"
+     },
+     {
+      "chave": "magalu-magalu-gcjagg5cfe",
+      "nome_tela": "luminária LED sem fio",
+      "nome_fala": "luminária de LED sem fio"
+     },
+     {
+      "chave": "magalu-magalu-cb62fj511a",
+      "nome_tela": "jogo Lince pra família",
+      "nome_fala": "jogo Lince pra família toda"
+     }
+    ]
+   },
    "meta": "3+ salvamentos e views acima da média dos últimos 5",
    "prazo": "2026-12-22",
    "status": "testar",
@@ -50,10 +125,70 @@
    "tipo": "reels_tiktok",
    "origem": "Varejo e achadinhos puxam urgência de entrega na 2ª semana de dezembro.",
    "evidencia": "Benchmark 06/12: até ~15/12 é o prazo para chegar antes do Natal.",
-   "receita": {"gancho": "pergunta 'Chega antes do Natal?'", "estrutura": "selo limão 'CHEGA ANTES DO NATAL' + Top 3 com entrega rápida", "duracao_s": 20, "chamada": "Compra até 15/12"},
+   "receita": {
+    "gancho": "pergunta 'Chega antes do Natal?'",
+    "estrutura": "selo limão 'CHEGA ANTES DO NATAL' + Top 3 com entrega rápida",
+    "duracao_s": 20,
+    "chamada": "Compra até 15/12"
+   },
    "adaptacao": "Estilo C; conferir prazo de entrega de cada loja antes; não prometer data.",
    "meta": "views acima da média dos últimos 5",
    "prazo": "2026-12-15",
+   "status": "testar",
+   "resultado": null
+  },
+  {
+   "id": "R10",
+   "nome": "A cartinha da família: o Papai achou tudo",
+   "tipo": "reels_tiktok",
+   "origem": "Guia de fim de ano do TikTok for Business: gancho de 'revelação da lista de desejos' + contagem regressiva + urgência ('termina hoje'). Temas tirados do ranking 'Os Mais Desejados do Ano' do Google (10/12/2025): tênis de corrida (6º), perfume árabe (7º), jogos de tabuleiro (8º).",
+   "evidencia": "https://ads.tiktok.com/business/pt-BR/guides/holiday-shoping-ads-guide (ganchos recomendados; carrossel da Ello com CTR 27% acima do referencial) e https://propmark.com.br/digital/google-revela-os-50-produtos-mais-desejados-do-ano/ (ranking). Sem números de engajamento por vídeo (TikTok/Instagram bloqueiam leitura automática): sinal de formato + demanda, não passa no corte de 3x; entra pela data e pelo encaixe com a voz do Papai Noel.",
+   "receita": {
+    "gancho": "cartinha de Natal na tela + 'A CARTINHA DA FAMÍLIA' no 0-1 s",
+    "estrutura": "0-1,5 s cartinha + Papai de gorro lendo | 3 pedidos, 4 s cada: item riscado na cartinha -> produto + preço | 2 s 'Pedido atendido!' | 2 s chamada",
+    "duracao_s": 20,
+    "texto_tela": "PRA MÃE / PRO PAI / PRA CRIANÇADA + preço de/por; risco limão em cada pedido atendido",
+    "chamada": "Manda pra quem ainda não fez a cartinha + grupo do Papai",
+    "formato": "Reels/TikTok",
+    "tema": "lista de desejos da família toda",
+    "faixa_preco": "R$ 49 a R$ 115"
+   },
+   "adaptacao": "Estilo C (Top 3, formato vencedor) com a cartinha como moldura: o Papai realista de gorro e camiseta roxa no gancho; voz padrão do Papai Noel lendo os pedidos; fundo violeta #5B2EFF, risco e preço em limão #C6F432 com contorno #1A0B5C; 1080x1920; #publi, 'preços podem mudar', rótulo de IA. Sem marcas de terceiros na tela além do nome do produto.",
+   "pedido_modelo": {
+    "nome": "<DD-MM>_cartinha_familia",
+    "estilo": "C",
+    "papai": [
+     "presentes_segurando_presentes_513da984",
+     2
+    ],
+    "gancho": {
+     "linhas": [
+      "A CARTINHA",
+      "DA FAMÍLIA"
+     ]
+    },
+    "fala_gancho": "A cartinha da família chegou! O Papai achou tudo!",
+    "fala_fecho": "Pedido atendido! Manda pra quem ainda não fez a cartinha e entra no grupo do Papai!",
+    "itens": [
+     {
+      "chave": "magalu-magalu-ggd67e3fd1",
+      "nome_tela": "perfume árabe 100 ml",
+      "nome_fala": "pra mãe, perfume árabe"
+     },
+     {
+      "chave": "shopee-58222326167",
+      "nome_tela": "tênis leve pra treino",
+      "nome_fala": "pro pai, tênis leve pra treino"
+     },
+     {
+      "chave": "magalu-magalu-220613800",
+      "nome_tela": "jogo Pizzaria Maluca",
+      "nome_fala": "pra criançada, jogo Pizzaria Maluca"
+     }
+    ]
+   },
+   "meta": "views acima da média dos últimos 5 e 2+ compartilhamentos",
+   "prazo": "2026-12-18",
    "status": "testar",
    "resultado": null
   },
@@ -63,7 +198,12 @@
    "tipo": "reels_tiktok",
    "origem": "Vídeos de comparação de preço entre lojas estão entre os mais salvos/compartilhados nos perfis de ofertas em datas de cupom.",
    "evidencia": "Benchmark 06/12: 12.12 na Shopee e no Mercado Livre; comparação gera salvamento (nosso ponto mais fraco: 0 salvos).",
-   "receita": {"gancho": "pergunta 'Shopee ou Mercado Livre?'", "estrutura": "tela dividida com o mesmo produto nas duas lojas, selo 'MAIS BARATO AQUI', 2 a 3 produtos", "duracao_s": 25, "chamada": "Manda pra quem vai comprar no 12.12 + cupons no grupo"},
+   "receita": {
+    "gancho": "pergunta 'Shopee ou Mercado Livre?'",
+    "estrutura": "tela dividida com o mesmo produto nas duas lojas, selo 'MAIS BARATO AQUI', 2 a 3 produtos",
+    "duracao_s": 25,
+    "chamada": "Manda pra quem vai comprar no 12.12 + cupons no grupo"
+   },
    "adaptacao": "Dica do Papai / estilo moderno; só produtos que existem nas duas lojas no docs/ofertas.json.",
    "meta": "1º vídeo com 3+ salvamentos/compartilhamentos",
    "prazo": "2026-12-12",
@@ -77,11 +217,126 @@
    "tipo": "reels_tiktok",
    "origem": "Promobit, ofertas em destaque de 07/12: relógios dominam (automático mecânico 67 votos, 2º lugar; Pagani 22; Invicta 22).",
    "evidencia": "https://www.promobit.com.br/ (07/12): categoria relógio somou 111 votos = 3,1x a média por oferta em destaque (35,8 votos). Oferta isolada: 1,9x (abaixo do corte de 3x; vale pela categoria).",
-   "receita": {"gancho": "close no relógio + 'parece de R$ 400?'", "estrutura": "0-2 s relógio + pergunta | 3 relógios, 4 s cada, preço de/por | 2 s 'ninguém precisa saber quanto custou' | 2 s chamada", "duracao_s": 20, "texto_tela": "de/por grande, rótulo PRA ELE / PRA ELA", "chamada": "Comenta 1, 2 ou 3 + link na bio", "formato": "Reels/TikTok", "tema": "presente pra pai, avô, namorado(a)", "faixa_preco": "R$ 25 a R$ 310"},
+   "receita": {
+    "gancho": "close no relógio + 'parece de R$ 400?'",
+    "estrutura": "0-2 s relógio + pergunta | 3 relógios, 4 s cada, preço de/por | 2 s 'ninguém precisa saber quanto custou' | 2 s chamada",
+    "duracao_s": 20,
+    "texto_tela": "de/por grande, rótulo PRA ELE / PRA ELA",
+    "chamada": "Comenta 1, 2 ou 3 + link na bio",
+    "formato": "Reels/TikTok",
+    "tema": "presente pra pai, avô, namorado(a)",
+    "faixa_preco": "R$ 25 a R$ 310"
+   },
    "adaptacao": "Estilo moderno (parece caro). Papai segurando caixa de presente no gancho; família toda (um pra ele, um pra ela, um barato pro adolescente); paleta fixa, voz padrão, 1080x1920.",
-   "pedido_modelo": {"nome": "<DD-MM>_relogio_vitrine", "estilo": "moderno", "papai": ["presentes_segurando_presentes_513da984", 2], "papai_fecho": ["presentes_entregando_caixa_fa818719", 2], "gancho": {"linha": "relógio que parece de", "destaque": "vitrine", "sub": "(mas custa <b><u>bem menos</u></b>)"}, "fecho": {"linha": "ninguém precisa saber", "destaque": "quanto custou"}, "fala_gancho": "Relógio que parece de vitrine, mas custa bem menos. O Papai achou!", "fala_fecho": "Ninguém precisa saber quanto custou. Link na bio e entra no grupo do Papai!", "itens": [{"chave": "shopee-22994046973", "nome_tela": "relógio pulseira de couro", "nome_fala": "relógio com pulseira de couro", "prefixo": "pra ele, parece de", "palavra": "vitrine", "fonte": "serif", "rotulo": "PRA ELE"}, {"chave": "magalu-magalu-fcb1169kf5", "nome_tela": "relógio preto e rosé", "nome_fala": "relógio preto e rosé", "prefixo": "pra ela, parece de", "palavra": "joalheria", "fonte": "serif", "rotulo": "PRA ELA"}, {"chave": "shopee-20397976940", "nome_tela": "relógio digital à prova d'água", "nome_fala": "relógio digital à prova d'água", "prefixo": "pro adolescente,", "palavra": "baratinho", "fonte": "pf", "rotulo": "PRA FAMÍLIA TODA"}]},
+   "pedido_modelo": {
+    "nome": "<DD-MM>_relogio_vitrine",
+    "estilo": "moderno",
+    "papai": [
+     "presentes_segurando_presentes_513da984",
+     2
+    ],
+    "papai_fecho": [
+     "presentes_entregando_caixa_fa818719",
+     2
+    ],
+    "gancho": {
+     "linha": "relógio que parece de",
+     "destaque": "vitrine",
+     "sub": "(mas custa <b><u>bem menos</u></b>)"
+    },
+    "fecho": {
+     "linha": "ninguém precisa saber",
+     "destaque": "quanto custou"
+    },
+    "fala_gancho": "Relógio que parece de vitrine, mas custa bem menos. O Papai achou!",
+    "fala_fecho": "Ninguém precisa saber quanto custou. Link na bio e entra no grupo do Papai!",
+    "itens": [
+     {
+      "chave": "shopee-22994046973",
+      "nome_tela": "relógio pulseira de couro",
+      "nome_fala": "relógio com pulseira de couro",
+      "prefixo": "pra ele, parece de",
+      "palavra": "vitrine",
+      "fonte": "serif",
+      "rotulo": "PRA ELE"
+     },
+     {
+      "chave": "magalu-magalu-fcb1169kf5",
+      "nome_tela": "relógio preto e rosé",
+      "nome_fala": "relógio preto e rosé",
+      "prefixo": "pra ela, parece de",
+      "palavra": "joalheria",
+      "fonte": "serif",
+      "rotulo": "PRA ELA"
+     },
+     {
+      "chave": "shopee-20397976940",
+      "nome_tela": "relógio digital à prova d'água",
+      "nome_fala": "relógio digital à prova d'água",
+      "prefixo": "pro adolescente,",
+      "palavra": "baratinho",
+      "fonte": "pf",
+      "rotulo": "PRA FAMÍLIA TODA"
+     }
+    ]
+   },
    "meta": "views acima da média dos últimos 5 e 1+ comentário",
    "prazo": "2026-12-23",
+   "status": "testar",
+   "resultado": null
+  },
+  {
+   "id": "R11",
+   "nome": "1 compra, 2 presentes: os kits do Papai",
+   "tipo": "reels_tiktok",
+   "origem": "Promobit, ofertas em destaque de 08/12: o combo celular + relógio foi a 2ª mais votada (116 votos) e a mais comentada (3); tecnologia somou 75% dos votos do dia.",
+   "evidencia": "https://www.promobit.com.br/ (08/12): 9 destaques, 562 votos, média 62,4. Smart TV 50'' 131 votos (2,1x), combo celular+relógio 116 (1,9x, 3 comentários), fone pra dormir 89 (1,4x). Nenhuma oferta isolada passou de 3x; o padrão 'combo/kit' vale pela relação preço x quantidade em presente de muita gente.",
+   "receita": {
+    "gancho": "número '2 EM 1' gigante + 'pelo preço de 1?' no 0-1 s",
+    "estrutura": "0-1,5 s '1 COMPRA, 2 PRESENTES' | 3 kits, 4 s cada, com divisão na tela (R$ total -> R$ por pessoa) | 2 s 'o Papai fez a conta' | 2 s chamada",
+    "duracao_s": 20,
+    "texto_tela": "preço do kit + 'sai R$ X cada' em limão",
+    "chamada": "Salva pra dividir os presentes + grupo do Papai",
+    "formato": "Reels/TikTok",
+    "tema": "presentes pra muita gente (irmãos, primos, amigo secreto)",
+    "faixa_preco": "kits de R$ 50 a R$ 70"
+   },
+   "adaptacao": "Estilo C. O Papai de gorro 'fazendo a conta' no gancho (tom de pai que confere preço); família toda (irmãos, todo mundo de meia nova, amigo secreto); paleta fixa; voz padrão; 1080x1920; #publi, 'preços podem mudar', rótulo de IA. A conta 'sai R$ X cada' é feita do preço do ofertas.json na hora (conferir antes de postar).",
+   "pedido_modelo": {
+    "nome": "<DD-MM>_kits_do_papai",
+    "estilo": "C",
+    "papai": [
+     "presentes_segurando_presentes_513da984",
+     2
+    ],
+    "gancho": {
+     "linhas": [
+      "1 COMPRA",
+      "2 PRESENTES"
+     ]
+    },
+    "fala_gancho": "Uma compra, dois presentes? O Papai fez a conta!",
+    "fala_fecho": "Salva pra dividir os presentes! Link na bio e entra no grupo do Papai!",
+    "itens": [
+     {
+      "chave": "shopee-58269285458",
+      "nome_tela": "kit 2 pares de tênis infantil",
+      "nome_fala": "dois pares de tênis pros irmãos"
+     },
+     {
+      "chave": "shopee-44056719694",
+      "nome_tela": "kit 10 pares de meias",
+      "nome_fala": "dez pares de meia pra família toda"
+     },
+     {
+      "chave": "shopee-58252564632",
+      "nome_tela": "kit canetas brush coloridas",
+      "nome_fala": "kit de canetas pra dividir com o amigo secreto"
+     }
+    ]
+   },
+   "meta": "1+ salvamento e views acima da média dos últimos 5",
+   "prazo": "2026-12-22",
    "status": "testar",
    "resultado": null
   },
@@ -91,7 +346,12 @@
    "tipo": "story",
    "origem": "Perfis de cupom fazem Story diário 'faltam X dias' com enquete.",
    "evidencia": "'Faltam 7 dias pra Black Friday' foi nosso melhor TikTok (104 views).",
-   "receita": {"gancho": "número gigante 'FALTAM X DIAS'", "estrutura": "1 Story por dia de 08 a 12/12 + enquete 'Vai comprar o quê?'", "duracao_s": 8, "chamada": "adesivo de link para opapaiachou.com.br/zap?z=story"},
+   "receita": {
+    "gancho": "número gigante 'FALTAM X DIAS'",
+    "estrutura": "1 Story por dia de 08 a 12/12 + enquete 'Vai comprar o quê?'",
+    "duracao_s": 8,
+    "chamada": "adesivo de link para opapaiachou.com.br/zap?z=story"
+   },
    "adaptacao": "Estilo story; Papai de gorro apontando para o número.",
    "meta": "toques no adesivo do grupo",
    "prazo": "2026-12-12",
@@ -104,13 +364,26 @@
    "tipo": "anuncio_google",
    "origem": "Anúncios de presentes de Natal que rodam há semanas na Central de Transparência do Google usam preço no título e prazo de entrega.",
    "evidencia": "A conferir pelo Analista em adstransparency.google.com (anúncios ativos há 14+ dias). 07/12: a página não abre pela leitura automática (sem dados).",
-   "receita": {"titulos": ["Presentes até R$ 50", "Chega Antes do Natal", "Preço Conferido Hoje"], "descricao": "padrão: benefício + prova + chamada"},
+   "receita": {
+    "titulos": [
+     "Presentes até R$ 50",
+     "Chega Antes do Natal",
+     "Preço Conferido Hoje"
+    ],
+    "descricao": "padrão: benefício + prova + chamada"
+   },
    "adaptacao": "Gestor de campanhas troca títulos/descrições sem aumentar verba; sem nome de loja de terceiros.",
    "meta": "CTR acima do atual",
    "status": "em_teste",
-   "no_ar": {"data": "2026-12-07", "onde": "Google Ads, anúncio responsivo da campanha 'Natal 2026 - Pesquisa - Presentes'", "mudanca": "+3 títulos: 'Preço Conferido Hoje', 'Escolha Já Antes do Natal', 'Achados de Natal Conferidos' ('Presentes Até R$ 50' já existia; sem 'Chega Antes do Natal' para não prometer prazo); descrição 1 -> 'Presentes até R$ 50, 100 e 200 com preço conferido hoje no histórico. Veja as ideias!'", "ctr_antes": "0,75% (01-06/12: 93 cliques / 12.366 impr., CPC méd. R$ 0,18)"},
+   "no_ar": {
+    "data": "2026-12-07",
+    "onde": "Google Ads, anúncio responsivo da campanha 'Natal 2026 - Pesquisa - Presentes'",
+    "mudanca": "+3 títulos: 'Preço Conferido Hoje', 'Escolha Já Antes do Natal', 'Achados de Natal Conferidos' ('Presentes Até R$ 50' já existia; sem 'Chega Antes do Natal' para não prometer prazo); descrição 1 -> 'Presentes até R$ 50, 100 e 200 com preço conferido hoje no histórico. Veja as ideias!'",
+    "ctr_antes": "0,75% (01-06/12: 93 cliques / 12.366 impr., CPC méd. R$ 0,18)"
+   },
    "resultado": null,
-   "medicao_07-12": "Medir CTR do anúncio em 09-10/12 vs 0,75%. Obs.: no mesmo dia entraram 14 negativas e 4 palavras 'prendas' foram pausadas (também podem subir o CTR)."
+   "medicao_07-12": "Medir CTR do anúncio em 09-10/12 vs 0,75%. Obs.: no mesmo dia entraram 14 negativas e 4 palavras 'prendas' foram pausadas (também podem subir o CTR).",
+   "medicao_08-12": "Só ~24 h no ar: aguardando. Medir CTR em 09-10/12 vs 0,75%."
   },
   {
    "id": "R09",
@@ -118,7 +391,22 @@
    "tipo": "anuncio_meta",
    "origem": "Guia de anúncios de Natal no Facebook (winninghunter, 2026): estrutura destinatário + motivo + prova + oferta + prazo, uma mensagem forte por anúncio.",
    "evidencia": "https://winninghunter.com/pt/blog/christmas-facebook-ads : estudo Confect (2,8 bi impressões de catálogo Meta) — dez/2025 vs jan-out: CPM +21%, conversão +16%, ROAS +25%. Biblioteca de Anúncios da Meta bloqueada para leitura automática (robots) — confirmar à mão anúncios de achadinhos ativos há 14+ dias.",
-   "receita": {"titulos": ["Presente pro sogro até R$ 50", "Chega antes do Natal?", "O Papai conferiu o preço"], "textos": ["Ainda falta o presente do sogro? O Papai separou 3 até R$ 50, com preço conferido hoje. Compra até 15/12.", "Amigo secreto até R$ 50: 3 ideias que não erram. Preço conferido hoje pelo Papai."], "publicos_sugeridos": ["pais e mães 28-55, interesse presentes/compras online", "quem interage com @opapaiachou (remarketing, se existir)"], "chamada": "Saiba mais -> opapaiachou.com.br (UTM)"},
+   "receita": {
+    "titulos": [
+     "Presente pro sogro até R$ 50",
+     "Chega antes do Natal?",
+     "O Papai conferiu o preço"
+    ],
+    "textos": [
+     "Ainda falta o presente do sogro? O Papai separou 3 até R$ 50, com preço conferido hoje. Compra até 15/12.",
+     "Amigo secreto até R$ 50: 3 ideias que não erram. Preço conferido hoje pelo Papai."
+    ],
+    "publicos_sugeridos": [
+     "pais e mães 28-55, interesse presentes/compras online",
+     "quem interage com @opapaiachou (remarketing, se existir)"
+    ],
+    "chamada": "Saiba mais -> opapaiachou.com.br (UTM)"
+   },
    "adaptacao": "Gestor de campanhas: só reescrever criativo/texto de campanha existente, sem aumentar verba. Um destinatário por anúncio (sogro, amigo secreto, criança). Sem nome de loja de terceiros. #publi.",
    "meta": "CTR acima do atual",
    "prazo": "2026-12-18",
