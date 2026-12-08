@@ -1,7 +1,10 @@
 [
  {
   "nome": "08-12_tour_do_site",
-  "ok": false,
-  "motivo": "NameError(\"name 'PLACEHOLDER' is not defined\")"
+  "ok": true,
+  "formato": "1080x1920 9:16 H.264 30fps",
+  "duracao": 29.87,
+  "arquivo": "midia/videos/08-12_tour_do_site.mp4",
+  "url": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/midia/videos/08-12_tour_do_site.mp4"
  }
 ]
