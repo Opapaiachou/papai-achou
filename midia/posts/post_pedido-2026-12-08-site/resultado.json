@@ -2,6 +2,6 @@
  {
   "nome": "08-12_tour_do_site",
   "ok": false,
-  "motivo": "KeyError('itens')"
+  "motivo": "NameError(\"name 'PLACEHOLDER' is not defined\")"
  }
 ]
