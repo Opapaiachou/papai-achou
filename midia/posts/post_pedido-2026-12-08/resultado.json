@@ -1,12 +1,68 @@
 [
  {
   "nome": "08-12_cesta_do_papai",
-  "ok": false,
-  "motivo": "foto não baixou: magalu-magalu-cb62fj511a"
+  "ok": true,
+  "formato": "1080x1920 9:16 H.264 30fps",
+  "arquivo": "midia/videos/08-12_cesta_do_papai.mp4",
+  "url": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/midia/videos/08-12_cesta_do_papai.mp4",
+  "produtos": [
+   {
+    "chave": "shopee-23698107266",
+    "nome": "jogo de cartas pra família",
+    "preco": 27.5,
+    "preco_antigo": 90.0,
+    "loja": "Shopee",
+    "curto": "2d7a7bu"
+   },
+   {
+    "chave": "shopee-58215184944",
+    "nome": "garrafa 800 ml com canudo",
+    "preco": 38.77,
+    "preco_antigo": 99.0,
+    "loja": "Shopee",
+    "curto": "2h7jrz9"
+   },
+   {
+    "chave": "awin-30511-34318765967",
+    "nome": "LEGO DOTS Série 7",
+    "preco": 19.99,
+    "preco_antigo": 39.99,
+    "loja": "Lego",
+    "curto": "1m7ii1h"
+   }
+  ]
  },
  {
   "nome": "08-12_top3_ate60",
-  "ok": false,
-  "motivo": "foto não baixou: magalu-magalu-240395700"
+  "ok": true,
+  "formato": "1080x1920 9:16 H.264 30fps",
+  "arquivo": "midia/videos/08-12_top3_ate60.mp4",
+  "url": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/midia/videos/08-12_top3_ate60.mp4",
+  "produtos": [
+   {
+    "chave": "awin-108626-40352632316",
+    "nome": "Liquidificador Arno Power Mix",
+    "preco": 54.99,
+    "preco_antigo": 164.99,
+    "loja": "Arno",
+    "curto": "2m2dw3u"
+   },
+   {
+    "chave": "awin-17729-37126370250",
+    "nome": "Suporte de notebook Octoo",
+    "preco": 38.99,
+    "preco_antigo": 44.99,
+    "loja": "Kabum",
+    "curto": "1pth14m"
+   },
+   {
+    "chave": "shopee-52963909149",
+    "nome": "Camiseta dry fit academia",
+    "preco": 24.99,
+    "preco_antigo": 79.99,
+    "loja": "Shopee",
+    "curto": "1dwcbqc"
+   }
+  ]
  }
 ]
