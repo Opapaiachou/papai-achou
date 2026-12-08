@@ -41,6 +41,8 @@ SR, BPM = 44100, 120
 BEAT = 60 / BPM
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36"}
 VOZ = os.path.join(AQUI, "..", "voz")
+sys.path.insert(0, AQUI)
+from pronuncia import falar  # marcas na pronúncia brasileira ("Nike" -> "Náiqui")
 
 # ---------- números por extenso ----------
 _U = "zero um dois três quatro cinco seis sete oito nove dez onze doze treze quatorze quinze dezesseis dezessete dezoito dezenove".split()
@@ -60,7 +62,13 @@ def extenso(n):
 
 
 def reais(v):
-    return extenso(round(v)) + " reais"
+    """Preço falado igual ao da tela: 49,99 -> "quarenta e nove e noventa e nove"; 119,00 -> "cento e dezenove reais"."""
+    r, c = int(v), int(round((v - int(v)) * 100))
+    if c == 100: r, c = r + 1, 0
+    if c == 0: return extenso(r) + (" real" if r == 1 else " reais")
+    if c < 10:  # 106,02 -> "cento e seis reais e dois centavos"
+        return extenso(r) + (" real" if r == 1 else " reais") + " e " + extenso(c) + (" centavo" if c == 1 else " centavos")
+    return extenso(r) + " e " + extenso(c)
 
 
 # ---------- recursos ----------
@@ -113,7 +121,7 @@ def voz(frase, arq):
     if _kokoro is None:
         from kokoro_onnx import Kokoro
         _kokoro = Kokoro(os.path.join(VOZ, "kokoro-v1.0.onnx"), os.path.join(VOZ, "voices-v1.0.bin"))
-    a, sr = _kokoro.create(frase, voice="pm_santa", speed=1.12, lang="pt-br")
+    a, sr = _kokoro.create(falar(frase), voice="pm_santa", speed=1.12, lang="pt-br")
     sf.write(arq + ".raw.wav", a, sr)
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", arq + ".raw.wav", "-af",
                     f"aresample={SR},highpass=f=70,acompressor=threshold=0.08:ratio=3:attack=5:release=80,volume=6dB",
@@ -150,7 +158,7 @@ def trilha(dur):
 def _fonemas(texto):
     """Quantos fonemas o Kokoro fala no texto (pontuação e espaços não contam)."""
     voz("a", os.path.join(VOZ, "_aquecer.wav")) if _kokoro is None else None
-    return len(re.sub(r"[\s,.;:!?ˈˌ]", "", _kokoro.tokenizer.phonemize(texto, lang="pt-br")))
+    return len(re.sub(r"[\s,.;:!?ˈˌ]", "", _kokoro.tokenizer.phonemize(falar(texto), lang="pt-br")))
 
 
 def tempos_marcas(fala, marcas, a):
@@ -289,7 +297,7 @@ def gerar_video(v, ofertas, data):
     falas_itens = []
     for it in itens:
         pre = it.get("prefixo_fala") or (f"{it['prefixo']} {it['palavra']}:" if estilo == "moderno" else "")
-        fala = (pre + " " if pre else "") + f"{it.get('nome_fala') or it['nome_tela']}, de {reais(it['preco_antigo'])}, por {reais(it['preco'])}."
+        fala = (pre + " " if pre else "") + f"{it.get('nome_fala') or it['nome_tela']}, por {reais(it['preco'])}."  # o "de" fica só na tela (pequeno e riscado): cartão mais curto
         falas_itens.append(fala[0].upper() + fala[1:])
     if estilo == "story":
         falas = [falas_itens[0].rstrip(".") + "!"]
@@ -297,6 +305,13 @@ def gerar_video(v, ofertas, data):
         falas = [v["fala_gancho"]] + falas_itens + [v["fala_fecho"]]
     if v.get("papai"):
         quadro(v["papai"][0], v["papai"][1], os.path.join(pasta, "papai.jpg"))
+    n_quadros = 0
+    if v.get("papai") and estilo in ("A", "B", "C"):  # Papai EM MOVIMENTO no gancho: 3 s da cena a 30 fps
+        os.makedirs(os.path.join(pasta, "pp"), exist_ok=True)
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", str(v["papai"][1]), "-i", os.path.join(RAIZ, "midia", "cenas", v["papai"][0] + ".mp4"),
+                        "-t", "3.2", "-vf", "crop=540:960:90:162,scale=720:1280,fps=30", "-q:v", "3",
+                        os.path.join(pasta, "pp", "%03d.jpg")], check=False)
+        n_quadros = len(glob.glob(os.path.join(pasta, "pp", "*.jpg")))
     if v.get("papai_fecho"):
         quadro(v["papai_fecho"][0], v["papai_fecho"][1], os.path.join(pasta, "papai2.jpg"))
     elif v.get("papai"):
@@ -308,7 +323,7 @@ def gerar_video(v, ofertas, data):
     audio(falas, pasta, minimo=7.5 if estilo == "story" else 2.0, marcas=marcas_faladas)
     cfg = {"estilo": {"A": "A", "B": "B", "C": "C", "story": "S"}.get(estilo, "M"), "base": "../../docs/img",
            "papai": bool(v.get("papai")), "itens": itens, "gancho": v.get("gancho", {}), "fecho": v.get("fecho", {}), "data": data,
-           "marcas": v.get("marcas") or []}
+           "marcas": v.get("marcas") or [], "papai_frames": n_quadros}
     if estilo in ("A",):
         cfg["gancho"] = [[p, d_] for p, d_ in v["gancho"]["palavras"]]
     if estilo in ("B", "C"):
