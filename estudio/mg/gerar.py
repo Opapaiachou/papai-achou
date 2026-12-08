@@ -7,7 +7,7 @@ com o resultado (preços usados, produtos que saíram do site) em midia/posts/po
 Formato do pedido:
 {
  "videos": [
-  {"nome": "04-12_parece_caro", "estilo": "moderno",          # moderno | A | B | C | story
+  {"nome": "04-12_parece_caro", "estilo": "moderno",          # moderno | A | B | C | story | site (tour do site, ver tour_site.py)
    "papai": ["presentes_segurando_presentes_513da984", 2],    # cena de midia/cenas e segundo (abertura)
    "papai_fecho": ["presentes_entregando_caixa_fa818719", 2], # (moderno) foto do fecho
    "gancho": {"linha": "presentes que parecem", "destaque": "caros", "sub": "(mas custam <b><u>bem menos</u></b>)"},
@@ -264,6 +264,18 @@ async def gravar(html, d, saida, w, h, fps=30):
 # ---------- pedido ----------
 def gerar_video(v, ofertas, data):
     nome = v["nome"]; estilo = v.get("estilo", "moderno")
+    if estilo == "site":  # Papai apresentando o site (tour gravado no site de verdade) — ver tour_site.py
+        sys.path.insert(0, AQUI)
+        import tour_site as tour
+        saida, dur = tour.gerar_video_site(v, voz, trilha, SAIDA_V)
+        sys.path.insert(0, os.path.join(AQUI, ".."))
+        from validar_video import validar
+        ok_fmt, problemas = validar(saida)
+        if not ok_fmt:
+            os.remove(saida)
+            return {"nome": nome, "ok": False, "motivo": "fora do padrão 1080x1920: " + "; ".join(problemas)}
+        return {"nome": nome, "ok": True, "formato": "1080x1920 9:16 H.264 30fps", "duracao": dur, "arquivo": f"midia/videos/{nome}.mp4",
+                "url": f"https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/midia/videos/{nome}.mp4"}
     d = os.path.join("work", nome); pasta = os.path.join(AQUI, d); os.makedirs(pasta, exist_ok=True)
     itens = []
     for i, it in enumerate(v["itens"]):
