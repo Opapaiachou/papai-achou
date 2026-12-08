@@ -4,6 +4,10 @@ Todo vídeo novo (Reels e TikTok, 9:16, 15 a 30 s) usa este cardápio. A regra �
 nunca repetir a mesma combinação do vídeo anterior e sempre testar pelo menos 1 recurso novo,
 mantendo o que deu mais retenção. Cada vídeo publicado é anotado em `estudio/historico_edicao.json`.
 
+## NOTA DE QUALIDADE (régua fixa desde 08/12) – leia `estudio/NOTA_QUALIDADE.md`
+Pedido do Bruno: só publicar vídeo **nota 8 ou 9**, e trabalhar cada roteiro para chegar ao **10**. A nota é a soma de 10 critérios de 1 ponto (gancho, Papai em movimento, preço, narração, ritmo, edição, área segura, produtos, chamada, estratégia), cada um provado no vídeo. Nota 7 só sai com o ponto que faltou anotado; nota 6 ou menos volta para correção. Todo roteiro termina com a **nota prevista** ponto a ponto e o que falta para o 10.
+**Pronúncia:** a voz padrão lê marcas pela tabela `estudio/mg/pronuncia.py` (Nike = "Náiqui", KaBuM = "Cabúm", Shopee = "Xópi"…). Marca nova no roteiro = conferir se está na tabela; se não estiver, acrescentar e conferir os fonemas antes do render. O preço é falado com centavos, igual à tela.
+
 ## FORMATO OBRIGATÓRIO (trava desde 06/12) – leia `estudio/FORMATO_VIDEO.md`
 Todo vídeo de Reels, Stories e TikTok: **1080 x 1920 (9:16)**, pixel quadrado, H.264, yuv420p, 30 fps, AAC. Nenhum texto a menos de 60 px da borda. Só programe vídeo com `"ok": true` e `"formato": "1080x1920 9:16 H.264 30fps"` no resultado.json (ou "OK" no `python estudio/validar_video.py <arquivo>`). Vídeos do gerador até 06/12 (720x1280) não podem ser publicados. Para comprimir antes de subir, use o comando de `estudio/mg/PEDIDOS.md` (mantém 1080x1920).
 
@@ -118,4 +122,4 @@ Tracking de texto (o texto acompanha a pessoa ou objeto) · Outline (contorno nu
 
 ## Checklist antes de liberar
 - [ ] Formato conferido: 1080x1920 9:16, yuv420p, 30 fps (`validar_video.py` OK) e nenhum texto cortado na borda
-1. Gancho em até 1,5 s? 2. Pelo menos 2 transições e 1 recurso novo frente ao vídeo anterior? 3. Palavra-destaque no gancho e no preço? 4. Nenhum texto em cima do rosto? 5. Áudio sem estourar e cartões sincronizados? 6. Chamada final com o site? 7. Registro feito em `historico_edicao.json`.
+1. Gancho em até 1,5 s? 2. Pelo menos 2 transições e 1 recurso novo frente ao vídeo anterior? 3. Palavra-destaque no gancho e no preço? 4. Nenhum texto em cima do rosto? 5. Áudio sem estourar e cartões sincronizados? 6. Chamada final com o site? 7. Registro feito em `historico_edicao.json`. 8. Nota ≥ 8 na régua de `estudio/NOTA_QUALIDADE.md` (pontos anotados), com as marcas faladas certo (`estudio/mg/pronuncia.py`) e o preço falado igual ao da tela?
