@@ -438,20 +438,23 @@
   function intercalar(lista) {
     var fila = lista.slice().sort(COMPARAR[estado.ordem] || COMPARAR.melhores);
     if (estado.ordem === "menor") return fila;  // por preço, a ordem é a ordem
-    // Variedade: escolhe o mais bem colocado da fila, com duas regras:
-    // - no máximo 2 achados seguidos da mesma loja, se houver outra loja disponível (lojas intercaladas);
+    // Variedade (pedido do Bruno: a vitrine mistura TODAS as lojas e marcas, não só Shopee e Magalu):
+    // - rodízio de lojas: uma loja que apareceu nos últimos N cards (N = nº de lojas disponíveis - 1, até 8)
+    //   só volta se nenhuma outra loja tiver achado sobrando;
     // - repetir uma categoria dos últimos 4 cards custa 60 posições (categorias misturadas).
     var resultado = [];
     function k(o) { return o.plataforma || "Shopee"; }
     while (fila.length) {
-      var n = resultado.length, rc = resultado.slice(-4);
-      var travada = n >= 2 && k(resultado[n - 1]) === k(resultado[n - 2]) ? k(resultado[n - 1]) : null;
-      if (travada && !fila.some(function (o) { return k(o) !== travada; })) travada = null;
+      var rc = resultado.slice(-4);
+      var lojas = {};
+      fila.forEach(function (o) { lojas[k(o)] = 1; });
+      var janela = Math.min(Object.keys(lojas).length - 1, 8);
+      var recentes = janela > 0 ? resultado.slice(-janela).map(k) : [];
       var melhor = -1, nota = -1e9;
       for (var j = 0; j < fila.length; j++) {
         var c = fila[j];
-        if (travada && k(c) === travada) continue;
         var v = -j;
+        if (recentes.indexOf(k(c)) >= 0) v -= 1e6;
         rc.forEach(function (r) { if (r.categoria === c.categoria) v -= 60; });
         if (v > nota) { nota = v; melhor = j; }
       }
