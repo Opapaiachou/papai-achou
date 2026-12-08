@@ -1,5 +1,5 @@
 {
- "obs": "Gerente 08/12 (manhã): Vídeo A = receita R07 da fila (cesta do Papai, estilo B); garrafa inox e luminária do modelo saíram do site, trocadas por garrafa esportiva 800 ml e LEGO DOTS (soma ~R$ 96). Vídeo B = controle Top 3 em contagem (estilo C), produtos com de/por e foto.",
+ "obs": "Gerente 08/12 (manhã): Vídeo A = receita R07 da fila (cesta do Papai, estilo B); garrafa inox e luminária do modelo saíram do site, trocadas por garrafa esportiva 800 ml e LEGO DOTS (soma ~R$ 96). Vídeo B = controle Top 3 em contagem (estilo C), produtos com de/por e foto. | 07h20: Lince e boneca (Magalu) com foto bloqueada -> jogo de cartas infantil (cesta) e suporte de notebook Octoo (top 3).",
  "videos": [
   {
    "nome": "08-12_cesta_do_papai",
@@ -9,7 +9,7 @@
    "fala_gancho": "Uma cesta de Natal completa por até cem reais? O Papai montou!",
    "fala_fecho": "Salva pra montar a sua! Link na bio e entra no grupo do Papai!",
    "itens": [
-    {"chave": "magalu-magalu-cb62fj511a", "nome_tela": "jogo Lince pra família", "nome_fala": "jogo Lince pra família toda", "rotulo": "PRA FAMÍLIA TODA"},
+    {"chave": "shopee-23698107266", "nome_tela": "jogo de cartas pra família", "nome_fala": "jogo de cartas pra brincar em família", "rotulo": "PRA FAMÍLIA TODA"},
     {"chave": "shopee-58215184944", "nome_tela": "garrafa 800 ml com canudo", "nome_fala": "garrafa de oitocentos mililitros com canudo", "rotulo": "PRA QUEM TREINA"},
     {"chave": "awin-30511-34318765967", "nome_tela": "LEGO DOTS Série 7", "nome_fala": "LEGO DOTS", "rotulo": "PRAS CRIANÇAS"}
    ]
@@ -23,7 +23,7 @@
    "fala_fecho": "Salva pra lembrar no amigo secreto! Link na bio e entra no grupo do Papai!",
    "itens": [
     {"chave": "awin-108626-40352632316", "nome_tela": "Liquidificador Arno Power Mix", "nome_fala": "liquidificador Arno", "rotulo": "PRA QUEM COZINHA"},
-    {"chave": "magalu-magalu-240395700", "nome_tela": "Boneca Mulher Maravilha", "nome_fala": "boneca Mulher Maravilha", "rotulo": "PRAS CRIANÇAS"},
+    {"chave": "awin-17729-37126370250", "nome_tela": "Suporte de notebook Octoo", "nome_fala": "suporte de notebook Octoo", "rotulo": "PRA QUEM ESTUDA"},
     {"chave": "shopee-52963909149", "nome_tela": "Camiseta dry fit academia", "nome_fala": "camiseta dry fit", "rotulo": "PRA QUEM TREINA"}
    ]
   }
