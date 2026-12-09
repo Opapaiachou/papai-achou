@@ -1,6 +1,6 @@
 {
  "como_usar": "Fila de receitas tiradas do que mais engaja nos concorrentes. Método em estudio/benchmark/REPLICAR.md. status: testar -> em_teste -> vencedor | empate | descartado. 'precisa_bruno' = depende de ação manual dele. O Gerente pega a primeira 'testar' com prazo válido; o Analista mede 48 h depois e preenche 'resultado'.",
- "atualizado": "2026-12-08",
+ "atualizado": "2026-12-09",
  "ordem_testar_07-12": "R07 > R04 (até 15/12) > R02 (postar 11/12) > R08 > R03 (story 08-12/12, entra junto) > R06/R09 (anúncios)",
  "ordem_testar_08-12": "R07 > R04 (até 15/12) > R10 (até 18/12) > R02 (postar 11/12) > R08 > R11 > R03 (story 08-12/12, entra junto) > R06/R09 (anúncios)",
  "receitas": [
@@ -49,7 +49,8 @@
    },
    "resultado": null,
    "medicao_07-12": "Aguardando 48 h (no ar 07/12). Medir em 09/12.",
-   "medicao_08-12": "Só ~24 h no ar: aguardando 48 h. Medir em 09/12 (meta: pulo nos 3 s < 50%)."
+   "medicao_08-12": "Só ~24 h no ar: aguardando 48 h. Medir em 09/12 (meta: pulo nos 3 s < 50%).",
+   "medicao_09-12": "Sem dados (48 h+): o vídeo 07-12_preco_primeiro (fone, garrafa, God of War, gancho 'R$ 20,99?!') não aparece no Metricool. Os 2 Reels do IG com data 07/12 são outros (esporte Nike/adidas/Mizuno 15h31: 4 views, pulo 50%; dica amigo secreto 22h01: 3 views) e o TikTok não tem vídeo depois de 06/12. Se não foi ao ar, voltar para 'testar' e reprogramar. Referência (média dos últimos 5 Reels IG): 31,8 views, 0 salvos, 0,4 compart."
   },
   {
    "id": "R05",
@@ -117,7 +118,8 @@
    "meta": "3+ salvamentos e views acima da média dos últimos 5",
    "prazo": "2026-12-22",
    "status": "testar",
-   "resultado": null
+   "resultado": null,
+   "nota_09-12": "Ainda não foi ao ar: nenhum Reels/TikTok com data de 08/12 no Metricool (programação de 08/12 ficou pronta, mas o Chrome do Bruno estava fora do ar). Segue a 1ª da fila."
   },
   {
    "id": "R04",
@@ -189,6 +191,64 @@
    },
    "meta": "views acima da média dos últimos 5 e 2+ compartilhamentos",
    "prazo": "2026-12-18",
+   "status": "testar",
+   "resultado": null
+  },
+  {
+   "id": "R12",
+   "nome": "Amigo secreto da média: o Papai gastou menos que R$ 74",
+   "tipo": "reels_tiktok",
+   "origem": "Pesquisa CNDL/SPC Brasil divulgada em 07/12/2026: 55,9 milhões vão fazer amigo secreto, presente médio de R$ 74, 66% em família. Número concreto e atual = gancho de 'número + comparação' (formato 'você está pagando mais que a média?').",
+   "evidencia": "https://www.portalr3.com.br/2026/12/07/amigo-secreto-natal-pesquisa-cndl (R$ 74, 55,9 mi, 66% em família, R$ 6,2 bi). Dado de demanda, não de engajamento por post (Instagram/TikTok bloqueiam leitura automática): não passa no corte de 3x, entra pela data (sorteios desta semana e da próxima) e por casar com nossa Dica do Papai (formato vencedor).",
+   "receita": {
+    "gancho": "'R$ 74' gigante riscado + 'a média do amigo secreto' no 0-1 s",
+    "estrutura": "0-1,5 s R$ 74 riscado + Papai de gorro | 3 presentes abaixo da média, 4 s cada, com 'economiza R$ X' | 2 s 'o Papai fez a conta' | 2 s chamada",
+    "duracao_s": 20,
+    "texto_tela": "preço de/por + selo limão 'R$ X ABAIXO DA MÉDIA'",
+    "chamada": "Manda pro grupo da família antes do sorteio + grupo do Papai",
+    "formato": "Reels/TikTok",
+    "tema": "amigo secreto em família",
+    "faixa_preco": "R$ 25 a R$ 70"
+   },
+   "adaptacao": "Estilo C (Top 3, vencedor) com tom de Dica do Papai: o Papai realista de gorro e camiseta roxa 'conferindo a conta'; voz padrão; fundo violeta #5B2EFF, selo em limão #C6F432 com contorno #1A0B5C; 1080x1920; #publi, 'preços podem mudar', rótulo de IA. Citar 'pesquisa CNDL' só na legenda. A economia ('R$ X abaixo da média') é 74 menos o preço do ofertas.json na hora (conferir antes de postar). Sem itens magalu (foto 403).",
+   "pedido_modelo": {
+    "nome": "<DD-MM>_amigo_secreto_media",
+    "estilo": "C",
+    "papai": [
+     "presentes_segurando_presentes_513da984",
+     2
+    ],
+    "gancho": {
+     "linhas": [
+      "R$ 74?",
+      "PAGA MENOS!"
+     ]
+    },
+    "fala_gancho": "Amigo secreto por setenta e quatro? Paga menos!",
+    "fala_fecho": "Manda pra família e entra no grupo!",
+    "itens": [
+     {
+      "chave": "shopee-58207145524",
+      "nome_tela": "caixa de som à prova d'água",
+      "nome_fala": "caixa de som",
+      "rotulo": "PRA TODOS"
+     },
+     {
+      "chave": "awin-108626-40538986576",
+      "nome_tela": "cafeteira Arno inox",
+      "nome_fala": "cafeteira Arno",
+      "rotulo": "PRA QUEM AMA CAFÉ"
+     },
+     {
+      "chave": "shopee-46255848427",
+      "nome_tela": "xadrez magnético portátil",
+      "nome_fala": "xadrez magnético",
+      "rotulo": "PRA CRIANÇADA"
+     }
+    ]
+   },
+   "meta": "2+ compartilhamentos e views acima da média dos últimos 5 (31,8 no IG)",
+   "prazo": "2026-12-20",
    "status": "testar",
    "resultado": null
   },
@@ -341,6 +401,64 @@
    "resultado": null
   },
   {
+   "id": "R13",
+   "nome": "Escada de preço: o mesmo presente pra 3 bolsos",
+   "tipo": "reels_tiktok",
+   "origem": "Promobit, ofertas em destaque de 09/12: a oferta 'guarda-chuva' da Amazon (Galaxy Watch8, iPhone e outros, 'a partir de R$ 799') teve 774 votos. O padrão é uma vitrine com várias faixas de preço do mesmo tipo de presente: cada pessoa acha o seu bolso.",
+   "evidencia": "https://www.promobit.com.br/ (09/12): 12 destaques, 1.042 votos, média 86,8. Guarda-chuva Amazon 774 = 8,9x a média (fora da curva). Depois: PS5 Slim 50, cupom Casa e Cozinha 48, Smart TV 43'' 45; Spider-Man PS5 foi o mais comentado (8). Relógio Casio segue em destaque (22 votos, reforça a R08).",
+   "receita": {
+    "gancho": "3 preços em escada no 0-1 s: 'R$ 19 / R$ 32 / R$ 56: qual é o seu bolso?'",
+    "estrutura": "0-1,5 s escada de preços + Papai de gorro | 3 degraus, 4 s cada, do mais barato ao mais caro, mesmo tipo de presente (som) | 2 s 'tem pra todo bolso' | 2 s chamada",
+    "duracao_s": 20,
+    "texto_tela": "degrau 1/2/3 com preço de/por e o que muda de um pro outro",
+    "chamada": "Comenta 1, 2 ou 3 (qual bolso) + grupo do Papai",
+    "formato": "Reels/TikTok",
+    "tema": "presente de som/tecnologia pra família toda",
+    "faixa_preco": "R$ 19 a R$ 56"
+   },
+   "adaptacao": "Estilo C com a contagem trocada por degraus (3 = mais barato... 1 = mais completo); o Papai realista de gorro subindo a escada no gancho; voz padrão; paleta fixa (degraus em violeta #5B2EFF, preço em limão #C6F432, contorno #1A0B5C); 1080x1920; #publi, 'preços podem mudar', rótulo de IA. Sem marca de terceiros na tela além do nome do produto.",
+   "pedido_modelo": {
+    "nome": "<DD-MM>_escada_de_preco",
+    "estilo": "C",
+    "papai": [
+     "presentes_entregando_caixa_fa818719",
+     2
+    ],
+    "gancho": {
+     "linhas": [
+      "QUAL É O",
+      "SEU BOLSO?"
+     ]
+    },
+    "fala_gancho": "Som pra todo bolso? O Papai achou!",
+    "fala_fecho": "Comenta seu bolso e entra no grupo!",
+    "itens": [
+     {
+      "chave": "shopee-18099964785",
+      "nome_tela": "fone bluetooth A31",
+      "nome_fala": "fone bluetooth",
+      "rotulo": "BOLSO APERTADO"
+     },
+     {
+      "chave": "shopee-58272890980",
+      "nome_tela": "fone bluetooth X55 com visor LED",
+      "nome_fala": "fone com visor",
+      "rotulo": "BOLSO MÉDIO"
+     },
+     {
+      "chave": "shopee-58207145524",
+      "nome_tela": "caixa de som à prova d'água",
+      "nome_fala": "caixa de som",
+      "rotulo": "BOLSO FOLGADO"
+     }
+    ]
+   },
+   "meta": "1+ comentário e views acima da média dos últimos 5 (31,8 no IG)",
+   "prazo": "2026-12-23",
+   "status": "testar",
+   "resultado": null
+  },
+  {
    "id": "R03",
    "nome": "Contagem regressiva 12.12 (Story)",
    "tipo": "story",
@@ -356,7 +474,8 @@
    "meta": "toques no adesivo do grupo",
    "prazo": "2026-12-12",
    "status": "testar",
-   "resultado": null
+   "resultado": null,
+   "nota_09-12": "Sem Story de 08/12 confirmado. Restam 09 a 12/12: 'FALTAM 3 DIAS' hoje."
   },
   {
    "id": "R06",
@@ -384,7 +503,8 @@
    "resultado": null,
    "medicao_07-12": "Medir CTR do anúncio em 09-10/12 vs 0,75%. Obs.: no mesmo dia entraram 14 negativas e 4 palavras 'prendas' foram pausadas (também podem subir o CTR).",
    "medicao_08-12": "Só ~24 h no ar: aguardando. Medir CTR em 09-10/12 vs 0,75%.",
-   "medicao_gestor_08-12": "Parcial (dados até 07/12): dia 07/12 = 68 cliques / 9.881 impr. = CTR 0,69% (abaixo de 0,75%, mas é o dia da troca; o Google ainda está aprendendo as combinações). Acumulado 01-07/12: 161 cliques, 22.247 impr., CTR 0,72%, CPC R$ 0,18, R$ 28,80. +9 negativas em 08/12 (navidad, [o natal], mickey, squishy, \"stuffed toy\", nestlé, nestle, \"feito em casa\", \"papai noel quero\"). Medida final segue para 09-10/12."
+   "medicao_gestor_08-12": "Parcial (dados até 07/12): dia 07/12 = 68 cliques / 9.881 impr. = CTR 0,69% (abaixo de 0,75%, mas é o dia da troca; o Google ainda está aprendendo as combinações). Acumulado 01-07/12: 161 cliques, 22.247 impr., CTR 0,72%, CPC R$ 0,18, R$ 28,80. +9 negativas em 08/12 (navidad, [o natal], mickey, squishy, \"stuffed toy\", nestlé, nestle, \"feito em casa\", \"papai noel quero\"). Medida final segue para 09-10/12.",
+   "medicao_09-12": "Sem dados pelo Analista: o Google Ads não está ligado ao Metricool (consulta de campanhas 07-08/12 vazia). O Gestor de campanhas fecha a medida em 10/12 vs CTR 0,75%."
   },
   {
    "id": "R09",
@@ -416,5 +536,6 @@
    "nota_07-12": "Sem campanha Meta ativa (impulsionamento 'Presente de Natal até R$ 50' concluído em 04/12: R$ 17,82, 72 cliques no link, CTR 2,07%, CPC R$ 0,25). Testar exige verba nova -> precisa aprovação do Bruno. Base para comparar: CTR 2,07%.",
    "nota_08-12": "Meta sem campanha ativa (só o impulsionamento concluído). Segue precisando de aprovação de verba do Bruno."
   }
- ]
+ ],
+ "ordem_testar_09-12": "R07 (ainda não foi ao ar) > R04 (até 15/12, falta pedido_modelo) > R02 (postar 11/12) > R10 (até 18/12) > R12 (amigo secreto, até 20/12) > R08 > R11 > R13 > R03 (Story até 12/12, entra junto) > R06/R09 (anúncios). R01: reprogramar se não foi ao ar."
 }
