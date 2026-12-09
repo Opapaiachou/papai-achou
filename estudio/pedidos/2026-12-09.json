@@ -1,0 +1,27 @@
+{
+ "obs": "Gerente 09/12 (10h10): Vídeo A = receita R04 da fila (Chega antes do Natal?, estilo C) conforme roteiro do Diretor; Vídeo B = controle Dica do Papai (estilo moderno). Todos os produtos conferidos no docs/ofertas.json com foto.",
+ "videos": [
+  {"nome": "09-12_chega_antes_natal", "estilo": "C",
+   "papai": ["presentes_entregando_caixa_fa818719", 2],
+   "gancho": {"linhas": ["CHEGA ANTES", "DO NATAL?"]},
+   "fala_gancho": "Chega antes do Natal? O Papai separou!",
+   "fala_fecho": "Compra até dia quinze e confere o prazo no CEP. Link na bio e entra no grupo do Papai!",
+   "itens": [
+    {"chave": "awin-79926-43947719607", "nome_tela": "Regata adidas infantil", "nome_fala": "regata adidas", "rotulo": "PRAS CRIANÇAS"},
+    {"chave": "awin-17652-36331839760", "nome_tela": "Sacola Nike Brasília 18 L", "nome_fala": "sacola Nike", "rotulo": "PRA QUEM TREINA"},
+    {"chave": "awin-17729-38657632185", "nome_tela": "Horizon Forbidden West PS4", "nome_fala": "Horizon", "rotulo": "PRO GAMER"}
+   ]},
+  {"nome": "09-12_dica_outra_loja", "estilo": "moderno",
+   "papai": ["gamer_videogame_0265d135", 2],
+   "papai_fecho": ["gamer_videogame_0265d135", 4],
+   "gancho": {"linha": "desconto de verdade ou", "destaque": "cilada?", "sub": "(o Papai <b><u>ensina</u></b> em 2 passos)"},
+   "fecho": {"linha": "faltam 3 dias pro 12.12:", "destaque": "salva essa dica"},
+   "fala_gancho": "Desconto de verdade ou cilada? O Papai ensina!",
+   "fala_fecho": "Três dias pro doze doze! Salva a dica e entra no grupo!",
+   "itens": [
+    {"chave": "awin-30511-46968765199", "nome_tela": "LEGO Star Wars Robô Clone", "nome_fala": "Primeiro: compara com outra loja. LEGO Star Wars", "prefixo": "1. compara com", "palavra": "outra loja", "fonte": "serif", "rotulo": "PASSO 1"},
+    {"chave": "awin-17729-46493045985", "nome_tela": "Microfone Havit GK66", "nome_fala": "Segundo: confere a data. Microfone Havit", "prefixo": "2. confere a", "palavra": "data", "fonte": "serif", "rotulo": "PASSO 2"},
+    {"chave": "awin-17729-46858149353", "nome_tela": "Caixa de som Redragon GS500", "nome_fala": "Caixa de som", "prefixo": "pro gamer", "palavra": "da casa", "fonte": "pf", "rotulo": "PRO GAMER"}
+   ]}
+ ]
+}
