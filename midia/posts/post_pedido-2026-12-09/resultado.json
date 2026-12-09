@@ -1,0 +1,40 @@
+[
+ {
+  "nome": "09-12_chega_antes_natal",
+  "ok": true,
+  "formato": "1080x1920 9:16 H.264 30fps",
+  "arquivo": "midia/videos/09-12_chega_antes_natal.mp4",
+  "url": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/midia/videos/09-12_chega_antes_natal.mp4",
+  "produtos": [
+   {
+    "chave": "awin-79926-43947719607",
+    "nome": "Regata adidas infantil",
+    "preco": 49.99,
+    "preco_antigo": 149.99,
+    "loja": "adidas",
+    "curto": "12o9bnw"
+   },
+   {
+    "chave": "awin-17652-36331839760",
+    "nome": "Sacola Nike Brasília 18 L",
+    "preco": 99.99,
+    "preco_antigo": 249.99,
+    "loja": "Nike",
+    "curto": "2c5ah7s"
+   },
+   {
+    "chave": "awin-17729-38657632185",
+    "nome": "Horizon Forbidden West PS4",
+    "preco": 106.02,
+    "preco_antigo": 235.9,
+    "loja": "Kabum",
+    "curto": "1swgdid"
+   }
+  ]
+ },
+ {
+  "nome": "09-12_dica_outra_loja",
+  "ok": false,
+  "motivo": "produto fora do site: awin-30511-46968765199"
+ }
+]
