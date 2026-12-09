@@ -1,5 +1,5 @@
 {
- "obs": "Gerente 09/12 (10h10): Vídeo A = receita R04 da fila (Chega antes do Natal?, estilo C) conforme roteiro do Diretor; Vídeo B = controle Dica do Papai (estilo moderno). Todos os produtos conferidos no docs/ofertas.json com foto.",
+ "obs": "Gerente 09/12 (10h10): Vídeo A = receita R04 da fila (Chega antes do Natal?, estilo C) conforme roteiro do Diretor; Vídeo B = controle Dica do Papai (estilo moderno). | 10h25: B falhou (gerador exige preco_antigo; LEGO/Havit/Redragon só têm preço de outra loja) -> Dica refeita como 09-12_dica_cilada com 3 itens com de/por e foto (Arno mixer, mochila adidas, tênis Nike infantil); passo 1 vira 'confere o preço de antes'.",
  "videos": [
   {"nome": "09-12_chega_antes_natal", "estilo": "C",
    "papai": ["presentes_entregando_caixa_fa818719", 2],
@@ -11,7 +11,7 @@
     {"chave": "awin-17652-36331839760", "nome_tela": "Sacola Nike Brasília 18 L", "nome_fala": "sacola Nike", "rotulo": "PRA QUEM TREINA"},
     {"chave": "awin-17729-38657632185", "nome_tela": "Horizon Forbidden West PS4", "nome_fala": "Horizon", "rotulo": "PRO GAMER"}
    ]},
-  {"nome": "09-12_dica_outra_loja", "estilo": "moderno",
+  {"nome": "09-12_dica_cilada", "estilo": "moderno",
    "papai": ["gamer_videogame_0265d135", 2],
    "papai_fecho": ["gamer_videogame_0265d135", 4],
    "gancho": {"linha": "desconto de verdade ou", "destaque": "cilada?", "sub": "(o Papai <b><u>ensina</u></b> em 2 passos)"},
@@ -19,9 +19,9 @@
    "fala_gancho": "Desconto de verdade ou cilada? O Papai ensina!",
    "fala_fecho": "Três dias pro doze doze! Salva a dica e entra no grupo!",
    "itens": [
-    {"chave": "awin-30511-46968765199", "nome_tela": "LEGO Star Wars Robô Clone", "nome_fala": "Primeiro: compara com outra loja. LEGO Star Wars", "prefixo": "1. compara com", "palavra": "outra loja", "fonte": "serif", "rotulo": "PASSO 1"},
-    {"chave": "awin-17729-46493045985", "nome_tela": "Microfone Havit GK66", "nome_fala": "Segundo: confere a data. Microfone Havit", "prefixo": "2. confere a", "palavra": "data", "fonte": "serif", "rotulo": "PASSO 2"},
-    {"chave": "awin-17729-46858149353", "nome_tela": "Caixa de som Redragon GS500", "nome_fala": "Caixa de som", "prefixo": "pro gamer", "palavra": "da casa", "fonte": "pf", "rotulo": "PRO GAMER"}
+    {"chave": "awin-108626-40352632434", "nome_tela": "Mixer Arno Turbomix 3 em 1", "nome_fala": "Primeiro: confere o preço de antes. Mixer Arno", "prefixo": "1. confere o", "palavra": "preço de antes", "fonte": "serif", "rotulo": "PASSO 1"},
+    {"chave": "awin-79926-41837097981", "nome_tela": "Mochila adidas Adicolor", "nome_fala": "Segundo: confere a data. Mochila adidas", "prefixo": "2. confere a", "palavra": "data", "fonte": "serif", "rotulo": "PASSO 2"},
+    {"chave": "awin-17652-46118060617", "nome_tela": "Tênis Nike Star Runner 3 infantil", "nome_fala": "Tênis Nike infantil", "prefixo": "pras", "palavra": "crianças", "fonte": "pf", "rotulo": "PRAS CRIANÇAS"}
    ]}
  ]
 }
