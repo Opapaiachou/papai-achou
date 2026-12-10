@@ -1,7 +1,35 @@
 [
  {
   "nome": "10-12_top3_preco_primeiro",
-  "ok": false,
-  "motivo": "produto fora do site: shopee-58262489760"
+  "ok": true,
+  "formato": "1080x1920 9:16 H.264 30fps",
+  "arquivo": "midia/videos/10-12_top3_preco_primeiro.mp4",
+  "url": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/midia/videos/10-12_top3_preco_primeiro.mp4",
+  "produtos": [
+   {
+    "chave": "shopee-58201605532",
+    "nome": "Kit churrasco 3 peças",
+    "preco": 27.98,
+    "preco_antigo": 86.99,
+    "loja": "Shopee",
+    "curto": "c9s8wxf"
+   },
+   {
+    "chave": "shopee-23358331893",
+    "nome": "Pelúcia Metoo 33 cm",
+    "preco": 50.99,
+    "preco_antigo": 171.63,
+    "loja": "Shopee",
+    "curto": "1hijoop"
+   },
+   {
+    "chave": "awin-17697-46507648305",
+    "nome": "Bolsa transversal com corrente",
+    "preco": 59.9,
+    "preco_antigo": 199.9,
+    "loja": "Dafiti",
+    "curto": "1093818"
+   }
+  ]
  }
 ]
