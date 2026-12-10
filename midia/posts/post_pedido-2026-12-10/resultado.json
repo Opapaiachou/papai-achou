@@ -1,40 +1,7 @@
 [
  {
-  "nome": "10-12_cartinha_familia",
-  "ok": true,
-  "formato": "1080x1920 9:16 H.264 30fps",
-  "arquivo": "midia/videos/10-12_cartinha_familia.mp4",
-  "url": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/midia/videos/10-12_cartinha_familia.mp4",
-  "produtos": [
-   {
-    "chave": "awin-108626-40538986576",
-    "nome": "Cafeteira Arno inox 600 ml",
-    "preco": 58.33,
-    "preco_antigo": 174.99,
-    "loja": "Arno",
-    "curto": "2hkqoo5"
-   },
-   {
-    "chave": "awin-17652-36479558139",
-    "nome": "Camiseta Nike Pro Dri-FIT",
-    "preco": 99.99,
-    "preco_antigo": 249.99,
-    "loja": "Nike",
-    "curto": "2n8rwcc"
-   },
-   {
-    "chave": "awin-30511-34318765967",
-    "nome": "LEGO DOTS Esporte",
-    "preco": 19.99,
-    "preco_antigo": 39.99,
-    "loja": "Lego",
-    "curto": "1m7ii1h"
-   }
-  ]
- },
- {
   "nome": "10-12_top3_preco_primeiro",
   "ok": false,
-  "motivo": "CalledProcessError(254, ['ffmpeg', '-y', '-v', 'error', '-ss', '1', '-i', '/home/runner/work/papai-achou/papai-achou/midia/cenas/Man_pointing_at_product_bcfadf32.mp4', '-frames:v', '1', '-vf', 'crop=540:960:90:162,scale=720:1280', '/home/runner/work/papai-achou/papai-achou/estudio/mg/work/10-12_top3"
+  "motivo": "produto fora do site: shopee-58262489760"
  }
 ]
