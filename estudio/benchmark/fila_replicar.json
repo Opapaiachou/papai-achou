@@ -1,6 +1,6 @@
 {
  "como_usar": "Fila de receitas tiradas do que mais engaja nos concorrentes. Método em estudio/benchmark/REPLICAR.md. status: testar -> em_teste -> vencedor | empate | descartado. 'precisa_bruno' = depende de ação manual dele. O Gerente pega a primeira 'testar' com prazo válido; o Analista mede 48 h depois e preenche 'resultado'.",
- "atualizado": "2026-12-09",
+ "atualizado": "2026-12-10",
  "ordem_testar_07-12": "R07 > R04 (até 15/12) > R02 (postar 11/12) > R08 > R03 (story 08-12/12, entra junto) > R06/R09 (anúncios)",
  "ordem_testar_08-12": "R07 > R04 (até 15/12) > R10 (até 18/12) > R02 (postar 11/12) > R08 > R11 > R03 (story 08-12/12, entra junto) > R06/R09 (anúncios)",
  "receitas": [
@@ -38,7 +38,7 @@
    },
    "meta": "pulo nos 3 s abaixo de 50%",
    "prazo": "2026-12-20",
-   "status": "em_teste",
+   "status": "testar",
    "no_ar": {
     "data": "2026-12-07",
     "video": "07-12_preco_primeiro",
@@ -50,7 +50,8 @@
    "resultado": null,
    "medicao_07-12": "Aguardando 48 h (no ar 07/12). Medir em 09/12.",
    "medicao_08-12": "Só ~24 h no ar: aguardando 48 h. Medir em 09/12 (meta: pulo nos 3 s < 50%).",
-   "medicao_09-12": "Sem dados (48 h+): o vídeo 07-12_preco_primeiro (fone, garrafa, God of War, gancho 'R$ 20,99?!') não aparece no Metricool. Os 2 Reels do IG com data 07/12 são outros (esporte Nike/adidas/Mizuno 15h31: 4 views, pulo 50%; dica amigo secreto 22h01: 3 views) e o TikTok não tem vídeo depois de 06/12. Se não foi ao ar, voltar para 'testar' e reprogramar. Referência (média dos últimos 5 Reels IG): 31,8 views, 0 salvos, 0,4 compart."
+   "medicao_09-12": "Sem dados (48 h+): o vídeo 07-12_preco_primeiro (fone, garrafa, God of War, gancho 'R$ 20,99?!') não aparece no Metricool. Os 2 Reels do IG com data 07/12 são outros (esporte Nike/adidas/Mizuno 15h31: 4 views, pulo 50%; dica amigo secreto 22h01: 3 views) e o TikTok não tem vídeo depois de 06/12. Se não foi ao ar, voltar para 'testar' e reprogramar. Referência (média dos últimos 5 Reels IG): 31,8 views, 0 salvos, 0,4 compart.",
+   "medicao_10-12": "Sem dados de novo: 07-12_preco_primeiro não aparece no Metricool (IG nem TikTok, 07 a 10/12). Volta para 'testar' (regra de 09/12)."
   },
   {
    "id": "R05",
@@ -136,8 +137,18 @@
    "adaptacao": "Estilo C; conferir prazo de entrega de cada loja antes; não prometer data.",
    "meta": "views acima da média dos últimos 5",
    "prazo": "2026-12-15",
-   "status": "testar",
-   "resultado": null
+   "status": "em_teste",
+   "resultado": null,
+   "no_ar": {
+    "data": "2026-12-09",
+    "hora": "20:00",
+    "video": "'Chega antes do Natal? O Papai separou 3 achados de loja oficial' (regata adidas infantil, sacola Nike, Horizon PS4)",
+    "redes": [
+     "tiktok"
+    ],
+    "obs": "Não aparece Reels de 09/12 no Instagram (Metricool 10/12 08h30): só TikTok."
+   },
+   "medicao_10-12": "Parcial (~12 h, não conta): TikTok 53 views, 2 curtidas, 0 comentários, 0 compart. Média dos últimos 5 TikToks (03-08/12): 81,8 views. Medida oficial em 11/12 20h (48 h)."
   },
   {
    "id": "R10",
@@ -456,7 +467,8 @@
    "meta": "1+ comentário e views acima da média dos últimos 5 (31,8 no IG)",
    "prazo": "2026-12-23",
    "status": "testar",
-   "resultado": null
+   "resultado": null,
+   "reforco_10-12": "Promobit 10/12: de novo a oferta 'guarda-chuva' lidera: 'Shopee com até 70% OFF' (a partir de R$ 53,87) com 1.380 votos vs ~22 das outras 10 ofertas do dia (média sem ela 17,1) = 60x+. 2º dia seguido em que a vitrine com várias faixas de preço é a mais votada: subir a R13 na fila."
   },
   {
    "id": "R03",
@@ -504,7 +516,8 @@
    "medicao_07-12": "Medir CTR do anúncio em 09-10/12 vs 0,75%. Obs.: no mesmo dia entraram 14 negativas e 4 palavras 'prendas' foram pausadas (também podem subir o CTR).",
    "medicao_08-12": "Só ~24 h no ar: aguardando. Medir CTR em 09-10/12 vs 0,75%.",
    "medicao_gestor_08-12": "Parcial (dados até 07/12): dia 07/12 = 68 cliques / 9.881 impr. = CTR 0,69% (abaixo de 0,75%, mas é o dia da troca; o Google ainda está aprendendo as combinações). Acumulado 01-07/12: 161 cliques, 22.247 impr., CTR 0,72%, CPC R$ 0,18, R$ 28,80. +9 negativas em 08/12 (navidad, [o natal], mickey, squishy, \"stuffed toy\", nestlé, nestle, \"feito em casa\", \"papai noel quero\"). Medida final segue para 09-10/12.",
-   "medicao_09-12": "Sem dados pelo Analista: o Google Ads não está ligado ao Metricool (consulta de campanhas 07-08/12 vazia). O Gestor de campanhas fecha a medida em 10/12 vs CTR 0,75%."
+   "medicao_09-12": "Sem dados pelo Analista: o Google Ads não está ligado ao Metricool (consulta de campanhas 07-08/12 vazia). O Gestor de campanhas fecha a medida em 10/12 vs CTR 0,75%.",
+   "medicao_10-12": "Sem dados pelo Analista (Google Ads fora do Metricool). Hoje é o dia do Gestor fechar vs CTR 0,75%; registrar o resultado aqui."
   },
   {
    "id": "R09",
@@ -535,7 +548,139 @@
    "resultado": null,
    "nota_07-12": "Sem campanha Meta ativa (impulsionamento 'Presente de Natal até R$ 50' concluído em 04/12: R$ 17,82, 72 cliques no link, CTR 2,07%, CPC R$ 0,25). Testar exige verba nova -> precisa aprovação do Bruno. Base para comparar: CTR 2,07%.",
    "nota_08-12": "Meta sem campanha ativa (só o impulsionamento concluído). Segue precisando de aprovação de verba do Bruno."
+  },
+  {
+   "id": "R14",
+   "nome": "Querido Papai Noel, eu sou adulto: a lista útil do Papai",
+   "tipo": "reels_tiktok",
+   "origem": "Trends de dezembro/2026 no Instagram e TikTok: 'Dear Santa, I'm a size…' (texto na tela 'Querido Papai Noel, meu tamanho é…' + desejo que não tem tamanho, 5-10 s, convite pra comentar o seu) e 'Christmas list as an adult' (lista de Natal de adulto com coisas úteis e chatas da casa, comentários enchem de pedidos). Gancho do tipo 'cena com que todo mundo se identifica' / 'referência a trend'.",
+   "evidencia": "newengen.com/insights/instagram-trends (dez/2026: 'Dear Santa, I'm a Size' em várias listas de trends da semana, usado por salões, lojas e concessionárias; sem contagem). lightreel.ai/blogs/viral-ugc-trends (28/11-05/12: 'adult Christmas list' de @chanbaker 'muito acima dos posts ao redor' do próprio perfil; comentários cheios de pedidos; Instagram premia 'guias puxados por comentário'). virlo.ai (snapshot 10/12, 1,46 mi TikToks): ganchos 'referência a trend' mediana 24.545 views e 30,4% de acerto; 'cena de identificação' 17.516 e 31,1%; 'pergunta' (o nosso padrão) só 15.188 e 26,9%. Sem números por post públicos: entra pelo 'muito acima do próprio perfil' + data, não pelo corte numérico de 3x.",
+   "receita": {
+    "gancho": "texto 'Querido Papai Noel, já sou adulto…' no 0-1 s com o Papai de gorro lendo a cartinha, cara de cansado",
+    "estrutura": "0-2 s 'QUERIDO PAPAI NOEL, JÁ SOU ADULTO' | 3 pedidos úteis, 4 s cada: 'quero…' + produto + preço de/por | 2 s 'O Papai achou tudo abaixo de R$ 51' | 2 s chamada",
+    "duracao_s": 18,
+    "texto_tela": "'EU QUERO:' + nome curto do item + preço em limão; selo 'ADULTO APROVA'",
+    "chamada": "Comenta o item da SUA lista de adulto + manda pra quem só pede coisa útil + grupo do Papai",
+    "formato": "Reels/TikTok",
+    "tema": "presente útil pra casa (pai, mãe, tio, sogra), humor de adulto",
+    "faixa_preco": "R$ 37 a R$ 51"
+   },
+   "adaptacao": "Estilo C (Top 3, vencedor) com tom de Dica do Papai: o Papai realista de gorro e camiseta roxa segurando a cartinha; voz padrão do Papai Noel lendo os pedidos com humor; fundo violeta #5B2EFF, preço e selo em limão #C6F432 com contorno #1A0B5C; 1080x1920; #publi, 'preços podem mudar', rótulo de IA. Sem o áudio da Wham! nem texto em inglês; áudio em alta só pela biblioteca do app, baixinho. Rótulo de público no topo de cada item.",
+   "pedido_modelo": {
+    "nome": "<DD-MM>_lista_de_adulto",
+    "estilo": "C",
+    "papai": [
+     "presentes_segurando_presentes_513da984",
+     2
+    ],
+    "gancho": {
+     "linhas": [
+      "QUERIDO NOEL,",
+      "JÁ SOU ADULTO"
+     ]
+    },
+    "fala_gancho": "Querido Papai Noel, eu já sou adulto. Então eu quero coisa útil!",
+    "fala_fecho": "Comenta o que tem na sua lista e entra no grupo do Papai!",
+    "itens": [
+     {
+      "chave": "shopee-42834864063",
+      "nome_tela": "kit tira pelos 9 peças",
+      "nome_fala": "tira pelos pro sofá",
+      "rotulo": "PRA QUEM TEM PET"
+     },
+     {
+      "chave": "shopee-58273777928",
+      "nome_tela": "garrafa térmica com visor",
+      "nome_fala": "garrafa térmica com termômetro",
+      "rotulo": "PRA QUEM AMA CAFÉ"
+     },
+     {
+      "chave": "shopee-58251721345",
+      "nome_tela": "kit 6 potes de tempero",
+      "nome_fala": "potes de tempero de vidro",
+      "rotulo": "PRA QUEM COZINHA"
+     }
+    ]
+   },
+   "meta": "2+ comentários e views acima da média dos últimos 5 (TikTok 81,8; IG 46,8)",
+   "prazo": "2026-12-22",
+   "status": "testar",
+   "resultado": null
+  },
+  {
+   "id": "R15",
+   "nome": "A árvore do Papai: cada enfeite é um achado (carrossel)",
+   "tipo": "carrossel",
+   "origem": "Trend 'My Kind of Christmas Tree' (Instagram, dez/2026): árvore desenhada em que os enfeites são produtos recortados, o campeão de vendas vira a estrela do topo; lâmina 2 com a árvore vazia pra pessoa montar a dela e marcar. Formato sem áudio, feito pra salvar e comentar (nossa dor: 0 salvamentos em quase todos os Reels).",
+   "evidencia": "newengen.com/insights/instagram-trends (dez/2026: aparece em 'várias listas de trends da semana'; sem contagem). Promobit 10/12: vitrine com várias faixas de preço segue a mais votada (1.380 votos, 60x+ as outras), o mesmo princípio de 'vários presentes numa peça só'. Sem números por post públicos: entra pela data e pelo formato que pede salvamento, não pelo corte de 3x.",
+   "receita": {
+    "gancho": "lâmina 1: árvore violeta com 7 achados como enfeites + título 'A ÁRVORE DO PAPAI' e 'tudo até R$ 60'",
+    "estrutura": "L1 árvore cheia (gancho) | L2-L4 zoom em 2-3 enfeites por lâmina com preço de/por e pra quem é | L5 árvore vazia 'MONTA A SUA: comenta 3 enfeites' | L6 'VER TODOS NO SITE' + grupo /zap",
+    "duracao_s": null,
+    "texto_tela": "preço em limão em cada bola; estrela do topo = o mais desejado",
+    "chamada": "Salva pra montar a sua + comenta os 3 enfeites da sua árvore + grupo do Papai",
+    "formato": "Carrossel Instagram (6 lâminas, 1080x1350) + versão foto no TikTok",
+    "tema": "presentes da família toda até R$ 60",
+    "faixa_preco": "R$ 20 a R$ 59"
+   },
+   "adaptacao": "Carrossel padrão do estúdio: fundo violeta #5B2EFF, árvore desenhada em violeta escuro #1A0B5C, preços em limão #C6F432; o Papai realista de gorro ao pé da árvore na L1 e na L6; última lâmina 'VER TODOS NO SITE' + 'GRUPO NO WHATSAPP: opapaiachou.com.br/zap'; #publi, 'preços podem mudar', rótulo de IA. Fotos dos produtos com fundo removido (só fotos das lojas). Se o Gerente só puder vídeo, vira estilo B: a câmera desce da estrela até a base, um enfeite por vez (20 s).",
+   "pedido_modelo": {
+    "nome": "<DD-MM>_arvore_do_papai",
+    "estilo": "carrossel",
+    "papai": [
+     "presentes_segurando_presentes_513da984",
+     2
+    ],
+    "gancho": {
+     "linhas": [
+      "A ÁRVORE",
+      "DO PAPAI"
+     ]
+    },
+    "estrela": {
+     "chave": "awin-108626-40352632434",
+     "nome_tela": "mixer Arno 3 em 1",
+     "rotulo": "A ESTRELA"
+    },
+    "itens": [
+     {
+      "chave": "awin-30511-34318765967",
+      "nome_tela": "LEGO DOTS",
+      "rotulo": "PRA CRIANÇADA"
+     },
+     {
+      "chave": "shopee-58205995847",
+      "nome_tela": "mini impressora de fotos",
+      "rotulo": "PRA ADOLESCENTE"
+     },
+     {
+      "chave": "awin-127159-45404638378",
+      "nome_tela": "lip oil Océane",
+      "rotulo": "PRA ELA"
+     },
+     {
+      "chave": "shopee-58201605532",
+      "nome_tela": "kit churrasco inox",
+      "rotulo": "PRO PAI"
+     },
+     {
+      "chave": "awin-17729-43030584324",
+      "nome_tela": "suporte de notebook",
+      "rotulo": "PRA QUEM TRABALHA"
+     },
+     {
+      "chave": "awin-30511-46878379552",
+      "nome_tela": "chaveiro LEGO dourado",
+      "rotulo": "AMIGO SECRETO"
+     }
+    ]
+   },
+   "meta": "3+ salvamentos e 2+ comentários (hoje: 0 salvamentos na maioria)",
+   "prazo": "2026-12-20",
+   "status": "testar",
+   "resultado": null
   }
  ],
- "ordem_testar_09-12": "R07 (ainda não foi ao ar) > R04 (até 15/12, falta pedido_modelo) > R02 (postar 11/12) > R10 (até 18/12) > R12 (amigo secreto, até 20/12) > R08 > R11 > R13 > R03 (Story até 12/12, entra junto) > R06/R09 (anúncios). R01: reprogramar se não foi ao ar."
+ "ordem_testar_09-12": "R07 (ainda não foi ao ar) > R04 (até 15/12, falta pedido_modelo) > R02 (postar 11/12) > R10 (até 18/12) > R12 (amigo secreto, até 20/12) > R08 > R11 > R13 > R03 (Story até 12/12, entra junto) > R06/R09 (anúncios). R01: reprogramar se não foi ao ar.",
+ "ordem_testar_10-12": "R07 (ainda não foi ao ar) > R13 (subiu: vitrine de faixas de preço lidera o Promobit 2 dias seguidos) > R14 (lista de adulto, trend da semana) > R02 (postar 11/12, véspera do 12.12) > R10 (até 18/12) > R12 (até 20/12) > R15 (carrossel, entra junto com o vídeo do dia) > R01 (voltou, nunca foi ao ar) > R08 > R11 > R03 (Story HOJE e 11/12, até 12/12) > R09 (anúncio). Em teste: R04 (TikTok 09/12), R06 (Google)."
 }
