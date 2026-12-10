@@ -178,21 +178,6 @@
    "qtd": 4,
    "itens": [
     {
-     "chave": "awin-30511-46878379552",
-     "nome": "LEGO® Chaveiro - Minifigura Dourada",
-     "preco": 29.99,
-     "preco_antigo": 59.99,
-     "desconto": 50.0,
-     "categoria": "Crianças",
-     "plataforma": "Lego",
-     "foto": "https://legobrasil.vteximg.com.br/arquivos/ids/181564_2",
-     "foto_post": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/dados/fotos/4c104d0d9216b6cc.jpg",
-     "foto_card": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/cartoes/cards/20261210-2e6c6676a1d3e0.jpg",
-     "curto": "tn8f6w7",
-     "link": "https://www.awin1.com/pclick.php?p=46878379552&a=3160985&m=30511",
-     "post": "🚨 *50% OFF!*\n\n*LEGO Chaveiro - Minifigura Dourada*\n\nDe ~R$59,99~\nPor *R$29,99* 🔥\n\n👉 *Pegar promoção:*\nhttps://opapaiachou.com.br/o/tn8f6w7?z=21h\n\nAgora, na LEGO!\n\n_🔗 Link de afiliado · o preço pode mudar a qualquer momento_\n\n🛍️ Para mais ofertas acesse o site: www.opapaiachou.com.br/zap?b=21h"
-    },
-    {
      "chave": "awin-17697-46317135689",
      "nome": "Blusa Verão Feminina Infinita Cor Rosa",
      "preco": 29.99,
@@ -206,22 +191,6 @@
      "curto": "1n8qg9g",
      "link": "https://www.awin1.com/pclick.php?p=46317135689&a=3160985&m=17697",
      "post": "🔥 *Preço baixo!*\n\n*Blusa Verão Feminina Infinita Cor Rosa*\n\nDe ~R$99,99~\nPor *R$29,99* 🔥\n\n👉 *Pegar promoção:*\nhttps://opapaiachou.com.br/o/1n8qg9g?z=21h\n\nAgora, na Dafiti!\n\n_🔗 Link de afiliado · o preço pode mudar a qualquer momento_\n\n🛍️ Para mais ofertas acesse o site: www.opapaiachou.com.br/zap?b=21h"
-    },
-    {
-     "chave": "shopee-58213787966",
-     "nome": "Fonte Carregador 42V para Hoverboard Elétrico Bivolt",
-     "preco": 29.19,
-     "preco_antigo": 89.9,
-     "desconto": 68.0,
-     "categoria": "Tecnologia útil",
-     "plataforma": "Shopee",
-     "foto": "https://cf.shopee.com.br/file/br-11134207-820me-mu2f87tz708w08",
-     "foto_post": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/dados/fotos/6ce4e0d0c639cc48.jpg",
-     "foto_card": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/cartoes/cards/20261210-96b22ed89c576d.jpg",
-     "curto": "16fvbxf",
-     "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F335240457%2F58213787966&affiliate_id=18344371415",
-     "nota": 5.0,
-     "post": "🔥 *Preço baixo!*\n\n*Fonte Carregador 42V para Hoverboard Elétrico Bivolt*\n\nDe ~R$89,90~\nPor *R$29,19* 🔥\n\n👉 *Pegar promoção:*\nhttps://opapaiachou.com.br/o/16fvbxf?z=21h\n\nAgora, na Shopee!\n\n_🔗 Link de afiliado · o preço pode mudar a qualquer momento_\n\n🛍️ Para mais ofertas acesse o site: www.opapaiachou.com.br/zap?b=21h"
     },
     {
      "chave": "shopee-43278666786",
@@ -238,6 +207,37 @@
      "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1178907681%2F43278666786&affiliate_id=18344371415",
      "nota": 4.97,
      "post": "🚨 *64% OFF!*\n\n*Esmalte Impala Base Titânio Fortalece e Endurece Unhas*\n\nDe ~R$60~\nPor *R$21,90* 🔥\n\n👉 *Pegar promoção:*\nhttps://opapaiachou.com.br/o/1sebtvh?z=21h\n\nAgora, na Shopee!\n\n_🔗 Link de afiliado · o preço pode mudar a qualquer momento_\n\n🛍️ Para mais ofertas acesse o site: www.opapaiachou.com.br/zap?b=21h"
+    },
+    {
+     "chave": "shopee-58265949515",
+     "nome": "Caderno A5 Céu Estrelado /15x21cm/96 folhas Disponíveis Escritório & Escola Sup…",
+     "preco": 19.99,
+     "preco_antigo": 59.99,
+     "desconto": 67.0,
+     "categoria": "Escola",
+     "plataforma": "Shopee",
+     "foto": "https://cf.shopee.com.br/file/br-11134207-820lj-mrrhdsh992x2fe",
+     "foto_post": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/dados/fotos/b37355c8d81385a0.jpg",
+     "foto_card": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/cartoes/cards/20261210-90e9f489b4df91.jpg",
+     "curto": "1xxu0m8",
+     "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1567096774%2F58265949515&affiliate_id=18344371415",
+     "nota": 5.0,
+     "post": "🔥 *Preço baixo!*\n\n*Caderno A5 Céu Estrelado /15x21cm/96 folhas Disponíveis*\n\nDe ~R$59,99~\nPor *R$19,99* 🔥\n\n👉 *Pegar promoção:*\nhttps://opapaiachou.com.br/o/1xxu0m8?z=21h\n\nAgora, na Shopee!\n\n_🔗 Link de afiliado · o preço pode mudar a qualquer momento_\n\n🛍️ Para mais ofertas acesse o site: www.opapaiachou.com.br/zap?b=21h"
+    },
+    {
+     "chave": "awin-17697-46401897589",
+     "nome": "Blusa Feminina Justa Com Manga Curta Infinita Cor Bege",
+     "preco": 29.99,
+     "preco_antigo": 99.99,
+     "desconto": 70.0,
+     "categoria": "Moda",
+     "plataforma": "Dafiti",
+     "foto": "https://static.dafiti.com.br/p/-74621451-1-zoom.jpg",
+     "foto_post": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/dados/fotos/0a6df317029862d3.jpg",
+     "foto_card": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/cartoes/cards/20261210-0fe560ca7e0fa8.jpg",
+     "curto": "42c0xs3",
+     "link": "https://www.awin1.com/pclick.php?p=46401897589&a=3160985&m=17697",
+     "post": "🔥 *Preço baixo!*\n\n*Blusa Feminina Justa Com Manga Curta Infinita Cor Bege*\n\nDe ~R$99,99~\nPor *R$29,99* 🔥\n\n👉 *Pegar promoção:*\nhttps://opapaiachou.com.br/o/42c0xs3?z=21h\n\nAgora, na Dafiti!\n\n_🔗 Link de afiliado · o preço pode mudar a qualquer momento_\n\n🛍️ Para mais ofertas acesse o site: www.opapaiachou.com.br/zap?b=21h"
     }
    ],
    "avisado": false,
@@ -255,5 +255,5 @@
   "rotulo": "até R$ 30",
   "atalho": "ate30"
  },
- "atualizado": "2026-12-10T19:24-03:00"
+ "atualizado": "2026-12-10T20:37-03:00"
 }
