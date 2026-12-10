@@ -1,0 +1,35 @@
+[
+ {
+  "nome": "10-12_top3_preco_primeiro_v2",
+  "ok": true,
+  "formato": "1080x1920 9:16 H.264 30fps",
+  "arquivo": "midia/videos/10-12_top3_preco_primeiro_v2.mp4",
+  "url": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/midia/videos/10-12_top3_preco_primeiro_v2.mp4",
+  "produtos": [
+   {
+    "chave": "shopee-58201605532",
+    "nome": "Kit churrasco 3 peças",
+    "preco": 27.98,
+    "preco_antigo": 86.99,
+    "loja": "Shopee",
+    "curto": "c9s8wxf"
+   },
+   {
+    "chave": "shopee-58212662463",
+    "nome": "Carrinho dinossauro",
+    "preco": 44.22,
+    "preco_antigo": 100.0,
+    "loja": "Shopee",
+    "curto": "2nwkurp"
+   },
+   {
+    "chave": "awin-17697-46507648305",
+    "nome": "Bolsa com corrente",
+    "preco": 59.9,
+    "preco_antigo": 199.9,
+    "loja": "Dafiti",
+    "curto": "1093818"
+   }
+  ]
+ }
+]
