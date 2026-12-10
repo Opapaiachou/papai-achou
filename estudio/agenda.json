@@ -11,6 +11,13 @@
    "obs": "Fiscal 09/12 17h50: já publicado no TikTok às 17:00 (não aparece em Programados no IG)."},
   {"quando": "2026-12-09 19:00", "video": "09-12_dica_cilada", "redes": ["instagram", "tiktok"], "legenda_inicio": "🧐 Desconto de verdade ou CILADA?",
    "chaves": ["awin-108626-40352632434", "awin-79926-41837097981", "awin-17652-46118060617"],
-   "obs": "Fiscal 09/12 17h50: achado programado no IG (id 4638194113099352) e no TikTok, fora da agenda; incluído. 3 produtos no site. ATENÇÃO: legenda do IG só tem hashtags (sem preços, link na bio, grupo, #publi)."}
+   "obs": "Fiscal 09/12 17h50: achado programado no IG (id 4638194113099352) e no TikTok, fora da agenda; incluído. 3 produtos no site. ATENÇÃO: legenda do IG só tem hashtags (sem preços, link na bio, grupo, #publi)."},
+  {"quando": "2026-12-10 12:30", "video": "10-12_cartinha_familia_v3", "redes": ["instagram", "tiktok"], "legenda_inicio": "💌 A cartinha da família toda por menos de R$ 180?",
+   "chaves": ["awin-108626-40538986576", "shopee-58262100933", "awin-30511-34318765967"],
+   "obs": "Fiscal 10/12 11h10: achado programado no IG e TikTok fora da agenda com o vídeo 10-12_cartinha_familia (v1). A camiseta Nike Pro Dri-FIT (awin-17652-36479558139) saiu do site -> trocada pelo relógio VAVA VOOM (shopee-58262100933, R$ 95,00). v2 renderizou ok, mas o gancho passava da área segura -> v3 (gancho 'FAMÍLIA / R$ 180?'), ok:true, 3,0 MB, validar_video OK. PENDENTE: o Chrome do Bruno desconectou durante o upload; o agendamento antigo (v1, com a camiseta) ainda está no IG e no TikTok às 12:30 e precisa ser excluído e trocado pelo v3.",
+   "legenda": "💌 A cartinha da família toda por menos de R$ 180? O Papai achou tudo!\n\n👩 Pra mãe: cafeteira Arno inox por R$ 58,33 (era R$ 174,99)\n👨 Pro pai: relógio prova d'água VAVA VOOM por R$ 95,00 (era R$ 280,00)\n🧒 Pra criançada: LEGO DOTS Esporte por R$ 19,99 (era R$ 39,99)\n✅ Total: R$ 173,32\n\nSalva pra montar a sua cartinha 📌\n\n👉 Link na bio: opapaiachou.com.br\n💬 Grupo de ofertas no WhatsApp: opapaiachou.com.br/zap\n\nE na sua cartinha, quem ganha o quê? Comenta 1, 2 ou 3 👇\n\nPreços conferidos em 10/12, podem mudar a qualquer momento. #publi Links de afiliado: você não paga nada a mais.\n\n#cartinhadenatal #presentedenatal #natal2026 #presenteparafamilia #achadinhos #papaiachou"},
+  {"quando": "2026-12-10 19:00", "video": "10-12_top3_preco_primeiro", "redes": ["instagram", "tiktok"], "legenda_inicio": "💸 R$ 27,98?! O Papai achou! Top 3 presentes até R$ 60",
+   "chaves": ["shopee-58201605532", "shopee-23358331893", "awin-17697-46507648305"],
+   "obs": "Fiscal 10/12 11h10: achado programado no IG e TikTok fora da agenda; incluído. 3 produtos no site. ATENÇÃO: o gancho 'TOP 3 ATÉ R$ 60' e o nome 'Bolsa transversal com corrente' passam da área segura de 150 px (ficam a ~45 px da borda)."}
  ]
 }
