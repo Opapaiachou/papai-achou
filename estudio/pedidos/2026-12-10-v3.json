@@ -1,0 +1,15 @@
+{
+ "obs": "Fiscal 10/12 11h15: igual à v2 (camiseta Nike Pro saiu do site -> relógio VAVA VOOM shopee-58262100933), mas com gancho curto: na v2 'POR MENOS DE R$ 180?' ia de ~40 a ~1040 px e a pílula 'A CARTINHA DA FAMÍLIA' passava da área segura. Medido com a fonte Outfit: pílula 'FAMÍLIA' e linha 'R$ 180?' ficam dentro dos 150 px. Nome da cafeteira encurtado para 'Cafeteira Arno inox'. A fala continua dizendo a frase completa.",
+ "videos": [
+  {"nome": "10-12_cartinha_familia_v3", "estilo": "C",
+   "papai": ["presentes_entregando_caixa_fa818719", 2],
+   "gancho": {"linhas": ["FAMÍLIA", "R$ 180?"]},
+   "fala_gancho": "A cartinha da família por menos de cento e oitenta? O Papai achou!",
+   "fala_fecho": "Pedido atendido! Link na bio e entra no grupo do Papai!",
+   "itens": [
+    {"chave": "awin-108626-40538986576", "nome_tela": "Cafeteira Arno inox", "nome_fala": "Pra mãe, cafeteira Arno", "rotulo": "PRA MÃE"},
+    {"chave": "shopee-58262100933", "nome_tela": "Relógio prova d'água", "nome_fala": "Pro pai, relógio", "rotulo": "PRO PAI"},
+    {"chave": "awin-30511-34318765967", "nome_tela": "LEGO DOTS Esporte", "nome_fala": "Pra criançada, LEGO de montar", "rotulo": "PRA CRIANÇADA"}
+   ]}
+ ]
+}
