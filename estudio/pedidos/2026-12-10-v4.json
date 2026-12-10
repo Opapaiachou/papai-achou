@@ -1,0 +1,15 @@
+{
+ "obs": "Fiscal 10/12 17h55: a pelúcia Metoo (shopee-23358331893) saiu do site -> trocada pelo carrinho de inércia dinossauro (shopee-58212662463, R$ 44,22, Crianças). Aproveitado para corrigir a área segura: gancho 'TOP 3 ATÉ R$ 60' virou 'ATÉ R$ 60' e 'Bolsa transversal com corrente' virou 'Bolsa com corrente'. Falas iguais.",
+ "videos": [
+  {"nome": "10-12_top3_preco_primeiro_v2", "estilo": "C",
+   "papai": ["cozinha_frigideira_66f542f3", 2],
+   "gancho": {"linhas": ["R$ 27,98?!", "ATÉ R$ 60"]},
+   "fala_gancho": "Vinte e sete e noventa e oito?! O Papai achou!",
+   "fala_fecho": "Salva pra lembrar! Link na bio e entra no grupo!",
+   "itens": [
+    {"chave": "shopee-58201605532", "nome_tela": "Kit churrasco 3 peças", "nome_fala": "kit churrasco", "rotulo": "PRO PAI"},
+    {"chave": "shopee-58212662463", "nome_tela": "Carrinho dinossauro", "nome_fala": "carrinho dinossauro", "rotulo": "PRA CRIANÇADA"},
+    {"chave": "awin-17697-46507648305", "nome_tela": "Bolsa com corrente", "nome_fala": "bolsa transversal", "rotulo": "PRA MÃE"}
+   ]}
+ ]
+}
