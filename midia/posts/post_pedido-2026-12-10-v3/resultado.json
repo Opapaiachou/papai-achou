@@ -1,0 +1,35 @@
+[
+ {
+  "nome": "10-12_cartinha_familia_v3",
+  "ok": true,
+  "formato": "1080x1920 9:16 H.264 30fps",
+  "arquivo": "midia/videos/10-12_cartinha_familia_v3.mp4",
+  "url": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/midia/videos/10-12_cartinha_familia_v3.mp4",
+  "produtos": [
+   {
+    "chave": "awin-108626-40538986576",
+    "nome": "Cafeteira Arno inox",
+    "preco": 58.33,
+    "preco_antigo": 174.99,
+    "loja": "Arno",
+    "curto": "2hkqoo5"
+   },
+   {
+    "chave": "shopee-58262100933",
+    "nome": "Relógio prova d'água",
+    "preco": 95.0,
+    "preco_antigo": 280.0,
+    "loja": "Shopee",
+    "curto": "sqy6tj0"
+   },
+   {
+    "chave": "awin-30511-34318765967",
+    "nome": "LEGO DOTS Esporte",
+    "preco": 19.99,
+    "preco_antigo": 39.99,
+    "loja": "Lego",
+    "curto": "1m7ii1h"
+   }
+  ]
+ }
+]
