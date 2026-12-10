@@ -1,0 +1,25 @@
+{
+ "obs": "Gerente 10/12 (9h): Vídeo A = receita R10 'A cartinha da família' (roteiro do Diretor, A.6). Vídeo B = controle Top 3 com preço no 1º segundo (roteiro B.6), com 3 produtos TROCADOS porque carregador, caixa de som e mochila da Shopee saíram do docs/ofertas.json: kit utensílios de silicone R$ 39,00, mini impressora térmica R$ 42,90 e tapete de yoga R$ 59,90 (todos -67% a -70%, com foto). Gancho de B ajustado para R$ 39.",
+ "videos": [
+  {"nome": "10-12_cartinha_familia", "estilo": "C",
+   "papai": ["presentes_entregando_caixa_fa818719", 2],
+   "gancho": {"linhas": ["A CARTINHA DA FAMÍLIA", "POR MENOS DE R$ 180?"]},
+   "fala_gancho": "A cartinha da família por menos de cento e oitenta? O Papai achou!",
+   "fala_fecho": "Pedido atendido! Link na bio e entra no grupo do Papai!",
+   "itens": [
+    {"chave": "awin-108626-40538986576", "nome_tela": "Cafeteira Arno inox 600 ml", "nome_fala": "Pra mãe, cafeteira Arno", "rotulo": "PRA MÃE"},
+    {"chave": "awin-17652-36479558139", "nome_tela": "Camiseta Nike Pro Dri-FIT", "nome_fala": "Pro pai, camiseta Nike Pro", "rotulo": "PRO PAI"},
+    {"chave": "awin-30511-34318765967", "nome_tela": "LEGO DOTS Esporte", "nome_fala": "Pra criançada, LEGO de montar", "rotulo": "PRA CRIANÇADA"}
+   ]},
+  {"nome": "10-12_top3_preco_primeiro", "estilo": "C",
+   "papai": ["Man_pointing_at_product_bcfadf32", 1],
+   "gancho": {"linhas": ["R$ 39?!", "TOP 3 ATÉ R$ 60"]},
+   "fala_gancho": "Trinta e nove reais?! O Papai achou!",
+   "fala_fecho": "Salva pra lembrar! Link na bio e entra no grupo!",
+   "itens": [
+    {"chave": "shopee-58262489760", "nome_tela": "Kit utensílios de silicone", "nome_fala": "kit de cozinha", "rotulo": "PRA QUEM COZINHA"},
+    {"chave": "shopee-58205995847", "nome_tela": "Mini impressora térmica portátil", "nome_fala": "mini impressora", "rotulo": "PRA CRIANÇADA"},
+    {"chave": "shopee-23397744395", "nome_tela": "Tapete de yoga 10 mm", "nome_fala": "tapete de yoga", "rotulo": "PRA QUEM TREINA"}
+   ]}
+ ]
+}
