@@ -1,0 +1,15 @@
+{
+ "obs": "Fiscal 10/12 10h55: refaz o Vídeo A (receita R10 'A cartinha da família', programado no IG às 12:30) porque a camiseta Nike Pro Dri-FIT (awin-17652-36479558139) saiu do docs/ofertas.json. Trocada por relógio VAVA VOOM prova d'água (shopee-58262100933, R$ 95,00, era R$ 280,00, com foto). Total da cartinha: R$ 173,32 (gancho 'menos de R$ 180' continua valendo).",
+ "videos": [
+  {"nome": "10-12_cartinha_familia_v2", "estilo": "C",
+   "papai": ["presentes_entregando_caixa_fa818719", 2],
+   "gancho": {"linhas": ["A CARTINHA DA FAMÍLIA", "POR MENOS DE R$ 180?"]},
+   "fala_gancho": "A cartinha da família por menos de cento e oitenta? O Papai achou!",
+   "fala_fecho": "Pedido atendido! Link na bio e entra no grupo do Papai!",
+   "itens": [
+    {"chave": "awin-108626-40538986576", "nome_tela": "Cafeteira Arno inox 600 ml", "nome_fala": "Pra mãe, cafeteira Arno", "rotulo": "PRA MÃE"},
+    {"chave": "shopee-58262100933", "nome_tela": "Relógio prova d'água", "nome_fala": "Pro pai, relógio", "rotulo": "PRO PAI"},
+    {"chave": "awin-30511-34318765967", "nome_tela": "LEGO DOTS Esporte", "nome_fala": "Pra criançada, LEGO de montar", "rotulo": "PRA CRIANÇADA"}
+   ]}
+ ]
+}
