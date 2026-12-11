@@ -1,0 +1,83 @@
+# Papai Achou: lista de melhorias por agente (aprovada pelo Bruno em 11/12/2026)
+
+Fonte: auditoria de 11/12/2026 (48 itens). Cada agente lê ESTE arquivo a cada execução, faz os itens dele em ordem de prioridade e marca o status aqui (commit pequeno), trocando `[ ]` por `[x]` e anotando data e resultado curto ao lado.
+
+Decisões do Bruno em 11/12:
+- Vídeos: passar de 2 para **1 vídeo por dia bem feito, às 19h00** (Reel + TikTok). Os Stories continuam (10 achados + grupo).
+- Liberado: trocar a bio do Instagram e do TikTok (texto do item 14 + link opapaiachou.com.br), fixar posts no Instagram, divulgar no @bruninhuzz (sempre com o conteúdo exato aprovado pelo Bruno antes de publicar).
+- Fazer uma versão melhorada do vídeo "Como o Papai escolhe um achado?" e fixar no Instagram (e no TikTok, se der).
+- Regra geral: nada de gastar dinheiro, aceitar termos ou publicar em nome do Bruno fora do que está liberado acima.
+
+Prioridades: P0 = antes do Natal (até 20/12) · P1 = semana seguinte · P2 = janeiro.
+
+---
+
+## Agente Site e SEO (novo, só GitHub, sem navegador)
+
+- [ ] P0 · 1. /natal.html com curadoria real: só presentes, seções por pessoa (pra mãe, pro pai, pra criança) e faixa (amigo secreto até R$ 50, até R$ 100, até R$ 200), contagem regressiva mantida. Aceite: 12 primeiros cards são presentes, nenhum suplemento na primeira tela.
+- [ ] P0 · 2. Linha de categorias sem cortar botão ("Presentes") e sem rolagem horizontal da página. Aceite: 360, 768 e 1280 px.
+- [ ] P0 · 3. Cards: título em até 2 linhas com altura fixa, imagem object-fit contain em fundo neutro, selo de desconto menor fora da área do produto.
+- [ ] P0 · 4. Selo "✓ Checado em DD/MM" em todos os cards (campo data do ofertas.json); comparação entre lojas quando houver.
+- [ ] P0 · 5. Rodapé com responsável e e-mail; /privacidade.html e /termos.html (afiliados + Google Analytics), linkados em todas as páginas.
+- [ ] P0 · 9. H1 na página Sobre e hierarquia de headings revisada nas páginas.
+- [ ] P0 · 10. Meta description única por página (home, Natal, Sobre).
+- [ ] P0 · 11. Open Graph completo com imagem do mascote (home e /natal.html com prévia certa no WhatsApp).
+- [ ] P1 · 6. Carregamento progressivo (24 a 36 cards, resto ao rolar); busca e filtros no catálogo inteiro.
+- [ ] P1 · 7. Avaliações com padrão único (nota + contagem + loja); nada de "★5" sem contexto.
+- [ ] P1 · 8. CTA do WhatsApp sem cobrir o botão "Comprar" em 360 px.
+- [ ] P1 · 41. Eventos do GA4: clique_comprar (loja, categoria, preço), clique_whatsapp (posição), busca, filtro, compartilhar (manter clique_oferta).
+- [ ] P1 · 33/35. Cupom por loja no card (docs/cupons.json) e comparação de preço entre lojas como padrão do card.
+- [ ] P2 · 12. Página individual por achado (URL própria, foto, preço, por que o Papai escolheu, parecidos, OG por item).
+- [ ] P2 · 13. Sitemap e dados estruturados Product/Offer nas páginas de achado.
+- [ ] P2 · 19 (parte site). Código curto de cada achado visível no card, igual ao usado nas redes e no grupo.
+
+## Agente Dados e medição (novo, semanal)
+
+- [ ] P1 · 42. Painel semanal de 15 minutos: cliques por loja e categoria, entradas no grupo, seguidores ganhos, vídeo com mais views, o que saiu do catálogo. Arquivo estudio/dados/<AAAA-MM-DD>.md.
+- [ ] P1 · 43. Testes A/B, um fator por vez: horário de postagem, capa com e sem preço, CTA site x grupo. Registrar hipótese, período e resultado.
+- [ ] P2 · 44. Funil medido (visitante → clique na loja → entrada no grupo → venda por afiliado), primeiro a linha de base, sem meta inventada.
+- [ ] P1 · 41 (conferência). Conferir no GA4 se os eventos novos do Agente Site chegam.
+
+## Gerente de marketing (Instagram, TikTok, programação)
+
+- [ ] P0 · 14/21. Bio do Instagram e do TikTok: "Achados conferidos por um pai 🔎 / Sem cilada: preço checado no histórico ✅ / Ofertas do dia no grupo 👇" + link opapaiachou.com.br (liberado pelo Bruno).
+- [ ] P0 · 15. Fixar no Instagram: versão melhorada de "Como o Papai escolhe um achado?" + post de apresentação (liberado).
+- [ ] P0 · 26. 1 vídeo por dia às 19h00 (Reel + TikTok), no lugar de 2.
+- [ ] P0 · 20. Todo Story de oferta com legenda e adesivo de link (já é o padrão; não postar story mudo).
+- [ ] P1 · 16. Destaques: Como funciona, Natal, Até R$ 50, Grupo VIP, com capas no padrão da marca (Bruno cria os destaques pelo app se o Business Suite não permitir).
+- [ ] P1 · 18. Editorias fixas: achado do dia, confiança/cilada (a que mais performa), presente por pessoa/faixa de preço.
+- [ ] P1 · 23. Legenda do TikTok curta: gancho, 3 itens com preço, CTA do grupo, hashtags; lista longa no comentário fixado.
+- [ ] P1 · 25. Séries fixas com o que performou: "Top 3 achados do dia" e confiança/cilada.
+- [ ] P1 · 19 (parte redes). "Comenta PAPAI23 que eu mando o link" com o código do achado.
+- [ ] P2 · 48. Mesmo vídeo no IG e TikTok com capa e legenda nativas de cada rede.
+
+## Diretor de imagens
+
+- [ ] P0 · Roteiro da versão melhorada de "Como o Papai escolhe um achado?" (confiança: histórico de preço, loja confiável, sem cilada), 20 a 30 s, para fixar no perfil.
+- [ ] P0 · 17/22. Capa de Reel e TikTok com texto grande (produto + preço); nunca a mesma foto de gorro sem informação.
+- [ ] P0 · 24. Gancho nos 3 primeiros segundos, falado e escrito ("presente de marca até R$ 100, sem cilada").
+- [ ] P1 · 37/38/39. Identidade igual entre site, IG e TikTok; templates de capa, carrossel (com selo "checado") e story de oferta.
+- [ ] P2 · 40. Vídeo de apresentação de 30 s com rosto e voz reais do Bruno (depende de o Bruno gravar).
+
+## Textos e envios do grupo
+
+- [ ] P0 · 27. Mensagem de boas-vindas do grupo: horários das ofertas, como comprar pelo link, afiliado sem custo extra (Bruno fixa no grupo).
+- [ ] P0 · 28. Horários fixos, 3 a 5 achados por envio (não 6), com o código do achado igual ao do site e das redes.
+- [ ] P1 · 30. Mesmo conteúdo pronto para o Telegram t.me/papaiachou.
+- [ ] P2 · 29/31. Régua de lembrete (1, 3, 7 dias) e lista de transmissão/canal: depende do CRM na Brevo; só planejar.
+
+## Analista de concorrência
+
+- [ ] P1 · 46. Mapear contas de achadinhos e de bairro/família para parceria de divulgação sem custo (lista com perfil, público, contato público).
+- [ ] P1 · 47. Pautas pesquisáveis ("presente de Natal até R$ 50", "amigo secreto sem errar") para a fila de replicação.
+- [ ] P2 · 36. Calendário comercial pós-Natal (volta às aulas, Carnaval, Dia das Mães, Dia dos Pais, Black Friday) com páginas temáticas.
+
+## Fiscal de produtos
+
+- [ ] P1 · 34. Revisão do catálogo nos posts: preço vencido, link quebrado, sem estoque → sai (já faz nos posts; registrar também no painel de Dados).
+
+## Itens do Bruno
+
+- [ ] 32. Amazon Associados (Mercado Livre: já tem cadastro desde 18/11; falta integrar ao site).
+- [ ] 45. @bruninhuzz: aprovar o texto do post e dos stories de apresentação (rascunho em estudio/semente/bruninhuzz.md).
+- [ ] 40. Gravar o vídeo de 30 s de apresentação (rosto e voz).
