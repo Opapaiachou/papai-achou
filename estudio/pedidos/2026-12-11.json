@@ -1,0 +1,25 @@
+{
+ "obs": "Gerente 11/12 (7h): sem roteiro do Diretor para 11/12 em estudio/roteiros. Vídeo A = receita R07 'Cesta do Papai' (1ª da ordem_testar_10-12; a R02 Shopee x Mercado Livre não dá: docs/ofertas.json não tem Mercado Livre). Produtos do pedido_modelo saíram do site -> trocados (itens até R$ 50, cesta R$ 89,88). Vídeo B = controle Top 3 em contagem (estilo C), preço-limite no gancho, família toda.",
+ "videos": [
+  {"nome": "11-12_cesta_do_papai", "estilo": "B",
+   "papai": ["presentes_entregando_caixa_fa818719", 2],
+   "gancho": {"linhas": ["CESTA DE NATAL", "MENOS DE R$ 90?"]},
+   "fala_gancho": "Cesta de Natal por menos de noventa? Papai montou!",
+   "fala_fecho": "Salva pra montar a sua e entra no grupo!",
+   "itens": [
+    {"chave": "shopee-58251774776", "nome_tela": "Copo térmico de café inox", "nome_fala": "copo térmico", "rotulo": "PRO PAI"},
+    {"chave": "awin-127159-45404638300", "nome_tela": "Hidratante labial cereja", "nome_fala": "hidratante labial", "rotulo": "PRA MÃE"},
+    {"chave": "awin-30511-34318765967", "nome_tela": "LEGO DOTS Esporte", "nome_fala": "LEGO de montar", "rotulo": "PRA CRIANÇADA"}
+   ]},
+  {"nome": "11-12_top3_ate_50", "estilo": "C",
+   "papai": ["presentes_segurando_presentes_513da984", 2],
+   "gancho": {"linhas": ["R$ 26,90?!", "TOP 3 ATÉ R$ 50"]},
+   "fala_gancho": "Top 3 até cinquenta reais! O Papai achou!",
+   "fala_fecho": "Link na bio e entra no grupo do Papai!",
+   "itens": [
+    {"chave": "shopee-58223238067", "nome_tela": "Óculos de sol esportivo", "nome_fala": "óculos esportivo", "rotulo": "PRO PAI"},
+    {"chave": "awin-17697-46317135689", "nome_tela": "Blusa verão feminina", "nome_fala": "blusa de verão", "rotulo": "PRA MÃE"},
+    {"chave": "awin-79926-43947719607", "nome_tela": "Regata infantil adidas", "nome_fala": "regata infantil", "rotulo": "PRA CRIANÇADA"}
+   ]}
+ ]
+}
