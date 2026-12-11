@@ -2,7 +2,7 @@
   var CATEGORIAS = ["Todos", "Fitness", "Casa e cozinha", "Escola", "Crianças", "Moda", "Maquiagem e beleza", "Tecnologia útil", "Gamer", "Presentes"];
   var pagina = document.body.getAttribute("data-pagina");
   var cfg = window.PAPAI_ACHOU || {};
-  var estado = { ofertas: [], categoria: "Todos", busca: "", ordem: "melhores", teto: 0 };
+  var estado = { ofertas: [], categoria: "Todos", busca: "", ordem: "melhores", teto: 0, pessoa: "todos" };
   // Faixa de preço pelo link (?de=30&ate=60), usada pelas listas "Escala de valor" do grupo do WhatsApp.
   var paramsFaixa = new URLSearchParams(location.search);
   estado.piso = Number(paramsFaixa.get("de")) || 0;
@@ -180,6 +180,11 @@
     estado.ofertas.forEach(function (o) { if (gamer.test(o.nome || "")) o.categoria = "Gamer"; });
     // Marcas da Awin com desconto acima de 70% costumam ter "preço de" inflado: não aparecem.
     estado.ofertas = estado.ofertas.filter(function (o) { return !(/awin1\.com/.test(o.link || "") && (o.desconto || 0) > 70); });
+    // Natal: só o que serve de presente, e cada presente ganha "pra quem" (mãe, pai, criança).
+    if (pagina === "natal") {
+      estado.ofertas = estado.ofertas.filter(ehPresente);
+      estado.ofertas.forEach(function (o) { o.pessoa = pessoaDo(o); });
+    }
     // Achado aberto por um link compartilhado (?achado=...): vai para o topo, em destaque.
     var pedido = new URLSearchParams(location.search).get("achado");
     if (pedido) {
@@ -194,8 +199,90 @@
     desenhar();
   });
 
+  // ---------- Natal com curadoria ----------
+  // Fora do Natal: suplemento, higiene, peça de PC, capinha, material escolar, utilidade sem cara de presente.
+  var NAO_PRESENTE = /\b(whey|creatina|suplement\w*|vitamina\w*|col[aá]geno|termog\w*|pr[eé]-treino|prote[ií]na|pasta de amendoim|desodorante|antitranspirante|sabonete|shampoo|condicionador|tonalizante|matizador|esfoliante|limpeza facial|corretivo|cinta modeladora|calcinha|capa|capinha|case|pel[ií]cula|cabo|carregador|fonte|gabinete|placa m[aã]e|placa de v[ií]deo|cooler|parafusos?|suporte|base para teclado|mousepad|caderno|marca texto|frascos|tubos|recipiente|potes?|mop|term[oô]metro|assadeira|ampolas|tampa protetora|fibra de prote[ií]na|meia p[eé]rola|c[aâ]mera de seguran[cç]a|webcam|ferro a (seco|vapor)|body tule|advento 2025|teclado (multim[ií]dia|slim))\b/i;
+  function ehPresente(o) {
+    if (o.categoria === "Escola") return false;  // volta às aulas é outra página
+    return !NAO_PRESENTE.test(o.nome || "");
+  }
+  var PESSOAS = [["todos", "Todos"], ["mae", "Pra mãe"], ["pai", "Pro pai"], ["crianca", "Pra criança"]];
+  var TITULOS = { mae: "🎁 Pra mãe", pai: "🎁 Pro pai", crianca: "🧸 Pra criança", amigo: "🤫 Amigo secreto até R$ 50", mais: "🎄 Mais presentes" };
+  function pessoaDo(o) {
+    var n = o.nome || "";
+    if (o.categoria === "Crianças" || /\b(infantil|kids|crian[cç]as?|brinquedos?|bonecas?|barbie|lego|duplo|carrinhos?|pel[uú]cia|quebra-cabe[cç]a|menin[oa]s?|montessori)\b/i.test(n) || /beb[eê]/i.test(n)) return "crianca";
+    if (/\b(feminin[oa]s?|mulher|namorada|amiga)\b/i.test(n)) return "mae";
+    if (/\b(masculin[oa]s?|homem|men)\b/i.test(n)) return "pai";
+    if (/\b(colar|brincos?|pulseira|vestido|saia|blusa|cropped|bolsa|legging|meia-cal[cç]a|chapinha|prancha|secador|paleta|sombras?|blush|batom|lip|labial|gloss|esmalte|perfume|massageador|velas?|air ?fryer|fritadeira|panelas?|cafeteira|liquidificador|mixer|ta[cç]as|copos)\b/i.test(n) || o.categoria === "Maquiagem e beleza") return "mae";
+    if (/\b(churrasco|vinho|cerveja|stanley|rel[oó]gio|carteira|automotiv\w*|chuteira|futebol|corinthians|barcelona|bucks|headset|mouse|teclado|controle|dualsense|joystick|jogo|game|console|smartwatch|fone|caixa de som|echo dot|fire tv|power bank|projetor|bermuda)\b/i.test(n) || o.categoria === "Gamer" || o.categoria === "Tecnologia útil") return "pai";
+    return "";
+  }
+  // Rola até as ferramentas e aplica "pra quem" ou a faixa (botões "Ver todos" das seções).
+  function escolherNatal(pessoa, teto) {
+    estado.pessoa = pessoa; estado.teto = teto;
+    document.querySelectorAll("#chips .chip").forEach(function (x) { x.setAttribute("aria-pressed", x.getAttribute("data-valor") === pessoa ? "true" : "false"); });
+    document.querySelectorAll("#faixas-preco .chip").forEach(function (x) { x.setAttribute("aria-pressed", Number(x.getAttribute("data-valor")) === teto ? "true" : "false"); });
+    desenhar();
+    var alvo = document.querySelector(".ferramentas"); if (alvo) alvo.scrollIntoView({ block: "start" });
+  }
+  function cabecalhoSecao(chave, qtd, acao) {
+    var li = document.createElement("li"); li.className = "divisoria-marca secao-natal"; li.id = "secao-" + chave;
+    var h2 = document.createElement("h2"); h2.textContent = TITULOS[chave]; li.appendChild(h2);
+    if (acao && qtd > 8) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "chip";
+      b.textContent = "Ver todos (" + qtd + ")";
+      b.addEventListener("click", function () { medir("filtro_natal", { secao: chave }); acao(); });
+      li.appendChild(b);
+    }
+    return li;
+  }
+  // Vitrine do Natal sem filtro: seções de até 8 presentes, sem repetir, e depois o resto.
+  function desenharSecoesNatal(lista) {
+    var usados = [];
+    function pega(filtro, max) {
+      var r = lista.filter(function (o) { return usados.indexOf(o) < 0 && filtro(o); });
+      var total = r.length; r = r.slice(0, max || r.length);
+      usados = usados.concat(r); return { itens: r, total: total };
+    }
+    var secoes = [
+      ["mae", function (o) { return o.pessoa === "mae"; }, function () { escolherNatal("mae", 0); }],
+      ["pai", function (o) { return o.pessoa === "pai"; }, function () { escolherNatal("pai", 0); }],
+      ["crianca", function (o) { return o.pessoa === "crianca"; }, function () { escolherNatal("crianca", 0); }],
+      ["amigo", function (o) { return (Number(o.preco) || 0) <= 50; }, function () { escolherNatal("todos", 50); }]
+    ];
+    var totais = {};
+    secoes.forEach(function (s) { totais[s[0]] = lista.filter(s[1]).length; });
+    secoes.forEach(function (s) {
+      var r = pega(s[1], 8);
+      if (!r.itens.length) return;
+      grade.appendChild(cabecalhoSecao(s[0], totais[s[0]], s[2]));
+      r.itens.forEach(function (o) { grade.appendChild(cartao(o)); });
+    });
+    var resto = pega(function () { return true; });
+    if (resto.itens.length) {
+      grade.appendChild(cabecalhoSecao("mais", 0));
+      resto.itens.forEach(function (o) { grade.appendChild(cartao(o)); });
+    }
+  }
+
   function montarChips() {
     if (!chips) return;
+    if (pagina === "natal") {
+      chips.setAttribute("aria-label", "Pra quem é o presente");
+      PESSOAS.forEach(function (p) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "chip"; b.textContent = p[1]; b.setAttribute("data-valor", p[0]);
+        b.setAttribute("aria-pressed", p[0] === estado.pessoa ? "true" : "false");
+        b.addEventListener("click", function () {
+          estado.pessoa = p[0];
+          chips.querySelectorAll(".chip").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+          medir("filtro_categoria", { categoria: p[1], pagina: pagina });
+          desenhar();
+        });
+        chips.appendChild(b);
+      });
+      return;
+    }
     CATEGORIAS.forEach(function (cat) {
       var b = document.createElement("button");
       b.type = "button"; b.className = "chip"; b.textContent = cat;
@@ -237,9 +324,12 @@
   function montarFaixasPreco() {
     var caixa = document.getElementById("faixas-preco");
     if (!caixa) return;
-    [[0, "Todos os preços"], [50, "Até R$ 50"], [100, "Até R$ 100"], [200, "Até R$ 200"]].forEach(function (f) {
+    var faixas = pagina === "natal"
+      ? [[0, "Todos os preços"], [50, "Amigo secreto até R$ 50"], [100, "Até R$ 100"], [200, "Até R$ 200"]]
+      : [[0, "Todos os preços"], [50, "Até R$ 50"], [100, "Até R$ 100"], [200, "Até R$ 200"]];
+    faixas.forEach(function (f) {
       var b = document.createElement("button");
-      b.type = "button"; b.className = "chip"; b.textContent = f[1];
+      b.type = "button"; b.className = "chip"; b.textContent = f[1]; b.setAttribute("data-valor", f[0]);
       b.setAttribute("aria-pressed", f[0] === estado.teto ? "true" : "false");
       b.addEventListener("click", function () {
         estado.teto = f[0];
@@ -468,7 +558,8 @@
   function desenhar(mais) {
     if (mais !== true) estado.limite = POR_VEZ;
     var filtrados = estado.ofertas.filter(function (o) {
-      var okCat = estado.categoria === "Todos" || o.categoria === estado.categoria;
+      var okCat = pagina === "natal" ? (estado.pessoa === "todos" || o.pessoa === estado.pessoa)
+        : (estado.categoria === "Todos" || o.categoria === estado.categoria);
       var okBusca = !estado.busca || semAcento(o.nome + " " + o.categoria).indexOf(estado.busca) >= 0;
       var okPreco = (!estado.teto || (Number(o.preco) || 0) <= estado.teto) && (!estado.piso || (Number(o.preco) || 0) > estado.piso);
       return okCat && okBusca && okPreco;
@@ -493,6 +584,7 @@
     contagem.textContent = (pagina === "marca"
       ? (emOferta ? (emOferta === 1 ? "1 oferta conferida" : emOferta + " ofertas conferidas") + (lista.length > emOferta ? " · " : "") : "") +
         (lista.length > emOferta ? (lista.length === 1 ? "1 produto" : lista.length.toLocaleString("pt-BR") + " produtos") : "")
+      : pagina === "natal" ? (lista.length === 1 ? "1 presente" : lista.length + " presentes")
       : (lista.length === 1 ? "1 achado" : lista.length + " achados")) +
       (hora && !isNaN(hora) ? " · atualizado " + (hora.toDateString() === new Date().toDateString() ? "hoje às " : "em " + dataCurta(ultima) + " às ") +
         hora.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) : "");
@@ -507,6 +599,10 @@
     }
     var d = estado.destaque;
     if (d && lista.indexOf(d) >= 0) { lista.splice(lista.indexOf(d), 1); lista.unshift(d); }
+    if (pagina === "natal" && !d && !estado.destaquePerdido && estado.pessoa === "todos" && !estado.teto && !estado.piso && !estado.busca) {
+      desenharSecoesNatal(lista);
+      return;
+    }
     var divisoria = false, total = lista.length;
     if (pagina === "marca" && total > estado.limite) lista = lista.slice(0, estado.limite);
     lista.forEach(function (o) {
