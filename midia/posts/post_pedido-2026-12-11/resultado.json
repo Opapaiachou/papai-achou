@@ -1,0 +1,68 @@
+[
+ {
+  "nome": "11-12_cesta_do_papai",
+  "ok": true,
+  "formato": "1080x1920 9:16 H.264 30fps",
+  "arquivo": "midia/videos/11-12_cesta_do_papai.mp4",
+  "url": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/midia/videos/11-12_cesta_do_papai.mp4",
+  "produtos": [
+   {
+    "chave": "shopee-58251774776",
+    "nome": "Copo térmico de café inox",
+    "preco": 29.99,
+    "preco_antigo": 90.0,
+    "loja": "Shopee",
+    "curto": "28oy7cb"
+   },
+   {
+    "chave": "awin-127159-45404638300",
+    "nome": "Hidratante labial cereja",
+    "preco": 39.9,
+    "preco_antigo": 66.9,
+    "loja": "Oceane",
+    "curto": "1ma74wf"
+   },
+   {
+    "chave": "awin-30511-34318765967",
+    "nome": "LEGO DOTS Esporte",
+    "preco": 19.99,
+    "preco_antigo": 39.99,
+    "loja": "Lego",
+    "curto": "1m7ii1h"
+   }
+  ]
+ },
+ {
+  "nome": "11-12_top3_ate_50",
+  "ok": true,
+  "formato": "1080x1920 9:16 H.264 30fps",
+  "arquivo": "midia/videos/11-12_top3_ate_50.mp4",
+  "url": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/midia/videos/11-12_top3_ate_50.mp4",
+  "produtos": [
+   {
+    "chave": "shopee-58223238067",
+    "nome": "Óculos de sol esportivo",
+    "preco": 26.9,
+    "preco_antigo": 80.0,
+    "loja": "Shopee",
+    "curto": "2i96v9m"
+   },
+   {
+    "chave": "awin-17697-46317135689",
+    "nome": "Blusa verão feminina",
+    "preco": 29.99,
+    "preco_antigo": 99.99,
+    "loja": "Dafiti",
+    "curto": "1n8qg9g"
+   },
+   {
+    "chave": "awin-79926-43947719607",
+    "nome": "Regata infantil adidas",
+    "preco": 49.99,
+    "preco_antigo": 149.99,
+    "loja": "adidas",
+    "curto": "12o9bnw"
+   }
+  ]
+ }
+]
