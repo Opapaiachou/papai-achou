@@ -61,9 +61,9 @@ Prioridades: P0 = antes do Natal (até 20/12) · P1 = semana seguinte · P2 = ja
 
 ## Textos e envios do grupo
 
-- [ ] P0 · 27. Mensagem de boas-vindas do grupo: horários das ofertas, como comprar pelo link, afiliado sem custo extra (Bruno fixa no grupo).
-- [ ] P0 · 28. Horários fixos, 3 a 5 achados por envio (não 6), com o código do achado igual ao do site e das redes.
-- [ ] P1 · 30. Mesmo conteúdo pronto para o Telegram t.me/papaiachou.
+- [x] P0 · 27. Mensagem de boas-vindas do grupo: horários das ofertas, como comprar pelo link, afiliado sem custo extra (Bruno fixa no grupo). ✅ 11/12/2026: texto em estudio/grupo/boas-vindas.md (horários, como comprar, código do achado, afiliado sem custo extra, site); falta o Bruno fixar no grupo.
+- [x] P0 · 28. Horários fixos, 3 a 5 achados por envio (não 6), com o código do achado igual ao do site e das redes. ✅ 11/12/2026: envios em 3 horários (manhã, almoço, fim de tarde) com 3 a 5 achados, cada um com "Código: <curto>" e link opapaiachou.com.br/o/<curto>.
+- [x] P1 · 30. Mesmo conteúdo pronto para o Telegram t.me/papaiachou. ✅ 11/12/2026: cada envio já sai com a versão para o Telegram (mesmos achados e texto).
 - [ ] P2 · 29/31. Régua de lembrete (1, 3, 7 dias) e lista de transmissão/canal: depende do CRM na Brevo; só planejar.
 
 ## Analista de concorrência
