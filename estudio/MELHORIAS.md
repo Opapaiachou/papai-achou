@@ -14,7 +14,7 @@ Prioridades: P0 = antes do Natal (até 20/12) · P1 = semana seguinte · P2 = ja
 
 ## Agente Site e SEO (novo, só GitHub, sem navegador)
 
-- [ ] P0 · 1. /natal.html com curadoria real: só presentes, seções por pessoa (pra mãe, pro pai, pra criança) e faixa (amigo secreto até R$ 50, até R$ 100, até R$ 200), contagem regressiva mantida. Aceite: 12 primeiros cards são presentes, nenhum suplemento na primeira tela.
+- [x] P0 · 1. /natal.html com curadoria real: só presentes, seções por pessoa (pra mãe, pro pai, pra criança) e faixa (amigo secreto até R$ 50, até R$ 100, até R$ 200), contagem regressiva mantida. Aceite: 12 primeiros cards são presentes, nenhum suplemento na primeira tela. ✅ 11/12/2026: Natal só com presentes (sai suplemento, higiene, peça de PC, capinha, escola); filtros "Pra quem" (mãe, pai, criança) e faixa "Amigo secreto até R$ 50"; sem filtro, seções de 8 por pessoa + amigo secreto + "Mais presentes". Testado em 360/768/1280 sem rolagem horizontal.
 - [ ] P0 · 2. Linha de categorias sem cortar botão ("Presentes") e sem rolagem horizontal da página. Aceite: 360, 768 e 1280 px.
 - [ ] P0 · 3. Cards: título em até 2 linhas com altura fixa, imagem object-fit contain em fundo neutro, selo de desconto menor fora da área do produto.
 - [ ] P0 · 4. Selo "✓ Checado em DD/MM" em todos os cards (campo data do ofertas.json); comparação entre lojas quando houver.
