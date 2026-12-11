@@ -1,6 +1,6 @@
 {
  "como_usar": "Fila de receitas tiradas do que mais engaja nos concorrentes. Método em estudio/benchmark/REPLICAR.md. status: testar -> em_teste -> vencedor | empate | descartado. 'precisa_bruno' = depende de ação manual dele. O Gerente pega a primeira 'testar' com prazo válido; o Analista mede 48 h depois e preenche 'resultado'.",
- "atualizado": "2026-12-10",
+ "atualizado": "2026-12-11",
  "ordem_testar_07-12": "R07 > R04 (até 15/12) > R02 (postar 11/12) > R08 > R03 (story 08-12/12, entra junto) > R06/R09 (anúncios)",
  "ordem_testar_08-12": "R07 > R04 (até 15/12) > R10 (até 18/12) > R02 (postar 11/12) > R08 > R11 > R03 (story 08-12/12, entra junto) > R06/R09 (anúncios)",
  "receitas": [
@@ -120,7 +120,8 @@
    "prazo": "2026-12-22",
    "status": "testar",
    "resultado": null,
-   "nota_09-12": "Ainda não foi ao ar: nenhum Reels/TikTok com data de 08/12 no Metricool (programação de 08/12 ficou pronta, mas o Chrome do Bruno estava fora do ar). Segue a 1ª da fila."
+   "nota_09-12": "Ainda não foi ao ar: nenhum Reels/TikTok com data de 08/12 no Metricool (programação de 08/12 ficou pronta, mas o Chrome do Bruno estava fora do ar). Segue a 1ª da fila.",
+   "nota_11-12": "Ainda não foi ao ar: nenhum Reels/TikTok em 10/12 e nada programado no Metricool até 13/12."
   },
   {
    "id": "R04",
@@ -137,18 +138,23 @@
    "adaptacao": "Estilo C; conferir prazo de entrega de cada loja antes; não prometer data.",
    "meta": "views acima da média dos últimos 5",
    "prazo": "2026-12-15",
-   "status": "em_teste",
-   "resultado": null,
+   "status": "testar",
+   "resultado": {
+    "data": "2026-12-11",
+    "conclusao": "perdeu 1x (antecipado: números parados; se às 20h o TikTok passar de 81,8 views, virar empate). 2ª e última tentativa até 15/12 com outro tema (crianças/presente de última hora) e gancho de preço no 1º segundo (R01); se perder de novo -> descartado."
+   },
    "no_ar": {
     "data": "2026-12-09",
     "hora": "20:00",
     "video": "'Chega antes do Natal? O Papai separou 3 achados de loja oficial' (regata adidas infantil, sacola Nike, Horizon PS4)",
     "redes": [
-     "tiktok"
+     "tiktok",
+     "instagram"
     ],
-    "obs": "Não aparece Reels de 09/12 no Instagram (Metricool 10/12 08h30): só TikTok."
+    "obs": "Corrigido 11/12: o Reels do Instagram existe (09/12 20h01); não aparecia no Metricool em 10/12 08h30."
    },
-   "medicao_10-12": "Parcial (~12 h, não conta): TikTok 53 views, 2 curtidas, 0 comentários, 0 compart. Média dos últimos 5 TikToks (03-08/12): 81,8 views. Medida oficial em 11/12 20h (48 h)."
+   "medicao_10-12": "Parcial (~12 h, não conta): TikTok 53 views, 2 curtidas, 0 comentários, 0 compart. Média dos últimos 5 TikToks (03-08/12): 81,8 views. Medida oficial em 11/12 20h (48 h).",
+   "medicao_11-12": "Parcial ~36 h (48 h fecha hoje 20h; TikTok parado em 53 views desde 10/12). TikTok: 53 views, 2 curtidas, 0 coment., 0 compart. vs média dos 5 TikToks anteriores 81,8 (0,65x). Instagram: 7 views, pulo nos 3 s 80%, 0 salvos, 0 compart. vs média dos 5 Reels anteriores 53,2 (0,13x). Os dois abaixo da média."
   },
   {
    "id": "R10",
@@ -280,7 +286,8 @@
    "prazo": "2026-12-12",
    "postar_em": "2026-12-11",
    "status": "testar",
-   "resultado": null
+   "resultado": null,
+   "nota_11-12": "Último dia útil (12.12 é amanhã). Se não houver o mesmo produto nas duas lojas no ofertas.json, a receita expira em 12/12 sem teste."
   },
   {
    "id": "R08",
@@ -487,7 +494,8 @@
    "prazo": "2026-12-12",
    "status": "testar",
    "resultado": null,
-   "nota_09-12": "Sem Story de 08/12 confirmado. Restam 09 a 12/12: 'FALTAM 3 DIAS' hoje."
+   "nota_09-12": "Sem Story de 08/12 confirmado. Restam 09 a 12/12: 'FALTAM 3 DIAS' hoje.",
+   "nota_11-12": "Sem Story registrado de 08 a 10/12. Último: 'AMANHÃ É 12.12' hoje 11/12 (adesivo /zap?z=story)."
   },
   {
    "id": "R06",
@@ -686,8 +694,125 @@
    "prazo": "2026-12-20",
    "status": "testar",
    "resultado": null
+  },
+  {
+   "id": "R16",
+   "nome": "Bom e barato: o guia do Papai (série numerada)",
+   "tipo": "reels_tiktok",
+   "origem": "Promobit, ofertas em destaque de 11/12: a mais votada do dia não é produto, é um GUIA ('placa de vídeo boa e barata em 2026', KaBuM!). Reforço: relatório lightreel (28/11-05/12) aponta 'utilidade específica antes da explicação' e 'séries numeradas de guia de presentes' entre as 6 trends que mais se espalham.",
+   "evidencia": "https://www.promobit.com.br/ (11/12 ~04h): 12 destaques, 687 votos, média 57,3. Guia 'boa e barata' 487 votos e 10 comentários = 8,5x a média e o mais comentado (fora da curva). Depois: iPhone 18 Pro Max 223 (3,9x, caro demais pro nosso público). https://lightreel.ai/blogs/viral-ugc-trends (sem números por post). Nosso dado: Dica do Papai já é formato vencedor; gamer foi um dos melhores TikToks (97 views, 04/12).",
+   "receita": {
+    "gancho": "'BOM E BARATO' gigante + 'Guia do Papai nº 1' no 0-1 s, já mostrando o 1º achado (resultado antes da explicação)",
+    "estrutura": "0-1,5 s título + achado | 3 regras do Papai, 4 s cada (1 regra = 1 produto: 'confere o preço de antes', 'serve pra mais de um', 'a família toda usa') | 2 s 'Guia nº 2 amanhã' | 2 s chamada",
+    "duracao_s": 20,
+    "texto_tela": "REGRA 1/2/3 em limão + preço de/por; selo 'GUIA DO PAPAI Nº 1'",
+    "chamada": "Salva o guia + comenta qual guia você quer amanhã (gamer, criança, casa) + grupo do Papai",
+    "formato": "Reels/TikTok, série diária numerada até o Natal",
+    "tema": "gamer da casa (nº 1); depois criança, casa, amigo secreto",
+    "faixa_preco": "R$ 25 a R$ 107"
+   },
+   "adaptacao": "Dica do Papai (vencedor) com cara de série: o Papai realista de gorro e camiseta roxa ensinando com o dedo levantado (1, 2, 3); voz padrão; fundo violeta #5B2EFF, regras em limão #C6F432 com contorno #1A0B5C; 1080x1920; #publi, 'preços podem mudar', rótulo de IA. Sem marca da loja na tela além do nome do produto. A numeração (nº 1, nº 2…) é a identidade da série: manter igual em todos os episódios.",
+   "pedido_modelo": {
+    "nome": "<DD-MM>_guia_bom_barato_01",
+    "estilo": "C",
+    "papai": [
+     "presentes_segurando_presentes_513da984",
+     2
+    ],
+    "gancho": {
+     "linhas": [
+      "BOM E BARATO",
+      "GUIA DO PAPAI Nº 1"
+     ]
+    },
+    "fala_gancho": "Bom e barato pro gamer da casa? Guia do Papai número um!",
+    "fala_fecho": "Salva o guia e comenta qual você quer amanhã! Entra no grupo do Papai!",
+    "itens": [
+     {
+      "chave": "shopee-22998719466",
+      "nome_tela": "fone gamer sem fio M90",
+      "nome_fala": "regra um: confere o preço de antes. Fone gamer sem fio",
+      "rotulo": "REGRA 1: PREÇO DE ANTES"
+     },
+     {
+      "chave": "awin-17729-44980103665",
+      "nome_tela": "jogo Death Stranding PS4",
+      "nome_fala": "regra dois: jogo bom não precisa ser lançamento",
+      "rotulo": "REGRA 2: NÃO PRECISA SER LANÇAMENTO"
+     },
+     {
+      "chave": "awin-17729-44980103672",
+      "nome_tela": "jogo Sackboy PS4",
+      "nome_fala": "regra três: um jogo que a família toda joga junto",
+      "rotulo": "REGRA 3: A FAMÍLIA TODA JOGA"
+     }
+    ]
+   },
+   "meta": "2+ salvamentos e 1+ comentário pedindo o próximo guia; views acima da média dos últimos 5 (TikTok 81,8; IG 53,2)",
+   "prazo": "2026-12-23",
+   "status": "testar",
+   "resultado": null
+  },
+  {
+   "id": "R17",
+   "nome": "Presente que não vira tralha (o Papai só dá o que se usa todo dia)",
+   "tipo": "reels_tiktok",
+   "origem": "Relatório lightreel (semana 28/11-05/12): a crítica ao consumo de fim de ano ('anti-overconsumption') foi a reação mais clara da semana, ao lado de hauls e listas. O ângulo que viraliza: presente útil, de uso diário, contra a 'tralha' que vai pro armário.",
+   "evidencia": "https://lightreel.ai/blogs/viral-ugc-trends (6 trends da semana; reação ao consumo citada como 'a tensão mais clara', criadores @commonsearth e @llindseycooper; sem números por post). Sem números públicos: não passa no corte de 3x; entra porque casa com a honestidade do Papai e porque nossos posts de 'útil' na legenda (Amigo secreto sem errar, 69 views TikTok) ficaram na média, não abaixo.",
+   "receita": {
+    "gancho": "'NÃO DÁ TRALHA!' em limão + caixa de enfeite inútil sendo descartada no 0-1 s",
+    "estrutura": "0-1,5 s 'Não dá tralha' + Papai de gorro balançando a cabeça | 3 presentes de uso diário, 4 s cada, com 'usa X vezes por dia' | 2 s 'presente bom é o que se usa' | 2 s chamada",
+    "duracao_s": 20,
+    "texto_tela": "'USA TODO DIA' + preço de/por em limão",
+    "chamada": "Manda pra quem só dá tralha no Natal + grupo do Papai",
+    "formato": "Reels/TikTok",
+    "tema": "presente útil pra família toda",
+    "faixa_preco": "R$ 16 a R$ 55"
+   },
+   "adaptacao": "Estilo C (Top 3, vencedor) com tom de Dica do Papai, bem-humorado e sem julgar quem compra: o Papai realista de gorro e camiseta roxa; voz padrão; paleta fixa (fundo violeta #5B2EFF, selo limão #C6F432, contorno #1A0B5C); 1080x1920; #publi, 'preços podem mudar', rótulo de IA. Não mostrar marca ou produto real de terceiros como 'tralha' (usar objeto genérico desenhado).",
+   "pedido_modelo": {
+    "nome": "<DD-MM>_nao_da_tralha",
+    "estilo": "C",
+    "papai": [
+     "presentes_segurando_presentes_513da984",
+     2
+    ],
+    "gancho": {
+     "linhas": [
+      "NÃO DÁ",
+      "TRALHA!"
+     ]
+    },
+    "fala_gancho": "Esse Natal, não dá tralha! O Papai só dá o que se usa todo dia!",
+    "fala_fecho": "Manda pra quem só dá tralha e entra no grupo do Papai!",
+    "itens": [
+     {
+      "chave": "shopee-58216199655",
+      "nome_tela": "cabo carregador 3 em 1",
+      "nome_fala": "cabo carregador três em um",
+      "rotulo": "USA TODO DIA"
+     },
+     {
+      "chave": "shopee-58251774776",
+      "nome_tela": "copo térmico de café com visor",
+      "nome_fala": "copo térmico de café",
+      "rotulo": "PRA QUEM AMA CAFÉ"
+     },
+     {
+      "chave": "awin-108626-40352632316",
+      "nome_tela": "liquidificador Arno Power Mix",
+      "nome_fala": "liquidificador Arno",
+      "rotulo": "PRA CASA TODA"
+     }
+    ]
+   },
+   "meta": "2+ compartilhamentos e views acima da média dos últimos 5 (TikTok 81,8; IG 53,2)",
+   "prazo": "2026-12-23",
+   "status": "testar",
+   "resultado": null
   }
  ],
  "ordem_testar_09-12": "R07 (ainda não foi ao ar) > R04 (até 15/12, falta pedido_modelo) > R02 (postar 11/12) > R10 (até 18/12) > R12 (amigo secreto, até 20/12) > R08 > R11 > R13 > R03 (Story até 12/12, entra junto) > R06/R09 (anúncios). R01: reprogramar se não foi ao ar.",
- "ordem_testar_10-12": "R07 (ainda não foi ao ar) > R13 (subiu: vitrine de faixas de preço lidera o Promobit 2 dias seguidos) > R14 (lista de adulto, trend da semana) > R02 (postar 11/12, véspera do 12.12) > R10 (até 18/12) > R12 (até 20/12) > R15 (carrossel, entra junto com o vídeo do dia) > R01 (voltou, nunca foi ao ar) > R08 > R11 > R03 (Story HOJE e 11/12, até 12/12) > R09 (anúncio). Em teste: R04 (TikTok 09/12), R06 (Google)."
+ "ordem_testar_10-12": "R07 (ainda não foi ao ar) > R13 (subiu: vitrine de faixas de preço lidera o Promobit 2 dias seguidos) > R14 (lista de adulto, trend da semana) > R02 (postar 11/12, véspera do 12.12) > R10 (até 18/12) > R12 (até 20/12) > R15 (carrossel, entra junto com o vídeo do dia) > R01 (voltou, nunca foi ao ar) > R08 > R11 > R03 (Story HOJE e 11/12, até 12/12) > R09 (anúncio). Em teste: R04 (TikTok 09/12), R06 (Google).",
+ "ordem_testar_11-12": "R02 (HOJE é o último dia, véspera do 12.12; só se houver o mesmo produto nas 2 lojas) > R07 (nunca foi ao ar) > R16 (guia bom e barato, 8,5x no Promobit) > R13 > R14 > R10 (até 18/12) > R12 (até 20/12) > R04 (2ª tentativa até 15/12, outro tema + preço no 1º s) > R17 > R15 (carrossel, junto com o vídeo) > R01 > R08 > R11 > R03 (Story 'AMANHÃ É 12.12' hoje) > R09 (anúncio, precisa verba). Em teste: R06 (empate, campanha parada sem saldo)."
 }
