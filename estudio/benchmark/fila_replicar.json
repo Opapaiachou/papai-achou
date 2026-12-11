@@ -118,10 +118,20 @@
    },
    "meta": "3+ salvamentos e views acima da média dos últimos 5",
    "prazo": "2026-12-22",
-   "status": "testar",
+   "status": "em_teste",
    "resultado": null,
    "nota_09-12": "Ainda não foi ao ar: nenhum Reels/TikTok com data de 08/12 no Metricool (programação de 08/12 ficou pronta, mas o Chrome do Bruno estava fora do ar). Segue a 1ª da fila.",
-   "nota_11-12": "Ainda não foi ao ar: nenhum Reels/TikTok em 10/12 e nada programado no Metricool até 13/12."
+   "nota_11-12": "Ainda não foi ao ar: nenhum Reels/TikTok em 10/12 e nada programado no Metricool até 13/12.",
+   "no_ar": {
+    "data": "2026-12-11",
+    "hora": "12:30",
+    "video": "11-12_cesta_do_papai",
+    "redes": [
+     "instagram",
+     "tiktok"
+    ],
+    "obs": "Itens trocados (modelo saiu do site): copo térmico R$ 29,99 + hidratante labial Océane R$ 39,90 + LEGO DOTS R$ 19,99 = R$ 89,88."
+   }
   },
   {
    "id": "R04",
@@ -208,8 +218,18 @@
    },
    "meta": "views acima da média dos últimos 5 e 2+ compartilhamentos",
    "prazo": "2026-12-18",
-   "status": "testar",
-   "resultado": null
+   "status": "em_teste",
+   "resultado": null,
+   "no_ar": {
+    "data": "2026-12-10",
+    "hora": "12:30",
+    "video": "10-12_cartinha_familia_v3",
+    "redes": [
+     "instagram",
+     "tiktok"
+    ],
+    "obs": "Marcado pelo Gerente em 11/12 (a rodada de 10/12 não atualizou a fila). TikTok parcial 11/12 7h: 78 views, 1 curtida."
+   }
   },
   {
    "id": "R12",
@@ -287,7 +307,7 @@
    "postar_em": "2026-12-11",
    "status": "testar",
    "resultado": null,
-   "nota_11-12": "Último dia útil (12.12 é amanhã). Se não houver o mesmo produto nas duas lojas no ofertas.json, a receita expira em 12/12 sem teste."
+   "nota_11-12": "Não produzida: docs/ofertas.json não tem Mercado Livre (sem produto igual nas duas lojas). Prazo 12/12 vence; precisa de ofertas ML no robô para testar."
   },
   {
    "id": "R08",
