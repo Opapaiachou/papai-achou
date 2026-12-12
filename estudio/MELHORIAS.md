@@ -68,7 +68,7 @@ Prioridades: P0 = antes do Natal (até 20/12) · P1 = semana seguinte · P2 = ja
 
 ## Analista de concorrência
 
-- [ ] P1 · 46. Mapear contas de achadinhos e de bairro/família para parceria de divulgação sem custo (lista com perfil, público, contato público).
+- [x] P1 · 46. Mapear contas de achadinhos e de bairro/família para parceria de divulgação sem custo (lista com perfil, público, contato público). ✅ 12/12/2026: estudio/benchmark/parcerias.md com 5 contas família (10-22 mil, ER 2,4-4,5%) + 2 de achadinhos pequenos + 1 referência; contato público só DM/Linktree; ninguém contatado. Falta: contas de bairro (depende do Bruno).
 - [ ] P1 · 47. Pautas pesquisáveis ("presente de Natal até R$ 50", "amigo secreto sem errar") para a fila de replicação.
 - [ ] P2 · 36. Calendário comercial pós-Natal (volta às aulas, Carnaval, Dia das Mães, Dia dos Pais, Black Friday) com páginas temáticas.
 
