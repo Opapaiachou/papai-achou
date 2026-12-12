@@ -53,9 +53,9 @@ Prioridades: P0 = antes do Natal (até 20/12) · P1 = semana seguinte · P2 = ja
 
 ## Diretor de imagens
 
-- [ ] P0 · Roteiro da versão melhorada de "Como o Papai escolhe um achado?" (confiança: histórico de preço, loja confiável, sem cilada), 20 a 30 s, para fixar no perfil.
-- [ ] P0 · 17/22. Capa de Reel e TikTok com texto grande (produto + preço); nunca a mesma foto de gorro sem informação.
-- [ ] P0 · 24. Gancho nos 3 primeiros segundos, falado e escrito ("presente de marca até R$ 100, sem cilada").
+- [x] P0 · Roteiro da versão melhorada de "Como o Papai escolhe um achado?" (confiança: histórico de preço, loja confiável, sem cilada), 20 a 30 s, para fixar no perfil. ✅ 12/12/2026: estudio/roteiros/como-o-papai-escolhe-v2.md (estilo C, ~22 s, 3 achados com histórico REAL do robô: câmera KaBuM 279,90→119,90, mixer Arno loja oficial, teclado AOC com "de" de 21 dias), pedido JSON, legendas e nota prevista 10; novo estudio/pos_historico.py (gráfico do preço com freeze, mask reveal, typewriter e carimbo, testado). Vai ao ar 13/12 19h; falta o Gerente produzir e o Bruno fixar.
+- [x] P0 · 17/22. Capa de Reel e TikTok com texto grande (produto + preço); nunca a mesma foto de gorro sem informação. ✅ 12/12/2026: estudio/capa_reel.py (Papai de uma cena + pílula do tema + produto + "de" riscado + preço gigante em limão, dentro do recorte 4:5 do perfil, paleta fixa), testado; todo roteiro passa a trazer o comando da capa (13/12: "SEM CILADA · Câmera de segurança · R$ 119,90").
+- [x] P0 · 24. Gancho nos 3 primeiros segundos, falado e escrito ("presente de marca até R$ 100, sem cilada"). ✅ 12/12/2026: regra nos roteiros – a fala_gancho contém as palavras da tela (13/12: tela "SEM CILADA? / 3 FILTROS", voz "Como o Papai escolhe sem cilada? Três filtros!"); o erro de 11/12 (tela R$ 26,90?!, voz "até cinquenta") vira ponto 1 = 0 na nota. Conferir em cada render.
 - [ ] P1 · 37/38/39. Identidade igual entre site, IG e TikTok; templates de capa, carrossel (com selo "checado") e story de oferta.
 - [ ] P2 · 40. Vídeo de apresentação de 30 s com rosto e voz reais do Bruno (depende de o Bruno gravar).
 
