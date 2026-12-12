@@ -439,13 +439,6 @@
       img.onerror = function () { foto.removeChild(img); semFoto(foto); };
       foto.appendChild(img);
     } else semFoto(foto);
-    if (o.desconto >= 5) {
-      var selo = document.createElement("span"); selo.className = "selo"; selo.textContent = "-" + Math.round(o.desconto) + "%";
-      foto.appendChild(selo);
-    } else if (o.preco_mercado && !o.preco_antigo) {
-      var bom = document.createElement("span"); bom.className = "selo selo-bom"; bom.textContent = "Preço bom";
-      foto.appendChild(bom);
-    }
     var tag = document.createElement("span"); tag.className = "loja-tag"; tag.textContent = o.plataforma || "Shopee";
     foto.appendChild(tag);
     li.appendChild(foto);
@@ -455,6 +448,14 @@
     var precos = document.createElement("div"); precos.className = "precos";
     if (o.preco_antigo) { var ant = document.createElement("span"); ant.className = "antigo"; ant.textContent = moeda(o.preco_antigo); ant.setAttribute("aria-label", "Antes " + moeda(o.preco_antigo)); precos.appendChild(ant); }
     var atual = document.createElement("span"); atual.className = "atual"; atual.textContent = moeda(o.preco); precos.appendChild(atual);
+    // Selo de desconto pequeno ao lado do preço, fora da foto do produto.
+    if (o.desconto >= 5) {
+      var selo = document.createElement("span"); selo.className = "selo"; selo.textContent = "-" + Math.round(o.desconto) + "%";
+      precos.appendChild(selo);
+    } else if (o.preco_mercado && !o.preco_antigo) {
+      var bom = document.createElement("span"); bom.className = "selo selo-bom"; bom.textContent = "Preço bom";
+      precos.appendChild(bom);
+    }
     info.appendChild(precos);
     if (o.preco_antigo && o.preco_antigo - o.preco >= 1) {
       var eco = document.createElement("p"); eco.className = "economia";
