@@ -1,6 +1,6 @@
 {
  "como_usar": "Fila de receitas tiradas do que mais engaja nos concorrentes. Método em estudio/benchmark/REPLICAR.md. status: testar -> em_teste -> vencedor | empate | descartado. 'precisa_bruno' = depende de ação manual dele. O Gerente pega a primeira 'testar' com prazo válido; o Analista mede 48 h depois e preenche 'resultado'.",
- "atualizado": "2026-12-11",
+ "atualizado": "2026-12-12",
  "ordem_testar_07-12": "R07 > R04 (até 15/12) > R02 (postar 11/12) > R08 > R03 (story 08-12/12, entra junto) > R06/R09 (anúncios)",
  "ordem_testar_08-12": "R07 > R04 (até 15/12) > R10 (até 18/12) > R02 (postar 11/12) > R08 > R11 > R03 (story 08-12/12, entra junto) > R06/R09 (anúncios)",
  "receitas": [
@@ -51,7 +51,8 @@
    "medicao_07-12": "Aguardando 48 h (no ar 07/12). Medir em 09/12.",
    "medicao_08-12": "Só ~24 h no ar: aguardando 48 h. Medir em 09/12 (meta: pulo nos 3 s < 50%).",
    "medicao_09-12": "Sem dados (48 h+): o vídeo 07-12_preco_primeiro (fone, garrafa, God of War, gancho 'R$ 20,99?!') não aparece no Metricool. Os 2 Reels do IG com data 07/12 são outros (esporte Nike/adidas/Mizuno 15h31: 4 views, pulo 50%; dica amigo secreto 22h01: 3 views) e o TikTok não tem vídeo depois de 06/12. Se não foi ao ar, voltar para 'testar' e reprogramar. Referência (média dos últimos 5 Reels IG): 31,8 views, 0 salvos, 0,4 compart.",
-   "medicao_10-12": "Sem dados de novo: 07-12_preco_primeiro não aparece no Metricool (IG nem TikTok, 07 a 10/12). Volta para 'testar' (regra de 09/12)."
+   "medicao_10-12": "Sem dados de novo: 07-12_preco_primeiro não aparece no Metricool (IG nem TikTok, 07 a 10/12). Volta para 'testar' (regra de 09/12).",
+   "nota_12-12": "Um Reels com o gancho da R01 foi ao ar sem marcação: 10/12 22h 'R$ 27,98?! Top 3 até R$ 60' -> IG 8 views, 1 curtida, pulo 40%, 0 salvos (0,31x a média de 26,0). Fica como 1ª leitura informal; 48 h fecha hoje 22h. Se o TikTok também ficar abaixo, conta como 1ª derrota."
   },
   {
    "id": "R05",
@@ -131,7 +132,8 @@
      "tiktok"
     ],
     "obs": "Itens trocados (modelo saiu do site): copo térmico R$ 29,99 + hidratante labial Océane R$ 39,90 + LEGO DOTS R$ 19,99 = R$ 89,88."
-   }
+   },
+   "nota_12-12": "Marcada no ar 11/12 12h30, mas o Metricool não mostra Reels nem TikTok de 11/12 (nem programado). Medir em 13/12 às 12h30; se continuar sem aparecer, o Gerente confirma o link do post."
   },
   {
    "id": "R04",
@@ -229,7 +231,8 @@
      "tiktok"
     ],
     "obs": "Marcado pelo Gerente em 11/12 (a rodada de 10/12 não atualizou a fila). TikTok parcial 11/12 7h: 78 views, 1 curtida."
-   }
+   },
+   "nota_12-12": "Medição prévia com ~44 h (48 h fecha hoje 12h30): Instagram 5 views, 0 curtidas, 0 salvos, 0 compart., pulo 3 s 25% vs média dos 5 Reels anteriores 26,0 views e pulo 49,6% = 0,19x em views (pulo melhor). TikTok: Metricool sem dados (último TikTok lido é de 09/12); parcial do Gerente 11/12 7h = 78 views vs média 81,8 (0,95x). Tendência: perdeu 1x no IG, empate no TikTok. Fechar amanhã com o TikTok."
   },
   {
    "id": "R12",
@@ -307,7 +310,8 @@
    "postar_em": "2026-12-11",
    "status": "testar",
    "resultado": null,
-   "nota_11-12": "Não produzida: docs/ofertas.json não tem Mercado Livre (sem produto igual nas duas lojas). Prazo 12/12 vence; precisa de ofertas ML no robô para testar."
+   "nota_11-12": "Não produzida: docs/ofertas.json não tem Mercado Livre (sem produto igual nas duas lojas). Prazo 12/12 vence; precisa de ofertas ML no robô para testar.",
+   "nota_12-12": "Prazo venceu (12.12) sem ir ao ar. Fica arquivada para o 1.1/Liquida de janeiro; não entra na ordem."
   },
   {
    "id": "R08",
@@ -515,7 +519,8 @@
    "status": "testar",
    "resultado": null,
    "nota_09-12": "Sem Story de 08/12 confirmado. Restam 09 a 12/12: 'FALTAM 3 DIAS' hoje.",
-   "nota_11-12": "Sem Story registrado de 08 a 10/12. Último: 'AMANHÃ É 12.12' hoje 11/12 (adesivo /zap?z=story)."
+   "nota_11-12": "Sem Story registrado de 08 a 10/12. Último: 'AMANHÃ É 12.12' hoje 11/12 (adesivo /zap?z=story).",
+   "nota_12-12": "Prazo venceu (12.12) sem ir ao ar. Fica arquivada para o 1.1/Liquida de janeiro; não entra na ordem."
   },
   {
    "id": "R06",
@@ -830,9 +835,132 @@
    "prazo": "2026-12-23",
    "status": "testar",
    "resultado": null
+  },
+  {
+   "id": "R18",
+   "nome": "Amigo secreto de última hora até R$ 50 (pauta pesquisável)",
+   "tipo": "reels_tiktok",
+   "origem": "Pauta de busca que se repete em todos os portais nesta semana: 'presente de amigo secreto até R$ 50' (Fast Company, Elle, Shopee, Belezanaweb, Santander, Band, Folha Vitória com 'lista viral' até R$ 30). Ângulo que mais aparece: 'de última hora' + teto de preço + utilidade. No Promobit de hoje (12.12) o destaque com preço de presente é um perfume a R$ 49,80.",
+   "evidencia": "https://fastcompanybrasil.com/worklife/7-presentes-de-natal-por-ate-r-50-para-o-amigo-secreto-de-ultima-hora/ (7 tipos: vela, chinelo, caneca, kit banho, kit masculino, abridor de garrafa, marmiteira) e https://www.folhavitoria.com.br/viralizou/ideias-de-presente-de-amigo-oculto-de-natal-de-ate-r30-veja-lista-viral/ ; Promobit 12/12 ~08h: perfume a R$ 49,80 com 38 votos (média dos 10 destaques 17,2 = 2,2x). Sem números por post: é pauta de BUSCA (SEO do TikTok/Instagram e do site), não passa no corte de 3x; entra pelo prazo (amigo secreto até 23/12) e porque 'Top 3 até R$ 50' (05/12) teve 72 views no IG, 2º melhor da semana.",
+   "receita": {
+    "gancho": "'AMIGO SECRETO É AMANHÃ?' + 'até R$ 50' em limão no 0-1 s (frase igual à busca)",
+    "estrutura": "0-1,5 s Papai de gorro olhando o relógio + 'amigo secreto é amanhã?' | 3 presentes, 4 s cada, com 'serve pra qualquer pessoa' | 2 s 'chega rápido? confere o CEP' | 2 s chamada",
+    "duracao_s": 20,
+    "texto_tela": "'ATÉ R$ 50' fixo no canto + preço de/por de cada item + 'SERVE PRA QUALQUER UM'",
+    "texto_capa": "AMIGO SECRETO ATÉ R$ 50 · fone sem fio R$ 20,90",
+    "chamada": "Salva pra hora do sorteio + manda no grupo do amigo secreto",
+    "formato": "Reels/TikTok (legenda e 1ª linha com a frase exata da busca)",
+    "tema": "amigo secreto de última hora, presente neutro e útil",
+    "faixa_preco": "R$ 20 a R$ 50"
+   },
+   "editoria": "presente por faixa de preço",
+   "adaptacao": "Estilo C (Top 3, vencedor) com tom de Dica do Papai: o Papai realista de gorro e camiseta roxa; voz padrão; fundo violeta #5B2EFF, selo 'ATÉ R$ 50' limão #C6F432 com contorno #1A0B5C; 1080x1920; #publi, 'preços podem mudar', rótulo de IA. Título do post e 1ª linha da legenda = 'Presente de amigo secreto até R$ 50' (pesquisável). Mesma pauta vira página/âncora no site se o Dev quiser.",
+   "pedido_modelo": {
+    "nome": "<DD-MM>_amigo_secreto_ate_50",
+    "estilo": "C",
+    "papai": [
+     "presentes_segurando_presentes_513da984",
+     2
+    ],
+    "gancho": {
+     "linhas": [
+      "AMIGO SECRETO",
+      "ATÉ R$ 50"
+     ]
+    },
+    "fala_gancho": "Amigo secreto é amanhã e você ainda não comprou? O Papai achou três presentes até cinquenta reais!",
+    "fala_fecho": "Salva pra hora do sorteio e manda no grupo do amigo secreto!",
+    "itens": [
+     {
+      "chave": "shopee-58215479102",
+      "nome_tela": "fone sem fio bluetooth",
+      "nome_fala": "fone sem fio",
+      "rotulo": "SERVE PRA QUALQUER UM"
+     },
+     {
+      "chave": "shopee-57415437421",
+      "nome_tela": "saca-rolhas e abridor 2 em 1",
+      "nome_fala": "saca-rolhas e abridor dois em um",
+      "rotulo": "PRA QUEM AMA UMA CEIA"
+     },
+     {
+      "chave": "shopee-58266827557",
+      "nome_tela": "mini impressora térmica sem fio",
+      "nome_fala": "mini impressora de bolso",
+      "rotulo": "O MAIS DIFERENTE"
+     }
+    ]
+   },
+   "meta": "views acima da média dos últimos 5 (TikTok 81,8; IG 26,0) e 2+ salvamentos",
+   "prazo": "2026-12-21",
+   "status": "testar",
+   "resultado": null,
+   "criada": "2026-12-12"
+  },
+  {
+   "id": "R19",
+   "nome": "Look da ceia até R$ 60: o Papai achou o da família (e o do Réveillon)",
+   "tipo": "reels_tiktok",
+   "origem": "Hashtag #achadinhos no TikTok: os vídeos mais vistos são de MODA (conjuntos, vestidos, look do dia), com 'link na bio' e Shopee/TikTok Shop. Casa, presente e eletrônico não aparecem no top 10.",
+   "evidencia": "https://www.shortsintel.com/trending/hashtags/achadinhos (checado 21/11, cópia lida 11/12): mediana 922 mil views em 17 vídeos; 1º lugar @dicasdahellen_ 5 mi (5,4x a mediana), 2º @achadosdaana12 3,9 mi (4,2x), 3º @anny_gabriiela conjuntos 3,1 mi (3,4x) = fora da curva. Amostra tem mais de 14 dias: sinal de categoria, não de post. Nunca testamos moda: 0 vídeos de roupa no nosso histórico.",
+   "receita": {
+    "gancho": "'LOOK DA CEIA ATÉ R$ 60?' + 3 cabides vazios no 0-1 s",
+    "estrutura": "0-1,5 s Papai de gorro com a arara vazia | 3 looks, 4 s cada, roupa 'cai' no cabide com o preço (pra ela / pra ela de novo ou pra ele / pra criança) | 2 s 'a família toda vestida por R$ X' | 2 s chamada 1, 2 ou 3",
+    "duracao_s": 20,
+    "texto_tela": "PRA ELA / PRA CRIANÇA + preço de/por + soma em limão",
+    "texto_capa": "LOOK DA CEIA ATÉ R$ 60 · vestido R$ 26,99",
+    "chamada": "Comenta 1, 2 ou 3: qual vai pra ceia? + link na bio",
+    "formato": "Reels/TikTok",
+    "tema": "roupa pra ceia de Natal; depois do dia 26 vira 'look claro do Réveillon'",
+    "faixa_preco": "R$ 27 a R$ 60"
+   },
+   "editoria": "achado do dia / Top 3",
+   "adaptacao": "Estilo B (objeto contínuo: a arara/cabide segue na tela) ou C; o Papai realista não prova roupa: ele 'pendura' os looks e reage ao preço. Voz padrão; paleta fixa (fundo violeta #5B2EFF, preço limão #C6F432, contorno #1A0B5C); 1080x1920; #publi, 'preços podem mudar', rótulo de IA. Família toda: sempre 1 item infantil. Versão Réveillon (27-30/12): trocar por peças brancas/claras do docs/ofertas.json (hoje só há saia infantil branca R$ 49,47 e vestido cotton natural R$ 53,95).",
+   "pedido_modelo": {
+    "nome": "<DD-MM>_look_da_ceia",
+    "estilo": "C",
+    "papai": [
+     "presentes_segurando_presentes_513da984",
+     2
+    ],
+    "gancho": {
+     "linhas": [
+      "LOOK DA CEIA",
+      "ATÉ R$ 60?"
+     ]
+    },
+    "fala_gancho": "Look da ceia pra família toda até sessenta reais? O Papai achou!",
+    "fala_fecho": "Comenta um, dois ou três: qual vai pra ceia? Link na bio!",
+    "itens": [
+     {
+      "chave": "awin-17634-34496878227",
+      "nome_tela": "vestido com faixa folhagem verde",
+      "nome_fala": "pra ela, vestido verde de folhagem",
+      "rotulo": "PRA ELA"
+     },
+     {
+      "chave": "awin-17634-42021402289",
+      "nome_tela": "vestido curto de algodão natural",
+      "nome_fala": "vestido de algodão, clarinho",
+      "rotulo": "SERVE NO RÉVEILLON"
+     },
+     {
+      "chave": "shopee-22399471377",
+      "nome_tela": "camisa henley infantil",
+      "nome_fala": "pra criançada, camisa henley",
+      "rotulo": "PRA CRIANÇA"
+     }
+    ]
+   },
+   "meta": "views acima da média dos últimos 5 e 3+ comentários (1/2/3)",
+   "prazo": "2026-12-24 (versão Réveillon até 30/12)",
+   "status": "testar",
+   "resultado": null,
+   "criada": "2026-12-12"
   }
  ],
  "ordem_testar_09-12": "R07 (ainda não foi ao ar) > R04 (até 15/12, falta pedido_modelo) > R02 (postar 11/12) > R10 (até 18/12) > R12 (amigo secreto, até 20/12) > R08 > R11 > R13 > R03 (Story até 12/12, entra junto) > R06/R09 (anúncios). R01: reprogramar se não foi ao ar.",
  "ordem_testar_10-12": "R07 (ainda não foi ao ar) > R13 (subiu: vitrine de faixas de preço lidera o Promobit 2 dias seguidos) > R14 (lista de adulto, trend da semana) > R02 (postar 11/12, véspera do 12.12) > R10 (até 18/12) > R12 (até 20/12) > R15 (carrossel, entra junto com o vídeo do dia) > R01 (voltou, nunca foi ao ar) > R08 > R11 > R03 (Story HOJE e 11/12, até 12/12) > R09 (anúncio). Em teste: R04 (TikTok 09/12), R06 (Google).",
- "ordem_testar_11-12": "R02 (HOJE é o último dia, véspera do 12.12; só se houver o mesmo produto nas 2 lojas) > R07 (nunca foi ao ar) > R16 (guia bom e barato, 8,5x no Promobit) > R13 > R14 > R10 (até 18/12) > R12 (até 20/12) > R04 (2ª tentativa até 15/12, outro tema + preço no 1º s) > R17 > R15 (carrossel, junto com o vídeo) > R01 > R08 > R11 > R03 (Story 'AMANHÃ É 12.12' hoje) > R09 (anúncio, precisa verba). Em teste: R06 (empate, campanha parada sem saldo)."
+ "ordem_testar_11-12": "R02 (HOJE é o último dia, véspera do 12.12; só se houver o mesmo produto nas 2 lojas) > R07 (nunca foi ao ar) > R16 (guia bom e barato, 8,5x no Promobit) > R13 > R14 > R10 (até 18/12) > R12 (até 20/12) > R04 (2ª tentativa até 15/12, outro tema + preço no 1º s) > R17 > R15 (carrossel, junto com o vídeo) > R01 > R08 > R11 > R03 (Story 'AMANHÃ É 12.12' hoje) > R09 (anúncio, precisa verba). Em teste: R06 (empate, campanha parada sem saldo).",
+ "ordem_testar_12-12": "1 vídeo por dia às 19h00: HOJE 12.12 = R18 (amigo secreto até R$ 50, pauta pesquisável, prazo 21/12) > R16 (guia bom e barato) > R13 (escada de preço) > R12 (amigo secreto da média, até 20/12) > R14 > R19 (look da ceia, até 24/12; Réveillon até 30/12) > R17 > R04 (2ª tentativa até 15/12) > R15 (carrossel, junto) > R08 > R11 > R09 (anúncio, precisa verba). R02 e R03 venceram o prazo (12.12) sem ir ao ar. Em teste: R10 (IG 0,19x prévia; fecha hoje 12h30), R07 (não aparece no Metricool), R01 (informal, 10/12 22h), R06 (Google parado sem saldo)."
 }
