@@ -180,3 +180,26 @@ main{max-width:1120px;margin:0 auto;padding:24px 16px 48px}
 .rodape::before{content:"";display:block;height:14px;background:
   radial-gradient(circle at 12px 0,var(--lilas) 12px,transparent 12.5px) 0 0/24px 14px repeat-x}
 @media (prefers-reduced-motion:reduce){.heroi::before,.heroi::after,.topo::after{animation:none}}
+
+/* ===== Item 2: categorias quebram linha (nenhum botão cortado, sem rolagem lateral) ===== */
+.chips{flex-wrap:wrap;overflow-x:visible;padding-bottom:0}
+.chip{max-width:100%;white-space:nowrap}
+@media (max-width:640px){
+.chips{gap:6px}
+.chip{min-height:40px;padding:0 12px;font-size:14px}
+}
+/* ===== Item 3: cards alinhados. Faixa de selos em cima, foto inteira (contain) em fundo branco,
+   título em 2 linhas com altura fixa, desconto pequeno ao lado do preço ===== */
+.cartao .foto{background:#fff;border-bottom:1px solid var(--borda);padding:34px 10px 10px}
+.cartao .foto img{object-fit:contain}
+.cartao .loja-tag{top:8px;right:8px}
+.cartao .novo{top:8px;left:8px;bottom:auto}
+.info h3{-webkit-line-clamp:2;line-height:1.3;height:2.6em}
+.precos .selo{position:static;font-size:12px;line-height:1.4;padding:2px 6px;border-radius:6px;align-self:center}
+@media (max-width:640px){
+.cartao .foto{padding:28px 6px 6px}
+.cartao .loja-tag{top:6px;right:6px}
+.cartao .novo{top:6px;left:6px}
+.precos{gap:4px 6px}
+.precos .selo{font-size:11px;padding:1px 5px}
+}
