@@ -1,17 +1,17 @@
 name: Fila do grupo do WhatsApp
 
-# Perto de cada horário do grupo (8h, 12h, 18h e 21h de Brasília) o robô atualiza a fila
+# Perto de cada horário do grupo (manhã 8h, almoço 12h e fim de tarde 18h de Brasília; o bloco das 21h saiu em 13/12) o robô atualiza a fila
 # (dados/grupo.json, troca o que saiu do site) e avisa no Telegram com o botão do bloco.
 # Roda 17 min antes e de novo 13 min depois de cada horário: se o GitHub atrasar ou pular
 # uma execução, a outra avisa. O mesmo bloco nunca é avisado duas vezes.
 on:
   schedule:
-    - cron: "43 10,14,20,23 * * *"
-    - cron: "13 11,15,21,0 * * *"
+    - cron: "43 10,14,20 * * *"
+    - cron: "13 11,15,21 * * *"
   workflow_dispatch:
     inputs:
       bloco:
-        description: "Bloco para avisar agora (8h, 12h, 18h ou 21h). Vazio = o da vez."
+        description: "Bloco para avisar agora (8h, 12h ou 18h). Vazio = o da vez."
         required: false
         default: ""
 
