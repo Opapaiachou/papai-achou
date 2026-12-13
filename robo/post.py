@@ -44,7 +44,8 @@ def _moeda_curta(valor):
 
 # Palavras que não podem ficar soltas no fim de um nome cortado ("Cafeteira Inox com 600ml de").
 PALAVRAS_SOLTAS = {"de", "da", "do", "das", "dos", "com", "e", "para", "pra", "p/", "em", "no", "na", "nos", "nas",
-                   "por", "sem", "a", "o", "ao", "+", "–", "&", "|", "-"}
+                   "por", "sem", "a", "o", "ao", "+", "–", "&", "|", "-",
+                   "sai", "que", "faz"}  # verbo solto: "Cozinha Infantil ... com Acessórios Sai"
 
 
 def _nome_curto(nome, limite=60):
