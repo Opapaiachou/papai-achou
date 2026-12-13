@@ -13,7 +13,56 @@ Vai ao ar como o vídeo do dia **13/12 às 19h00** (Reel + TikTok) e o Bruno **f
 
 ---
 
-## 1. Produtos (`docs/ofertas.json` + `dados/monitor_precos.json`, conferidos em 12/12 10h; fotos vistas: só produto, fundo branco, sem pessoas, sem texto estrangeiro)
+## ⚠️ ATUALIZAÇÃO 13/12 10h30 (Diretor) – usar ESTA versão no render de hoje
+Às 10h30 de 13/12 **não há pedido nem render** do v2, e **2 dos 3 produtos saíram do `docs/ofertas.json`**: mixer Arno Turbomix Duo (`awin-108626-40352632439`) e teclado gamer AOC (`awin-17729-42471543475`). O gerador recusaria (`"ok": false`). Trocas, todas com histórico REAL do robô:
+
+| Nº | Filtro | Nome na tela | Loja | De | **Por** | Prova no histórico (`dados/monitor_precos.json`) | Link | chave |
+|---|---|---|---|---|---|---|---|---|
+| 3 | PREÇO CAIU | Câmera de segurança (mantida) | KaBuM | R$ 279,90 | **R$ 119,90** | R$ 279,90 até 02/12; R$ 119,90 de 03 a 13/12 (11 dias) | /o/1fr4d5t | awin-17729-30355092813 |
+| 2 | LOJA OFICIAL | LEGO Creator 3 em 1 Lobo | LEGO (loja da marca) | R$ 449,99 | **R$ 299,99** | R$ 449,99 de 22 a 24/11; R$ 299,99 desde 25/11 (o robô parou de anotar em 01/12; no site em 13/12) | /o/2q9ecwb | awin-30511-45203674278 |
+| 1 | SEM CILADA | Cooler gamer Husky | KaBuM | R$ 49,99 | **R$ 34,99** | o "de" R$ 49,99 valeu **15 dias seguidos** (23/11 a 07/12); R$ 34,99 desde 08/12 | /o/x8cri49 | awin-17729-43742371980 |
+| Reserva nº 1 | SEM CILADA | Câmera de segurança Bullet | KaBuM | R$ 429,90 | R$ 199,90 | R$ 429,90 por 11 dias (22/11 a 02/12); R$ 199,90 desde 03/12 | /o/11j4wgt | awin-17729-30355092825 |
+
+Família toda: a câmera é pra casa, o LEGO pra criançada, o cooler pro gamer da casa. Fotos: conferir no render (KaBuM e LEGO usam foto de produto em fundo branco).
+
+**Pedido (substitui o 6.1):**
+```json
+{
+ "obs": "Diretor 13/12 10h30: v2 com trocas (mixer e teclado saíram do site). Roteiro: estudio/roteiros/como-o-papai-escolhe-v2.md",
+ "videos": [
+  {"nome": "13-12_como_escolhe_v2", "estilo": "C",
+   "papai": ["cozinha_frigideira_66f542f3", 0.5],
+   "papai_fecho": ["presentes_segurando_presentes_513da984", 2],
+   "gancho": {"linhas": ["SEM CILADA?", "3 FILTROS"]},
+   "fala_gancho": "Como o Papai escolhe sem cilada? Três filtros!",
+   "fala_fecho": "Só o aprovado vai pro grupo. Link na bio!",
+   "itens": [
+    {"chave": "awin-17729-30355092813", "nome_tela": "Câmera de segurança", "nome_fala": "câmera de segurança", "prefixo_fala": "Três: o preço caiu mesmo.", "rotulo": "PREÇO CAIU"},
+    {"chave": "awin-30511-45203674278", "nome_tela": "LEGO Creator 3 em 1 Lobo", "nome_fala": "LEGO Lobo", "prefixo_fala": "Dois: loja oficial.", "rotulo": "LOJA OFICIAL"},
+    {"chave": "awin-17729-43742371980", "nome_tela": "Cooler gamer Husky", "nome_fala": "cooler gamer", "prefixo_fala": "Um: sem desconto maquiado.", "rotulo": "SEM CILADA"}
+   ]}
+ ]
+}
+```
+**Locução (55 palavras):** 1 "Como o Papai escolhe sem cilada? Três filtros!" · 2 "Três: o preço caiu mesmo. Câmera de segurança, por cento e dezenove e noventa." · 3 "Dois: loja oficial. LEGO Lobo, por duzentos e noventa e nove e noventa e nove." · 4 "Um: sem desconto maquiado. Cooler gamer, por trinta e quatro e noventa e nove." · 5 "Só o aprovado vai pro grupo. Link na bio!" (`pronuncia.py` ganhou "cooler" = "cúler" e "LEGO" = "Légo" em 13/12.)
+
+**Pós do histórico (substitui o 6.3; testado em 13/12 com o cooler, `validar_video.py` OK):** o 2º carimbo vai no cooler (nº 1):
+```bash
+python estudio/pos_historico.py midia/videos/13-12_como_escolhe_v2.mp4 /tmp/v2_hist.mp4 --conferido 13/12 \
+  --caso "awin-17729-30355092813|KaBuM|<C2-2.3>|2.2|APROVADO|ok" \
+  --caso "awin-17729-43742371980|KaBuM|<C4-2.5>|2.4|SEM CILADA|ok"
+```
+6.2, 6.4 e 6.5 (capa da câmera R$ 119,90) não mudam.
+
+**Legenda IG (troca as linhas 2 e 1):**
+2️⃣ Loja oficial: LEGO Creator 3 em 1 Lobo por R$ 299,99 (era R$ 449,99 na loja da LEGO)
+1️⃣ Sem desconto maquiado: cooler gamer Husky por R$ 34,99 (custou R$ 49,99 por 15 dias seguidos)
+**TikTok:** "🔎 Como o Papai escolhe sem cilada? Câmera R$ 119,90 · LEGO Lobo R$ 299,99 · cooler gamer R$ 34,99. Grupo: opapaiachou.com.br/zap 👇 Preços de 13/12, podem mudar. #publi #semcilada #achadinhos #papaiachou"
+Nota prevista mantida: **10** (9 sem os pós ou se a etiqueta do motor cair na testa).
+
+---
+
+## 1. Produtos – versão de 12/12 (SUPERADA pela atualização acima) (`docs/ofertas.json` + `dados/monitor_precos.json`, conferidos em 12/12 10h; fotos vistas: só produto, fundo branco, sem pessoas, sem texto estrangeiro)
 
 | Nº | Filtro (rótulo) | Nome na tela | Loja | De | **Por** | Desc. | Prova no histórico | Link curto | chave |
 |---|---|---|---|---|---|---|---|---|---|
@@ -40,7 +89,7 @@ Família toda: a câmera é pra casa toda, o mixer pra quem cozinha, o teclado p
 - **Capa (gerar com o comando do 6.5 – testada em 12/12, a imagem binária não pôde ser enviada pela API de texto):** `midia/posts/capas/13-12_como_escolhe_v2.jpg` (1080x1920; Papai na cozinha, pílula SEM CILADA, "Câmera de segurança", "de R$ 279,90" riscado, **R$ 119,90** gigante em limão, @opapaiachou + site; texto dentro do recorte 4:5 do perfil). Gerada por `estudio/capa_reel.py`.
   URL: `https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/midia/posts/capas/13-12_como_escolhe_v2.jpg` (Business Suite: Editar capa > Enviar imagem; TikTok Studio: Capa > Carregar).
 
-## 3. Locução (voz padrão: Papai Noel do Kokoro `pm_santa`, `speed=1.12`, `lang="pt-br"`; 44,1 kHz, `highpass=f=70`, `acompressor=threshold=0.08:ratio=3:attack=5:release=80`, `volume=6dB`; uma frase por cartão, 0,2 s entre frases; trilha a 0,14) – **57 palavras**
+## 3. Locução (voz padrão: Papai Noel do Kokoro `pm_santa`, `speed=1.12`, `lang="pt-br"`; 44,1 kHz, `highpass=f=70`, `acompressor=threshold=0.08:ratio=3:attack=5:release=80`, `volume=6dB`; uma frase por cartão, 0,2 s entre frases; trilha a 0,14) – **57 palavras** (versão 12/12; a de 13/12 está na atualização acima)
 
 1. "Como o Papai escolhe sem cilada? Três filtros!"
 2. "Três: o preço caiu mesmo. Câmera de segurança, por cento e dezenove e noventa."
@@ -66,9 +115,9 @@ Família toda: a câmera é pra casa toda, o mixer pra quem cozinha, o teclado p
 | 1,5–3,3 s | mesmo plano (Papai sorri para a câmera) | linhas seguem | film grain (vídeo todo) | **cartela 3** em outline + **flash lilás** |
 | 3,3–5,6 s | Cartão nº 3 – câmera, pílula "PREÇO CAIU · KaBuM" | "de R$ 279,90" pequeno riscado; "**R$ 119,90**" **Bounce** com a fala | **Zoom punch** 0,4 s depois do corte | **Freeze frame** (o quadro congela) |
 | 5,6–7,8 s | Freeze + **cartão do histórico** (279,90 → 119,90) | gráfico em **Mask reveal** (esq. → dir. em 0,5 s); "Preço conferido em 13/12" em **Typewriter**; carimbo **APROVADO** em **Pop in** | – | **cartela 2** + flash lilás |
-| 7,8–11,8 s | Cartão nº 2 – mixer Arno, "LOJA OFICIAL · Arno" | "**R$ 84,99**" Bounce | Zoom punch | **cartela 1** + flash lilás |
-| 11,8–14,1 s | Cartão nº 1 – teclado AOC, "SEM CILADA · KaBuM" | "de R$ 499,99" riscado; "**R$ 299,99**" Bounce | Zoom punch | **Freeze frame** |
-| 14,1–16,6 s | Freeze + histórico (499,99 por 21 dias → 299,99) | Mask reveal + Typewriter + carimbo **SEM CILADA** (Pop in) | **Camera shake** 5 quadros no pouso do carimbo | flash lilás |
+| 7,8–11,8 s | Cartão nº 2 – LEGO Lobo, "LOJA OFICIAL · LEGO" (13/12; antes mixer Arno) | "**R$ 299,99**" Bounce | Zoom punch | **cartela 1** + flash lilás |
+| 11,8–14,1 s | Cartão nº 1 – cooler gamer, "SEM CILADA · KaBuM" (13/12; antes teclado AOC) | "de R$ 49,99" riscado; "**R$ 34,99**" Bounce | Zoom punch | **Freeze frame** |
+| 14,1–16,6 s | Freeze + histórico (49,99 por 15 dias → 34,99) | Mask reveal + Typewriter + carimbo **SEM CILADA** (Pop in) | **Camera shake** 5 quadros no pouso do carimbo | flash lilás |
 | 16,6–22,0 s | Fecho: Papai segurando presentes + site + **GRUPO /zap** + @opapaiachou (gerador) | "Só o aprovado vai pro grupo" | Zoom punch | fim |
 
 Regras de tela: nada sobre o rosto (o cartão do histórico fica de y 560 a 1260, abaixo do queixo nos planos de produto – no C a tela de produto não tem o Papai); margem de 60 px; nada nos 250 px de baixo; vermelho só no gorro; o gráfico usa só violeta, violeta escuro, limão e lilás.
@@ -81,7 +130,7 @@ Regras de tela: nada sobre o rosto (o cartão do histórico fica de y 560 a 1260
 
 ## 6. Como fazer (tudo por script, sem passo manual)
 
-### 6.1 Pedido do gerador → `estudio/pedidos/2026-12-13.json`
+### 6.1 Pedido do gerador → `estudio/pedidos/2026-12-13.json` (versão 12/12 – SUPERADA: usar o pedido da atualização de 13/12 no topo)
 ```json
 {
  "obs": "Diretor 12/12: vídeo de confiança 'Como o Papai escolhe um achado?' v2 (fixar no perfil). Roteiro: estudio/roteiros/como-o-papai-escolhe-v2.md",
@@ -107,7 +156,7 @@ ffmpeg -hide_banner -i midia/videos/13-12_como_escolhe_v2.mp4 -vf scdet=threshol
 ```
 Chame os cortes de C1 (gancho → nº 3), C2 (nº 3 → nº 2), C3 (nº 2 → nº 1), C4 (nº 1 → fecho).
 
-### 6.3 Histórico de preço (freeze + mask reveal + typewriter + carimbo) – `estudio/pos_historico.py` (testado em 12/12)
+### 6.3 Histórico de preço (freeze + mask reveal + typewriter + carimbo) – `estudio/pos_historico.py` (testado em 12/12; em 13/12 o 2º caso é o cooler, ver a atualização no topo)
 ```bash
 python estudio/pos_historico.py midia/videos/13-12_como_escolhe_v2.mp4 /tmp/v2_hist.mp4 --conferido 13/12 \
   --caso "awin-17729-30355092813|KaBuM|<C2-2.3>|2.2|APROVADO|ok" \
@@ -131,12 +180,12 @@ python estudio/capa_reel.py midia/posts/capas/13-12_como_escolhe_v2.jpg --cena c
 
 ## 7. Legendas
 
-**Instagram (Reel, fixar no perfil):**
+**Instagram (Reel, fixar no perfil)** – versão 13/12 (LEGO e cooler):
 🔎 Como o Papai escolhe um achado? Sem cilada, em 3 filtros:
 
 3️⃣ O preço caiu mesmo: câmera de segurança por R$ 119,90 (era R$ 279,90 até 02/12)
-2️⃣ Loja oficial: mixer Arno Turbomix Duo por R$ 84,99 (era R$ 99,99)
-1️⃣ Sem desconto maquiado: teclado gamer AOC por R$ 299,99 (custou R$ 499,99 por 21 dias seguidos)
+2️⃣ Loja oficial: LEGO Creator 3 em 1 Lobo por R$ 299,99 (era R$ 449,99 na loja da LEGO)
+1️⃣ Sem desconto maquiado: cooler gamer Husky por R$ 34,99 (custou R$ 49,99 por 15 dias seguidos)
 
 O robô do Papai anota o preço de cada achado todo dia. Se o "de" subiu antes da promoção, não entra.
 Salva pra conferir antes de comprar 📌
@@ -152,7 +201,7 @@ Preços conferidos em 13/12, podem mudar a qualquer momento. #publi Links de afi
 
 **Primeiro comentário (IG):** "Os links estão no site 👉 opapaiachou.com.br · Grupo: opapaiachou.com.br/zap"
 
-**TikTok (curta, item 23):** "🔎 Como o Papai escolhe sem cilada? Câmera R$ 119,90 · mixer Arno R$ 84,99 · teclado gamer R$ 299,99. Grupo: opapaiachou.com.br/zap 👇 Preços de 13/12, podem mudar. #publi #semcilada #achadinhos #papaiachou" (lista completa no comentário fixado). Rótulo de IA ligado; TikTok com "Conteúdo de marca" + "Conteúdo gerado por IA".
+**TikTok (curta, item 23):** "🔎 Como o Papai escolhe sem cilada? Câmera R$ 119,90 · LEGO Lobo R$ 299,99 · cooler gamer R$ 34,99. Grupo: opapaiachou.com.br/zap 👇 Preços de 13/12, podem mudar. #publi #semcilada #achadinhos #papaiachou" (lista completa no comentário fixado). Rótulo de IA ligado; TikTok com "Conteúdo de marca" + "Conteúdo gerado por IA".
 
 ## 8. Nota prevista (régua `estudio/NOTA_QUALIDADE.md`)
 | # | Ponto | Previsto | Prova / risco |
@@ -160,7 +209,7 @@ Preços conferidos em 13/12, podem mudar a qualquer momento. #publi Links de afi
 | 1 | Gancho | 1 | "SEM CILADA?" limão + "3 FILTROS" antes de 1,5 s, falado com as mesmas palavras |
 | 2 | Papai em movimento | 1 | levanta a frigideira em plano aberto; cena fora de 11 e 12/12 |
 | 3 | Preço | 1 | "de" pequeno riscado, "por" com bounce na fala + gráfico com o preço de hoje em limão |
-| 4 | Narração | 1 | voz padrão, 57 palavras, preços com centavos |
+| 4 | Narração | 1 | voz padrão, 55 palavras (versão 13/12), preços com centavos |
 | 5 | Ritmo | 1 | troca a cada 2,2-2,5 s (o gráfico divide o cartão em dois planos); ~22 s |
 | 6 | Edição | 1 | só com `pos_historico.py` + `pos_minimo.py` |
 | 7 | Área segura | 1 | plano aberto tira a etiqueta "O Papai achou!" do rosto – **conferir no quadro 0,5 s**; se cair na testa, vale 0 (nota 9) |

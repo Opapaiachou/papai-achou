@@ -83,6 +83,9 @@ PRONUNCIA = {
     "LED": "lédi",
     "kids": "quids",
     "smartwatch": "ismártuóti",
+    "cooler": "cúler",
+    "LEGO": "Légo",
+    "power bank": "páuer bênqui",
 }
 
 # chaves mais longas primeiro ("Nike Pro" antes de "Nike")
