@@ -1,0 +1,16 @@
+{
+ "obs": "Gerente 13/12: vídeo do dia (1/dia, 19h00). Versão do Diretor 13/12 10h30 (mixer e teclado saíram do site). Roteiro: estudio/roteiros/como-o-papai-escolhe-v2.md",
+ "videos": [
+  {"nome": "13-12_como_escolhe_v2", "estilo": "C",
+   "papai": ["cozinha_frigideira_66f542f3", 0.5],
+   "papai_fecho": ["presentes_segurando_presentes_513da984", 2],
+   "gancho": {"linhas": ["SEM CILADA?", "3 FILTROS"]},
+   "fala_gancho": "Como o Papai escolhe sem cilada? Três filtros!",
+   "fala_fecho": "Só o aprovado vai pro grupo. Link na bio!",
+   "itens": [
+    {"chave": "awin-17729-30355092813", "nome_tela": "Câmera de segurança", "nome_fala": "câmera de segurança", "prefixo_fala": "Três: o preço caiu mesmo.", "rotulo": "PREÇO CAIU"},
+    {"chave": "awin-30511-45203674278", "nome_tela": "LEGO Creator 3 em 1 Lobo", "nome_fala": "LEGO Lobo", "prefixo_fala": "Dois: loja oficial.", "rotulo": "LOJA OFICIAL"},
+    {"chave": "awin-17729-43742371980", "nome_tela": "Cooler gamer Husky", "nome_fala": "cooler gamer", "prefixo_fala": "Um: sem desconto maquiado.", "rotulo": "SEM CILADA"}
+   ]}
+ ]
+}
