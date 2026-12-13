@@ -110,6 +110,8 @@ def texto_canal(oferta):
     linhas.append(ONDE.get(plataforma, f"Loja oficial {plataforma}!"))
     if regras.eh_suplemento(oferta["nome"]):
         linhas += ["", regras.AVISO_SUPLEMENTO]
+    if regras.eh_bebida_alcoolica(oferta["nome"]):
+        linhas += ["", regras.AVISO_BEBIDA]
     linhas += ["", "_🔗 Link de afiliado · o preço pode mudar a qualquer momento_", "", CHAMADA_SITE]
     return "\n".join(linhas)
 

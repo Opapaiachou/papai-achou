@@ -40,6 +40,23 @@ SUPLEMENTOS = [r"\bwhey\b", r"\bcreatina\b", r"\bpre[- ]?treino\b", r"\bproteina
                r"\bbcaa\b", r"\bglutamina\b", r"\bmultivitaminico\b", r"\bomega ?3\b",
                r"\bsuplemento\b", r"\bhipercalorico\b"]
 
+# Bebida alcoólica e lingerie: LIBERADAS no site e nos posts orgânicos das contas @opapaiachou
+# (decisão do Bruno em 13/12/2026), com cuidados:
+# - bebida alcoólica: nunca em anúncio pago (restrição de público) e sempre com o aviso de maiores de 18;
+# - lingerie: produto normal de moda; nada de capa, Story ou vídeo com foto apelativa (moderação do IG/TikTok).
+# O bloqueio de conteúdo sexual ("conteúdo adulto" e "tema impróprio" acima), réplica, promessa de
+# saúde e produto sem foto continua valendo.
+BEBIDAS_ALCOOLICAS = [r"\bcerveja", r"\bvinhos?\b", r"\bespumante", r"\bchampanhe", r"\bprosecco\b", r"\bwhisk(e)?y\b",
+                      r"\bvodka\b", r"\bgin\b", r"\bcachaca\b", r"\brum\b", r"\btequila\b", r"\blicor\b",
+                      r"\bsake\b", r"\bcidra\b", r"\bdrinks? prontos?\b", r"\bbebida alcoolica\b"]
+# Acessórios (taça, abridor, copo, adega, kit de taças...) não são bebida: não levam o aviso nem a trava de anúncio.
+ACESSORIOS_BEBIDA = [r"\btaca", r"\babridor", r"\bsaca[- ]?rolha", r"\bcopo", r"\bcaneca", r"\badega\b", r"\bbalde\b",
+                     r"\bdecanter\b", r"\bcooler\b", r"\bchopeira\b", r"\bkit para\b", r"\bsuporte\b", r"\bgarrafa termica\b",
+                     r"\bcerveja zero\b", r"\bsem alcool\b", r"\b0,0%"]
+LINGERIE = [r"\blingerie", r"\bsutia", r"\bcalcinha", r"\bbody rendad", r"\bcamisola\b", r"\bbaby ?doll\b",
+            r"\bcorselet", r"\bcinta[- ]liga\b", r"\bconjunto (de )?renda\b"]
+
+AVISO_BEBIDA = "🔞 Venda proibida para menores de 18 anos. Aprecie com moderação."
 AVISO_SUPLEMENTO = "💊 Suplemento não é remédio. Siga a dose do rótulo e, na dúvida, fale com nutricionista ou médico."
 AVISO_AFILIADO = "🔗 Link de afiliado: você não paga nada a mais."
 
@@ -56,6 +73,25 @@ def motivo_bloqueio(nome):
 def eh_suplemento(nome):
     texto = _sem_acento(nome)
     return any(re.search(p, texto) for p in SUPLEMENTOS)
+
+
+def eh_bebida_alcoolica(nome):
+    """Bebida alcoólica (não acessório). Pode ir ao site e aos posts orgânicos, com AVISO_BEBIDA; nunca em anúncio pago."""
+    texto = _sem_acento(nome)
+    if any(re.search(p, texto) for p in ACESSORIOS_BEBIDA):
+        return False
+    return any(re.search(p, texto) for p in BEBIDAS_ALCOOLICAS)
+
+
+def eh_lingerie(nome):
+    """Lingerie: produto normal de moda. Pode ir ao site e aos posts; não usar em capa, Story ou vídeo com foto apelativa."""
+    texto = _sem_acento(nome)
+    return any(re.search(p, texto) for p in LINGERIE)
+
+
+def pode_anuncio_pago(nome):
+    """Produto que pode aparecer em anúncio pago (Google Ads, Meta, TikTok): nada de bebida alcoólica nem lingerie."""
+    return not motivo_bloqueio(nome) and not eh_bebida_alcoolica(nome) and not eh_lingerie(nome)
 
 
 def tirar_exageros(nome):
