@@ -13,6 +13,18 @@ Voz padrão (Kokoro pm_santa 1.12 tratada), trilha 120 BPM e preços SEMPRE do d
 Cenas do Papai para "papai"/"papai_fecho": nomes dos arquivos em midia/cenas (sem .mp4) + segundo do quadro.
 Nos estilos A/B/C o gancho usa 3 s da cena a partir desse segundo (o Papai se mexe); escolha um segundo com gesto.
 
+## Bebidas alcoólicas e lingerie (decisão do Bruno em 13/12/2026)
+- PODEM ir ao site e aos posts ORGÂNICOS das contas @opapaiachou (Reels, TikTok, Stories, carrossel, grupo e Telegram).
+- Bebida alcoólica: NUNCA em anúncio pago nem impulsionamento (restrição de público); post sempre com o aviso
+  "🔞 Venda proibida para menores de 18 anos. Aprecie com moderação." (o robô já põe no texto: `regras.AVISO_BEBIDA`).
+  Nada de mostrar alguém bebendo, nem o Papai com bebida, nem associar a direção ou esporte. Acessórios
+  (taças, abridor, copo, adega) são produto comum e não levam o aviso.
+- Lingerie: tratar como produto normal de moda. Use só a foto do PRODUTO (peça sozinha ou em manequim/cabide);
+  sem modelo em pose sensual, sem close de corpo; não use lingerie como capa de Reel/TikTok nem como Story isolado.
+  Se a única foto disponível for apelativa, troque o produto.
+- Para anúncio pago, use só produtos em que `regras.pode_anuncio_pago(nome)` é verdadeiro (sem bebida e sem lingerie).
+- Continua BLOQUEADO: conteúdo sexual/adulto, réplica ou falsificação, promessa de saúde ou emagrecimento e produto sem foto.
+
 ## Para a nota 8+ (desde 08/12 – régua em `estudio/NOTA_QUALIDADE.md`)
 - Falas curtas: `fala_gancho` até 8 palavras, `nome_fala` até 3 palavras, `fala_fecho` até 8 palavras. O gerador fala só o preço "por" (com centavos); o "de" aparece pequeno e riscado na tela.
 - Marcas: a pronúncia vem de `estudio/mg/pronuncia.py` (Nike = "Náiqui"). Escreva a marca normal na fala; se for uma marca nova, acrescente na tabela antes.

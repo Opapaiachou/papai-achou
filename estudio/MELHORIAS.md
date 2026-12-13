@@ -4,7 +4,11 @@ Fonte: auditoria de 11/12/2026 (48 itens). Cada agente lê ESTE arquivo a cada e
 
 Decisões do Bruno em 11/12:
 - Vídeos: passar de 2 para **1 vídeo por dia bem feito, às 19h00** (Reel + TikTok). Os Stories continuam (10 achados + grupo).
-- Liberado: trocar a bio do Instagram e do TikTok (texto do item 14 + link opapaiachou.com.br), fixar posts no Instagram, divulgar no @bruninhuzz (sempre com o conteúdo exato aprovado pelo Bruno antes de publicar).
+- Liberado: trocar a bio do Instagram e do TikTok (texto do item 14 + link opapaiachou.com.br), fixar posts no Instagram.
+- 13/12: os agentes trabalham SÓ com as contas do Papai Achou (site, @opapaiachou no Instagram e TikTok, grupo do WhatsApp, Telegram, afiliados e HubSpot). A divulgação em perfil pessoal foi descartada (item 45).
+- 13/12: grupo com 3 horários (manhã 8h, almoço 12h, fim de tarde 18h); o bloco das 21h saiu e a fila dados/grupo.json é a única seleção de ofertas.
+- 13/12: bebida alcoólica e lingerie liberadas no orgânico, com os cuidados de estudio/mg/PEDIDOS.md (bebida nunca em anúncio pago).
+- 13/12: e-mail de contato único, provisório: opapaiachou_@outlook.com (até o Bruno criar a caixa contato@opapaiachou.com.br).
 - Fazer uma versão melhorada do vídeo "Como o Papai escolhe um achado?" e fixar no Instagram (e no TikTok, se der).
 - Regra geral: nada de gastar dinheiro, aceitar termos ou publicar em nome do Bruno fora do que está liberado acima.
 
@@ -18,8 +22,8 @@ Prioridades: P0 = antes do Natal (até 20/12) · P1 = semana seguinte · P2 = ja
 - [x] P0 · 2. Linha de categorias sem cortar botão ("Presentes") e sem rolagem horizontal da página. Aceite: 360, 768 e 1280 px. ✅ 12/12/2026: os botões de categoria (e os de "Pra quem"/faixa do Natal) quebram linha; no celular ficam um pouco menores. Testado em início, Natal e marca: 0 botões cortados e nenhuma rolagem lateral em 360/768/1280 (antes "Presentes" cortava até em 1280).
 - [x] P0 · 3. Cards: título em até 2 linhas com altura fixa, imagem object-fit contain em fundo neutro, selo de desconto menor fora da área do produto. ✅ 12/12/2026: título com 2 linhas e altura igual em todos os cards; foto inteira (contain) em fundo branco; loja e "Novo" numa faixa acima da foto; selo -XX% pequeno ao lado do preço. Comprar, compartilhar, cupom e GA4 intactos. estilo.css v12, app.js v17.
 - [x] P0 · 4. Selo "✓ Checado em DD/MM" em todos os cards (campo data do ofertas.json); comparação entre lojas quando houver. ✅ 13/12/2026: todo card de oferta mostra a pílula "✓ Checado em DD/MM" (data do robô; substitui o antigo "achado em"); catálogo da página de marca fica sem selo (é preço da loja). "Na Magalu: R$ X" aparece sempre que o robô traz preco_mercado maior (hoje 27 cards), mesmo com preço "de". Só app.js (CSS junto). Testado em início, Natal e marca (Kabum) em 360/768/1280: 0 ofertas sem selo, nada vazando do card, sem rolagem lateral, Comprar em todos.
-- [x] P0 · 5a. /privacidade.html (LGPD) no ar e link "Privacidade" no rodapé de todas as páginas. ✅ 13/12/2026: opapaiachou.com.br/privacidade.html, versão 1.0, responsável Bruno Nascimento, canal contato@opapaiachou.com.br (decisão do Bruno em 13/12). NÃO reescrever nem trocar o e-mail desta página sem pedido do Bruno; 3 pontos [CONFIRMAR COM BRUNO] ficam com ele.
-- [ ] P0 · 5b. /termos.html (links de afiliado, preços que mudam, quem vende é a loja) e link "Termos" no rodapé ao lado de "Privacidade". Usar o mesmo contato da política.
+- [x] P0 · 5a. /privacidade.html (LGPD) no ar e link "Privacidade" no rodapé de todas as páginas. ✅ 13/12/2026: opapaiachou.com.br/privacidade.html, versão 1.1 (sem pendências), responsável Bruno Nascimento, contato provisório opapaiachou_@outlook.com.
+- [ ] P0 · 5b. /termos.html (links de afiliado, preços que mudam, quem vende é a loja) e link "Termos" no rodapé ao lado de "Privacidade". Contato: opapaiachou_@outlook.com (o mesmo da política).
 - [ ] P0 · 9. H1 na página Sobre e hierarquia de headings revisada nas páginas.
 - [ ] P0 · 10. Meta description única por página (home, Natal, Sobre).
 - [ ] P0 · 11. Open Graph completo com imagem do mascote (home e /natal.html com prévia certa no WhatsApp).
@@ -80,5 +84,5 @@ Prioridades: P0 = antes do Natal (até 20/12) · P1 = semana seguinte · P2 = ja
 ## Itens do Bruno
 
 - [ ] 32. Amazon Associados (Mercado Livre: já tem cadastro desde 18/11; falta integrar ao site).
-- [ ] 45. @bruninhuzz: aprovar o texto do post e dos stories de apresentação (rascunho em estudio/semente/bruninhuzz.md).
+- ~~45. Divulgação em perfil pessoal~~ DESCARTADO em 13/12 (fora das contas do Papai Achou; rascunho apagado).
 - [ ] 40. Gravar o vídeo de 30 s de apresentação (rosto e voz).
