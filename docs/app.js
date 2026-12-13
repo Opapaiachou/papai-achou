@@ -48,7 +48,12 @@
   estiloMarca.textContent = ".linha-ordem{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px}.linha-ordem select{max-width:100%}" +
     ".divisoria-marca{grid-column:1/-1;list-style:none;padding:18px 4px 4px;border-top:2px dashed var(--borda)}" +
     ".divisoria-marca h2{font-family:Outfit,sans-serif;font-size:22px;margin:0 0 4px;color:var(--violeta-escuro)}" +
-    ".divisoria-marca p{margin:0;color:var(--cinza);font-size:15px}.heroi-marca{padding:28px 0 8px}.heroi-marca h1{margin:0}.heroi-marca a{font-weight:600}.ver-mais{border-top:0;text-align:center;padding:8px 0 24px}";
+    ".divisoria-marca p{margin:0;color:var(--cinza);font-size:15px}.heroi-marca{padding:28px 0 8px}.heroi-marca h1{margin:0}.heroi-marca a{font-weight:600}.ver-mais{border-top:0;text-align:center;padding:8px 0 24px}" +
+    // Item 4: selo "✓ Checado em DD/MM" e comparação entre lojas.
+    ".detalhes{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:0}" +
+    ".checado{display:inline-block;background:var(--lilas);color:var(--violeta);border:1px solid var(--borda);font-weight:700;font-size:12px;line-height:1.4;padding:2px 8px;border-radius:999px;white-space:nowrap}" +
+    ".comparacao{margin:0;font-size:13px;color:var(--cinza)}" +
+    "@media (max-width:640px){.checado{font-size:11px;padding:1px 6px}.comparacao{font-size:12px}}";
   document.head.appendChild(estiloMarca);
   // Página de marca (marca.html?m=Nike): ofertas da marca primeiro + catálogo completo com preço cheio (ramo "catalogo").
   var marcaAtual = pagina === "marca" ? (new URLSearchParams(location.search).get("m") || "") : "";
@@ -461,21 +466,30 @@
       var eco = document.createElement("p"); eco.className = "economia";
       eco.textContent = "Economize " + moeda(o.preco_antigo - o.preco) + (o.forma_preco ? " " + o.forma_preco : "");
       info.appendChild(eco);
-    } else if (!o.preco_antigo && o.preco_mercado && o.preco_mercado - o.preco >= 1) {
-      var cmp = document.createElement("p"); cmp.className = "economia";
+    }
+    // Comparação entre lojas (preco_mercado/loja_mercado do robô): só quando a outra loja cobra mais.
+    if (!o.catalogo && o.preco_mercado && o.preco_mercado - o.preco >= 1) {
+      var cmp = document.createElement("p"); cmp.className = "comparacao";
       cmp.textContent = "Na " + (o.loja_mercado || "outra loja") + ": " + moeda(o.preco_mercado);
       info.appendChild(cmp);
     }
     var det = document.createElement("p"); det.className = "detalhes";
     var partes = [];
-    var horas = o.data ? (Date.now() - new Date(o.data).getTime()) / 36e5 : 99;
     // "Novo" só para o que entrou na última rodada do robô (até 3h antes da mais recente).
     if (!o.catalogo && o.data && estado.maisRecente && estado.maisRecente - new Date(o.data).getTime() < 3 * 36e5) { var novo = document.createElement("span"); novo.className = "novo"; novo.textContent = "Novo"; foto.appendChild(novo); }
     if (o.nota) partes.push("★ " + String(o.nota).replace(".", ",") + (o.avaliacoes ? " (" + Number(o.avaliacoes).toLocaleString("pt-BR") + ")" : ""));
     if (o.vendas) partes.push(Number(o.vendas).toLocaleString("pt-BR") + " vendidos");
     if (o.catalogo) partes.push(o.desconto >= 5 ? "promoção da loja" : "preço da loja");
-    else if (o.data && horas >= 24) partes.push("achado em " + dataCurta(o.data));
-    det.textContent = partes.join(" · ");
+    // Selo de confiança: data em que o robô conferiu o preço (campo "data" do ofertas.json).
+    // O catálogo da marca é preço da loja, sem conferência, e fica sem selo.
+    var quando = !o.catalogo && o.data ? dataCurta(o.data) : "";
+    if (quando) {
+      var chk = document.createElement("span"); chk.className = "checado";
+      chk.textContent = "✓ Checado em " + quando;
+      chk.title = "Preço conferido pelo Papai em " + quando + ". Pode mudar na loja.";
+      det.appendChild(chk);
+    }
+    if (partes.length) det.appendChild(document.createTextNode(partes.join(" · ")));
     info.appendChild(det);
     var cp = cupomDo(o);
     if (cp) {
