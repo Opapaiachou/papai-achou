@@ -1,6 +1,6 @@
 {
  "como_usar": "Fila de receitas tiradas do que mais engaja nos concorrentes. Método em estudio/benchmark/REPLICAR.md. status: testar -> em_teste -> vencedor | empate | descartado. 'precisa_bruno' = depende de ação manual dele. O Gerente pega a primeira 'testar' com prazo válido; o Analista mede 48 h depois e preenche 'resultado'.",
- "atualizado": "2026-12-12",
+ "atualizado": "2026-12-13",
  "ordem_testar_07-12": "R07 > R04 (até 15/12) > R02 (postar 11/12) > R08 > R03 (story 08-12/12, entra junto) > R06/R09 (anúncios)",
  "ordem_testar_08-12": "R07 > R04 (até 15/12) > R10 (até 18/12) > R02 (postar 11/12) > R08 > R11 > R03 (story 08-12/12, entra junto) > R06/R09 (anúncios)",
  "receitas": [
@@ -47,7 +47,22 @@
      "tiktok"
     ]
    },
-   "resultado": null,
+   "resultado": {
+    "leitura_informal": "2026-12-13",
+    "video": "Reels/TikTok 10/12 22h 'R$ 27,98?!'",
+    "instagram": {
+     "views": 9,
+     "pulo_3s_pct": 50.0,
+     "salvos": 0,
+     "x_media": 0.34
+    },
+    "tiktok": {
+     "views": 75,
+     "curtidas": 1,
+     "x_media": 0.98
+    },
+    "nota": "sem marcação oficial; empate no TikTok, perde no IG"
+   },
    "medicao_07-12": "Aguardando 48 h (no ar 07/12). Medir em 09/12.",
    "medicao_08-12": "Só ~24 h no ar: aguardando 48 h. Medir em 09/12 (meta: pulo nos 3 s < 50%).",
    "medicao_09-12": "Sem dados (48 h+): o vídeo 07-12_preco_primeiro (fone, garrafa, God of War, gancho 'R$ 20,99?!') não aparece no Metricool. Os 2 Reels do IG com data 07/12 são outros (esporte Nike/adidas/Mizuno 15h31: 4 views, pulo 50%; dica amigo secreto 22h01: 3 views) e o TikTok não tem vídeo depois de 06/12. Se não foi ao ar, voltar para 'testar' e reprogramar. Referência (média dos últimos 5 Reels IG): 31,8 views, 0 salvos, 0,4 compart.",
@@ -120,7 +135,26 @@
    "meta": "3+ salvamentos e views acima da média dos últimos 5",
    "prazo": "2026-12-22",
    "status": "em_teste",
-   "resultado": null,
+   "resultado": {
+    "previa_em": "2026-12-13 08h",
+    "horas_no_ar": 44,
+    "instagram": {
+     "views": 1,
+     "salvos": 0,
+     "compart": 0,
+     "media_5_views": 27.0,
+     "x_media": 0.04
+    },
+    "tiktok": {
+     "views": 73,
+     "curtidas": 2,
+     "compart": 1,
+     "coment": 0,
+     "media_5_views": 78.4,
+     "x_media": 0.93
+    },
+    "nota": "Publicada em 11/12 12h31 (agora aparece no Metricool). Prévia: empate no TikTok (0,93x, 1 compartilhamento, acima da média de 0,2); IG quase sem alcance. Fecha amanhã (48 h = 13/12 12h31)."
+   },
    "nota_09-12": "Ainda não foi ao ar: nenhum Reels/TikTok com data de 08/12 no Metricool (programação de 08/12 ficou pronta, mas o Chrome do Bruno estava fora do ar). Segue a 1ª da fila.",
    "nota_11-12": "Ainda não foi ao ar: nenhum Reels/TikTok em 10/12 e nada programado no Metricool até 13/12.",
    "no_ar": {
@@ -220,8 +254,31 @@
    },
    "meta": "views acima da média dos últimos 5 e 2+ compartilhamentos",
    "prazo": "2026-12-18",
-   "status": "em_teste",
-   "resultado": null,
+   "status": "empate",
+   "resultado": {
+    "medido_em": "2026-12-13",
+    "horas_no_ar": 68,
+    "instagram": {
+     "views": 5,
+     "pulo_3s_pct": 25.0,
+     "salvos": 0,
+     "compart": 0,
+     "coment": 0,
+     "media_5_views": 26.2,
+     "x_media": 0.19
+    },
+    "tiktok": {
+     "views": 82,
+     "curtidas": 1,
+     "compart": 0,
+     "coment": 0,
+     "salvos": "não reportado (conta sem métrica de salvos)",
+     "media_5_views": 76.6,
+     "x_media": 1.07
+    },
+    "base": "últimos 5 vídeos antes de 10/12 (IG 7,7,107,5,5; TikTok 91,64,80,69,79); salvos+compart. médios IG 0,2, TikTok 0,4",
+    "decisao": "EMPATE: TikTok empata em views (1,07x) mas 0 salvos/compart.; IG perde (0,19x). Repetir 1 vez com outro tema (ex.: cartinha das crianças até R$ 30) antes de descartar."
+   },
    "no_ar": {
     "data": "2026-12-10",
     "hora": "12:30",
@@ -847,7 +904,7 @@
     "estrutura": "0-1,5 s Papai de gorro olhando o relógio + 'amigo secreto é amanhã?' | 3 presentes, 4 s cada, com 'serve pra qualquer pessoa' | 2 s 'chega rápido? confere o CEP' | 2 s chamada",
     "duracao_s": 20,
     "texto_tela": "'ATÉ R$ 50' fixo no canto + preço de/por de cada item + 'SERVE PRA QUALQUER UM'",
-    "texto_capa": "AMIGO SECRETO ATÉ R$ 50 · fone sem fio R$ 20,90",
+    "texto_capa": "AMIGO SECRETO ATÉ R$ 50 · fone sem fio R$ 21,99",
     "chamada": "Salva pra hora do sorteio + manda no grupo do amigo secreto",
     "formato": "Reels/TikTok (legenda e 1ª linha com a frase exata da busca)",
     "tema": "amigo secreto de última hora, presente neutro e útil",
@@ -872,21 +929,21 @@
     "fala_fecho": "Salva pra hora do sorteio e manda no grupo do amigo secreto!",
     "itens": [
      {
-      "chave": "shopee-58215479102",
+      "chave": "shopee-21798130691",
       "nome_tela": "fone sem fio bluetooth",
       "nome_fala": "fone sem fio",
       "rotulo": "SERVE PRA QUALQUER UM"
      },
      {
-      "chave": "shopee-57415437421",
-      "nome_tela": "saca-rolhas e abridor 2 em 1",
-      "nome_fala": "saca-rolhas e abridor dois em um",
-      "rotulo": "PRA QUEM AMA UMA CEIA"
+      "chave": "shopee-22394360715",
+      "nome_tela": "garrafa térmica 900 ml",
+      "nome_fala": "garrafa térmica",
+      "rotulo": "PRA QUEM VIVE NA CORRERIA"
      },
      {
-      "chave": "shopee-58266827557",
-      "nome_tela": "mini impressora térmica sem fio",
-      "nome_fala": "mini impressora de bolso",
+      "chave": "shopee-22595302098",
+      "nome_tela": "power bank chaveiro",
+      "nome_fala": "carregador de chaveiro",
       "rotulo": "O MAIS DIFERENTE"
      }
     ]
@@ -895,7 +952,8 @@
    "prazo": "2026-12-21",
    "status": "testar",
    "resultado": null,
-   "criada": "2026-12-12"
+   "criada": "2026-12-12",
+   "atualizada": "2026-12-13: os 3 produtos de 12/12 saíram do docs/ofertas.json; trocados por fone R$ 21,99, garrafa térmica R$ 30,00 e power bank chaveiro R$ 29,99 (com foto). Não foi ao ar em 12/12."
   },
   {
    "id": "R19",
@@ -945,10 +1003,10 @@
       "rotulo": "SERVE NO RÉVEILLON"
      },
      {
-      "chave": "shopee-22399471377",
-      "nome_tela": "camisa henley infantil",
-      "nome_fala": "pra criançada, camisa henley",
-      "rotulo": "PRA CRIANÇA"
+      "chave": "shopee-58251870203",
+      "nome_tela": "conjunto infantil regata e bermuda",
+      "nome_fala": "conjunto infantil de regata e bermuda",
+      "rotulo": "PRA CRIANÇADA"
      }
     ]
    },
@@ -956,11 +1014,196 @@
    "prazo": "2026-12-24 (versão Réveillon até 30/12)",
    "status": "testar",
    "resultado": null,
-   "criada": "2026-12-12"
+   "criada": "2026-12-12",
+   "atualizada": "2026-12-13: camisa henley infantil saiu do site; trocada por conjunto infantil R$ 38,47."
+  },
+  {
+   "id": "R20",
+   "nome": "Presente de Natal até R$ 20 (pauta nº 1 do Google)",
+   "tipo": "reels_tiktok",
+   "origem": "Autocompletar do Google (13/12): 'presente de natal até 20 reais' é a 1ª sugestão para 'presente de natal até', à frente de 'até 50' e 'até 30'. No TikTok, perfis de comprinhas de Natal repetem o teto baixo no título ('achadinhos de Natal por menos de R$ 20', 'comprinhas até R$ 35', @acarolaynerocha_). No Pelando de hoje a oferta mais quente é um panetone a R$ 9,79 (4.479°, 3,3x a média do top 10 = 1.360°): o público está premiando preço muito baixo.",
+   "evidencia": "suggestqueries.google.com (q='presente de natal até', 13/12): 1º 'até 20 reais', 2º 'até 50 reais', 3º 'até 30 reais'; https://www.pelando.com.br/mais-quentes (13/12 07h: panetone R$ 9,79 4.479°, média top 10 1.360° = 3,3x); https://www.tiktok.com/@acarolaynerocha_/video/7662799265026133268 (títulos 'por menos de R$ 20' / 'até R$ 35', sem números por vídeo). Corte de 3x: só o Pelando passa; a pauta entra por ser a busca nº 1 e pelo formato vencedor (Top 3 até R$ 50 = 72 views IG, 2º melhor).",
+   "receita": {
+    "gancho": "'ATÉ R$ 20' gigante em limão no 0-1 s + Papai de gorro mostrando uma nota de 20 (só gesto, sem nota real na tela)",
+    "estrutura": "0-1,5 s gancho 'presente de Natal até 20 reais' | 3 presentes, 4 s cada, contagem 3-2-1 com preço de/por | 2 s 'os 3 juntos: R$ 51,29' | 2 s chamada",
+    "duracao_s": 20,
+    "texto_tela": "selo 'ATÉ R$ 20' fixo + PRA MÃE / PRO PAI / PRA CRIANÇADA + preço de/por",
+    "texto_capa": "PRESENTE ATÉ R$ 20 · LEGO DOTS R$ 19,99",
+    "chamada": "Salva e manda pra quem ainda não comprou nada",
+    "formato": "Reels/TikTok; título e 1ª linha da legenda = 'Presente de Natal até 20 reais'",
+    "tema": "presente barato pra família toda",
+    "faixa_preco": "R$ 11 a R$ 20"
+   },
+   "editoria": "presente por faixa de preço",
+   "adaptacao": "Estilo C (Top 3, vencedor). O Papai realista de gorro e camiseta roxa; voz padrão; fundo violeta #5B2EFF, selo limão #C6F432 com contorno #1A0B5C; 1080x1920; #publi, 'preços podem mudar', rótulo de IA. Mesmo vídeo serve de âncora para uma página 'até R$ 20' no site.",
+   "pedido_modelo": {
+    "nome": "<DD-MM>_natal_ate_20",
+    "estilo": "C",
+    "papai": [
+     "presentes_segurando_presentes_513da984",
+     2
+    ],
+    "gancho": {
+     "linhas": [
+      "PRESENTE",
+      "ATÉ R$ 20"
+     ]
+    },
+    "fala_gancho": "Presente de Natal até vinte reais? O Papai achou um pra cada um da família!",
+    "fala_fecho": "Salva e manda pra quem ainda não comprou nada!",
+    "itens": [
+     {
+      "chave": "shopee-23499463796",
+      "nome_tela": "suporte de celular pro carro",
+      "nome_fala": "pro pai, suporte de celular pro carro",
+      "rotulo": "PRO PAI"
+     },
+     {
+      "chave": "shopee-58215397589",
+      "nome_tela": "balm labial de morango",
+      "nome_fala": "pra mãe, balm labial de morango",
+      "rotulo": "PRA MÃE"
+     },
+     {
+      "chave": "awin-30511-34318765967",
+      "nome_tela": "LEGO DOTS série esporte",
+      "nome_fala": "pra criançada, LEGO DOTS",
+      "rotulo": "PRA CRIANÇADA"
+     }
+    ]
+   },
+   "meta": "views acima da média dos últimos 5 (TikTok 76,6; IG 26,2) e 1+ salvamento ou compartilhamento",
+   "prazo": "2026-12-22",
+   "status": "testar",
+   "resultado": null,
+   "criada": "2026-12-13"
+  },
+  {
+   "id": "R21",
+   "nome": "Presente pra professora e lembrancinha da equipe até R$ 15",
+   "tipo": "reels_tiktok",
+   "origem": "Autocompletar do Google (13/12) para 'presente de natal para': 'professora' (5º), 'funcionários barato' (7º), 'professora infantil' (9º); para 'lembrancinha de natal': 'para funcionários', 'para equipe', 'educação infantil'. É a compra que vence antes de todas: último dia de aula e confraternização da firma caem na semana de 15 a 19/12.",
+   "evidencia": "suggestqueries.google.com (q='presente de natal para' e 'lembrancinha de natal', 13/12; a 2ª veio de cópia guardada). Sem números de engajamento: pauta de BUSCA, não passa no corte de 3x; entra pelo prazo curto e por usar a categoria Escola do site (20 ofertas).",
+   "receita": {
+    "gancho": "'ÚLTIMO DIA DE AULA?' + 'presente pra professora até R$ 15' no 0-1 s",
+    "estrutura": "0-1,5 s Papai de gorro com uma maçã/caderno + pergunta | 3 lembrancinhas, 4 s cada, com 'cabe no cartãozinho' | 2 s 'as 3 por R$ 36,88: dá pra professora, pra auxiliar e pra equipe' | 2 s chamada",
+    "duracao_s": 20,
+    "texto_tela": "PRA PROFESSORA / PRA AUXILIAR / PRA EQUIPE + preço de/por",
+    "texto_capa": "PRESENTE PRA PROFESSORA ATÉ R$ 15 · bloco de notas R$ 13,90",
+    "chamada": "Manda no grupo da escola / da firma",
+    "formato": "Reels/TikTok; título 'Presente de Natal para professora até R$ 15'",
+    "tema": "lembrancinha de fim de ano (escola e trabalho)",
+    "faixa_preco": "R$ 10 a R$ 15"
+   },
+   "editoria": "presente por pessoa",
+   "adaptacao": "Dica do Papai + estilo C: o Papai realista de gorro e camiseta roxa, tom de pai que lembra da professora do filho; voz padrão; paleta violeta/limão; 1080x1920; #publi, 'preços podem mudar', rótulo de IA. Compartilhamento é a meta (grupo de pais), não views.",
+   "pedido_modelo": {
+    "nome": "<DD-MM>_presente_professora",
+    "estilo": "C",
+    "papai": [
+     "presentes_entregando_caixa_fa818719",
+     2
+    ],
+    "gancho": {
+     "linhas": [
+      "PRA PROFESSORA",
+      "ATÉ R$ 15"
+     ]
+    },
+    "fala_gancho": "Último dia de aula chegando? O Papai achou presente pra professora até quinze reais!",
+    "fala_fecho": "Manda no grupo da escola antes que acabe!",
+    "itens": [
+     {
+      "chave": "shopee-20398102203",
+      "nome_tela": "kit bloco de notas adesivo",
+      "nome_fala": "kit de bloco de notas",
+      "rotulo": "PRA PROFESSORA"
+     },
+     {
+      "chave": "shopee-58269806240",
+      "nome_tela": "marcadores de página de gatinho",
+      "nome_fala": "marcadores de página de gatinho",
+      "rotulo": "PRA AUXILIAR"
+     },
+     {
+      "chave": "shopee-22193189509",
+      "nome_tela": "kit lápis e canetas Leo&Leo",
+      "nome_fala": "kit de lápis e canetas",
+      "rotulo": "PRA EQUIPE"
+     }
+    ]
+   },
+   "meta": "compartilhamentos acima da média (IG 0,2; TikTok 0,4 por vídeo) e views acima da média dos últimos 5",
+   "prazo": "2026-12-18",
+   "status": "testar",
+   "resultado": null,
+   "criada": "2026-12-13"
+  },
+  {
+   "id": "R22",
+   "nome": "Mesa da ceia por menos de R$ 80: o Papai arrumou",
+   "tipo": "reels_tiktok",
+   "origem": "Pelando 'mais quentes' de hoje: o 1º lugar é comida de ceia (panetone/chocottone a R$ 9,79, 4.479°, 3,3x a média do top 10) e o 6º é azeite (986°): na semana do Natal, o que engaja é a CEIA, não só o presente. No TikTok, 'achadinhos para mesa posta' é um formato fixo de achadinhos (talheres natalinos, jogo de sobremesa; 2.589 curtidas num vídeo de mesa de Natal, sem seguidores visíveis). O Google já mostrou buscas de 'centro de mesa de natal simples e barato' +203% e 'ceia de natal simples e barata' +113%.",
+   "evidencia": "https://www.pelando.com.br/mais-quentes (13/12 07h); https://www.tiktok.com/discover/achadinhos-da-shopee-para-mesa-posta ; https://business.google.com/br/think/search-and-video/busca-natal-cpg/ (crescimentos de busca de anos anteriores). Fora da curva: Pelando 3,3x (passa no corte).",
+   "receita": {
+    "gancho": "mesa vazia -> 'MESA DA CEIA POR MENOS DE R$ 80?' no 0-1 s",
+    "estrutura": "0-1,5 s mesa vazia + Papai de gorro com a frigideira | objeto contínuo: cada item entra na mesa (toalha, faca de pão, pegador), 4 s cada, com preço | 2 s mesa pronta 'total R$ 77,99' | 2 s chamada",
+    "duracao_s": 20,
+    "texto_tela": "preço de cada peça entrando na mesa + total em limão",
+    "texto_capa": "MESA DA CEIA POR R$ 77,99 · toalha de Natal R$ 28,60",
+    "chamada": "Salva pra arrumar a mesa no dia 24 + marca quem faz a ceia",
+    "formato": "Reels/TikTok; título 'Mesa de Natal simples e barata'",
+    "tema": "mesa posta da ceia",
+    "faixa_preco": "R$ 20 a R$ 30 por item"
+   },
+   "editoria": "achado do dia / Top 3",
+   "adaptacao": "Estilo B (objeto contínuo: a mesa) ou C. O Papai realista de gorro e camiseta roxa na cozinha (cena cozinha_frigideira); voz padrão; paleta violeta/limão; 1080x1920; #publi, 'preços podem mudar', rótulo de IA. Sem marca de alimento na tela (o panetone do Pelando é só sinal de tema).",
+   "pedido_modelo": {
+    "nome": "<DD-MM>_mesa_da_ceia",
+    "estilo": "C",
+    "papai": [
+     "cozinha_frigideira_66f542f3",
+     2
+    ],
+    "gancho": {
+     "linhas": [
+      "MESA DA CEIA",
+      "ATÉ R$ 80"
+     ]
+    },
+    "fala_gancho": "Mesa da ceia por menos de oitenta reais? O Papai arrumou!",
+    "fala_fecho": "Salva pra arrumar a mesa no dia vinte e quatro e marca quem faz a ceia!",
+    "itens": [
+     {
+      "chave": "shopee-58271554955",
+      "nome_tela": "toalha de mesa de Natal",
+      "nome_fala": "toalha de mesa de Natal",
+      "rotulo": "A BASE DA MESA"
+     },
+     {
+      "chave": "shopee-49663084371",
+      "nome_tela": "faca de pão serrilhada inox",
+      "nome_fala": "faca de pão",
+      "rotulo": "PRO PANETONE"
+     },
+     {
+      "chave": "shopee-58208205924",
+      "nome_tela": "pegador de massas inox",
+      "nome_fala": "pegador de massas",
+      "rotulo": "PRO MACARRÃO DA CEIA"
+     }
+    ]
+   },
+   "meta": "views acima da média dos últimos 5 (TikTok 76,6; IG 26,2) e 1+ salvamento ou compartilhamento",
+   "prazo": "2026-12-23",
+   "status": "testar",
+   "resultado": null,
+   "criada": "2026-12-13"
   }
  ],
  "ordem_testar_09-12": "R07 (ainda não foi ao ar) > R04 (até 15/12, falta pedido_modelo) > R02 (postar 11/12) > R10 (até 18/12) > R12 (amigo secreto, até 20/12) > R08 > R11 > R13 > R03 (Story até 12/12, entra junto) > R06/R09 (anúncios). R01: reprogramar se não foi ao ar.",
  "ordem_testar_10-12": "R07 (ainda não foi ao ar) > R13 (subiu: vitrine de faixas de preço lidera o Promobit 2 dias seguidos) > R14 (lista de adulto, trend da semana) > R02 (postar 11/12, véspera do 12.12) > R10 (até 18/12) > R12 (até 20/12) > R15 (carrossel, entra junto com o vídeo do dia) > R01 (voltou, nunca foi ao ar) > R08 > R11 > R03 (Story HOJE e 11/12, até 12/12) > R09 (anúncio). Em teste: R04 (TikTok 09/12), R06 (Google).",
  "ordem_testar_11-12": "R02 (HOJE é o último dia, véspera do 12.12; só se houver o mesmo produto nas 2 lojas) > R07 (nunca foi ao ar) > R16 (guia bom e barato, 8,5x no Promobit) > R13 > R14 > R10 (até 18/12) > R12 (até 20/12) > R04 (2ª tentativa até 15/12, outro tema + preço no 1º s) > R17 > R15 (carrossel, junto com o vídeo) > R01 > R08 > R11 > R03 (Story 'AMANHÃ É 12.12' hoje) > R09 (anúncio, precisa verba). Em teste: R06 (empate, campanha parada sem saldo).",
- "ordem_testar_12-12": "1 vídeo por dia às 19h00: HOJE 12.12 = R18 (amigo secreto até R$ 50, pauta pesquisável, prazo 21/12) > R16 (guia bom e barato) > R13 (escada de preço) > R12 (amigo secreto da média, até 20/12) > R14 > R19 (look da ceia, até 24/12; Réveillon até 30/12) > R17 > R04 (2ª tentativa até 15/12) > R15 (carrossel, junto) > R08 > R11 > R09 (anúncio, precisa verba). R02 e R03 venceram o prazo (12.12) sem ir ao ar. Em teste: R10 (IG 0,19x prévia; fecha hoje 12h30), R07 (não aparece no Metricool), R01 (informal, 10/12 22h), R06 (Google parado sem saldo)."
+ "ordem_testar_12-12": "1 vídeo por dia às 19h00: HOJE 12.12 = R18 (amigo secreto até R$ 50, pauta pesquisável, prazo 21/12) > R16 (guia bom e barato) > R13 (escada de preço) > R12 (amigo secreto da média, até 20/12) > R14 > R19 (look da ceia, até 24/12; Réveillon até 30/12) > R17 > R04 (2ª tentativa até 15/12) > R15 (carrossel, junto) > R08 > R11 > R09 (anúncio, precisa verba). R02 e R03 venceram o prazo (12.12) sem ir ao ar. Em teste: R10 (IG 0,19x prévia; fecha hoje 12h30), R07 (não aparece no Metricool), R01 (informal, 10/12 22h), R06 (Google parado sem saldo).",
+ "ordem_testar_13-12": "1 vídeo por dia às 19h00. 12/12 NÃO teve vídeo (sem pedido em estudio/pedidos e nada no Metricool) e a programação de 13 a 16/12 está vazia. HOJE 13/12 19h = 'Como o Papai escolhe um achado? v2' (Diretor, item 15, para fixar). Ordem da fila: 14/12 R18 (amigo secreto até R$ 50, produtos trocados hoje, prazo 21/12) > 15/12 R21 (professora/equipe, prazo 18/12) > 16/12 R20 (até R$ 20, busca nº 1) > 17/12 R22 (mesa da ceia, prazo 23/12) > R19 (look da ceia até 24/12; Réveillon até 30/12) > R10 2ª tentativa (empate: cartinha com outro tema) > R16 > R13 > R12 (até 20/12) > R14 > R17 > R15 (carrossel) > R08 > R11 > R09 (anúncio, precisa verba). ATENÇÃO Gerente: R12, R08, R11, R13, R14, R15, R16, R17 têm produtos que saíram do docs/ofertas.json: trocar as chaves por ofertas atuais com foto antes de gerar. R04 perdeu na 1ª (09/12: IG 7, TikTok 64) e o prazo (15/12) não dá 2ª tentativa: arquivar. Em teste: R07 (prévia empate no TikTok 0,93x; fecha hoje 12h31), R10 = EMPATE, R01 informal (empate TikTok), R06 Google parado sem saldo."
 }
