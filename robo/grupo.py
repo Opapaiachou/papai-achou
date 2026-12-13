@@ -1,11 +1,13 @@
 """Fila do grupo do WhatsApp: o que postar em cada horário do dia.
 
-Escala combinada (horário de Brasília). Todo post sai com o CARTÃO do Papai Achou (robo/cartao.py) + o texto padrão:
-  8h  🔥 Maiores descontos   3 posts
-  12h ⭐ Melhores produtos    3 posts (nota, vendas, marcas, "preço bom") · 1 deles original de marca (preço cheio)
-  18h 🔥 Maiores descontos   3 posts
-  21h 💰 Achados da faixa     4 posts de uma faixa de preço (muda a cada dia) · 1 deles original de marca
-  (a lista só de texto das 21h foi aposentada em 07/12 a pedido do Bruno)
+Escala combinada (horário de Brasília): 3 horários, decisão do Bruno de 11/12 confirmada em 13/12.
+Todo post sai com o CARTÃO do Papai Achou (robo/cartao.py) + o texto padrão:
+  8h  manhã        🔥 Maiores descontos   3 posts
+  12h almoço       ⭐ Melhores produtos    3 posts (nota, vendas, marcas, "preço bom") · 1 deles original de marca (preço cheio)
+  18h fim de tarde 🔥 Maiores descontos   3 posts
+  (o bloco das 21h "Achados da faixa" foi desligado em 13/12; a lista só de texto já tinha saído em 07/12)
+Esta fila (dados/grupo.json) é a ÚNICA seleção de ofertas do grupo: o agente "Textos e envios do grupo"
+lê daqui os achados de cada horário e não escolhe outros por conta própria.
 Preço cheio: produtos das marcas da Awin sem desconto (dados/preco_cheio.json, montado pelo robô), para variar.
 
 A fila sai dos achados que estão no site (docs/ofertas.json) e fica em dados/grupo.json, que a
@@ -51,7 +53,6 @@ BLOCOS = [
     {"id": "8h", "hora": "08:00", "tipo": "descontos", "titulo": "🔥 Maiores descontos", "qtd": 3},
     {"id": "12h", "hora": "12:00", "tipo": "melhores", "titulo": "⭐ Melhores produtos", "qtd": 3},
     {"id": "18h", "hora": "18:00", "tipo": "descontos", "titulo": "🔥 Maiores descontos", "qtd": 3},
-    {"id": "21h", "hora": "21:00", "tipo": "faixa", "titulo": "💰 Achados da faixa", "qtd": 4},
 ]
 
 # Escala de valor: uma faixa por dia, em rodízio. "atalho" é a página curta do site já filtrada.
@@ -273,6 +274,8 @@ def atualizar(ofertas=None, agora=None):
         fila = {"data": hoje, "blocos": [dict(b, itens=[], avisado=False) for b in BLOCOS]}
     else:  # fila de hoje feita no modelo antigo (ex.: lista de texto das 21h): troca nos blocos que não passaram
         modelos = {b["id"]: b for b in BLOCOS}
+        # Bloco que saiu da escala (ex.: 21h, desligado em 13/12) e ainda não foi avisado: sai da fila de hoje.
+        fila["blocos"] = [b for b in fila["blocos"] if b["id"] in modelos or b.get("avisado")]
         for i, b in enumerate(fila["blocos"]):
             m = modelos.get(b["id"])
             hora = datetime.fromisoformat(f"{hoje}T{b['hora']}:00").replace(tzinfo=BRASILIA)
