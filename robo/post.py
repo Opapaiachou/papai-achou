@@ -30,7 +30,8 @@ ONDE = {"Magalu": "Agora, no Magalu!", "Mercado Livre": "Agora, no Mercado Livre
         "Amazon": "Agora, na Amazon!", "Kabum": "Agora, na KaBuM!", "KaBuM": "Agora, na KaBuM!",
         "Dafiti": "Agora, na Dafiti!", "C&A": "Agora, na C&A!", "Nike": "Agora, na Nike!", "adidas": "Agora, na adidas!",
         "Olympikus": "Agora, na Olympikus!", "Lego": "Agora, na LEGO!", "Arno": "Agora, na Arno!",
-        "Mizuno": "Agora, na Mizuno!"}
+        "Mizuno": "Agora, na Mizuno!", "Spicy": "Agora, na Spicy!", "Oceane": "Agora, na Océane!",
+        "Posthaus": "Agora, na Posthaus!", "Calzedonia": "Agora, na Calzedonia!"}
 # /zap leva ao site com utm_source=whatsapp (docs/zap/index.html), para o Analytics contar o Canal.
 CHAMADA_SITE = "🛍️ Para mais ofertas acesse o site: www.opapaiachou.com.br/zap"
 
@@ -103,6 +104,7 @@ def texto_canal(oferta):
     if tamanho:
         linhas += [f"📏 Atenção: oferta no tamanho {tamanho}", ""]
     linhas += ["👉 *Pegar promoção:*", links.url(oferta), ""]  # link curto no domínio do Papai Achou
+    linhas += [f"🔎 Código: {links.codigo(oferta['chave'])}", ""]  # mesmo código do site e das redes (item 28)
     plataforma = oferta.get("plataforma") or "Shopee"
     linhas.append(ONDE.get(plataforma, f"Loja oficial {plataforma}!"))
     if regras.eh_suplemento(oferta["nome"]):
