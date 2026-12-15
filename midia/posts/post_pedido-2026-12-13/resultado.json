@@ -1,35 +1,7 @@
 [
  {
   "nome": "13-12_como_escolhe_v2",
-  "ok": true,
-  "formato": "1080x1920 9:16 H.264 30fps",
-  "arquivo": "midia/videos/13-12_como_escolhe_v2.mp4",
-  "url": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/midia/videos/13-12_como_escolhe_v2.mp4",
-  "produtos": [
-   {
-    "chave": "awin-17729-30355092813",
-    "nome": "Câmera de segurança",
-    "preco": 119.9,
-    "preco_antigo": 279.9,
-    "loja": "Kabum",
-    "curto": "1fr4d5t"
-   },
-   {
-    "chave": "awin-17652-43661320425",
-    "nome": "Camiseta Nike Dri-FIT",
-    "preco": 119.99,
-    "preco_antigo": 349.99,
-    "loja": "Nike",
-    "curto": "19dtq6x"
-   },
-   {
-    "chave": "awin-17729-43742371980",
-    "nome": "Cooler gamer Husky",
-    "preco": 34.99,
-    "preco_antigo": 49.99,
-    "loja": "Kabum",
-    "curto": "x8cri49"
-   }
-  ]
+  "ok": false,
+  "motivo": "produto fora do site: awin-17652-43661320425"
  }
 ]
