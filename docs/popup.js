@@ -51,25 +51,33 @@
     });
   }
 
+  // Formulário do editor novo do HubSpot: embed por moldura (hs-form-frame + script do portal).
+  var avisado = false;
+  function enviado() { if (avisado) return; avisado = true; cadastrou(); }
+  window.addEventListener("hs-form-event:on-submission:success", enviado);
+  window.addEventListener("message", function (e) {
+    var d = e.data;
+    if (d && d.type === "hsFormCallback" && d.eventName === "onFormSubmitted") enviado();
+  });
+
   function montarForm() {
     var alvo = caixa.querySelector(".pp-form");
-    var feito = false;
-    var tempo = setTimeout(function () { if (!feito) { medir("popup_embed_falhou"); linkReserva(); } }, 8000);
-    function criar() {
-      try {
-        window.hbspt.forms.create({
-          region: HS.region, portalId: HS.portalId, formId: HS.formId, target: "#pp-hs",
-          submitText: "Quero receber",
-          onFormReady: function () { feito = true; clearTimeout(tempo); },
-          onFormSubmitted: cadastrou
-        });
-      } catch (e) { clearTimeout(tempo); linkReserva(); }
-    }
-    alvo.innerHTML = '<div id="pp-hs"><p class="pp-carregando">Carregando…</p></div>';
-    if (window.hbspt && window.hbspt.forms) return criar();
+    alvo.innerHTML = '<p class="pp-carregando">Carregando…</p>' +
+      '<div class="hs-form-frame" data-region="' + HS.region + '" data-form-id="' + HS.formId +
+      '" data-portal-id="' + HS.portalId + '"></div>';
+    var tempo = setTimeout(function () {
+      if (!alvo.querySelector("iframe")) { medir("popup_embed_falhou"); linkReserva(); }
+    }, 10000);
+    var olhar = setInterval(function () {
+      var f = alvo.querySelector("iframe");
+      if (f && f.offsetHeight > 40) {
+        clearInterval(olhar); clearTimeout(tempo);
+        var c = alvo.querySelector(".pp-carregando"); if (c) c.remove();
+      }
+    }, 300);
     var s = document.createElement("script");
-    s.src = "https://js.hsforms.net/forms/embed/v2.js"; s.charset = "utf-8";
-    s.onload = criar; s.onerror = function () { clearTimeout(tempo); linkReserva(); };
+    s.src = "https://js.hsforms.net/forms/embed/" + HS.portalId + ".js"; s.defer = true;
+    s.onerror = function () { clearTimeout(tempo); clearInterval(olhar); linkReserva(); };
     document.head.appendChild(s);
   }
 
