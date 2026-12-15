@@ -25,3 +25,26 @@ html.popup-aberto .grupo-flutuante{display:none}
 }
 @keyframes pp-entra{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){.pp-fundo{animation:none}}
+/* v2: formulário dentro do pop-up */
+.pp-corpo{margin-top:14px}
+.pp-form{display:flex;flex-direction:column;gap:10px}
+.pp-campo{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:#1A0B5C}
+.pp-campo i{font-weight:400;font-style:normal;color:#5a5480}
+.pp-campo input{font:inherit;font-weight:400;font-size:16px;padding:11px 12px;border:2px solid #E4DDFF;border-radius:12px;background:#fff;color:#1A0B5C;width:100%;box-sizing:border-box}
+.pp-campo input:focus{outline:none;border-color:#5B2EFF}
+.pp-dupla{display:flex;gap:10px}
+.pp-dupla .pp-campo{flex:1 1 0;min-width:0}
+.pp-grupo{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.pp-grupo legend{font-size:13px;font-weight:700;margin-bottom:6px;padding:0}
+.pp-chip{position:relative;cursor:pointer}
+.pp-chip input{position:absolute;opacity:0;pointer-events:none}
+.pp-chip span{display:inline-block;padding:7px 12px;border-radius:999px;background:#F4F1FF;border:2px solid #F4F1FF;font-size:13.5px;color:#1A0B5C}
+.pp-chip input:checked+span{background:#5B2EFF;border-color:#5B2EFF;color:#fff;font-weight:700}
+.pp-chip input:focus-visible+span{outline:3px solid #C6F432}
+.pp-aceite{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.4;color:#1A0B5C}
+.pp-aceite input{width:20px;height:20px;flex:0 0 20px;margin:0;accent-color:#5B2EFF}
+.pp-armadilha{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
+.pp-erro{margin:0;font-size:13px;color:#b3261e;font-weight:700}
+.pp-erro a{color:#5B2EFF}
+.pp-form .pp-botao:disabled{opacity:.6}
+@media (max-width:520px){.pp-dupla{flex-direction:column;gap:10px}.pp-topo p{font-size:13.5px}}
