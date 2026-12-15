@@ -66,7 +66,8 @@
       '<div class="hs-form-frame" data-region="' + HS.region + '" data-form-id="' + HS.formId +
       '" data-portal-id="' + HS.portalId + '"></div>';
     var tempo = setTimeout(function () {
-      if (!alvo.querySelector("iframe")) { medir("popup_embed_falhou"); linkReserva(); }
+      var f = alvo.querySelector("iframe");
+      if (!f || f.offsetHeight <= 40) { clearInterval(olhar); medir("popup_embed_falhou"); linkReserva(); }
     }, 10000);
     var olhar = setInterval(function () {
       var f = alvo.querySelector("iframe");
