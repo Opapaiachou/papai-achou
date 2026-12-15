@@ -67,21 +67,6 @@
    "qtd": 3,
    "itens": [
     {
-     "chave": "awin-17634-46009510155",
-     "nome": "Bermuda com Short Interno e Bolso Verde Claro",
-     "preco": 149.9,
-     "desconto": 0,
-     "categoria": "Moda",
-     "plataforma": "Posthaus",
-     "foto": "https://www.posthaus.com.br/static/public/produtos/moda-fitness/bermudas/bermuda-com-short-interno-e-bolso-verde-claro_870854_600_1.jpg?v=1789354800000",
-     "foto_post": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/dados/fotos/94cd9f4c1f7d524e.jpg",
-     "foto_card": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/cartoes/cards/20261215-b6565e043491d9.jpg",
-     "link": "https://www.awin1.com/pclick.php?p=46009510155&a=3160985&m=17634",
-     "preco_cheio": true,
-     "curto": "1lztsis",
-     "post": "🏷️ *Original Posthaus*\n\n*Bermuda com Short Interno e Bolso Verde Claro*\n\n*R$149,90* na loja oficial\n\n👉 *Ver na loja oficial:*\nhttps://opapaiachou.com.br/o/1lztsis?z=12h\n\n_🔗 Link de afiliado · o preço pode mudar a qualquer momento_\n\n🛍️ Para mais ofertas acesse o site: www.opapaiachou.com.br/zap?b=12h"
-    },
-    {
      "chave": "shopee-47666617255",
      "nome": "Cafeteira Prensa Francesa Hamilton Beach 300ml Manual Embolo Inox Café Chá Leit…",
      "preco": 99.9,
@@ -111,6 +96,21 @@
      "curto": "2jfchhg",
      "link": "https://www.awin1.com/pclick.php?p=46384916382&a=3160985&m=30511",
      "post": "*LEGO City - Veículos – Carregadeira de Construção*\n\n✅ Preço bom: na Magalu sai R$109,99\nPor *R$89,99* 🔥\n\n👉 *Pegar promoção:*\nhttps://opapaiachou.com.br/o/2jfchhg?z=12h\n\n🔎 Código: 2jfchhg\n\nAgora, na LEGO!\n\n_🔗 Link de afiliado · o preço pode mudar a qualquer momento_\n\n🛍️ Para mais ofertas acesse o site: www.opapaiachou.com.br/zap?b=12h"
+    },
+    {
+     "chave": "awin-17634-43878505781",
+     "nome": "Blusa Feminina Viscose Khyara Preto",
+     "preco": 30.35,
+     "desconto": 0,
+     "categoria": "Moda",
+     "plataforma": "Posthaus",
+     "foto": "https://www.posthaus.com.br/static/public/produtos/moda-feminina/blusa-manga-curta/blusa-feminina-viscose-khyara-preto_832154_600_1.jpg?v=1790173845000",
+     "foto_post": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/dados/fotos/637944ca134b7128.jpg",
+     "foto_card": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/cartoes/cards/20261215-8b86c091f81a5e.jpg",
+     "link": "https://www.awin1.com/pclick.php?p=43878505781&a=3160985&m=17634",
+     "preco_cheio": true,
+     "curto": "12rp14d",
+     "post": "🏷️ *Original Posthaus*\n\n*Blusa Feminina Viscose Khyara Preto*\n\n*R$30,35* na loja oficial\n\n👉 *Ver na loja oficial:*\nhttps://opapaiachou.com.br/o/12rp14d?z=12h\n\n_🔗 Link de afiliado · o preço pode mudar a qualquer momento_\n\n🛍️ Para mais ofertas acesse o site: www.opapaiachou.com.br/zap?b=12h"
     }
    ],
    "avisado": false
@@ -179,5 +179,5 @@
   "rotulo": "até R$ 30",
   "atalho": "ate30"
  },
- "atualizado": "2026-12-15T00:00-03:00"
+ "atualizado": "2026-12-15T08:58-03:00"
 }
