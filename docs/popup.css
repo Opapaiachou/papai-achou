@@ -1,0 +1,27 @@
+/* Pop-up de cadastro "Ofertas exclusivas dos achados" */
+.pp-fundo{position:fixed;inset:0;z-index:80;background:rgba(26,11,92,.55);display:flex;align-items:center;justify-content:center;padding:16px;animation:pp-entra .3s ease-out}
+.pp-caixa{position:relative;width:100%;max-width:420px;max-height:calc(100vh - 32px);overflow:auto;background:#fff;color:#1A0B5C;border-radius:22px;
+  padding:22px 20px 16px;border-top:6px solid #C6F432;box-shadow:0 18px 50px rgba(26,11,92,.45);font-family:Inter,system-ui,sans-serif}
+.pp-x{position:absolute;top:8px;right:8px;width:40px;height:40px;border:0;border-radius:50%;background:#F4F1FF;color:#1A0B5C;font-size:26px;line-height:1;cursor:pointer}
+.pp-x:focus-visible{outline:3px solid #5B2EFF}
+.pp-topo{display:flex;gap:12px;align-items:flex-start;padding-right:36px}
+.pp-topo img{flex:0 0 64px;border-radius:50%;background:#F4F1FF}
+.pp-topo h2{margin:0 0 6px;font-family:Outfit,sans-serif;font-weight:800;font-size:21px;line-height:1.15;color:#5B2EFF}
+.pp-topo p{margin:0;font-size:14.5px;line-height:1.4;color:#1A0B5C}
+.pp-acao{margin:16px 0 4px}
+.pp-botao{display:block;width:100%;text-align:center;border:0;cursor:pointer;font-family:Outfit,sans-serif;font-weight:800;font-size:17px;
+  padding:14px 18px;border-radius:999px;background:#C6F432;color:#1A0B5C;text-decoration:none}
+.pp-form{margin-top:12px}
+.pp-carregando{color:#5B2EFF;font-size:14px}
+.pp-ok{background:#F4F1FF;border-left:5px solid #C6F432;padding:12px 14px;border-radius:12px;font-weight:700}
+.pp-legal{margin:12px 0 0;font-size:12px;color:#5a5480;line-height:1.4}
+.pp-legal a{color:#5B2EFF;font-weight:700}
+html.popup-aberto .grupo-flutuante{display:none}
+@media (max-width:520px){
+  .pp-fundo{align-items:flex-end;padding:0}
+  .pp-caixa{max-width:none;border-radius:22px 22px 0 0;max-height:88vh;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+  .pp-topo img{flex-basis:52px;width:52px;height:52px}
+  .pp-topo h2{font-size:19px}
+}
+@keyframes pp-entra{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.pp-fundo{animation:none}}
