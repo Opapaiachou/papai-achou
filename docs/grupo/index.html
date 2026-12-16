@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Papai Achou | Grupo VIP de ofertas</title>
+<meta property="og:title" content="Papai Achou | Grupo VIP de ofertas no WhatsApp">
+<meta property="og:description" content="Achados com preço conferido, todo dia no seu celular.">
+<meta property="og:image" content="https://opapaiachou.com.br/img/compartilhar.png">
+<meta name="theme-color" content="#5B2EFF">
+<!--
+  Link curto para o grupo do WhatsApp, com origem medida no GA4.
+  Uso: opapaiachou.com.br/grupo?o=ig   (bio do Instagram)
+       opapaiachou.com.br/grupo?o=tt   (bio do TikTok)
+       opapaiachou.com.br/grupo?o=st   (Story do Instagram)
+       opapaiachou.com.br/grupo?o=rl   (legenda de Reel)
+       opapaiachou.com.br/grupo?o=em   (e-mail)
+       opapaiachou.com.br/grupo        (sem origem = site)
+  Dispara o evento clique_whatsapp (origem, destino=grupo) e redireciona.
+-->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XDB9LPF2DB"></script>
+<script>
+  var GRUPO = "https://chat.whatsapp.com/DjBtUd5zrtuJMhDo0gltvJ";
+  var ORIGENS = {
+    ig: ["instagram", "bio"],
+    tt: ["tiktok", "bio"],
+    st: ["instagram", "story"],
+    rl: ["instagram", "reel"],
+    tk: ["tiktok", "video"],
+    em: ["email", "email"],
+    tg: ["telegram", "canal"]
+  };
+  var o = (new URLSearchParams(location.search).get("o") || "").toLowerCase();
+  var par = ORIGENS[o] || ["site", "link"];
+  var foi = false;
+  function ir() { if (foi) return; foi = true; location.replace(GRUPO); }
+
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag("js", new Date());
+  gtag("config", "G-XDB9LPF2DB", {
+    page_location: location.origin + "/grupo?utm_source=" + par[0] + "&utm_medium=" + par[1] + "&utm_campaign=grupo_vip"
+  });
+  gtag("event", "clique_whatsapp", {
+    destino: "grupo",
+    origem: par[0] + "_" + par[1],
+    event_callback: ir,
+    event_timeout: 1200
+  });
+  setTimeout(ir, 1500);
+</script>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; text-align: center;
+    font-family: system-ui, sans-serif; color: #fff; background: #5B2EFF; }
+  a { color: #C6F432; font-weight: 700; }
+</style>
+</head>
+<body>
+<p>Abrindo o grupo VIP do Papai Achou…<br><a href="https://chat.whatsapp.com/DjBtUd5zrtuJMhDo0gltvJ">Toque aqui se não abrir</a></p>
+</body>
+</html>
