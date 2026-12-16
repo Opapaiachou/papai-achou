@@ -7,6 +7,7 @@
    "gancho": {"linhas": ["AMIGO SECRETO", "ATÉ R$ 50"]},
    "fala_gancho": "Amigo secreto até cinquenta reais? O Papai achou três!",
    "fala_fecho": "Salva pro sorteio e entra no grupo!",
+   "pos": {"split": {"titulo": "OS 3 PRESENTES", "sub": "ATÉ R$ 50 CADA", "total": "R$ 74,89"}},
    "itens": [
     {"chave": "shopee-20777097984", "nome_tela": "Fone sem fio bluetooth", "nome_fala": "fone sem fio", "prefixo_fala": "Serve pra qualquer um:", "rotulo": "SERVE PRA QUALQUER UM"},
     {"chave": "shopee-23292991502", "nome_tela": "Pantufa peluciada", "nome_fala": "pantufa quentinha", "prefixo_fala": "Pra quem ama ficar em casa:", "rotulo": "PRA QUEM AMA FICAR EM CASA"},
