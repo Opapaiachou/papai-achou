@@ -120,3 +120,9 @@ if __name__ == "__main__":
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "mg"))
     import gerar as mg_gerar
     mg_gerar.gerar()
+    # pós automático (flash, zoom punch, shake, blur reveal, light leak, grain e split) nos vídeos com "pos" no pedido
+    try:
+        import pos_auto
+        pos_auto.gerar()
+    except Exception as e:
+        print("pós automático falhou (o render cru segue valendo):", repr(e)[:300])

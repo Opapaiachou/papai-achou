@@ -36,8 +36,8 @@ def quadro(arq, t, destino):
 
 def coluna(png_quadro, destino):
     im = Image.open(png_quadro).convert("RGB")
-    # cartão do estilo C: foto + nome + de/por ficam entre y 150 e 1600, x 90 a 990
-    im = im.crop((90, 150, 990, 1600))
+    # cartão do estilo C: foto + nome + de/por ficam entre y 150 e 1780, x 90 a 990 (16/12: o "por" do render atual fica em y ~1700)
+    im = im.crop((90, 150, 990, 1780))
     im.thumbnail((COL_W - 16, COL_H - 16), Image.LANCZOS)
     card = Image.new("RGBA", (COL_W, COL_H), (0, 0, 0, 0))
     d = ImageDraw.Draw(card)
