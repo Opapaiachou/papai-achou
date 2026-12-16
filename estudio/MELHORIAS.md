@@ -47,8 +47,8 @@ Prioridades: P0 = antes do Natal (até 20/12) · P1 = semana seguinte · P2 = ja
 
 - [ ] P0 · 14/21. Bio do Instagram e do TikTok: "Achados conferidos por um pai 🔎 / Sem cilada: preço checado no histórico ✅ / Ofertas do dia no grupo 👇" + link opapaiachou.com.br (liberado pelo Bruno).
 - [ ] P0 · 15. Fixar no Instagram: versão melhorada de "Como o Papai escolhe um achado?" + post de apresentação (liberado).
-- [ ] P0 · 26. 1 vídeo por dia às 19h00 (Reel + TikTok), no lugar de 2.
-- [ ] P0 · 20. Todo Story de oferta com legenda e adesivo de link (já é o padrão; não postar story mudo).
+- [x] P0 · 26. 1 vídeo por dia às 19h00 (Reel + TikTok), no lugar de 2. ✅ 16/12/2026: retomado após 14 e 15/12 sem vídeo; R18 "amigo secreto até R$ 50" programado no IG (Business Suite) e no TikTok (Studio) às 19h00 com capa de texto grande; registro em estudio/agenda.json. Rotina diária segue no Gerente.
+- [x] P0 · 20. Todo Story de oferta com legenda e adesivo de link (já é o padrão; não postar story mudo). ✅ 16/12/2026: 11 Stories programados no Business Suite, todos com adesivo de link (UTM do links.json) logo abaixo da seta "TOQUE NO LINK"; o editor aceita o adesivo ao programar (precisa arrastar o adesivo para baixo da seta).
 - [ ] P1 · 16. Destaques: Como funciona, Natal, Até R$ 50, Grupo VIP, com capas no padrão da marca (Bruno cria os destaques pelo app se o Business Suite não permitir).
 - [ ] P1 · 18. Editorias fixas: achado do dia, confiança/cilada (a que mais performa), presente por pessoa/faixa de preço.
 - [ ] P1 · 23. Legenda do TikTok curta: gancho, 3 itens com preço, CTA do grupo, hashtags; lista longa no comentário fixado.
