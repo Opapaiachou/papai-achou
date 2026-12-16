@@ -1,0 +1,16 @@
+{
+ "obs": "Gerente 16/12 09h25: vídeo do dia (1/dia, 19h00). Receita R18 (amigo secreto até R$ 50), editoria presente por faixa de preço. Estrutura do roteiro estudio/roteiros/2026-12-14.md (não foi ao ar) com os produtos trocados em 16/12 na fila (fone S20 R$ 26,99, pantufa R$ 29,00, body splash R$ 18,90; os 3 no docs/ofertas.json com foto). Total R$ 74,89.",
+ "videos": [
+  {"nome": "16-12_amigo_secreto_ate_50", "estilo": "C",
+   "papai": ["esporte_basquete_767ef85b", 0.3],
+   "papai_fecho": ["presentes_entregando_caixa_fa818719", 1],
+   "gancho": {"linhas": ["AMIGO SECRETO", "ATÉ R$ 50"]},
+   "fala_gancho": "Amigo secreto até cinquenta reais? O Papai achou três!",
+   "fala_fecho": "Salva pro sorteio e entra no grupo!",
+   "itens": [
+    {"chave": "shopee-20777097984", "nome_tela": "Fone sem fio bluetooth", "nome_fala": "fone sem fio", "prefixo_fala": "Serve pra qualquer um:", "rotulo": "SERVE PRA QUALQUER UM"},
+    {"chave": "shopee-23292991502", "nome_tela": "Pantufa peluciada", "nome_fala": "pantufa quentinha", "prefixo_fala": "Pra quem ama ficar em casa:", "rotulo": "PRA QUEM AMA FICAR EM CASA"},
+    {"chave": "shopee-48265452514", "nome_tela": "Body splash 200 ml", "nome_fala": "body splash", "prefixo_fala": "Pro amigo que não sabe o que pedir:", "rotulo": "PRO AMIGO SEM IDEIA"}
+   ]}
+ ]
+}
