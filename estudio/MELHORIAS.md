@@ -75,7 +75,7 @@ Prioridades: P0 = antes do Natal (até 20/12) · P1 = semana seguinte · P2 = ja
 
 - [x] P1 · 46. Mapear contas de achadinhos e de bairro/família para parceria de divulgação sem custo (lista com perfil, público, contato público). ✅ 12/12/2026: estudio/benchmark/parcerias.md com 5 contas família (10-22 mil, ER 2,4-4,5%) + 2 de achadinhos pequenos + 1 referência; contato público só DM/Linktree; ninguém contatado. Falta: contas de bairro (depende do Bruno).
 - [x] P1 · 47. Pautas pesquisáveis ("presente de Natal até R$ 50", "amigo secreto sem errar") para a fila de replicação. ✅ 13/12/2026: estudio/benchmark/pautas_pesquisaveis.md com 10 frases exatas do autocompletar do Google (1º "presente de natal até 20 reais", 2º "até 50 reais"), cada uma ligada a uma receita e prazo; viraram R20 (até R$ 20), R21 (professora/equipe) e R22 (mesa da ceia). Sem volume em números (Trends não abre aqui).
-- [ ] P2 · 36. Calendário comercial pós-Natal (volta às aulas, Carnaval, Dia das Mães, Dia dos Pais, Black Friday) com páginas temáticas.
+- [x] P2 · 36. Calendário comercial pós-Natal (volta às aulas, Carnaval, Dia das Mães, Dia dos Pais, Black Friday) com páginas temáticas. ✅ 16/12/2026: estudio/benchmark/calendario_pos_natal.md com 15 datas (26/12/2026 a Natal 2027), início de postagem, frase de busca, editoria e página temática sugerida (/reveillon, /voltaasaulas, /carnaval, /maes, /pais...). Páginas não criadas: dependem do OK do Bruno.
 
 ## Fiscal de produtos
 

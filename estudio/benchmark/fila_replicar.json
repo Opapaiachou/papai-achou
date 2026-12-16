@@ -1,6 +1,6 @@
 {
  "como_usar": "Fila de receitas tiradas do que mais engaja nos concorrentes. Método em estudio/benchmark/REPLICAR.md. status: testar -> em_teste -> vencedor | empate | descartado. 'precisa_bruno' = depende de ação manual dele. O Gerente pega a primeira 'testar' com prazo válido; o Analista mede 48 h depois e preenche 'resultado'.",
- "atualizado": "2026-12-13",
+ "atualizado": "2026-12-16",
  "ordem_testar_07-12": "R07 > R04 (até 15/12) > R02 (postar 11/12) > R08 > R03 (story 08-12/12, entra junto) > R06/R09 (anúncios)",
  "ordem_testar_08-12": "R07 > R04 (até 15/12) > R10 (até 18/12) > R02 (postar 11/12) > R08 > R11 > R03 (story 08-12/12, entra junto) > R06/R09 (anúncios)",
  "receitas": [
@@ -134,7 +134,7 @@
    },
    "meta": "3+ salvamentos e views acima da média dos últimos 5",
    "prazo": "2026-12-22",
-   "status": "em_teste",
+   "status": "empate",
    "resultado": {
     "previa_em": "2026-12-13 08h",
     "horas_no_ar": 44,
@@ -153,7 +153,29 @@
      "media_5_views": 78.4,
      "x_media": 0.93
     },
-    "nota": "Publicada em 11/12 12h31 (agora aparece no Metricool). Prévia: empate no TikTok (0,93x, 1 compartilhamento, acima da média de 0,2); IG quase sem alcance. Fecha amanhã (48 h = 13/12 12h31)."
+    "nota": "Publicada em 11/12 12h31 (agora aparece no Metricool). Prévia: empate no TikTok (0,93x, 1 compartilhamento, acima da média de 0,2); IG quase sem alcance. Fecha amanhã (48 h = 13/12 12h31).",
+    "final": {
+     "medido_em": "2026-12-16 08h",
+     "horas_no_ar": 113,
+     "instagram": {
+      "views": 1,
+      "curtidas": 0,
+      "salvos": 0,
+      "compart": 0,
+      "media_5_views": 27.0,
+      "x_media": 0.04
+     },
+     "tiktok": {
+      "views": 73,
+      "curtidas": 2,
+      "compart": 1,
+      "coment": 0,
+      "salvos": "não reportado",
+      "media_5_views": 79.0,
+      "x_media": 0.92
+     },
+     "decisao": "EMPATE (fechado com 113 h): TikTok 0,92x em views com 1 compartilhamento (acima da média de 0,2); IG 1 view. Meta (3+ salvos) não bateu. Repetir 1 vez com outro tema até 22/12 (ex.: 'cesta do amigo secreto até R$ 50'); se perder, descartar."
+    }
    },
    "nota_09-12": "Ainda não foi ao ar: nenhum Reels/TikTok com data de 08/12 no Metricool (programação de 08/12 ficou pronta, mas o Chrome do Bruno estava fora do ar). Segue a 1ª da fila.",
    "nota_11-12": "Ainda não foi ao ar: nenhum Reels/TikTok em 10/12 e nada programado no Metricool até 13/12.",
@@ -702,7 +724,8 @@
    "meta": "2+ comentários e views acima da média dos últimos 5 (TikTok 81,8; IG 46,8)",
    "prazo": "2026-12-22",
    "status": "testar",
-   "resultado": null
+   "resultado": null,
+   "nota_16-12": "Reforço: o formato 'What do you want for Christmas? Me:' (pergunta + 'Eu:' + 1 produto por batida, lista pronta pra print) teve 146 mil views em @dilya.ugc e ~10 mil Reels no áudio (chatfuel.com/blog/instagram-reels-trends, 15/12). Na versão do Papai: 'O que o Papai quer de Natal? Eu:' — usar como gancho alternativo desta receita. Produtos de R14 saíram do site: trocar antes de gerar."
   },
   {
    "id": "R15",
@@ -904,7 +927,7 @@
     "estrutura": "0-1,5 s Papai de gorro olhando o relógio + 'amigo secreto é amanhã?' | 3 presentes, 4 s cada, com 'serve pra qualquer pessoa' | 2 s 'chega rápido? confere o CEP' | 2 s chamada",
     "duracao_s": 20,
     "texto_tela": "'ATÉ R$ 50' fixo no canto + preço de/por de cada item + 'SERVE PRA QUALQUER UM'",
-    "texto_capa": "AMIGO SECRETO ATÉ R$ 50 · fone sem fio R$ 21,99",
+    "texto_capa": "AMIGO SECRETO ATÉ R$ 50 · fone sem fio R$ 26,99",
     "chamada": "Salva pra hora do sorteio + manda no grupo do amigo secreto",
     "formato": "Reels/TikTok (legenda e 1ª linha com a frase exata da busca)",
     "tema": "amigo secreto de última hora, presente neutro e útil",
@@ -929,22 +952,22 @@
     "fala_fecho": "Salva pra hora do sorteio e manda no grupo do amigo secreto!",
     "itens": [
      {
-      "chave": "shopee-21798130691",
+      "chave": "shopee-20777097984",
       "nome_tela": "fone sem fio bluetooth",
       "nome_fala": "fone sem fio",
       "rotulo": "SERVE PRA QUALQUER UM"
      },
      {
-      "chave": "shopee-22394360715",
-      "nome_tela": "garrafa térmica 900 ml",
-      "nome_fala": "garrafa térmica",
-      "rotulo": "PRA QUEM VIVE NA CORRERIA"
+      "chave": "shopee-23292991502",
+      "nome_tela": "pantufa peluciada",
+      "nome_fala": "pantufa quentinha",
+      "rotulo": "PRA QUEM AMA FICAR EM CASA"
      },
      {
-      "chave": "shopee-22595302098",
-      "nome_tela": "power bank chaveiro",
-      "nome_fala": "carregador de chaveiro",
-      "rotulo": "O MAIS DIFERENTE"
+      "chave": "shopee-48265452514",
+      "nome_tela": "body splash masculino 200 ml",
+      "nome_fala": "body splash masculino",
+      "rotulo": "PRO AMIGO QUE NÃO SABE O QUE PEDIR"
      }
     ]
    },
@@ -953,7 +976,7 @@
    "status": "testar",
    "resultado": null,
    "criada": "2026-12-12",
-   "atualizada": "2026-12-13: os 3 produtos de 12/12 saíram do docs/ofertas.json; trocados por fone R$ 21,99, garrafa térmica R$ 30,00 e power bank chaveiro R$ 29,99 (com foto). Não foi ao ar em 12/12."
+   "atualizada": "2026-12-13: os 3 produtos de 12/12 saíram do docs/ofertas.json; trocados por fone R$ 21,99, garrafa térmica R$ 30,00 e power bank chaveiro R$ 29,99 (com foto). Não foi ao ar em 12/12. | 16/12: produtos de 13/12 saíram de novo; agora fone S20 R$ 26,99, pantufa R$ 29,00, body splash R$ 18,90 (com foto). Não foi ao ar em 14 nem 15/12 (nenhum vídeo)."
   },
   {
    "id": "R19",
@@ -1053,15 +1076,15 @@
     "fala_fecho": "Salva e manda pra quem ainda não comprou nada!",
     "itens": [
      {
-      "chave": "shopee-23499463796",
-      "nome_tela": "suporte de celular pro carro",
-      "nome_fala": "pro pai, suporte de celular pro carro",
+      "chave": "shopee-22594194625",
+      "nome_tela": "kit 5 faixas elásticas",
+      "nome_fala": "pro pai, faixas elásticas pra treinar em casa",
       "rotulo": "PRO PAI"
      },
      {
-      "chave": "shopee-58215397589",
-      "nome_tela": "balm labial de morango",
-      "nome_fala": "pra mãe, balm labial de morango",
+      "chave": "shopee-58200478500",
+      "nome_tela": "bruma hidratante glow",
+      "nome_fala": "pra mãe, bruma hidratante",
       "rotulo": "PRA MÃE"
      },
      {
@@ -1076,7 +1099,8 @@
    "prazo": "2026-12-22",
    "status": "testar",
    "resultado": null,
-   "criada": "2026-12-13"
+   "criada": "2026-12-13",
+   "atualizada": "2026-12-16: 2 produtos saíram; agora faixas elásticas R$ 11,99 e bruma R$ 15,90 (+ LEGO DOTS R$ 19,99)."
   },
   {
    "id": "R21",
@@ -1089,7 +1113,7 @@
     "estrutura": "0-1,5 s Papai de gorro com uma maçã/caderno + pergunta | 3 lembrancinhas, 4 s cada, com 'cabe no cartãozinho' | 2 s 'as 3 por R$ 36,88: dá pra professora, pra auxiliar e pra equipe' | 2 s chamada",
     "duracao_s": 20,
     "texto_tela": "PRA PROFESSORA / PRA AUXILIAR / PRA EQUIPE + preço de/por",
-    "texto_capa": "PRESENTE PRA PROFESSORA ATÉ R$ 15 · bloco de notas R$ 13,90",
+    "texto_capa": "PRESENTE PRA PROFESSORA ATÉ R$ 15 · lápis tons de pele R$ 10,99",
     "chamada": "Manda no grupo da escola / da firma",
     "formato": "Reels/TikTok; título 'Presente de Natal para professora até R$ 15'",
     "tema": "lembrancinha de fim de ano (escola e trabalho)",
@@ -1114,22 +1138,22 @@
     "fala_fecho": "Manda no grupo da escola antes que acabe!",
     "itens": [
      {
-      "chave": "shopee-20398102203",
-      "nome_tela": "kit bloco de notas adesivo",
-      "nome_fala": "kit de bloco de notas",
+      "chave": "shopee-22593749855",
+      "nome_tela": "kit 2 caixas de lápis de cor tons de pele",
+      "nome_fala": "lápis de cor tons de pele",
       "rotulo": "PRA PROFESSORA"
      },
      {
-      "chave": "shopee-58269806240",
-      "nome_tela": "marcadores de página de gatinho",
-      "nome_fala": "marcadores de página de gatinho",
-      "rotulo": "PRA AUXILIAR"
+      "chave": "shopee-58259051167",
+      "nome_tela": "kit 8 porta-copos de madeira",
+      "nome_fala": "porta-copos de madeira",
+      "rotulo": "PRA EQUIPE DA ESCOLA"
      },
      {
-      "chave": "shopee-22193189509",
-      "nome_tela": "kit lápis e canetas Leo&Leo",
-      "nome_fala": "kit de lápis e canetas",
-      "rotulo": "PRA EQUIPE"
+      "chave": "shopee-58223836504",
+      "nome_tela": "kit 14 esponjas de maquiagem",
+      "nome_fala": "kit de esponjas",
+      "rotulo": "PRA AUXILIAR"
      }
     ]
    },
@@ -1137,7 +1161,8 @@
    "prazo": "2026-12-18",
    "status": "testar",
    "resultado": null,
-   "criada": "2026-12-13"
+   "criada": "2026-12-13",
+   "atualizada": "2026-12-16: os 3 produtos saíram do site; agora lápis de cor tons de pele R$ 10,99, porta-copos R$ 10,56, esponjas R$ 14,99. Prazo 18/12 (último dia de aula): se não for ao ar até 17/12, arquivar."
   },
   {
    "id": "R22",
@@ -1150,7 +1175,7 @@
     "estrutura": "0-1,5 s mesa vazia + Papai de gorro com a frigideira | objeto contínuo: cada item entra na mesa (toalha, faca de pão, pegador), 4 s cada, com preço | 2 s mesa pronta 'total R$ 77,99' | 2 s chamada",
     "duracao_s": 20,
     "texto_tela": "preço de cada peça entrando na mesa + total em limão",
-    "texto_capa": "MESA DA CEIA POR R$ 77,99 · toalha de Natal R$ 28,60",
+    "texto_capa": "MESA DA CEIA POR R$ 54,53 · bandeja de bambu R$ 29,99",
     "chamada": "Salva pra arrumar a mesa no dia 24 + marca quem faz a ceia",
     "formato": "Reels/TikTok; título 'Mesa de Natal simples e barata'",
     "tema": "mesa posta da ceia",
@@ -1168,29 +1193,29 @@
     "gancho": {
      "linhas": [
       "MESA DA CEIA",
-      "ATÉ R$ 80"
+      "ATÉ R$ 60"
      ]
     },
-    "fala_gancho": "Mesa da ceia por menos de oitenta reais? O Papai arrumou!",
+    "fala_gancho": "Mesa da ceia por menos de sessenta reais? O Papai arrumou!",
     "fala_fecho": "Salva pra arrumar a mesa no dia vinte e quatro e marca quem faz a ceia!",
     "itens": [
      {
-      "chave": "shopee-58271554955",
-      "nome_tela": "toalha de mesa de Natal",
-      "nome_fala": "toalha de mesa de Natal",
-      "rotulo": "A BASE DA MESA"
+      "chave": "shopee-22093203437",
+      "nome_tela": "bandeja de bambu",
+      "nome_fala": "bandeja de bambu",
+      "rotulo": "PRA SERVIR A CEIA"
      },
      {
-      "chave": "shopee-49663084371",
-      "nome_tela": "faca de pão serrilhada inox",
-      "nome_fala": "faca de pão",
-      "rotulo": "PRO PANETONE"
+      "chave": "shopee-58271573187",
+      "nome_tela": "espátula de manteiga inox",
+      "nome_fala": "espátula de manteiga",
+      "rotulo": "PRO PÃO DA CEIA"
      },
      {
-      "chave": "shopee-58208205924",
-      "nome_tela": "pegador de massas inox",
-      "nome_fala": "pegador de massas",
-      "rotulo": "PRO MACARRÃO DA CEIA"
+      "chave": "shopee-58259051167",
+      "nome_tela": "kit 8 porta-copos de madeira",
+      "nome_fala": "porta-copos",
+      "rotulo": "PROS COPOS DA FAMÍLIA"
      }
     ]
    },
@@ -1198,12 +1223,136 @@
    "prazo": "2026-12-23",
    "status": "testar",
    "resultado": null,
-   "criada": "2026-12-13"
+   "criada": "2026-12-13",
+   "atualizada": "2026-12-16: toalha, faca e pegador saíram do site; agora bandeja de bambu R$ 29,99 + espátula R$ 13,98 + porta-copos R$ 10,56 = R$ 54,53 (gancho vira 'ATÉ R$ 60'). Pelando 16/12: Nutella R$ 30 com 1.537° (5º) confirma o tema ceia."
+  },
+  {
+   "id": "R23",
+   "nome": "O cartão do Papai: pra onde foi o 13º? (1 presente por toque)",
+   "tipo": "reels_tiktok",
+   "origem": "Trend de Reels da semana 08-14/12 'Where did all your money go?': pergunta na tela, depois um cartão encosta em 1 produto a cada toque/chime e termina na sacola de presentes com os preços. Indicada para lojas de qualquer tipo.",
+   "evidencia": "https://chatfuel.com/blog/instagram-reels-trends (atualizado 15/12/2026): exemplo @ricothebullyrescue 45 mil curtidas; ~9.000 Reels no áudio original. Sem seguidores do exemplo: entra pela contagem de Reels do áudio (trend viva) + encaixe perfeito com preço, que é o nosso modelo. Não passa no corte numérico de 3x por falta de média do perfil.",
+   "receita": {
+    "gancho": "texto 'PRA ONDE FOI O 13º?' no 0-1 s, Papai de gorro com cara de susto segurando o cartão",
+    "estrutura": "0-1,5 s pergunta | 3 toques de 3 s: cartão encosta no presente + 'pai R$ 28,41', 'mãe R$ 20,50', 'criançada R$ 29,09' | 2 s sacola fechada 'TOTAL R$ 78,00 pra família toda' | 2 s chamada",
+    "duracao_s": 15,
+    "texto_tela": "preço gigante a cada toque + total em limão",
+    "texto_capa": "PRA ONDE FOI O 13º? · 3 presentes por R$ 78",
+    "chamada": "Marca quem já gastou o 13º todinho + salva a lista",
+    "formato": "Reels/TikTok; título 'presente de Natal barato pra família'",
+    "tema": "presente por pessoa da família",
+    "faixa_preco": "R$ 20 a R$ 30 por pessoa"
+   },
+   "editoria": "presente por pessoa",
+   "adaptacao": "Estilo C (contagem em 3 batidas) com o Papai realista de gorro e camiseta roxa; o 'toque do cartão' vira a transição entre itens (efeito do motor, sem cartão de banco real nem marca de banco na tela). Voz padrão do Papai Noel; paleta violeta/limão; 1080x1920; #publi, 'preços podem mudar', rótulo de IA. Áudio em alta só pela biblioteca do app, baixinho.",
+   "pedido_modelo": {
+    "nome": "<DD-MM>_cartao_do_papai",
+    "estilo": "C",
+    "papai": [
+     "presentes_segurando_presentes_513da984",
+     2
+    ],
+    "gancho": {
+     "linhas": [
+      "PRA ONDE FOI",
+      "O 13º?"
+     ]
+    },
+    "fala_gancho": "Pra onde foi o décimo terceiro? O Papai mostra: um presente pra cada um!",
+    "fala_fecho": "Setenta e oito reais pra família toda. Marca quem já gastou o décimo terceiro!",
+    "itens": [
+     {
+      "chave": "magalu-magalu-kh91h8gg65",
+      "nome_tela": "camiseta básica Hering",
+      "nome_fala": "pro pai, camiseta Hering",
+      "rotulo": "PRO PAI"
+     },
+     {
+      "chave": "shopee-58217590326",
+      "nome_tela": "creme corporal perfumado 250 ml",
+      "nome_fala": "pra mãe, creme perfumado",
+      "rotulo": "PRA MÃE"
+     },
+     {
+      "chave": "magalu-magalu-183870400",
+      "nome_tela": "massinha Play-Doh Tortas",
+      "nome_fala": "pra criançada, massinha",
+      "rotulo": "PRA CRIANÇADA"
+     }
+    ]
+   },
+   "meta": "views acima da média dos últimos 5 (TikTok 77; IG 6) e 2+ compartilhamentos",
+   "prazo": "2026-12-23",
+   "status": "testar",
+   "resultado": null,
+   "criada": "2026-12-16"
+  },
+  {
+   "id": "R24",
+   "nome": "Amigo das cores: tirou VERDE? O Papai achou 3 até R$ 30",
+   "tipo": "reels_tiktok",
+   "origem": "Variação de amigo secreto em que cada um tira uma COR e dá presente até R$ 30 naquela cor; listas por cor seguem como pauta de busca em dezembro (Folha Vitória 'lista viral' até R$ 30; Mobills chama de 'tendência absoluta nas redes'; Melhores Cartões 45 ideias por cor).",
+   "evidencia": "https://www.folhavitoria.com.br/viralizou/ideias-de-presente-de-amigo-oculto-de-natal-de-ate-r30-veja-lista-viral/ ; https://www.mobills.com.br/blog/dicas/o-que-pedir-de-amigo-secreto-ate-100-reais/ ; https://www.melhorescartoes.com.br/presentes-natal-amigo-das-cores-30-reais-04dez25.html . Sem números por post: é pauta pesquisável (não passa no corte de 3x); entra pela semana das confraternizações e porque cada cor vira um vídeo da série.",
+   "receita": {
+    "gancho": "cartão colorido sorteado na mão do Papai: 'TIROU VERDE?' no 0-1 s",
+    "estrutura": "0-1,5 s sorteio da cor | 3 itens verdes de 3 s com preço | 2 s 'qual cor você tirou? comenta que o Papai faz a próxima' ",
+    "duracao_s": 14,
+    "texto_tela": "nome da cor gigante + preço em limão",
+    "texto_capa": "AMIGO DAS CORES: VERDE ATÉ R$ 30 · vestido R$ 26,99",
+    "chamada": "Comenta a cor que você tirou (a mais pedida vira o próximo vídeo)",
+    "formato": "Reels/TikTok, série (verde, depois a cor mais comentada)",
+    "tema": "amigo secreto das cores",
+    "faixa_preco": "até R$ 30"
+   },
+   "editoria": "presente por faixa de preço",
+   "adaptacao": "Estilo C; Papai de gorro com a 'bolinha da cor' na mão; família toda (peça dela, peça de casa/escritório); paleta violeta/limão mantida, a cor sorteada entra só no selo. Voz padrão; 1080x1920; #publi, 'preços podem mudar', rótulo de IA. Comentário 'qual cor' alimenta a série e também ajuda o pedido R05.",
+   "pedido_modelo": {
+    "nome": "<DD-MM>_amigo_das_cores_verde",
+    "estilo": "C",
+    "papai": [
+     "presentes_segurando_presentes_513da984",
+     2
+    ],
+    "gancho": {
+     "linhas": [
+      "TIROU VERDE?",
+      "ATÉ R$ 30"
+     ]
+    },
+    "fala_gancho": "Amigo das cores e você tirou verde? O Papai achou três até trinta reais!",
+    "fala_fecho": "Comenta a cor que você tirou que o Papai faz a próxima!",
+    "itens": [
+     {
+      "chave": "awin-17729-43030584324",
+      "nome_tela": "suporte de notebook verde",
+      "nome_fala": "suporte de notebook verde",
+      "rotulo": "PRO AMIGO DO ESCRITÓRIO"
+     },
+     {
+      "chave": "awin-17634-34496878227",
+      "nome_tela": "vestido estampa folhagem verde",
+      "nome_fala": "vestido verde",
+      "rotulo": "PRA AMIGA"
+     },
+     {
+      "chave": "awin-17697-46507647804",
+      "nome_tela": "blusa de verão verde",
+      "nome_fala": "blusa verde",
+      "rotulo": "PRA QUEM AMA VERÃO"
+     }
+    ]
+   },
+   "meta": "views acima da média dos últimos 5 (TikTok 77; IG 6) e 3+ comentários",
+   "prazo": "2026-12-23",
+   "status": "testar",
+   "resultado": null,
+   "criada": "2026-12-16"
   }
  ],
  "ordem_testar_09-12": "R07 (ainda não foi ao ar) > R04 (até 15/12, falta pedido_modelo) > R02 (postar 11/12) > R10 (até 18/12) > R12 (amigo secreto, até 20/12) > R08 > R11 > R13 > R03 (Story até 12/12, entra junto) > R06/R09 (anúncios). R01: reprogramar se não foi ao ar.",
  "ordem_testar_10-12": "R07 (ainda não foi ao ar) > R13 (subiu: vitrine de faixas de preço lidera o Promobit 2 dias seguidos) > R14 (lista de adulto, trend da semana) > R02 (postar 11/12, véspera do 12.12) > R10 (até 18/12) > R12 (até 20/12) > R15 (carrossel, entra junto com o vídeo do dia) > R01 (voltou, nunca foi ao ar) > R08 > R11 > R03 (Story HOJE e 11/12, até 12/12) > R09 (anúncio). Em teste: R04 (TikTok 09/12), R06 (Google).",
  "ordem_testar_11-12": "R02 (HOJE é o último dia, véspera do 12.12; só se houver o mesmo produto nas 2 lojas) > R07 (nunca foi ao ar) > R16 (guia bom e barato, 8,5x no Promobit) > R13 > R14 > R10 (até 18/12) > R12 (até 20/12) > R04 (2ª tentativa até 15/12, outro tema + preço no 1º s) > R17 > R15 (carrossel, junto com o vídeo) > R01 > R08 > R11 > R03 (Story 'AMANHÃ É 12.12' hoje) > R09 (anúncio, precisa verba). Em teste: R06 (empate, campanha parada sem saldo).",
  "ordem_testar_12-12": "1 vídeo por dia às 19h00: HOJE 12.12 = R18 (amigo secreto até R$ 50, pauta pesquisável, prazo 21/12) > R16 (guia bom e barato) > R13 (escada de preço) > R12 (amigo secreto da média, até 20/12) > R14 > R19 (look da ceia, até 24/12; Réveillon até 30/12) > R17 > R04 (2ª tentativa até 15/12) > R15 (carrossel, junto) > R08 > R11 > R09 (anúncio, precisa verba). R02 e R03 venceram o prazo (12.12) sem ir ao ar. Em teste: R10 (IG 0,19x prévia; fecha hoje 12h30), R07 (não aparece no Metricool), R01 (informal, 10/12 22h), R06 (Google parado sem saldo).",
- "ordem_testar_13-12": "1 vídeo por dia às 19h00. 12/12 NÃO teve vídeo (sem pedido em estudio/pedidos e nada no Metricool) e a programação de 13 a 16/12 está vazia. HOJE 13/12 19h = 'Como o Papai escolhe um achado? v2' (Diretor, item 15, para fixar). Ordem da fila: 14/12 R18 (amigo secreto até R$ 50, produtos trocados hoje, prazo 21/12) > 15/12 R21 (professora/equipe, prazo 18/12) > 16/12 R20 (até R$ 20, busca nº 1) > 17/12 R22 (mesa da ceia, prazo 23/12) > R19 (look da ceia até 24/12; Réveillon até 30/12) > R10 2ª tentativa (empate: cartinha com outro tema) > R16 > R13 > R12 (até 20/12) > R14 > R17 > R15 (carrossel) > R08 > R11 > R09 (anúncio, precisa verba). ATENÇÃO Gerente: R12, R08, R11, R13, R14, R15, R16, R17 têm produtos que saíram do docs/ofertas.json: trocar as chaves por ofertas atuais com foto antes de gerar. R04 perdeu na 1ª (09/12: IG 7, TikTok 64) e o prazo (15/12) não dá 2ª tentativa: arquivar. Em teste: R07 (prévia empate no TikTok 0,93x; fecha hoje 12h31), R10 = EMPATE, R01 informal (empate TikTok), R06 Google parado sem saldo."
+ "ordem_testar_13-12": "1 vídeo por dia às 19h00. 12/12 NÃO teve vídeo (sem pedido em estudio/pedidos e nada no Metricool) e a programação de 13 a 16/12 está vazia. HOJE 13/12 19h = 'Como o Papai escolhe um achado? v2' (Diretor, item 15, para fixar). Ordem da fila: 14/12 R18 (amigo secreto até R$ 50, produtos trocados hoje, prazo 21/12) > 15/12 R21 (professora/equipe, prazo 18/12) > 16/12 R20 (até R$ 20, busca nº 1) > 17/12 R22 (mesa da ceia, prazo 23/12) > R19 (look da ceia até 24/12; Réveillon até 30/12) > R10 2ª tentativa (empate: cartinha com outro tema) > R16 > R13 > R12 (até 20/12) > R14 > R17 > R15 (carrossel) > R08 > R11 > R09 (anúncio, precisa verba). ATENÇÃO Gerente: R12, R08, R11, R13, R14, R15, R16, R17 têm produtos que saíram do docs/ofertas.json: trocar as chaves por ofertas atuais com foto antes de gerar. R04 perdeu na 1ª (09/12: IG 7, TikTok 64) e o prazo (15/12) não dá 2ª tentativa: arquivar. Em teste: R07 (prévia empate no TikTok 0,93x; fecha hoje 12h31), R10 = EMPATE, R01 informal (empate TikTok), R06 Google parado sem saldo.",
+ "ordem_testar_16-12": "1 vídeo por dia às 19h00. 14/12 e 15/12 ficaram SEM vídeo (último Reels/TikTok: 13/12 19h10) e não há nada programado no Metricool até 20/12. Ordem: HOJE 16/12 R18 (amigo secreto até R$ 50, produtos trocados hoje, prazo 21/12; nosso formato campeão 'Top 3 até R$ 50') > 17/12 R21 (professora até R$ 15, prazo 18/12: último dia) > 18/12 R23 (cartão do Papai / 13º, trend da semana ~9 mil Reels) > 19/12 R24 (amigo das cores verde até R$ 30) > 20/12 R20 (até R$ 20) > 21/12 R22 (mesa da ceia até R$ 60) > 22/12 R19 (look da ceia; Réveillon até 30/12) > R07 2ª tentativa (empate: cesta com outro tema, até 22/12) > R10 2ª tentativa > R16 > R13 > R12 > R14 (gancho alternativo 'O que o Papai quer de Natal? Eu:') > R17 > R15 (carrossel) > R08 > R11 > R09 (anúncio, precisa verba). Produtos de R18, R20, R21 e R22 trocados hoje (todos com foto). R12, R08, R11, R13, R14, R15, R16, R17 e R19 têm produtos fora do docs/ofertas.json: trocar antes de gerar. Em teste: R07 fechada = EMPATE; R10 = EMPATE; R06 parado sem saldo."
 }
