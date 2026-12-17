@@ -1,0 +1,16 @@
+[
+ {
+  "nome": "17-12_presente_professora_pos",
+  "ok": true,
+  "formato": "1080x1920 9:16 H.264 30fps",
+  "cortes": [
+   3.5,
+   8.5,
+   12.5,
+   17.5
+  ],
+  "split": true,
+  "arquivo": "midia/videos/17-12_presente_professora_pos.mp4",
+  "url": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/midia/videos/17-12_presente_professora_pos.mp4"
+ }
+]
