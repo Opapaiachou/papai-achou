@@ -1,0 +1,35 @@
+[
+ {
+  "nome": "17-12_presente_professora_v3",
+  "ok": true,
+  "formato": "1080x1920 9:16 H.264 30fps",
+  "arquivo": "midia/videos/17-12_presente_professora_v3.mp4",
+  "url": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/midia/videos/17-12_presente_professora_v3.mp4",
+  "produtos": [
+   {
+    "chave": "shopee-41017892487",
+    "nome": "Etiqueta de mala fofa",
+    "preco": 16.88,
+    "preco_antigo": 46.36,
+    "loja": "Shopee",
+    "curto": "23v36pn"
+   },
+   {
+    "chave": "shopee-58253948623",
+    "nome": "Vela girassol aromática",
+    "preco": 23.34,
+    "preco_antigo": 70.9,
+    "loja": "Shopee",
+    "curto": "2rerw0d"
+   },
+   {
+    "chave": "shopee-22798706119",
+    "nome": "Caderno de disco",
+    "preco": 27.99,
+    "preco_antigo": 89.0,
+    "loja": "Shopee",
+    "curto": "1mia8sk"
+   }
+  ]
+ }
+]
