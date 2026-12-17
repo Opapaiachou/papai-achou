@@ -1,6 +1,6 @@
 {
  "como_usar": "Fila de receitas tiradas do que mais engaja nos concorrentes. Método em estudio/benchmark/REPLICAR.md. status: testar -> em_teste -> vencedor | empate | descartado. 'precisa_bruno' = depende de ação manual dele. O Gerente pega a primeira 'testar' com prazo válido; o Analista mede 48 h depois e preenche 'resultado'.",
- "atualizado": "2026-12-16",
+ "atualizado": "2026-12-17",
  "ordem_testar_07-12": "R07 > R04 (até 15/12) > R02 (postar 11/12) > R08 > R03 (story 08-12/12, entra junto) > R06/R09 (anúncios)",
  "ordem_testar_08-12": "R07 > R04 (até 15/12) > R10 (até 18/12) > R02 (postar 11/12) > R08 > R11 > R03 (story 08-12/12, entra junto) > R06/R09 (anúncios)",
  "receitas": [
@@ -973,10 +973,17 @@
    },
    "meta": "views acima da média dos últimos 5 (TikTok 81,8; IG 26,0) e 2+ salvamentos",
    "prazo": "2026-12-21",
-   "status": "testar",
+   "status": "em_teste",
    "resultado": null,
    "criada": "2026-12-12",
-   "atualizada": "2026-12-13: os 3 produtos de 12/12 saíram do docs/ofertas.json; trocados por fone R$ 21,99, garrafa térmica R$ 30,00 e power bank chaveiro R$ 29,99 (com foto). Não foi ao ar em 12/12. | 16/12: produtos de 13/12 saíram de novo; agora fone S20 R$ 26,99, pantufa R$ 29,00, body splash R$ 18,90 (com foto). Não foi ao ar em 14 nem 15/12 (nenhum vídeo)."
+   "atualizada": "2026-12-13: os 3 produtos de 12/12 saíram do docs/ofertas.json; trocados por fone R$ 21,99, garrafa térmica R$ 30,00 e power bank chaveiro R$ 29,99 (com foto). Não foi ao ar em 12/12. | 16/12: produtos de 13/12 saíram de novo; agora fone S20 R$ 26,99, pantufa R$ 29,00, body splash R$ 18,90 (com foto). Não foi ao ar em 14 nem 15/12 (nenhum vídeo). | 17/12 (Analista): marcada em_teste (programada pelo Gerente p/ 16/12 19h00). Às 08h20 de 17/12 o Metricool ainda não mostra Reels/TikTok de 16/12: conferir se publicou. Medir a partir de 18/12 19h.",
+   "em_teste": {
+    "data": "2026-12-16",
+    "hora": "19:00",
+    "video": "pedido 2026-12-16 (R18 amigo secreto até R$ 50)",
+    "onde": "IG (Meta Business Suite) e TikTok (TikTok Studio), fora do Metricool",
+    "medir_em": "2026-12-18 19h"
+   }
   },
   {
    "id": "R19",
@@ -1347,6 +1354,152 @@
    "status": "testar",
    "resultado": null,
    "criada": "2026-12-16"
+  },
+  {
+   "id": "R25",
+   "nome": "Tênis de marca pela metade: o Papai achou pra família (era R$ 899)",
+   "tipo": "reels_tiktok",
+   "origem": "Promobit 17/12 madrugada: o destaque mais votado do dia é um tênis Nike masculino de R$ 899,99 por R$ 360,79 (60% off, Centauro). Padrão: calçado de MARCA + 'era' alto + desconto grande = o que a comunidade mais vota. No Pelando de 17/12 tênis também aparecem 2 vezes no top 15 (Air Jordan 935°, Fila 778°).",
+   "evidencia": "https://www.promobit.com.br/ (cópia de 17/12 03h19 UTC): tênis Nike Air Max Fire 147 votos vs média 30,6 dos 12 destaques = 4,8x (FORA DA CURVA). https://www.pelando.com.br/mais-quentes 17/12: Air Jordan Skyline R$ 418 935°, Fila Racer R$ 269 778° (média do top 15 = 1.121°).",
+   "receita": {
+    "gancho": "preço 'de' gigante riscado: 'ERA R$ 899' e o Papai reage no 0-1,5 s",
+    "estrutura": "0-2 s 'era R$ 899' riscado | 3 tênis de 3,5 s cada (marca + 'era' riscado + preço por + % em limão) | 2 s 'ninguém precisa saber quanto custou' + link/grupo",
+    "duracao_s": 15,
+    "texto_tela": "marca em serifa itálica, 'era' riscado pequeno, preço 'por' grande, selo % OFF limão",
+    "texto_capa": "TÊNIS DE MARCA PELA METADE · adidas R$ 349,99 (era R$ 899,99)",
+    "chamada": "Salva e manda pra quem vai dar tênis de Natal (marca a pessoa)",
+    "formato": "Reels/TikTok",
+    "tema": "tênis de marca com desconto grande, presente do pai/mãe/adolescente",
+    "faixa_preco": "R$ 199 a R$ 350"
+   },
+   "editoria": "confiança ou cilada (preço de antes conferido) + presente por pessoa",
+   "adaptacao": "Estilo moderno ('parece caro'): Papai de gorro e camiseta roxa segurando a caixa; pra cada tênis, pílula PRO PAI / PRA MÃE / PRA QUEM TREINA. Selo de confiança do Papai: 'o robô conferiu o preço de antes'. Voz padrão; paleta violeta/limão; 1080x1920; #publi, 'preços podem mudar', rótulo de IA. Legenda: 'Tênis de marca pela metade pro Natal' + prazo de entrega no CEP. Não usar nome/visual da Nike do Promobit: só o padrão.",
+   "pedido_modelo": {
+    "nome": "<DD-MM>_tenis_de_marca_metade",
+    "estilo": "moderno",
+    "papai": [
+     "presentes_segurando_presentes_513da984",
+     2
+    ],
+    "papai_fecho": [
+     "presentes_entregando_caixa_fa818719",
+     2
+    ],
+    "gancho": {
+     "linha": "tênis de marca",
+     "destaque": "pela metade",
+     "sub": "(o Papai conferiu o <b><u>preço de antes</u></b>)"
+    },
+    "fecho": {
+     "linha": "ninguém precisa saber",
+     "destaque": "quanto custou"
+    },
+    "marcas": [
+     [
+      "adidas",
+      "Asics"
+     ]
+    ],
+    "fala_gancho": "Tênis adidas e Asics pela metade. O Papai achou!",
+    "fala_fecho": "Salva e marca quem vai ganhar tênis!",
+    "itens": [
+     {
+      "chave": "awin-79926-42373531964",
+      "nome_tela": "tênis adidas Predator Sala",
+      "nome_fala": "adidas Predator",
+      "prefixo": "pro pai, era",
+      "palavra": "R$ 899",
+      "fonte": "serif",
+      "rotulo": "PRO PAI"
+     },
+     {
+      "chave": "magalu-magalu-bjeb5jahkg",
+      "nome_tela": "tênis Asics Gel-Nagoya 8",
+      "nome_fala": "Asics Nagoya",
+      "prefixo": "pra mãe, era",
+      "palavra": "R$ 549",
+      "fonte": "serif",
+      "rotulo": "PRA MÃE"
+     },
+     {
+      "chave": "magalu-magalu-hb4d57hd1a",
+      "nome_tela": "tênis adidas Lite Flow",
+      "nome_fala": "adidas Lite Flow",
+      "prefixo": "pra quem treina, era",
+      "palavra": "R$ 349",
+      "fonte": "serif",
+      "rotulo": "PRA QUEM TREINA"
+     }
+    ]
+   },
+   "meta": "views acima da média dos últimos 5 (TikTok 73,2; IG 7,6) e 2+ salvamentos/compartilhamentos",
+   "prazo": "2026-12-19",
+   "status": "testar",
+   "resultado": null,
+   "criada": "2026-12-17",
+   "obs": "Preços de 17/12 02h27 (docs/ofertas.json): Predator R$ 349,99 era 899,99 (61%); Asics Gel-Nagoya 8 R$ 227,99 era 549,99 (59%); adidas Lite Flow R$ 199,99 era 349,99 (43%). Todos com foto. Prazo 19/12 por causa da entrega antes do Natal."
+  },
+  {
+   "id": "R26",
+   "nome": "Dica do Papai: o truque pra árvore sair de filme no celular (+ 3 achados até R$ 25)",
+   "tipo": "reels_tiktok",
+   "origem": "'Christmas Tree Filming Hack' nos Reels (apagar a luz do cômodo, filmar em modo vídeo e baixar a exposição ao mínimo): ~77 mil Reels e 52 dos 60 vídeos do topo do áudio são da última semana (fase de subida). Bate com nosso formato vencedor Dica do Papai (o Papai ensinando).",
+   "evidencia": "https://www.que.es/2026/12/01/tendencias-instagram-reels-audios/ (77 mil Reels, 52/60 top da última semana; 'Deck The Halls (Jazz)' 971 mil Reels no pico). Formato vencedor interno: Dica do Papai 4 a 10x mais views que lista de produto (REPLICAR.md). Sem número por post do concorrente: entra pela tendência em subida + formato vencedor.",
+   "receita": {
+    "gancho": "'Sua árvore sai feia no celular?' com a mesma árvore antes/depois em tela dividida no 0-2 s",
+    "estrutura": "0-2 s antes/depois | 2-6 s o truque em 3 passos rápidos (apaga a luz, modo vídeo, exposição no mínimo) | 6-14 s 3 achados de 2,5 s pra filmar a ceia (apoio, cabo, vela) | 2 s 'salva pra usar na ceia'",
+    "duracao_s": 16,
+    "texto_tela": "passo 1/2/3 em limão; preço grande nos achados",
+    "texto_capa": "TRUQUE DA ÁRVORE NO CELULAR · + suporte R$ 19,99",
+    "chamada": "Salva pra usar na ceia e manda pra quem filma tudo na família",
+    "formato": "Reels/TikTok",
+    "tema": "Natal em casa, filmar a árvore e a ceia",
+    "faixa_preco": "até R$ 25"
+   },
+   "editoria": "Dica do Papai + achado do dia",
+   "adaptacao": "Dica do Papai com estilo C (contagem dos 3 achados; o truque entra no gancho e no rótulo). Papai de gorro mostrando o celular; família toda (quem filma a ceia). Áudio natalino em alta só pela biblioteca do app na hora de postar, baixinho sob a voz padrão. Paleta violeta/limão; 1080x1920; #publi, 'preços podem mudar', rótulo de IA. Imagem de antes/depois da árvore: gerada/estúdio, nada de vídeo de terceiros.",
+   "pedido_modelo": {
+    "nome": "<DD-MM>_dica_arvore_celular",
+    "estilo": "C",
+    "papai": [
+     "presentes_segurando_presentes_513da984",
+     2
+    ],
+    "gancho": {
+     "linhas": [
+      "ÁRVORE FEIA",
+      "NO CELULAR?"
+     ]
+    },
+    "fala_gancho": "Apaga a luz e baixa a exposição. Pronto!",
+    "fala_fecho": "Salva pra filmar a ceia! Link na bio.",
+    "itens": [
+     {
+      "chave": "awin-17729-43030584326",
+      "nome_tela": "suporte Octoo pra celular e tablet",
+      "nome_fala": "suporte Octoo",
+      "rotulo": "PRA FILMAR SEM TREMER"
+     },
+     {
+      "chave": "shopee-22295740889",
+      "nome_tela": "cabo carregador USB-C",
+      "nome_fala": "cabo USB-C",
+      "rotulo": "BATERIA NA CEIA"
+     },
+     {
+      "chave": "shopee-58253948623",
+      "nome_tela": "vela decorativa girassol",
+      "nome_fala": "vela girassol",
+      "rotulo": "LUZ QUENTE NA FOTO"
+     }
+    ]
+   },
+   "meta": "views acima da média dos últimos 5 (TikTok 73,2; IG 7,6) e 3+ salvamentos",
+   "prazo": "2026-12-24",
+   "status": "testar",
+   "resultado": null,
+   "criada": "2026-12-17",
+   "obs": "Preços de 17/12: suporte Octoo R$ 19,99 (era 29,99), cabo USB-C R$ 21,52 (era 47,81), vela girassol R$ 23,34 (era 70,90); todos com foto. Suporte é de notebook/tablet: na tela dizer 'apoio pro tablet/celular' só se a foto mostrar; senão trocar por outro apoio do site."
   }
  ],
  "ordem_testar_09-12": "R07 (ainda não foi ao ar) > R04 (até 15/12, falta pedido_modelo) > R02 (postar 11/12) > R10 (até 18/12) > R12 (amigo secreto, até 20/12) > R08 > R11 > R13 > R03 (Story até 12/12, entra junto) > R06/R09 (anúncios). R01: reprogramar se não foi ao ar.",
@@ -1354,5 +1507,6 @@
  "ordem_testar_11-12": "R02 (HOJE é o último dia, véspera do 12.12; só se houver o mesmo produto nas 2 lojas) > R07 (nunca foi ao ar) > R16 (guia bom e barato, 8,5x no Promobit) > R13 > R14 > R10 (até 18/12) > R12 (até 20/12) > R04 (2ª tentativa até 15/12, outro tema + preço no 1º s) > R17 > R15 (carrossel, junto com o vídeo) > R01 > R08 > R11 > R03 (Story 'AMANHÃ É 12.12' hoje) > R09 (anúncio, precisa verba). Em teste: R06 (empate, campanha parada sem saldo).",
  "ordem_testar_12-12": "1 vídeo por dia às 19h00: HOJE 12.12 = R18 (amigo secreto até R$ 50, pauta pesquisável, prazo 21/12) > R16 (guia bom e barato) > R13 (escada de preço) > R12 (amigo secreto da média, até 20/12) > R14 > R19 (look da ceia, até 24/12; Réveillon até 30/12) > R17 > R04 (2ª tentativa até 15/12) > R15 (carrossel, junto) > R08 > R11 > R09 (anúncio, precisa verba). R02 e R03 venceram o prazo (12.12) sem ir ao ar. Em teste: R10 (IG 0,19x prévia; fecha hoje 12h30), R07 (não aparece no Metricool), R01 (informal, 10/12 22h), R06 (Google parado sem saldo).",
  "ordem_testar_13-12": "1 vídeo por dia às 19h00. 12/12 NÃO teve vídeo (sem pedido em estudio/pedidos e nada no Metricool) e a programação de 13 a 16/12 está vazia. HOJE 13/12 19h = 'Como o Papai escolhe um achado? v2' (Diretor, item 15, para fixar). Ordem da fila: 14/12 R18 (amigo secreto até R$ 50, produtos trocados hoje, prazo 21/12) > 15/12 R21 (professora/equipe, prazo 18/12) > 16/12 R20 (até R$ 20, busca nº 1) > 17/12 R22 (mesa da ceia, prazo 23/12) > R19 (look da ceia até 24/12; Réveillon até 30/12) > R10 2ª tentativa (empate: cartinha com outro tema) > R16 > R13 > R12 (até 20/12) > R14 > R17 > R15 (carrossel) > R08 > R11 > R09 (anúncio, precisa verba). ATENÇÃO Gerente: R12, R08, R11, R13, R14, R15, R16, R17 têm produtos que saíram do docs/ofertas.json: trocar as chaves por ofertas atuais com foto antes de gerar. R04 perdeu na 1ª (09/12: IG 7, TikTok 64) e o prazo (15/12) não dá 2ª tentativa: arquivar. Em teste: R07 (prévia empate no TikTok 0,93x; fecha hoje 12h31), R10 = EMPATE, R01 informal (empate TikTok), R06 Google parado sem saldo.",
- "ordem_testar_16-12": "1 vídeo por dia às 19h00. 14/12 e 15/12 ficaram SEM vídeo (último Reels/TikTok: 13/12 19h10) e não há nada programado no Metricool até 20/12. Ordem: HOJE 16/12 R18 (amigo secreto até R$ 50, produtos trocados hoje, prazo 21/12; nosso formato campeão 'Top 3 até R$ 50') > 17/12 R21 (professora até R$ 15, prazo 18/12: último dia) > 18/12 R23 (cartão do Papai / 13º, trend da semana ~9 mil Reels) > 19/12 R24 (amigo das cores verde até R$ 30) > 20/12 R20 (até R$ 20) > 21/12 R22 (mesa da ceia até R$ 60) > 22/12 R19 (look da ceia; Réveillon até 30/12) > R07 2ª tentativa (empate: cesta com outro tema, até 22/12) > R10 2ª tentativa > R16 > R13 > R12 > R14 (gancho alternativo 'O que o Papai quer de Natal? Eu:') > R17 > R15 (carrossel) > R08 > R11 > R09 (anúncio, precisa verba). Produtos de R18, R20, R21 e R22 trocados hoje (todos com foto). R12, R08, R11, R13, R14, R15, R16, R17 e R19 têm produtos fora do docs/ofertas.json: trocar antes de gerar. Em teste: R07 fechada = EMPATE; R10 = EMPATE; R06 parado sem saldo."
+ "ordem_testar_16-12": "1 vídeo por dia às 19h00. 14/12 e 15/12 ficaram SEM vídeo (último Reels/TikTok: 13/12 19h10) e não há nada programado no Metricool até 20/12. Ordem: HOJE 16/12 R18 (amigo secreto até R$ 50, produtos trocados hoje, prazo 21/12; nosso formato campeão 'Top 3 até R$ 50') > 17/12 R21 (professora até R$ 15, prazo 18/12: último dia) > 18/12 R23 (cartão do Papai / 13º, trend da semana ~9 mil Reels) > 19/12 R24 (amigo das cores verde até R$ 30) > 20/12 R20 (até R$ 20) > 21/12 R22 (mesa da ceia até R$ 60) > 22/12 R19 (look da ceia; Réveillon até 30/12) > R07 2ª tentativa (empate: cesta com outro tema, até 22/12) > R10 2ª tentativa > R16 > R13 > R12 > R14 (gancho alternativo 'O que o Papai quer de Natal? Eu:') > R17 > R15 (carrossel) > R08 > R11 > R09 (anúncio, precisa verba). Produtos de R18, R20, R21 e R22 trocados hoje (todos com foto). R12, R08, R11, R13, R14, R15, R16, R17 e R19 têm produtos fora do docs/ofertas.json: trocar antes de gerar. Em teste: R07 fechada = EMPATE; R10 = EMPATE; R06 parado sem saldo.",
+ "ordem_testar_17-12": "1 vídeo por dia às 19h00. R18 foi programada pelo Gerente para 16/12 19h00 (IG Business Suite + TikTok Studio) e está EM TESTE; medir em 18/12 19h (às 08h20 de 17/12 o Metricool ainda não mostrava o vídeo: conferir se publicou). Nada programado de 17 a 24/12. Ordem (1 por dia até o Natal): HOJE 17/12 R21 (professora até R$ 15, roteiro do Diretor pronto, último dia 18/12) > 18/12 R25 (tênis de marca pela metade: Promobit 4,8x, único achado fora da curva hoje; prazo 19/12 pela entrega) > 19/12 R23 (cartão do Papai / 13º) > 20/12 R24 (amigo das cores verde até R$ 30) > 21/12 R26 (Dica do Papai: truque da árvore + 3 achados até R$ 25; formato vencedor + trend em subida) > 22/12 R22 (mesa da ceia até R$ 60) > 23/12 R20 (até R$ 20, última hora) > 24/12 R19 (look da ceia/Réveillon) > depois do Natal: R07 2ª, R10 2ª, R16, R13, R12, R14, R17, R15, R08, R11, R09. R25 e R26 com produtos de 17/12, todos com foto."
 }
