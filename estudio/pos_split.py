@@ -46,8 +46,13 @@ def coluna(png_quadro, destino):
     card.save(destino)
 
 
-def centro(d, y, txt, f, cor):
+def centro(d, y, txt, f, cor, peso=None, tam=None):
     w = d.textlength(txt, font=f)
+    # 17/12: "AS 3 LEMBRANCINHAS" saiu de x 19 a 1059 (fora da margem de 60 px): reduz a fonte até caber em W-120
+    while peso and tam and w > W - 120 and tam > 40:
+        tam -= 4
+        f = fonte(peso, tam)
+        w = d.textlength(txt, font=f)
     d.text(((W - w) / 2, y), txt, font=f, fill=cor)
 
 
@@ -58,9 +63,9 @@ def fundo(titulo, sub, destino):
     for y in range(H):
         k = y / (H - 1)
         d.line([(0, y), (W, y)], fill=tuple(int(top[i] + (bot[i] - top[i]) * k) for i in range(3)) + (255,))
-    centro(d, 300, titulo, fonte(900, 92), BRANCO)
+    centro(d, 300, titulo, fonte(900, 92), BRANCO, 900, 92)
     if sub:
-        centro(d, 420, sub, fonte(800, 52), LILAS)
+        centro(d, 420, sub, fonte(800, 52), LILAS, 800, 52)
     im.save(destino)
 
 
