@@ -30,6 +30,8 @@ PRONUNCIA = {
     "Under Armour": "Ândêr Ármor",
     "New Balance": "Niu Bélans",
     "Asics": "Ásics",
+    "Predator": "Prédator",      # 17/12: sem a tabela sai "predatôr" (prˌedatˈor) -> prˈɛdætor
+    "Lite Flow": "Láit Flôu",    # 17/12: sem a tabela sai "líti flou" -> lˈaitʃ flˈou
     "Crocs": "Cróqs",
     "Vans": "Vêns",
     "Stanley": "Istênlei",
