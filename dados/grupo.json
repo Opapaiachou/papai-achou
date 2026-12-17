@@ -1,5 +1,5 @@
 {
- "data": "2026-12-16",
+ "data": "2026-12-17",
  "blocos": [
   {
    "id": "8h",
@@ -7,56 +7,8 @@
    "tipo": "descontos",
    "titulo": "🔥 Maiores descontos",
    "qtd": 3,
-   "itens": [
-    {
-     "chave": "awin-17634-45462915235",
-     "nome": "Blusa com Amarração e Babado em Tricoline Preto",
-     "preco": 65.97,
-     "preco_antigo": 219.9,
-     "desconto": 70.0,
-     "categoria": "Moda",
-     "plataforma": "Posthaus",
-     "foto": "https://www.posthaus.com.br/static/public/produtos/moda-feminina/blusa-manga-longa/blusa-de-manga-7-8-em-tricoline-preto_863195_600_1.jpg?v=1794366000000",
-     "foto_post": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/dados/fotos/5219734cda736d19.jpg",
-     "foto_card": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/cartoes/cards/20261216-272d0ca66e374d.jpg",
-     "curto": "vzx4jyg",
-     "link": "https://www.awin1.com/pclick.php?p=45462915235&a=3160985&m=17634",
-     "nota": 5.0,
-     "post": "🔥 *Preço baixo!*\n\n*Blusa com Amarração e Babado em Tricoline Preto*\n\nDe ~R$219,90~\nPor *R$65,97* 🔥\n\n👉 *Pegar promoção:*\nhttps://opapaiachou.com.br/o/vzx4jyg?z=8h\n\n🔎 Código: vzx4jyg\n\nAgora, na Posthaus!\n\n_🔗 Link de afiliado · o preço pode mudar a qualquer momento_\n\n🛍️ Para mais ofertas acesse o site: www.opapaiachou.com.br/zap?b=8h"
-    },
-    {
-     "chave": "shopee-23094420178",
-     "nome": "Perfume Árabe Masculino Importado FAKHAR",
-     "preco": 27.99,
-     "preco_antigo": 79.99,
-     "desconto": 65.0,
-     "categoria": "Maquiagem e beleza",
-     "plataforma": "Shopee",
-     "foto": "https://cf.shopee.com.br/file/sg-11134201-82592-meucgctooqh014",
-     "foto_post": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/dados/fotos/dd651c4ea68e04aa.jpg",
-     "foto_card": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/cartoes/cards/20261216-9220deb9bd92f9.jpg",
-     "curto": "2eacijk",
-     "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1620406891%2F23094420178&affiliate_id=18344371415",
-     "nota": 5.0,
-     "post": "🔥 *Preço baixo!*\n\n*Perfume Árabe Masculino Importado FAKHAR*\n\nDe ~R$79,99~\nPor *R$27,99* 🔥\n\n👉 *Pegar promoção:*\nhttps://opapaiachou.com.br/o/2eacijk?z=8h\n\n🔎 Código: 2eacijk\n\nAgora, na Shopee!\n\n_🔗 Link de afiliado · o preço pode mudar a qualquer momento_\n\n🛍️ Para mais ofertas acesse o site: www.opapaiachou.com.br/zap?b=8h"
-    },
-    {
-     "chave": "awin-17697-44773918557",
-     "nome": "Blusa Feminina Lisa Select Preto",
-     "preco": 29.99,
-     "preco_antigo": 99.99,
-     "desconto": 70.0,
-     "categoria": "Moda",
-     "plataforma": "Dafiti",
-     "foto": "https://static.dafiti.com.br/p/-84231741-1-zoom.jpg",
-     "foto_post": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/dados/fotos/e4e67630b6b456b8.jpg",
-     "foto_card": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/cartoes/cards/20261216-5f89869ff0f158.jpg",
-     "curto": "2h7nhur",
-     "link": "https://www.awin1.com/pclick.php?p=44773918557&a=3160985&m=17697",
-     "post": "🔥 *Preço baixo!*\n\n*Blusa Feminina Lisa Select Preto*\n\nDe ~R$99,99~\nPor *R$29,99* 🔥\n\n👉 *Pegar promoção:*\nhttps://opapaiachou.com.br/o/2h7nhur?z=8h\n\n🔎 Código: 2h7nhur\n\nAgora, na Dafiti!\n\n_🔗 Link de afiliado · o preço pode mudar a qualquer momento_\n\n🛍️ Para mais ofertas acesse o site: www.opapaiachou.com.br/zap?b=8h"
-    }
-   ],
-   "avisado": true
+   "itens": [],
+   "avisado": false
   },
   {
    "id": "12h",
@@ -64,54 +16,7 @@
    "tipo": "melhores",
    "titulo": "⭐ Melhores produtos",
    "qtd": 3,
-   "itens": [
-    {
-     "chave": "awin-17729-44352150194",
-     "nome": "Caixa de Som Chilli Beans Party Box, Bluetooth, USB e SD Card, Equalização, Pre…",
-     "preco": 299.9,
-     "preco_mercado": 656.1,
-     "loja_mercado": "Magalu",
-     "categoria": "Tecnologia útil",
-     "plataforma": "Kabum",
-     "foto": "http://images2.kabum.com.br/produtos/fotos/690422/caixa-de-som-chilli-beans-party-box-bluetooth-usb-e-sd-card-equalizacao-preto-bk3100_1737573922_g.jpg",
-     "foto_post": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/dados/fotos/43d94e902671ae39.jpg",
-     "foto_card": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/cartoes/cards/20261216-429eba780130a6.jpg",
-     "curto": "qfz1m3u",
-     "link": "https://www.awin1.com/pclick.php?p=44352150194&a=3160985&m=17729",
-     "post": "*Caixa de Som Chilli Beans Party Box, Bluetooth*\n\n✅ Preço bom: na Magalu sai R$656,10\nPor *R$299,90* 🔥\n\n👉 *Pegar promoção:*\nhttps://opapaiachou.com.br/o/qfz1m3u?z=12h\n\n🔎 Código: qfz1m3u\n\nAgora, na KaBuM!\n\n_🔗 Link de afiliado · o preço pode mudar a qualquer momento_\n\n🛍️ Para mais ofertas acesse o site: www.opapaiachou.com.br/zap?b=12h"
-    },
-    {
-     "chave": "shopee-57517940363",
-     "nome": "Criativa De Telefone Anti-Queda De Qu",
-     "preco": 16.99,
-     "preco_antigo": 50.0,
-     "desconto": 66.0,
-     "categoria": "Tecnologia útil",
-     "plataforma": "Shopee",
-     "foto": "https://cf.shopee.com.br/file/sg-11134201-825ak-mt7md4rmr8y24c",
-     "foto_post": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/dados/fotos/dc6cc65971d63233.jpg",
-     "foto_card": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/cartoes/cards/20261216-2097d680c62d56.jpg",
-     "curto": "2dwqj11",
-     "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1832716865%2F57517940363&affiliate_id=18344371415",
-     "nota": 5.0,
-     "post": "🔥 *Preço baixo!*\n\n*Criativa De Telefone Anti-Queda De Qu*\n\nDe ~R$50~\nPor *R$16,99* 🔥\n\n👉 *Pegar promoção:*\nhttps://opapaiachou.com.br/o/2dwqj11?z=12h\n\n🔎 Código: 2dwqj11\n\nAgora, na Shopee!\n\n_🔗 Link de afiliado · o preço pode mudar a qualquer momento_\n\n🛍️ Para mais ofertas acesse o site: www.opapaiachou.com.br/zap?b=12h"
-    },
-    {
-     "chave": "awin-17729-41781648574",
-     "nome": "Mouse Gamer Kalkan Jotnar, RGB, 12000 DPI, PAW3327, Preto - KLK00010",
-     "preco": 49.99,
-     "preco_mercado": 78.4,
-     "loja_mercado": "Magalu",
-     "categoria": "Gamer",
-     "plataforma": "Kabum",
-     "foto": "http://images5.kabum.com.br/produtos/fotos/879455/mouse-gamer-kalkan-jotnar-rgb-12000-dpi-paw3327-preto-klk00010_1751920983_g.jpg",
-     "foto_post": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/dados/fotos/5ffe42cb0b76a82b.jpg",
-     "foto_card": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/cartoes/cards/20261216-d8d81adf6ba734.jpg",
-     "curto": "11ev012",
-     "link": "https://www.awin1.com/pclick.php?p=41781648574&a=3160985&m=17729",
-     "post": "*Mouse Gamer Kalkan Jotnar, RGB, 12000 DPI, PAW3327, Preto*\n\n✅ Preço bom: na Magalu sai R$78,40\nPor *R$49,99* 🔥\n\n👉 *Pegar promoção:*\nhttps://opapaiachou.com.br/o/11ev012?z=12h\n\n🔎 Código: 11ev012\n\nAgora, na KaBuM!\n\n_🔗 Link de afiliado · o preço pode mudar a qualquer momento_\n\n🛍️ Para mais ofertas acesse o site: www.opapaiachou.com.br/zap?b=12h"
-    }
-   ],
+   "itens": [],
    "avisado": false
   },
   {
@@ -122,62 +27,61 @@
    "qtd": 3,
    "itens": [
     {
-     "chave": "shopee-58266554379",
-     "nome": "Bolsa carteiro unissex em lona impermeável – estilo universitário, grande capac…",
-     "preco": 28.99,
-     "preco_antigo": 80.0,
-     "desconto": 64.0,
-     "categoria": "Moda",
+     "chave": "shopee-53116139020",
+     "nome": "Ornamentos infantis de simulação realista de animais selvagens, brinquedos de f…",
+     "preco": 46.99,
+     "preco_antigo": 135.0,
+     "desconto": 65.0,
+     "categoria": "Crianças",
      "plataforma": "Shopee",
-     "foto": "https://cf.shopee.com.br/file/sg-11134201-8259x-ms41lsffz3lzc0",
-     "foto_post": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/dados/fotos/1d00b51162d08eee.jpg",
-     "foto_card": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/cartoes/cards/20261216-5353dd5ff4cbe8.jpg",
-     "curto": "baxjoua",
-     "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1871034381%2F58266554379&affiliate_id=18344371415",
+     "foto": "https://cf.shopee.com.br/file/sg-11134201-825as-mrzlk5nvn5s7c4",
+     "foto_post": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/dados/fotos/5509794c4032f210.jpg",
+     "foto_card": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/cartoes/cards/20261217-9b2596bb5366c4.jpg",
+     "curto": "x54xgkf",
+     "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1462244659%2F53116139020&affiliate_id=18344371415",
      "nota": 5.0,
-     "post": "🚨 *64% OFF!*\n\n*Bolsa carteiro unissex em lona impermeável – estilo*\n\nDe ~R$80~\nPor *R$28,99* 🔥\n\n👉 *Pegar promoção:*\nhttps://opapaiachou.com.br/o/baxjoua?z=18h\n\n🔎 Código: baxjoua\n\nAgora, na Shopee!\n\n_🔗 Link de afiliado · o preço pode mudar a qualquer momento_\n\n🛍️ Para mais ofertas acesse o site: www.opapaiachou.com.br/zap?b=18h"
+     "post": "🔥 *Preço baixo!*\n\n*Ornamentos infantis de simulação realista de animais*\n\nDe ~R$135~\nPor *R$46,99* 🔥\n\n👉 *Pegar promoção:*\nhttps://opapaiachou.com.br/o/x54xgkf?z=18h\n\n🔎 Código: x54xgkf\n\nAgora, na Shopee!\n\n_🔗 Link de afiliado · o preço pode mudar a qualquer momento_\n\n🛍️ Para mais ofertas acesse o site: www.opapaiachou.com.br/zap?b=18h"
     },
     {
-     "chave": "shopee-23899689712",
-     "nome": "Logotipo do Palmeiras capa de celular IMD for Samsung A03 04 05 10 12 13 14 15…",
-     "preco": 17.15,
-     "preco_antigo": 49.0,
+     "chave": "awin-17697-46419104186",
+     "nome": "Bolsa Feminina Verde Esmeralda Transversal Pequena Corrente Dourada Bolsa de Mã…",
+     "preco": 59.9,
+     "preco_antigo": 199.9,
+     "desconto": 70.0,
+     "categoria": "Moda",
+     "plataforma": "Dafiti",
+     "foto": "https://static.dafiti.com.br/p/-72861451-1-zoom.jpg",
+     "foto_post": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/dados/fotos/7c7241130b2a0dd8.jpg",
+     "foto_card": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/cartoes/cards/20261217-a62fcc24382763.jpg",
+     "curto": "1ci2woc",
+     "link": "https://www.awin1.com/pclick.php?p=46419104186&a=3160985&m=17697",
+     "post": "🔥 *Preço baixo!*\n\n*Bolsa Feminina Verde Esmeralda Transversal Pequena Corrente*\n\nDe ~R$199,90~\nPor *R$59,90* 🔥\n\n👉 *Pegar promoção:*\nhttps://opapaiachou.com.br/o/1ci2woc?z=18h\n\n🔎 Código: 1ci2woc\n\nAgora, na Dafiti!\n\n_🔗 Link de afiliado · o preço pode mudar a qualquer momento_\n\n🛍️ Para mais ofertas acesse o site: www.opapaiachou.com.br/zap?b=18h"
+    },
+    {
+     "chave": "shopee-27253610447",
+     "nome": "Ankndo USB C/Iluminação Para 30Pin Adaptador 8Pin Macho 30 Pin Fêmea Conversor…",
+     "preco": 14.35,
+     "preco_antigo": 41.0,
      "desconto": 65.0,
      "categoria": "Tecnologia útil",
      "plataforma": "Shopee",
-     "foto": "https://cf.shopee.com.br/file/sg-11134201-8259p-mtdgjacbuxhmb4",
-     "foto_post": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/dados/fotos/059e5123b12beb59.jpg",
-     "foto_card": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/cartoes/cards/20261216-5cfbe86f4d9cfb.jpg",
-     "curto": "26twyg5",
-     "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1928571867%2F23899689712&affiliate_id=18344371415",
+     "foto": "https://cf.shopee.com.br/file/sg-11134201-7rd6y-lwsbp7iw54z8a3",
+     "foto_post": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/dados/fotos/90782bffa91641de.jpg",
+     "foto_card": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/cartoes/cards/20261217-a879c1b0f13a2d.jpg",
+     "curto": "1kb0r96",
+     "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F378797312%2F27253610447&affiliate_id=18344371415",
      "nota": 5.0,
-     "post": "🔥 *Preço baixo!*\n\n*Logotipo do Palmeiras capa de celular IMD for Samsung A03*\n\nDe ~R$49~\nPor *R$17,15* 🔥\n\n👉 *Pegar promoção:*\nhttps://opapaiachou.com.br/o/26twyg5?z=18h\n\n🔎 Código: 26twyg5\n\nAgora, na Shopee!\n\n_🔗 Link de afiliado · o preço pode mudar a qualquer momento_\n\n🛍️ Para mais ofertas acesse o site: www.opapaiachou.com.br/zap?b=18h"
-    },
-    {
-     "chave": "awin-17634-36052356485",
-     "nome": "Vestido Midi Plus Size Laranja Slip Dress em Malha com Fenda",
-     "preco": 23.99,
-     "preco_antigo": 79.99,
-     "desconto": 70.0,
-     "categoria": "Moda",
-     "plataforma": "Posthaus",
-     "foto": "https://www.posthaus.com.br/static/public/produtos/plus-size-feminino/vestido-midi/vestido-laranja-em-malha_369907_600_1.jpg?v=1728666841000",
-     "foto_post": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/dados/fotos/bde08f2cf4e116aa.jpg",
-     "foto_card": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/cartoes/cards/20261216-dfb2d434615f1e.jpg",
-     "curto": "2204m14",
-     "link": "https://www.awin1.com/pclick.php?p=36052356485&a=3160985&m=17634",
-     "nota": 5.0,
-     "post": "🔥 *Preço baixo!*\n\n*Vestido Midi Plus Size Laranja Slip Dress em Malha com Fenda*\n\nDe ~R$79,99~\nPor *R$23,99* 🔥\n\n👉 *Pegar promoção:*\nhttps://opapaiachou.com.br/o/2204m14?z=18h\n\n🔎 Código: 2204m14\n\nAgora, na Posthaus!\n\n_🔗 Link de afiliado · o preço pode mudar a qualquer momento_\n\n🛍️ Para mais ofertas acesse o site: www.opapaiachou.com.br/zap?b=18h"
+     "post": "🔥 *Preço baixo!*\n\n*Ankndo USB C/Iluminação Para 30Pin Adaptador 8Pin Macho 30*\n\nDe ~R$41~\nPor *R$14,35* 🔥\n\n👉 *Pegar promoção:*\nhttps://opapaiachou.com.br/o/1kb0r96?z=18h\n\n🔎 Código: 1kb0r96\n\nAgora, na Shopee!\n\n_🔗 Link de afiliado · o preço pode mudar a qualquer momento_\n\n🛍️ Para mais ofertas acesse o site: www.opapaiachou.com.br/zap?b=18h"
     }
    ],
-   "avisado": true
+   "avisado": false
   }
  ],
  "faixa": {
-  "de": 30,
-  "ate": 60,
-  "rotulo": "de R$ 30 a R$ 60",
-  "atalho": "30a60"
+  "de": 60,
+  "ate": 100,
+  "rotulo": "de R$ 60 a R$ 100",
+  "atalho": "60a100"
  },
- "atualizado": "2026-12-16T23:29-03:00"
+ "atualizado": "2026-12-17T13:43-03:00"
 }
