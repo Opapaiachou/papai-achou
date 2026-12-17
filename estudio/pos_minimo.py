@@ -10,6 +10,8 @@ O que entra (tudo dentro da paleta, sem mexer no áudio nem no tamanho):
 - Camera shake de 5 quadros nos tempos de --shake (pouso do preço do nº 1 / total).
 - Blur reveal do gancho (desfocado -> nítido em 0,35 s; --blur 0 desliga).
 - Light leak lilás no canto de cima nos primeiros 0,9 s (gancho), film grain leve no vídeo todo.
+- (17/12) --spin 8.5,12.5: Spin transition nesses cortes (giro de até 14° em 5 quadros, 2 antes e 2 depois
+  do corte, cantos em violeta escuro #1A0B5C) com Motion blur (tmix de 3 quadros) no mesmo trecho.
 Saída: 1080x1920, yuv420p, 30 fps, H.264 + AAC copiado. Confira depois com estudio/validar_video.py.
 Testado em 11/12 com 11-12_cesta_do_papai e 11-12_top3_ate_50 (19,5 s cada, ~35 s de processamento).
 """
@@ -45,13 +47,15 @@ def main():
     ap.add_argument("--precos")
     ap.add_argument("--shake")
     ap.add_argument("--blur", default="0.35", help="duração do blur reveal no gancho (0 = desliga)")
+    ap.add_argument("--spin", help="cortes com Spin transition + motion blur (ex.: 8.5,12.5)")
     ap.add_argument("--crf", default="20")
     a = ap.parse_args()
 
     cortes = lista(a.cortes) or detectar_cortes(a.entrada)
     precos = lista(a.precos) or [c + 0.4 for c in cortes]
     shakes = lista(a.shake) or []
-    print("cortes:", cortes, "| zoom punch:", precos, "| shake:", shakes)
+    spins = lista(a.spin) or []
+    print("cortes:", cortes, "| zoom punch:", precos, "| shake:", shakes, "| spin:", spins)
 
     # zoom punch: fator 1 + 0.08*sen(pi*x) durante 0,25 s
     bump = "+".join(f"if(between(t,{p:.3f},{p+0.25:.3f}),sin(PI*(t-{p:.3f})/0.25),0)" for p in precos) or "0"
@@ -63,6 +67,14 @@ def main():
 
     f = [f"[0:v]fps=30,scale=w='ceil(1112*{z}/2)*2':h='ceil(1978*{z}/2)*2':eval=frame:flags=bicubic,"
          f"crop=1080:1920:x='{cx}':y='{cy}'"]
+    if spins:
+        # Spin transition: ângulo sobe até 0,24 rad no corte e volta (sinal alterna entre cortes), 2 quadros
+        # antes e 2 depois; o motion blur (tmix) só nesse trecho. Cantos em violeta escuro da paleta.
+        jan = "+".join(f"between(t,{s - 0.07:.3f},{s + 0.07:.3f})" for s in spins)
+        ang = "+".join(f"if(between(t,{s - 0.07:.3f},{s + 0.07:.3f}),{(-1) ** i}*0.24*cos(PI*(t-{s:.3f})/0.14),0)"
+                       for i, s in enumerate(spins))
+        f.append(f"rotate=a='{ang}':fillcolor=0x1A0B5C:enable='{jan}'")
+        f.append(f"tmix=frames=3:weights='1 2 1':enable='{jan}'")
     # flash lilás: 3 quadros com opacidade 0.85 / 0.5 / 0.2
     for c in cortes:
         q = 1 / 30

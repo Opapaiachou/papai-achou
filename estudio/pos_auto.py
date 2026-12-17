@@ -8,6 +8,8 @@ o passo era manual. Agora basta pôr o campo "pos" no vídeo do pedido (estudio/
   "pos": {"split": {"titulo": "AS 3 LEMBRANCINHAS", "sub": "ATÉ R$ 15 CADA", "total": "R$ 36,54"}}
   "pos": {}                      -> só o pós mínimo (sem split)
   "pos": {"shake": 12.4}         -> tempo do camera shake (padrão: 0,85 s depois do 3º corte)
+  "pos": {"spin": true}          -> (17/12) Spin transition + motion blur nos cortes entre os cartões
+                                    (2º e 3º corte); ou "spin": [8.5, 12.5] com os tempos exatos
 
 O estúdio (posts.py, depois do gerador) roda este script: para cada vídeo com "pos" e sem
 midia/videos/<nome>_pos.mp4, pega o render cru (estudio/saida3/<nome>.mp4 ou midia/videos/<nome>.mp4),
@@ -71,9 +73,15 @@ def processar(v):
             print("split falhou, segue só com o pós mínimo:", r.stderr[-400:])
     shake = pos.get("shake", (cortes[2] + 0.85) if len(cortes) >= 3 else cortes[-1] + 0.85)
     saida = os.path.join(SAIDA_V, nome + "_pos.mp4")
-    r = subprocess.run([sys.executable, os.path.join(AQUI, "pos_minimo.py"), entrada, saida,
-                        "--cortes", ",".join(f"{c:.3f}" for c in cortes), "--shake", f"{shake:.2f}",
-                        "--crf", str(pos.get("crf", 26))], capture_output=True, text=True)
+    cmd = [sys.executable, os.path.join(AQUI, "pos_minimo.py"), entrada, saida,
+           "--cortes", ",".join(f"{c:.3f}" for c in cortes), "--shake", f"{shake:.2f}",
+           "--crf", str(pos.get("crf", 26))]
+    spin = pos.get("spin")
+    if spin is True:
+        spin = cortes[1:3]  # trocas de cartão (o 1º corte é o gancho; o 4º vai para o split/fecho)
+    if spin:
+        cmd += ["--spin", ",".join(f"{float(s):.3f}" for s in spin)]
+    r = subprocess.run(cmd, capture_output=True, text=True)
     shutil.rmtree(tmp, ignore_errors=True)
     if r.returncode != 0 or not os.path.exists(saida):
         return {"nome": nome + "_pos", "ok": False, "motivo": "pos_minimo falhou: " + r.stderr[-300:]}
@@ -83,7 +91,7 @@ def processar(v):
         os.remove(saida)
         return {"nome": nome + "_pos", "ok": False, "motivo": "fora do padrão: " + "; ".join(problemas)}
     return {"nome": nome + "_pos", "ok": True, "formato": "1080x1920 9:16 H.264 30fps", "cortes": cortes,
-            "split": bool(sp) and entrada != bruto, "arquivo": f"midia/videos/{nome}_pos.mp4",
+            "split": bool(sp) and entrada != bruto, "spin": bool(spin), "arquivo": f"midia/videos/{nome}_pos.mp4",
             "url": f"https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/midia/videos/{nome}_pos.mp4"}
 
 
