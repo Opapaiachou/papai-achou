@@ -1,0 +1,17 @@
+{
+ "obs": "Fiscal 17/12 ~18h02: igual ao v2 (pasta sanfonada saiu do site -> vela girassol shopee-58253948623), mas com gancho 'PROFESSORA / ATÉ R$ 30' e nome 'Caderno de disco' mais curtos: no v2 o texto 'PRA PROFESSORA' e 'Caderno de disco mármore' passavam da área segura de 150 px. Total R$ 68,21.",
+ "videos": [
+  {"nome": "17-12_presente_professora_v3", "estilo": "C",
+   "papai": ["presentes_segurando_presentes_513da984", 0.5],
+   "papai_fecho": ["gamer_videogame_0265d135", 3.0],
+   "gancho": {"linhas": ["PROFESSORA", "ATÉ R$ 30"]},
+   "fala_gancho": "Presente pra professora até trinta reais?",
+   "fala_fecho": "Manda no grupo da escola!",
+   "pos": {"split": {"titulo": "AS 3 LEMBRANCINHAS", "sub": "ATÉ R$ 30 CADA", "total": "R$ 68,21"}},
+   "itens": [
+    {"chave": "shopee-41017892487", "nome_tela": "Etiqueta de mala fofa", "nome_fala": "etiqueta de mala", "prefixo_fala": "Pra equipe, pras férias:", "rotulo": "PRA EQUIPE DA ESCOLA"},
+    {"chave": "shopee-58253948623", "nome_tela": "Vela girassol aromática", "nome_fala": "vela de girassol", "prefixo_fala": "Pra auxiliar:", "rotulo": "PRA AUXILIAR"},
+    {"chave": "shopee-22798706119", "nome_tela": "Caderno de disco", "nome_fala": "caderno de disco", "prefixo_fala": "Pra professora:", "rotulo": "PRA PROFESSORA"}
+   ]}
+ ]
+}
