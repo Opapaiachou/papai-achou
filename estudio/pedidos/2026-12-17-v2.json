@@ -1,0 +1,17 @@
+{
+ "obs": "Fiscal 17/12 ~17h55: a pasta sanfonada (shopee-22694294790) SAIU do docs/ofertas.json. Trocada pela vela girassol aromática no pote de gesso (shopee-58253948623, R$ 23,34, Shopee), mesma faixa ATÉ R$ 30. Resto igual ao pedido 2026-12-17. Total R$ 68,21. Programar o _pos no lugar do 17-12_presente_professora_pos às 19:00.",
+ "videos": [
+  {"nome": "17-12_presente_professora_v2", "estilo": "C",
+   "papai": ["presentes_segurando_presentes_513da984", 0.5],
+   "papai_fecho": ["gamer_videogame_0265d135", 3.0],
+   "gancho": {"linhas": ["PRA PROFESSORA", "ATÉ R$ 30"]},
+   "fala_gancho": "Presente pra professora até trinta reais?",
+   "fala_fecho": "Manda no grupo da escola!",
+   "pos": {"split": {"titulo": "AS 3 LEMBRANCINHAS", "sub": "ATÉ R$ 30 CADA", "total": "R$ 68,21"}},
+   "itens": [
+    {"chave": "shopee-41017892487", "nome_tela": "Etiqueta de mala fofa", "nome_fala": "etiqueta de mala", "prefixo_fala": "Pra equipe, pras férias:", "rotulo": "PRA EQUIPE DA ESCOLA"},
+    {"chave": "shopee-58253948623", "nome_tela": "Vela girassol aromática", "nome_fala": "vela de girassol", "prefixo_fala": "Pra auxiliar:", "rotulo": "PRA AUXILIAR"},
+    {"chave": "shopee-22798706119", "nome_tela": "Caderno de disco mármore", "nome_fala": "caderno de disco", "prefixo_fala": "Pra professora:", "rotulo": "PRA PROFESSORA"}
+   ]}
+ ]
+}
