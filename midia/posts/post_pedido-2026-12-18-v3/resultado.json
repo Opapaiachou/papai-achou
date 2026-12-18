@@ -1,0 +1,35 @@
+[
+ {
+  "nome": "18-12_tenis_de_marca_v3",
+  "ok": true,
+  "formato": "1080x1920 9:16 H.264 30fps",
+  "arquivo": "midia/videos/18-12_tenis_de_marca_v3.mp4",
+  "url": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/midia/videos/18-12_tenis_de_marca_v3.mp4",
+  "produtos": [
+   {
+    "chave": "awin-17698-46000231193",
+    "nome": "Tênis Olympikus Ambar",
+    "preco": 249.99,
+    "preco_antigo": 359.99,
+    "loja": "Olympikus",
+    "curto": "2fey3s3"
+   },
+   {
+    "chave": "awin-51271-39253782294",
+    "nome": "Chuteira futsal Mizuno",
+    "preco": 199.99,
+    "preco_antigo": 499.99,
+    "loja": "Mizuno",
+    "curto": "2hesacv"
+   },
+   {
+    "chave": "awin-79926-42373531964",
+    "nome": "Tênis adidas Predator Sala",
+    "preco": 349.99,
+    "preco_antigo": 899.99,
+    "loja": "adidas",
+    "curto": "133aj7h"
+   }
+  ]
+ }
+]
