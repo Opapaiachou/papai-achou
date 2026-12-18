@@ -1,0 +1,17 @@
+{
+ "obs": "Gerente 18/12: v1 ok:false (foto do adidas Lite Flow não baixou). Trocado pelo Tênis Fila Recovery Masculino (PRO PAI, R$ 229,99 de R$ 399,99). Economia dos 3: R$ 1.042.",
+ "videos": [
+  {"nome": "18-12_tenis_de_marca_v2", "estilo": "C",
+   "papai": ["esporte_basquete_767ef85b", 1.5],
+   "papai_fecho": ["presentes_entregando_caixa_fa818719", 2.0],
+   "gancho": {"linhas": ["TÊNIS DE MARCA", "ATÉ 61% OFF"]},
+   "fala_gancho": "Tênis de marca com até sessenta e um por cento off? O Papai achou!",
+   "fala_fecho": "Salva e marca quem vai ganhar tênis!",
+   "pos": {"spin": true, "split": {"titulo": "OS 3 TÊNIS", "sub": "OS 3 JUNTOS: R$ 807,97", "total": "ECONOMIA R$ 1.042"}},
+   "itens": [
+    {"chave": "magalu-magalu-bjeb5jahkg", "nome_tela": "Tênis Asics Gel-Nagoya 8", "nome_fala": "Asics Nagoya", "prefixo_fala": "Pra mãe:", "rotulo": "PRA MÃE"},
+    {"chave": "magalu-magalu-gafa224k3k", "nome_tela": "Tênis Fila Recovery", "nome_fala": "Fila Recovery", "prefixo_fala": "Pro pai:", "rotulo": "PRO PAI"},
+    {"chave": "awin-79926-42373531964", "nome_tela": "Tênis adidas Predator Sala", "nome_fala": "adidas Predator", "prefixo_fala": "Pra quem joga bola:", "rotulo": "PRA QUEM JOGA BOLA"}
+   ]}
+ ]
+}
