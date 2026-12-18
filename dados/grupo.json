@@ -1,5 +1,5 @@
 {
- "data": "2026-12-17",
+ "data": "2026-12-18",
  "blocos": [
   {
    "id": "8h",
@@ -7,7 +7,56 @@
    "tipo": "descontos",
    "titulo": "🔥 Maiores descontos",
    "qtd": 3,
-   "itens": [],
+   "itens": [
+    {
+     "chave": "awin-17634-42021402290",
+     "nome": "Vestido Feminino Curto em Cotton Vermelho",
+     "preco": 53.95,
+     "preco_antigo": 179.99,
+     "desconto": 70.0,
+     "categoria": "Moda",
+     "plataforma": "Posthaus",
+     "foto": "https://www.posthaus.com.br/static/public/produtos/moda-feminina/vestido-curto/vestido-feminino-curto-em-cotton-vermelho_675498_600_1.jpg?v=1750647600000",
+     "foto_post": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/dados/fotos/49c2186991bf69ff.jpg",
+     "foto_card": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/cartoes/cards/20261218-3609979d1bf410.jpg",
+     "curto": "sqvwcml",
+     "link": "https://www.awin1.com/pclick.php?p=42021402290&a=3160985&m=17634",
+     "nota": 5.0,
+     "post": "🔥 *Preço baixo!*\n\n*Vestido Feminino Curto em Cotton Vermelho*\n\nDe ~R$179,99~\nPor *R$53,95* 🔥\n\n👉 *Pegar promoção:*\nhttps://opapaiachou.com.br/o/sqvwcml?z=8h\n\n🔎 Código: sqvwcml\n\nAgora, na Posthaus!\n\n_🔗 Link de afiliado · o preço pode mudar a qualquer momento_\n\n🛍️ Para mais ofertas acesse o site: www.opapaiachou.com.br/zap?b=8h"
+    },
+    {
+     "chave": "shopee-53166476128",
+     "nome": "Para Infinix Hot 60-5G/Infinix Hot 60i 4G, , Retro Marrom Elegante Borboleta Ma…",
+     "preco": 19.98,
+     "preco_antigo": 65.19,
+     "desconto": 69.0,
+     "categoria": "Tecnologia útil",
+     "plataforma": "Shopee",
+     "foto": "https://cf.shopee.com.br/file/cn-11134207-820l4-mruijpz7qhvl0d",
+     "foto_post": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/dados/fotos/1e0258ec5310c990.jpg",
+     "foto_card": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/cartoes/cards/20261218-aa8788b3560d8a.jpg",
+     "curto": "bp1w3hq",
+     "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F758567607%2F53166476128&affiliate_id=18344371415",
+     "nota": 5.0,
+     "post": "🔥 *Preço baixo!*\n\n*Para Infinix Hot 60-5G/Infinix Hot 60i 4G,*\n\nDe ~R$65,19~\nPor *R$19,98* 🔥\n\n👉 *Pegar promoção:*\nhttps://opapaiachou.com.br/o/bp1w3hq?z=8h\n\n🔎 Código: bp1w3hq\n\nAgora, na Shopee!\n\n_🔗 Link de afiliado · o preço pode mudar a qualquer momento_\n\n🛍️ Para mais ofertas acesse o site: www.opapaiachou.com.br/zap?b=8h"
+    },
+    {
+     "chave": "awin-17634-46256926595",
+     "nome": "Blusa em Malha Canelada Juvenil Preto",
+     "preco": 28.47,
+     "preco_antigo": 94.9,
+     "desconto": 70.0,
+     "categoria": "Moda",
+     "plataforma": "Posthaus",
+     "foto": "https://www.posthaus.com.br/static/public/produtos/roupa-para-menina/blusa-manga-longa/blusa-em-malha-canelada-juvenil-preto_728628_600_1.jpg?v=1771556400000",
+     "foto_post": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/dados/fotos/921dd2a62234933e.jpg",
+     "foto_card": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/cartoes/cards/20261218-9e53f6d5587a19.jpg",
+     "curto": "1ky4pi8",
+     "link": "https://www.awin1.com/pclick.php?p=46256926595&a=3160985&m=17634",
+     "nota": 5.0,
+     "post": "🔥 *Preço baixo!*\n\n*Blusa em Malha Canelada Juvenil Preto*\n\nDe ~R$94,90~\nPor *R$28,47* 🔥\n\n👉 *Pegar promoção:*\nhttps://opapaiachou.com.br/o/1ky4pi8?z=8h\n\n🔎 Código: 1ky4pi8\n\nAgora, na Posthaus!\n\n_🔗 Link de afiliado · o preço pode mudar a qualquer momento_\n\n🛍️ Para mais ofertas acesse o site: www.opapaiachou.com.br/zap?b=8h"
+    }
+   ],
    "avisado": false
   },
   {
@@ -16,7 +65,53 @@
    "tipo": "melhores",
    "titulo": "⭐ Melhores produtos",
    "qtd": 3,
-   "itens": [],
+   "itens": [
+    {
+     "chave": "awin-17634-46826865226",
+     "nome": "Jaqueta com Pelinho no Capuz Azul Marinho",
+     "preco": 57.99,
+     "desconto": 0,
+     "categoria": "Moda",
+     "plataforma": "Posthaus",
+     "foto": "https://www.posthaus.com.br/fotos/moda-feminina/jaqueta/jaqueta-com-pelinho-no-capuz-azul-marinho_340598_600_1.jpg?v=1794859851000",
+     "foto_post": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/dados/fotos/1bc6c1e1bb8f23b3.jpg",
+     "foto_card": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/cartoes/cards/20261218-99e90a944e2f6a.jpg",
+     "link": "https://www.awin1.com/pclick.php?p=46826865226&a=3160985&m=17634",
+     "preco_cheio": true,
+     "curto": "atq3jgu",
+     "post": "🏷️ *Original Posthaus*\n\n*Jaqueta com Pelinho no Capuz Azul Marinho*\n\n*R$57,99* na loja oficial\n\n👉 *Ver na loja oficial:*\nhttps://opapaiachou.com.br/o/atq3jgu?z=12h\n\n_🔗 Link de afiliado · o preço pode mudar a qualquer momento_\n\n🛍️ Para mais ofertas acesse o site: www.opapaiachou.com.br/zap?b=12h"
+    },
+    {
+     "chave": "awin-30511-44808001753",
+     "nome": "LEGO® Coleção Botânica - Plantas Balançantes",
+     "preco": 219.99,
+     "preco_mercado": 281.28,
+     "loja_mercado": "Magalu",
+     "categoria": "Crianças",
+     "plataforma": "Lego",
+     "foto": "https://legobrasil.vteximg.com.br/arquivos/ids/193471_2",
+     "foto_post": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/dados/fotos/75708dad9af60423.jpg",
+     "foto_card": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/cartoes/cards/20261218-06902cb2f875e2.jpg",
+     "curto": "19rrshg",
+     "link": "https://www.awin1.com/pclick.php?p=44808001753&a=3160985&m=30511",
+     "post": "*LEGO Coleção Botânica - Plantas Balançantes*\n\n✅ Preço bom: na Magalu sai R$281,28\nPor *R$219,99* 🔥\n\n👉 *Pegar promoção:*\nhttps://opapaiachou.com.br/o/19rrshg?z=12h\n\n🔎 Código: 19rrshg\n\nAgora, na LEGO!\n\n_🔗 Link de afiliado · o preço pode mudar a qualquer momento_\n\n🛍️ Para mais ofertas acesse o site: www.opapaiachou.com.br/zap?b=12h"
+    },
+    {
+     "chave": "awin-17729-42713729105",
+     "nome": "Teclado sem fio Logitech K400 Plus TV com Touchpad Integrado, Conexão USB Unify…",
+     "preco": 159.99,
+     "preco_mercado": 216.45,
+     "loja_mercado": "Magalu",
+     "categoria": "Tecnologia útil",
+     "plataforma": "Kabum",
+     "foto": "http://images2.kabum.com.br/produtos/fotos/71912/teclado-sem-fio-logitech-k400-plus-com-touchpad-multimidia-unifying-abnt2-cinza-920-007125_1614188143_g.jpg",
+     "foto_post": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/dados/fotos/3fc5c761a2b40a8b.jpg",
+     "foto_card": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/cartoes/cards/20261218-674fea097cb1e7.jpg",
+     "curto": "ous2vc3",
+     "link": "https://www.awin1.com/pclick.php?p=42713729105&a=3160985&m=17729",
+     "post": "*Teclado sem fio Logitech K400 Plus TV com Touchpad*\n\n✅ Preço bom: na Magalu sai R$216,45\nPor *R$159,99* 🔥\n\n👉 *Pegar promoção:*\nhttps://opapaiachou.com.br/o/ous2vc3?z=12h\n\n🔎 Código: ous2vc3\n\nAgora, na KaBuM!\n\n_🔗 Link de afiliado · o preço pode mudar a qualquer momento_\n\n🛍️ Para mais ofertas acesse o site: www.opapaiachou.com.br/zap?b=12h"
+    }
+   ],
    "avisado": false
   },
   {
@@ -27,61 +122,61 @@
    "qtd": 3,
    "itens": [
     {
-     "chave": "shopee-53116139020",
-     "nome": "Ornamentos infantis de simulação realista de animais selvagens, brinquedos de f…",
-     "preco": 46.99,
-     "preco_antigo": 135.0,
-     "desconto": 65.0,
-     "categoria": "Crianças",
-     "plataforma": "Shopee",
-     "foto": "https://cf.shopee.com.br/file/sg-11134201-825as-mrzlk5nvn5s7c4",
-     "foto_post": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/dados/fotos/5509794c4032f210.jpg",
-     "foto_card": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/cartoes/cards/20261217-9b2596bb5366c4.jpg",
-     "curto": "x54xgkf",
-     "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1462244659%2F53116139020&affiliate_id=18344371415",
-     "nota": 5.0,
-     "post": "🔥 *Preço baixo!*\n\n*Ornamentos infantis de simulação realista de animais*\n\nDe ~R$135~\nPor *R$46,99* 🔥\n\n👉 *Pegar promoção:*\nhttps://opapaiachou.com.br/o/x54xgkf?z=18h\n\n🔎 Código: x54xgkf\n\nAgora, na Shopee!\n\n_🔗 Link de afiliado · o preço pode mudar a qualquer momento_\n\n🛍️ Para mais ofertas acesse o site: www.opapaiachou.com.br/zap?b=18h"
-    },
-    {
-     "chave": "awin-17697-46419104186",
-     "nome": "Bolsa Feminina Verde Esmeralda Transversal Pequena Corrente Dourada Bolsa de Mã…",
-     "preco": 59.9,
-     "preco_antigo": 199.9,
+     "chave": "shopee-58257617257",
+     "nome": "Bolsa Feminina Baguete Textura Croco Verde Detalhe De Corrente Alça Ombro Retro…",
+     "preco": 19.99,
+     "preco_antigo": 66.0,
      "desconto": 70.0,
      "categoria": "Moda",
-     "plataforma": "Dafiti",
-     "foto": "https://static.dafiti.com.br/p/-72861451-1-zoom.jpg",
-     "foto_post": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/dados/fotos/7c7241130b2a0dd8.jpg",
-     "foto_card": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/cartoes/cards/20261217-a62fcc24382763.jpg",
-     "curto": "1ci2woc",
-     "link": "https://www.awin1.com/pclick.php?p=46419104186&a=3160985&m=17697",
-     "post": "🔥 *Preço baixo!*\n\n*Bolsa Feminina Verde Esmeralda Transversal Pequena Corrente*\n\nDe ~R$199,90~\nPor *R$59,90* 🔥\n\n👉 *Pegar promoção:*\nhttps://opapaiachou.com.br/o/1ci2woc?z=18h\n\n🔎 Código: 1ci2woc\n\nAgora, na Dafiti!\n\n_🔗 Link de afiliado · o preço pode mudar a qualquer momento_\n\n🛍️ Para mais ofertas acesse o site: www.opapaiachou.com.br/zap?b=18h"
+     "plataforma": "Shopee",
+     "foto": "https://cf.shopee.com.br/file/sg-11134201-82601-mm988tcraltv70",
+     "foto_post": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/dados/fotos/024477217d4004fe.jpg",
+     "foto_card": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/cartoes/cards/20261218-7ef48272636857.jpg",
+     "curto": "vtazajp",
+     "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1568541347%2F58257617257&affiliate_id=18344371415",
+     "nota": 5.0,
+     "post": "🔥 *Preço baixo!*\n\n*Bolsa Feminina Baguete Textura Croco Verde Detalhe*\n\nDe ~R$66~\nPor *R$19,99* 🔥\n\n👉 *Pegar promoção:*\nhttps://opapaiachou.com.br/o/vtazajp?z=18h\n\n🔎 Código: vtazajp\n\nAgora, na Shopee!\n\n_🔗 Link de afiliado · o preço pode mudar a qualquer momento_\n\n🛍️ Para mais ofertas acesse o site: www.opapaiachou.com.br/zap?b=18h"
     },
     {
-     "chave": "shopee-27253610447",
-     "nome": "Ankndo USB C/Iluminação Para 30Pin Adaptador 8Pin Macho 30 Pin Fêmea Conversor…",
-     "preco": 14.35,
-     "preco_antigo": 41.0,
-     "desconto": 65.0,
-     "categoria": "Tecnologia útil",
+     "chave": "awin-17697-41402530930",
+     "nome": "Mochila Escolar Feminina Casual Moderna Espaçosa Resistente",
+     "preco": 89.9,
+     "preco_antigo": 299.9,
+     "desconto": 70.0,
+     "categoria": "Escola",
+     "plataforma": "Dafiti",
+     "foto": "https://static.dafiti.com.br/p/-16742741-1-zoom.jpg",
+     "foto_post": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/dados/fotos/99a0de8dee607b3a.jpg",
+     "foto_card": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/cartoes/cards/20261218-164ca81c899e7f.jpg",
+     "curto": "1nvj18r",
+     "link": "https://www.awin1.com/pclick.php?p=41402530930&a=3160985&m=17697",
+     "post": "🔥 *Preço baixo!*\n\n*Mochila Escolar Feminina Casual Moderna Espaçosa Resistente*\n\nDe ~R$299,90~\nPor *R$89,90* 🔥\n\n👉 *Pegar promoção:*\nhttps://opapaiachou.com.br/o/1nvj18r?z=18h\n\n🔎 Código: 1nvj18r\n\nAgora, na Dafiti!\n\n_🔗 Link de afiliado · o preço pode mudar a qualquer momento_\n\n🛍️ Para mais ofertas acesse o site: www.opapaiachou.com.br/zap?b=18h"
+    },
+    {
+     "chave": "shopee-53068164523",
+     "nome": "Barra De Toalha Ventosa Banheiro Toalheiro Auto-Adesivo Fixado Na Parede Única…",
+     "preco": 47.21,
+     "preco_antigo": 147.21,
+     "desconto": 68.0,
+     "categoria": "Casa e cozinha",
      "plataforma": "Shopee",
-     "foto": "https://cf.shopee.com.br/file/sg-11134201-7rd6y-lwsbp7iw54z8a3",
-     "foto_post": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/dados/fotos/90782bffa91641de.jpg",
-     "foto_card": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/cartoes/cards/20261217-a879c1b0f13a2d.jpg",
-     "curto": "1kb0r96",
-     "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F378797312%2F27253610447&affiliate_id=18344371415",
+     "foto": "https://cf.shopee.com.br/file/cn-11134207-820l4-mgbzqc4atedla4",
+     "foto_post": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/dados/fotos/eaf64de644c7b344.jpg",
+     "foto_card": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/cartoes/cards/20261218-d1002fdbc87fd4.jpg",
+     "curto": "2jkpen4",
+     "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1107463085%2F53068164523&affiliate_id=18344371415",
      "nota": 5.0,
-     "post": "🔥 *Preço baixo!*\n\n*Ankndo USB C/Iluminação Para 30Pin Adaptador 8Pin Macho 30*\n\nDe ~R$41~\nPor *R$14,35* 🔥\n\n👉 *Pegar promoção:*\nhttps://opapaiachou.com.br/o/1kb0r96?z=18h\n\n🔎 Código: 1kb0r96\n\nAgora, na Shopee!\n\n_🔗 Link de afiliado · o preço pode mudar a qualquer momento_\n\n🛍️ Para mais ofertas acesse o site: www.opapaiachou.com.br/zap?b=18h"
+     "post": "🔥 *Preço baixo!*\n\n*Barra De Toalha Ventosa Banheiro Toalheiro Auto-Adesivo*\n\nDe ~R$147,21~\nPor *R$47,21* 🔥\n\n👉 *Pegar promoção:*\nhttps://opapaiachou.com.br/o/2jkpen4?z=18h\n\n🔎 Código: 2jkpen4\n\nAgora, na Shopee!\n\n_🔗 Link de afiliado · o preço pode mudar a qualquer momento_\n\n🛍️ Para mais ofertas acesse o site: www.opapaiachou.com.br/zap?b=18h"
     }
    ],
    "avisado": false
   }
  ],
  "faixa": {
-  "de": 60,
-  "ate": 100,
-  "rotulo": "de R$ 60 a R$ 100",
-  "atalho": "60a100"
+  "de": 100,
+  "ate": 200,
+  "rotulo": "de R$ 100 a R$ 200",
+  "atalho": "100a200"
  },
- "atualizado": "2026-12-17T21:37-03:00"
+ "atualizado": "2026-12-18T03:43-03:00"
 }
