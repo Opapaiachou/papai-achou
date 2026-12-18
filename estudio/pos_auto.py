@@ -10,6 +10,8 @@ o passo era manual. Agora basta pôr o campo "pos" no vídeo do pedido (estudio/
   "pos": {"shake": 12.4}         -> tempo do camera shake (padrão: 0,85 s depois do 3º corte)
   "pos": {"spin": true}          -> (17/12) Spin transition + motion blur nos cortes entre os cartões
                                     (2º e 3º corte); ou "spin": [8.5, 12.5] com os tempos exatos
+  "pos": {"glitch": true}        -> (18/12) Glitch transition na paleta (fantasmas limão/violeta + faixas)
+                                    no 1º corte (gancho -> 1º cartão); ou "glitch": [3.5] com os tempos
 
 O estúdio (posts.py, depois do gerador) roda este script: para cada vídeo com "pos" e sem
 midia/videos/<nome>_pos.mp4, pega o render cru (estudio/saida3/<nome>.mp4 ou midia/videos/<nome>.mp4),
@@ -81,6 +83,11 @@ def processar(v):
         spin = cortes[1:3]  # trocas de cartão (o 1º corte é o gancho; o 4º vai para o split/fecho)
     if spin:
         cmd += ["--spin", ",".join(f"{float(s):.3f}" for s in spin)]
+    glitch = pos.get("glitch")
+    if glitch is True:
+        glitch = cortes[:1]  # (18/12) 1º corte: gancho -> 1º cartão
+    if glitch:
+        cmd += ["--glitch", ",".join(f"{float(s):.3f}" for s in glitch)]
     r = subprocess.run(cmd, capture_output=True, text=True)
     shutil.rmtree(tmp, ignore_errors=True)
     if r.returncode != 0 or not os.path.exists(saida):
@@ -91,7 +98,7 @@ def processar(v):
         os.remove(saida)
         return {"nome": nome + "_pos", "ok": False, "motivo": "fora do padrão: " + "; ".join(problemas)}
     return {"nome": nome + "_pos", "ok": True, "formato": "1080x1920 9:16 H.264 30fps", "cortes": cortes,
-            "split": bool(sp) and entrada != bruto, "spin": bool(spin), "arquivo": f"midia/videos/{nome}_pos.mp4",
+            "split": bool(sp) and entrada != bruto, "spin": bool(spin), "glitch": bool(glitch), "arquivo": f"midia/videos/{nome}_pos.mp4",
             "url": f"https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/midia/videos/{nome}_pos.mp4"}
 
 

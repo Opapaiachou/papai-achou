@@ -12,6 +12,9 @@ O que entra (tudo dentro da paleta, sem mexer no áudio nem no tamanho):
 - Light leak lilás no canto de cima nos primeiros 0,9 s (gancho), film grain leve no vídeo todo.
 - (17/12) --spin 8.5,12.5: Spin transition nesses cortes (giro de até 14° em 5 quadros, 2 antes e 2 depois
   do corte, cantos em violeta escuro #1A0B5C) com Motion blur (tmix de 3 quadros) no mesmo trecho.
+- (18/12) --glitch 3.5: Glitch transition DENTRO DA PALETA nesses cortes (5 quadros, 2 antes e 2 depois):
+  2 "fantasmas" da imagem deslocados ±22 px, um tingido de limão #C6F432 e outro de violeta #5B2EFF
+  (no lugar do RGB vermelho/ciano do glitch comum, que sai da paleta), e 2 faixas horizontais deslizadas.
 Saída: 1080x1920, yuv420p, 30 fps, H.264 + AAC copiado. Confira depois com estudio/validar_video.py.
 Testado em 11/12 com 11-12_cesta_do_papai e 11-12_top3_ate_50 (19,5 s cada, ~35 s de processamento).
 """
@@ -48,6 +51,7 @@ def main():
     ap.add_argument("--shake")
     ap.add_argument("--blur", default="0.35", help="duração do blur reveal no gancho (0 = desliga)")
     ap.add_argument("--spin", help="cortes com Spin transition + motion blur (ex.: 8.5,12.5)")
+    ap.add_argument("--glitch", help="cortes com Glitch transition na paleta (ex.: 3.5)")
     ap.add_argument("--crf", default="20")
     a = ap.parse_args()
 
@@ -55,7 +59,8 @@ def main():
     precos = lista(a.precos) or [c + 0.4 for c in cortes]
     shakes = lista(a.shake) or []
     spins = lista(a.spin) or []
-    print("cortes:", cortes, "| zoom punch:", precos, "| shake:", shakes, "| spin:", spins)
+    glitches = lista(a.glitch) or []
+    print("cortes:", cortes, "| zoom punch:", precos, "| shake:", shakes, "| spin:", spins, "| glitch:", glitches)
 
     # zoom punch: fator 1 + 0.08*sen(pi*x) durante 0,25 s
     bump = "+".join(f"if(between(t,{p:.3f},{p+0.25:.3f}),sin(PI*(t-{p:.3f})/0.25),0)" for p in precos) or "0"
@@ -75,6 +80,22 @@ def main():
                        for i, s in enumerate(spins))
         f.append(f"rotate=a='{ang}':fillcolor=0x1A0B5C:enable='{jan}'")
         f.append(f"tmix=frames=3:weights='1 2 1':enable='{jan}'")
+    if glitches:
+        # Glitch na paleta: fecha a cadeia, sobrepõe 2 fantasmas tingidos (limão à direita, violeta à esquerda)
+        # e 2 faixas deslizadas, só na janela de 5 quadros de cada corte; depois a cadeia continua.
+        jg = "+".join(f"between(t,{g - 0.07:.3f},{g + 0.07:.3f})" for g in glitches)
+        f[-1] += "[g0]"
+        g = (f";[g0]split=4[gb][gl][gv][gf];"
+             "[gl]hue=s=0,format=rgb24,lutrgb=r='val*198/255':g='val*244/255':b='val*50/255',"
+             "format=rgba,colorchannelmixer=aa=0.42[glt];"
+             "[gv]hue=s=0,format=rgb24,lutrgb=r='val*91/255':g='val*46/255':b='val',"
+             "format=rgba,colorchannelmixer=aa=0.42[gvt];"
+             "[gf]split[gf1][gf2];[gf1]crop=1080:150:0:760[fx1];[gf2]crop=1080:90:0:1190[fx2];"
+             f"[gb][glt]overlay=x=22:y=0:enable='{jg}'[g1];"
+             f"[g1][gvt]overlay=x=-22:y=0:enable='{jg}'[g2];"
+             f"[g2][fx1]overlay=x='40*sin(2*PI*45*t)':y=760:enable='{jg}'[g3];"
+             f"[g3][fx2]overlay=x='-56*cos(2*PI*40*t)':y=1190:enable='{jg}',format=yuv420p")
+        f[-1] += g
     # flash lilás: 3 quadros com opacidade 0.85 / 0.5 / 0.2
     for c in cortes:
         q = 1 / 30
