@@ -266,7 +266,9 @@
     var resto = pega(function () { return true; });
     if (resto.itens.length) {
       grade.appendChild(cabecalhoSecao("mais", 0));
-      resto.itens.forEach(function (o) { grade.appendChild(cartao(o)); });
+      // Item 6: "Mais presentes" também carrega aos poucos.
+      resto.itens.slice(0, estado.limite).forEach(function (o) { grade.appendChild(cartao(o)); });
+      if (resto.itens.length > estado.limite) verMais(resto.itens.length - estado.limite);
     }
   }
 
@@ -567,11 +569,38 @@
     }
     return resultado;
   }
-  // Página de marca: mostra POR_VEZ produtos e o botão "Ver mais" (o catálogo pode ter milhares).
-  var POR_VEZ = 60;
+  // Item 6: carregamento progressivo. Mostra POR_VEZ cards e o resto entra ao rolar (ou no botão "Ver mais").
+  // Busca, filtros e ordem valem sempre para o catálogo inteiro; só o desenho é em partes.
+  // Página de marca: 60 por vez (o catálogo pode ter milhares). Vitrine: 24 no celular, 36 em tela larga.
+  var POR_VEZ = pagina === "marca" ? 60 : (window.innerWidth >= 900 ? 36 : 24);
   estado.limite = POR_VEZ;
+  var observador = null;
+  function carregarMais(metodo) {
+    if (observador) { observador.disconnect(); observador = null; }
+    var y = window.scrollY;
+    estado.limite += POR_VEZ; desenhar(true);
+    if (Math.abs(window.scrollY - y) > 2) window.scrollTo(0, y);
+    if (pagina === "marca") medir("ver_mais_marca", { marca: marcaAtual, metodo: metodo });
+    else medir("ver_mais", { pagina: pagina, metodo: metodo, mostrando: estado.limite });
+  }
+  function verMais(restantes) {
+    var maisLi = document.createElement("li"); maisLi.className = "divisoria-marca ver-mais";
+    var botaoMais = document.createElement("button"); botaoMais.type = "button"; botaoMais.className = "botao violeta";
+    botaoMais.textContent = (pagina === "marca" ? "Ver mais produtos (" : pagina === "natal" ? "Ver mais presentes (" : "Ver mais achados (") +
+      restantes.toLocaleString("pt-BR") + " restantes)";
+    botaoMais.addEventListener("click", function () { carregarMais("botao"); });
+    maisLi.appendChild(botaoMais); grade.appendChild(maisLi);
+    // Ao chegar perto do fim da grade, carrega a próxima parte sozinho.
+    if ("IntersectionObserver" in window) {
+      observador = new IntersectionObserver(function (ent) {
+        if (ent.some(function (e) { return e.isIntersecting; })) carregarMais("rolagem");
+      }, { rootMargin: "0px 0px 600px 0px" });
+      observador.observe(maisLi);
+    }
+  }
   function desenhar(mais) {
     if (mais !== true) estado.limite = POR_VEZ;
+    if (observador) { observador.disconnect(); observador = null; }
     var filtrados = estado.ofertas.filter(function (o) {
       var okCat = pagina === "natal" ? (estado.pessoa === "todos" || o.pessoa === estado.pessoa)
         : (estado.categoria === "Todos" || o.categoria === estado.categoria);
@@ -619,7 +648,7 @@
       return;
     }
     var divisoria = false, total = lista.length;
-    if (pagina === "marca" && total > estado.limite) lista = lista.slice(0, estado.limite);
+    if (total > estado.limite) lista = lista.slice(0, estado.limite);
     lista.forEach(function (o) {
       // Página de marca: separa as ofertas conferidas do resto do catálogo (preço cheio da loja).
       if (pagina === "marca" && o.catalogo && !divisoria && emOferta && estado.ordem !== "menor") {
@@ -632,13 +661,7 @@
       if (o === d) c.classList.add("destaque");
       grade.appendChild(c);
     });
-    if (pagina === "marca" && total > lista.length) {
-      var maisLi = document.createElement("li"); maisLi.className = "divisoria-marca ver-mais";
-      var botaoMais = document.createElement("button"); botaoMais.type = "button"; botaoMais.className = "botao violeta";
-      botaoMais.textContent = "Ver mais produtos (" + (total - lista.length).toLocaleString("pt-BR") + " restantes)";
-      botaoMais.addEventListener("click", function () { estado.limite += POR_VEZ; desenhar(true); medir("ver_mais_marca", { marca: marcaAtual }); });
-      maisLi.appendChild(botaoMais); grade.appendChild(maisLi);
-    }
+    if (total > lista.length) verMais(total - lista.length);
     if (d && !desenhar.rolou) { desenhar.rolou = true; var alvo = grade.querySelector(".destaque"); if (alvo) alvo.scrollIntoView({ block: "center" }); }
   }
 
