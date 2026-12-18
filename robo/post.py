@@ -16,6 +16,7 @@ def _limpar_nome(nome, limite=90):
     nome = re.sub(r"[【\[].*?[】\]]", "", nome)  # tira [PROMO], 【Pronta entrega】 etc.
     nome = regras.tirar_exageros(nome)  # tira "resultado garantido", "termogênico" etc.
     nome = re.sub(r"\s+", " ", nome).strip(" -|")
+    nome = re.sub(r"(?:\s*,)+\s*,", ",", nome)  # ", , " repetido (nomes da Shopee) vira uma vírgula só
     return nome if len(nome) <= limite else nome[: limite - 1].rstrip() + "…"
 
 
@@ -55,7 +56,7 @@ def _nome_curto(nome, limite=60):
         return nome
     corte = max(nome.rfind(", ", 0, limite), nome.rfind(" - ", 0, limite))
     if corte >= 25:
-        return nome[:corte].strip()
+        return nome[:corte].strip(" ,")
     palavras = nome[:limite].rsplit(" ", 1)[0].rstrip(" ,-|").split()
     palavras = [p for i, p in enumerate(palavras) if i == 0 or not p.isalpha() or p.lower() != palavras[i - 1].lower()]  # "Bivolt Bivolt"
     while len(palavras) > 3 and (palavras[-1].lower() in PALAVRAS_SOLTAS  # não termina em "de", "com", "e"...
