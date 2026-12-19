@@ -165,7 +165,9 @@ function C3(t){
     // tela dividida: foto em cima, preço embaixo
     const ef=oCub((x-.5)/.45);if(ef>0){g.save();g.beginPath();g.rect(0,0,W,lerp(0,700,ef));g.clip();
       g.fillStyle=BR;g.fillRect(0,0,W,700);const img=IMG['p'+k];const s=Math.min(560/img.width,520/img.height);
-      g.drawImage(img,W/2-img.width*s/2,380-img.height*s/2,img.width*s,img.height*s);
+      // (19/12) "gancho": {"linhas": [...], "reenquadra": true} no pedido: 2º enquadramento no cartão (punch-in de 14% na foto a partir de 2,2 s, dentro do recorte da foto)
+      const rz=((CFG.gancho||{}).reenquadra||CFG.reenquadra)&&x>2.2?1+.14*oCub((x-2.2)/.25):1;
+      g.drawImage(img,W/2-img.width*s*rz/2,380-img.height*s*rz/2,img.width*s*rz,img.height*s*rz);
       g.fillStyle=LIM;g.fillRect(0,690,W,10);pilulaEsq((CFG.rotulos[k]&&!/^[0-9]+$/.test(CFG.rotulos[k])?CFG.rotulos[k]+' · ':'')+p.plataforma.toUpperCase(),40,70,28,ESC,LIM);g.restore()}
     if(x>.8){const e=oCub((x-.8)/.4);g.save();g.globalAlpha=e;const nm=CFG.nomes[k];txt(nm,W/2,790,caber(nm,44,640),BR,800,'center',0);g.restore()}
     if(x>.8)preco(p,t,W/2,960,104);
