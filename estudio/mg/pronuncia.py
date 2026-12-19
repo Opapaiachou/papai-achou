@@ -54,6 +54,8 @@ PRONUNCIA = {
     "iPhone": "Ai fóne",
     "Xbox": "Équis bóqs",
     "PlayStation": "Pleistêichon",
+    "Minecraft": "Máinicréfti",  # 19/12 (roteiro R27)
+    "body splash": "bódi isplésh",  # 19/12 (roteiro R27)
     "Play-Doh": "Plêi Dô",
     "Playdoh": "Plêi Dô",
     "Barbie": "Bárbi",
