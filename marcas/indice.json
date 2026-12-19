@@ -1,0 +1,125 @@
+{
+ "atualizado": "2026-12-19T15:43:32.231912+00:00",
+ "marcas": {
+  "Alianças Imperiais": {
+   "slug": "aliancas-imperiais",
+   "total": 556,
+   "partes": 1
+  },
+  "Arno": {
+   "slug": "arno",
+   "total": 95,
+   "partes": 1
+  },
+  "C&A": {
+   "slug": "c-a",
+   "total": 17340,
+   "partes": 9
+  },
+  "Calzedonia": {
+   "slug": "calzedonia",
+   "total": 2602,
+   "partes": 2
+  },
+  "Dafiti": {
+   "slug": "dafiti",
+   "total": 19967,
+   "partes": 10
+  },
+  "Eurorelogios": {
+   "slug": "eurorelogios",
+   "total": 212,
+   "partes": 1
+  },
+  "Evas": {
+   "slug": "evas",
+   "total": 3585,
+   "partes": 2
+  },
+  "Fossil": {
+   "slug": "fossil",
+   "total": 302,
+   "partes": 1
+  },
+  "Gigantec": {
+   "slug": "gigantec",
+   "total": 7510,
+   "partes": 4
+  },
+  "Guess": {
+   "slug": "guess",
+   "total": 1097,
+   "partes": 1
+  },
+  "Kabum": {
+   "slug": "kabum",
+   "total": 4166,
+   "partes": 3
+  },
+  "Legale Lover": {
+   "slug": "legale-lover",
+   "total": 410,
+   "partes": 1
+  },
+  "Lego": {
+   "slug": "lego",
+   "total": 571,
+   "partes": 1
+  },
+  "Mizuno": {
+   "slug": "mizuno",
+   "total": 1193,
+   "partes": 1
+  },
+  "Nike": {
+   "slug": "nike",
+   "total": 4807,
+   "partes": 3
+  },
+  "Oceane": {
+   "slug": "oceane",
+   "total": 698,
+   "partes": 1
+  },
+  "Olympikus": {
+   "slug": "olympikus",
+   "total": 601,
+   "partes": 1
+  },
+  "Posthaus": {
+   "slug": "posthaus",
+   "total": 20000,
+   "partes": 10
+  },
+  "Shark-Ninja": {
+   "slug": "shark-ninja",
+   "total": 24,
+   "partes": 1
+  },
+  "Spicy": {
+   "slug": "spicy",
+   "total": 327,
+   "partes": 1
+  },
+  "StudioZ": {
+   "slug": "studioz",
+   "total": 2158,
+   "partes": 2
+  },
+  "Technos": {
+   "slug": "technos",
+   "total": 1080,
+   "partes": 1
+  },
+  "VX Case": {
+   "slug": "vx-case",
+   "total": 2109,
+   "partes": 2
+  },
+  "adidas": {
+   "slug": "adidas",
+   "total": 3593,
+   "partes": 2
+  }
+ }
+}
