@@ -90,7 +90,10 @@ def texto_canal(oferta):
         if tamanho:
             linhas += [f"📏 Atenção: link do tamanho {tamanho}", ""]
         linhas += ["👉 *Ver na loja oficial:*", links.url(oferta), "",
-                   "_🔗 Link de afiliado · o preço pode mudar a qualquer momento_", "", CHAMADA_SITE]
+                   f"🔎 Código: {links.codigo(oferta['chave'])}", ""]  # mesmo código do site e das redes
+        if regras.eh_bebida_alcoolica(oferta["nome"]):
+            linhas += [regras.AVISO_BEBIDA, ""]
+        linhas += ["_🔗 Link de afiliado · o preço pode mudar a qualquer momento_", "", CHAMADA_SITE]
         return "\n".join(linhas)
     if desconto >= DESCONTO_SUSPEITO:
         linhas += ["🔥 *Preço baixo!*", ""]
