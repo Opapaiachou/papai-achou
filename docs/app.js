@@ -53,7 +53,8 @@
     ".detalhes{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:0}" +
     ".checado{display:inline-block;background:var(--lilas);color:var(--violeta);border:1px solid var(--borda);font-weight:700;font-size:12px;line-height:1.4;padding:2px 8px;border-radius:999px;white-space:nowrap}" +
     ".comparacao{margin:0;font-size:13px;color:var(--cinza)}" +
-    "@media (max-width:640px){.checado{font-size:11px;padding:1px 6px}.comparacao{font-size:12px}}";
+    ".avaliacao{margin:0;font-size:13px;color:var(--cinza)}" +
+    "@media (max-width:640px){.checado{font-size:11px;padding:1px 6px}.comparacao{font-size:12px}.avaliacao{font-size:12px}}";
   document.head.appendChild(estiloMarca);
   // Página de marca (marca.html?m=Nike): ofertas da marca primeiro + catálogo completo com preço cheio (ramo "catalogo").
   var marcaAtual = pagina === "marca" ? (new URLSearchParams(location.search).get("m") || "") : "";
@@ -479,7 +480,9 @@
     var partes = [];
     // "Novo" só para o que entrou na última rodada do robô (até 3h antes da mais recente).
     if (!o.catalogo && o.data && estado.maisRecente && estado.maisRecente - new Date(o.data).getTime() < 3 * 36e5) { var novo = document.createElement("span"); novo.className = "novo"; novo.textContent = "Novo"; foto.appendChild(novo); }
-    if (o.nota) partes.push("★ " + String(o.nota).replace(".", ",") + (o.avaliacoes ? " (" + Number(o.avaliacoes).toLocaleString("pt-BR") + ")" : ""));
+    // Item 7: avaliação em padrão único "★ 4,8 · 1.582 avaliações na Magalu".
+    // Sem contagem de avaliações a nota fica de fora (nada de "★ 5" sem contexto).
+    var av = avaliacao(o);
     if (o.vendas) partes.push(Number(o.vendas).toLocaleString("pt-BR") + " vendidos");
     if (o.catalogo) partes.push(o.desconto >= 5 ? "promoção da loja" : "preço da loja");
     // Selo de confiança: data em que o robô conferiu o preço (campo "data" do ofertas.json).
@@ -493,6 +496,11 @@
     }
     if (partes.length) det.appendChild(document.createTextNode(partes.join(" · ")));
     info.appendChild(det);
+    if (av) {
+      var nota = document.createElement("p"); nota.className = "avaliacao";
+      nota.textContent = av.texto; nota.title = av.titulo;
+      info.insertBefore(nota, det);
+    }
     var cp = cupomDo(o);
     if (cp) {
       var cod = document.createElement("p"); cod.className = "cupom-produto";
@@ -519,6 +527,16 @@
     info.appendChild(acoes);
     li.appendChild(info);
     return li;
+  }
+
+  function avaliacao(o) {
+    var n = Number(o.nota), c = Math.round(Number(o.avaliacoes));
+    if (!(n > 0 && n <= 5) || !(c >= 1)) return null;
+    var loja = o.plataforma || o.loja || "loja";
+    var nota = n.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    var qtd = c.toLocaleString("pt-BR") + (c === 1 ? " avaliação" : " avaliações");
+    return { texto: "★ " + nota + " · " + qtd + " na " + loja,
+      titulo: "Nota média " + nota + " de 5, de " + qtd + " de compradores na " + loja + "." };
   }
 
   function semFoto(el) {
