@@ -1,24 +1,30 @@
 {
  "como_usar": "Fila de receitas tiradas do que mais engaja nos concorrentes. Método em estudio/benchmark/REPLICAR.md. status: testar -> em_teste -> vencedor | empate | descartado. 'precisa_bruno' = depende de ação manual dele. O Gerente pega a primeira 'testar' com prazo válido; o Analista mede 48 h depois e preenche 'resultado'.",
- "atualizado": "2026-12-18",
+ "atualizado": "2026-12-19",
  "ordem_testar_07-12": "R07 > R04 (até 15/12) > R02 (postar 11/12) > R08 > R03 (story 08-12/12, entra junto) > R06/R09 (anúncios)",
  "ordem_testar_08-12": "R07 > R04 (até 15/12) > R10 (até 18/12) > R02 (postar 11/12) > R08 > R11 > R03 (story 08-12/12, entra junto) > R06/R09 (anúncios)",
  "receitas": [
   {
-   "id": "R01",
-   "nome": "Preço no 1º segundo (anti-pulo)",
+   "id": "R23",
+   "nome": "O cartão do Papai: pra onde foi o 13º? (1 presente por toque)",
    "tipo": "reels_tiktok",
-   "origem": "Padrão dos perfis de achadinhos que mais crescem: abrem com o preço gigante antes de qualquer título (benchmark 06/12).",
-   "evidencia": "Nossos Reels com título primeiro têm 50% a 86% de pulo nos 3 s; Top 3 até R$ 50 (preço no título) foi o melhor (65 views).",
+   "origem": "Trend de Reels da semana 08-14/12 'Where did all your money go?': pergunta na tela, depois um cartão encosta em 1 produto a cada toque/chime e termina na sacola de presentes com os preços. Indicada para lojas de qualquer tipo.",
+   "evidencia": "https://chatfuel.com/blog/instagram-reels-trends (atualizado 15/12/2026): exemplo @ricothebullyrescue 45 mil curtidas; ~9.000 Reels no áudio original. Sem seguidores do exemplo: entra pela contagem de Reels do áudio (trend viva) + encaixe perfeito com preço, que é o nosso modelo. Não passa no corte numérico de 3x por falta de média do perfil.",
    "receita": {
-    "gancho": "preço mais baixo gigante + '?!' no 0-1 s, rosto do Papai junto",
-    "estrutura": "0-1 s preço | 1-2 s 'O Papai achou!' | 3 produtos de 3-4 s | 2 s chamada",
-    "duracao_s": 20,
-    "chamada": "Salva pra lembrar no amigo secreto + grupo"
+    "gancho": "texto 'PRA ONDE FOI O 13º?' no 0-1 s, Papai de gorro com cara de susto segurando o cartão",
+    "estrutura": "0-1,5 s pergunta | 3 toques de 3 s: cartão encosta no presente + 'pai R$ 29,99', 'mãe R$ 39,90', 'criançada R$ 19,90' | 2 s sacola fechada 'TOTAL R$ 89,79 pra família toda' | 2 s chamada",
+    "duracao_s": 15,
+    "texto_tela": "preço gigante a cada toque + total em limão",
+    "texto_capa": "PRA ONDE FOI O 13º? · 3 presentes por R$ 89,79",
+    "chamada": "Marca quem já gastou o 13º todinho + salva a lista",
+    "formato": "Reels/TikTok; título 'presente de Natal barato pra família'",
+    "tema": "presente por pessoa da família",
+    "faixa_preco": "R$ 20 a R$ 40 por pessoa"
    },
-   "adaptacao": "Estilo C com gancho de 2 linhas: a 1ª é o menor preço do vídeo.",
+   "editoria": "presente por pessoa",
+   "adaptacao": "Estilo C (contagem em 3 batidas) com o Papai realista de gorro e camiseta roxa; o 'toque do cartão' vira a transição entre itens (efeito do motor, sem cartão de banco real nem marca de banco na tela). Voz padrão do Papai Noel; paleta violeta/limão; 1080x1920; #publi, 'preços podem mudar', rótulo de IA. Áudio em alta só pela biblioteca do app, baixinho.",
    "pedido_modelo": {
-    "nome": "<DD-MM>_preco_primeiro",
+    "nome": "<DD-MM>_cartao_do_papai",
     "estilo": "C",
     "papai": [
      "presentes_segurando_presentes_513da984",
@@ -26,61 +32,474 @@
     ],
     "gancho": {
      "linhas": [
-      "R$ 19,99?!",
-      "O PAPAI ACHOU"
+      "PRA ONDE FOI",
+      "O 13º?"
      ]
     },
-    "fala_gancho": "Dezenove e noventa e nove?! O Papai achou! Top 3 presentes baratinhos!",
-    "fala_fecho": "Salva pra lembrar! Link na bio e entra no grupo do Papai!",
+    "fala_gancho": "Pra onde foi o décimo terceiro? O Papai mostra: um presente pra cada um!",
+    "fala_fecho": "Menos de noventa reais pra família toda. Marca quem já gastou o décimo terceiro!",
     "itens": [
-     "<3 chaves do docs/ofertas.json, a mais barata como nº 3, com foto>"
+     {
+      "chave": "shopee-23599196230",
+      "nome_tela": "relógio digital à prova d'água",
+      "nome_fala": "pro pai, relógio",
+      "rotulo": "PRO PAI"
+     },
+     {
+      "chave": "awin-127159-45404638334",
+      "nome_tela": "hidratante labial Océane",
+      "nome_fala": "pra mãe, hidratante labial",
+      "rotulo": "PRA MÃE"
+     },
+     {
+      "chave": "shopee-58257048187",
+      "nome_tela": "quebra-cabeça Tetris de madeira",
+      "nome_fala": "pra criançada, quebra-cabeça",
+      "rotulo": "PRA CRIANÇADA"
+     }
     ]
    },
-   "meta": "pulo nos 3 s abaixo de 50%",
-   "prazo": "2026-12-20",
+   "meta": "views acima da média dos últimos 5 (TikTok 77; IG 6) e 2+ compartilhamentos",
+   "prazo": "2026-12-23",
    "status": "testar",
-   "no_ar": {
-    "data": "2026-12-07",
-    "video": "07-12_preco_primeiro",
-    "redes": [
-     "instagram",
-     "tiktok"
-    ]
-   },
-   "resultado": {
-    "leitura_informal": "2026-12-13",
-    "video": "Reels/TikTok 10/12 22h 'R$ 27,98?!'",
-    "instagram": {
-     "views": 9,
-     "pulo_3s_pct": 50.0,
-     "salvos": 0,
-     "x_media": 0.34
-    },
-    "tiktok": {
-     "views": 75,
-     "curtidas": 1,
-     "x_media": 0.98
-    },
-    "nota": "sem marcação oficial; empate no TikTok, perde no IG"
-   },
-   "medicao_07-12": "Aguardando 48 h (no ar 07/12). Medir em 09/12.",
-   "medicao_08-12": "Só ~24 h no ar: aguardando 48 h. Medir em 09/12 (meta: pulo nos 3 s < 50%).",
-   "medicao_09-12": "Sem dados (48 h+): o vídeo 07-12_preco_primeiro (fone, garrafa, God of War, gancho 'R$ 20,99?!') não aparece no Metricool. Os 2 Reels do IG com data 07/12 são outros (esporte Nike/adidas/Mizuno 15h31: 4 views, pulo 50%; dica amigo secreto 22h01: 3 views) e o TikTok não tem vídeo depois de 06/12. Se não foi ao ar, voltar para 'testar' e reprogramar. Referência (média dos últimos 5 Reels IG): 31,8 views, 0 salvos, 0,4 compart.",
-   "medicao_10-12": "Sem dados de novo: 07-12_preco_primeiro não aparece no Metricool (IG nem TikTok, 07 a 10/12). Volta para 'testar' (regra de 09/12).",
-   "nota_12-12": "Um Reels com o gancho da R01 foi ao ar sem marcação: 10/12 22h 'R$ 27,98?! Top 3 até R$ 60' -> IG 8 views, 1 curtida, pulo 40%, 0 salvos (0,31x a média de 26,0). Fica como 1ª leitura informal; 48 h fecha hoje 22h. Se o TikTok também ficar abaixo, conta como 1ª derrota."
+   "resultado": null,
+   "criada": "2026-12-16",
+   "atualizada": "19/12 (Analista): os 3 produtos saíram do docs/ofertas.json (o feed agora guarda só os 300 mais novos e gira todo dia). Trocados por relógio digital R$ 29,99 (era R$ 90,00), hidratante labial Océane R$ 39,90 (era R$ 66,90) e quebra-cabeça Tetris de madeira R$ 19,90 (era R$ 60,00), todos com foto: R$ 89,79. Sobe para HOJE: a 2ª parcela do 13º caiu em 18/12 e a trend 'Pra onde foi todo o seu dinheiro?' (cartão tocando produtos na batida) segue no topo: exemplo com 45 mil curtidas, ~9 mil Reels com o áudio em 15/12, citada pela NewEngen e Buffer em 11/12 (fonte: chatfuel.com/pt/blog/instagram-reels-trends)."
   },
   {
-   "id": "R05",
-   "nome": "Comenta PAPAI que eu te mando o link",
-   "tipo": "chamada",
-   "origem": "Chamada mais usada pelos maiores perfis de achadinhos (comentário + link na DM).",
-   "evidencia": "Nossos Reels têm 0 comentários com 'Comenta 1, 2 ou 3'.",
+   "id": "R27",
+   "nome": "Os mais buscados do Google em 2026 que viram presente barato (o Papai achou 3)",
+   "tipo": "reels_tiktok",
+   "origem": "Ranking oficial 'Mais Buscados no Google 2026' (Google Brasil, publicado 02/12/2026): Creatina é o 16º produto mais buscado do ano (Whey é o 9º), Camisa da Seleção o 11º, Desenhos para Colorir o 20º. Mesma pesquisa: gasto médio de Natal R$ 550, 34% só começam a comprar em dezembro e quase metade não sabe o que dar. Padrão que se repete em portais (Showmetech, TNH1, Conversion) e nas trends de dezembro (New Engen: 'niche gift guides' e 'value checks'): lista curta + selo de autoridade ('o mais buscado do ano') + preço de verdade.",
+   "evidencia": "https://blog.google/intl/pt-br/do-minecraft-ao-crocs-do-relampago-mcqueen-os-produtos-mais-buscados-de-2026/ (ranking 1-30 e números da pesquisa de Natal); https://www.showmetech.com.br/guia-de-presentes-produtos-mais-buscados-no-google/ (portal reaproveitando a lista como guia de presentes); https://newengen.com/insights/christmas-tiktok-instagram-trends/ (trend 7 'niche gift guides' e 9 'value checks'). Sem números por post: é pauta de BUSCA com dado oficial, não passa no corte de 3x. Entra porque nenhum achado do dia ficou fora da curva na nossa faixa de preço e porque usa o formato vencedor (Top 3, estilo C).",
    "receita": {
-    "chamada": "Comenta PAPAI que eu te mando o link"
+    "gancho": "'O MAIS BUSCADO DO ANO' em limão + número do ranking gigante ('16º no Google') no 0-1,5 s, Papai de gorro apontando pro celular",
+    "estrutura": "0-1,5 s 'os mais buscados do Google em 2026… cabem no presente?' | 3 itens de 4 s: posição no ranking + produto + preço de/por + pra quem | 2 s 'tudo junto: R$ 88,79' | 2 s chamada",
+    "duracao_s": 18,
+    "texto_tela": "selo '#16 NO GOOGLE' / '#11' / '#20' em pílula limão, preço por grande, 'era' riscado pequeno, rótulo PRO PAI / PRA QUEM TORCE / PRA CRIANÇADA",
+    "texto_capa": "OS MAIS BUSCADOS DE 2026 · creatina R$ 35,91",
+    "chamada": "Salva e manda pra quem ainda não sabe o que dar (comenta 1, 2 ou 3)",
+    "formato": "Reels/TikTok; legenda abre com 'Os produtos mais buscados no Google em 2026 que cabem no presente'",
+    "tema": "presente seguro baseado no que todo mundo procurou no ano, família toda",
+    "faixa_preco": "R$ 35 a R$ 50 (R$ 123,79 os 3)"
    },
-   "adaptacao": "Só em 1 post e só se o Bruno puder responder à mão nas primeiras 2 h (não há automação grátis).",
-   "status": "precisa_bruno",
-   "resultado": null
+   "editoria": "Top 3 / presente por pessoa (com selo de autoridade)",
+   "adaptacao": "Estilo C (Top 3, formato vencedor) com tom de Dica do Papai: o Papai realista de gorro e camiseta roxa; voz padrão; fundo violeta #5B2EFF, pílula do ranking em limão #C6F432 com contorno #1A0B5C; 1080x1920. Dizer 'mais buscados no Google' só como fato citado (fonte na legenda), sem logo do Google na arte. Camiseta = 'camiseta do Brasil', não 'camisa oficial da Seleção'. #publi, 'preços podem mudar', rótulo de IA.",
+   "pedido_modelo": {
+    "nome": "<DD-MM>_mais_buscados_2026",
+    "estilo": "C",
+    "papai": [
+     "presentes_segurando_presentes_513da984",
+     2
+    ],
+    "gancho": {
+     "linhas": [
+      "MAIS BUSCADOS",
+      "DE 2026"
+     ]
+    },
+    "fala_gancho": "Os produtos mais buscados do ano no Google cabem no presente? O Papai achou três!",
+    "fala_fecho": "Salva e manda pra quem ainda não sabe o que dar!",
+    "itens": [
+     {
+      "chave": "magalu-magalu-de3g017jj9",
+      "nome_tela": "creatina Darkness 300 g",
+      "nome_fala": "creatina",
+      "rotulo": "16º NO GOOGLE · PRO PAI"
+     },
+     {
+      "chave": "shopee-58213435576",
+      "nome_tela": "garrafa térmica Minecraft",
+      "nome_fala": "garrafa do Minecraft",
+      "rotulo": "MINECRAFT NO TOPO · PRA CRIANÇADA"
+     },
+     {
+      "chave": "shopee-42685487794",
+      "nome_tela": "kit 3 body splash",
+      "nome_fala": "kit de body splash",
+      "rotulo": "BODY SPLASH NO TOP 10 · PRA MÃE"
+     }
+    ]
+   },
+   "meta": "views acima da média dos últimos 5 (TikTok 73,2; IG 7,6) e 2+ salvamentos/compartilhamentos",
+   "prazo": "2026-12-24",
+   "status": "testar",
+   "resultado": null,
+   "criada": "2026-12-18",
+   "obs": "Preços de 18/12 (docs/ofertas.json): creatina Integralmédica Hardcore R$ 17,81 (era R$ 39,00, Magalu); camiseta Brasil Nike Crest masculina R$ 59,99 (era R$ 149,99, Nike); lápis de cor apagável 12 cores R$ 10,99 (era R$ 24,99, Shopee). Total R$ 88,79. Os 3 com foto. Reserva se sair: creatina Black Skull 300 g R$ 27,62 (magalu-magalu-230933800).",
+   "atualizada": "19/12 (Analista): creatina Integralmédica, camiseta Brasil e lápis de cor saíram do feed. Trocados por creatina Darkness 300 g R$ 35,91 (era R$ 119,90; creatina = 16º), garrafa térmica Minecraft R$ 37,98 (era R$ 100,00; Minecraft abre o título do ranking) e kit 3 body splash R$ 49,90 (era R$ 139,90; body splash WePink = 6º): R$ 123,79, todos com foto. Na arte NÃO dizer que o kit é o 6º (o 6º é a marca WePink): usar 'body splash no top 10'. Passa para 20/12."
+  },
+  {
+   "id": "R28",
+   "nome": "Papai Noel, você tem 4 desejos: o Papai achou 3 (e o 4º é seu)",
+   "tipo": "reels_tiktok",
+   "origem": "Trend 'Gênio, você tem 4 desejos' (Genie, you have 4 wishes): texto na tela anuncia 4 desejos e, na batida, entram 'Desejo 1' a 'Desejo 4'. No Reels foi de 1 para 151 criadores em 7 dias (25-29/11) e soma 230 vídeos e 43,2 milhões de visualizações no TikTok (Virlo, 01/12) = média de ~188 mil por vídeo; exemplo de @bryanwhen0 com 327 mil views (Virlo, 30/11). O original é 'glow up' (antes/depois de rosto/roupa); o padrão que se aproveita é a estrutura numerada de desejos + revelação na batida + gancho de 1 linha.",
+   "evidencia": "https://chatfuel.com/pt/blog/instagram-reels-trends-2026-11-24 (151 criadores em 7 dias; 230 vídeos e 43,2 M de views, Virlo 01/12); https://virlo.ai/trends/genie-you-have-4-wishes-glow-up (exemplo 327 mil views em 30/11). Média de 188 mil views por vídeo da trend contra a mediana de 922 mil do topo #achadinhos: trend em alta (criadores 151x em 7 dias), não pelo corte de 3x de um perfil. Entra porque combina com a cartinha/lista do Papai Noel e com o Top 3 (formato vencedor).",
+   "receita": {
+    "gancho": "1ª linha na tela 'PAPAI NOEL, VOCÊ TEM 4 DESEJOS' sobre o Papai de gorro olhando pra câmera (0-1,5 s), corte seco na batida",
+    "estrutura": "0-1,5 s gancho | 3 desejos de 4 s cada (Desejo 3, 2, 1: produto + preço + pra quem) | 2 s 'DESEJO 4: o seu, nos comentários' | 2 s chamada",
+    "duracao_s": 18,
+    "texto_tela": "pílula limão 'DESEJO 3 · PRA CRIANÇADA' etc., preço por grande, 'era' riscado; no fim 'DESEJO 4: ?' gigante",
+    "texto_capa": "PAPAI NOEL, 4 DESEJOS · cafeteira Arno R$ 53,33",
+    "chamada": "Comenta o seu 4º desejo que o Papai procura (e salva)",
+    "formato": "Reels/TikTok; áudio em alta só pela biblioteca do app, baixinho, por baixo da voz",
+    "tema": "lista de desejos da família pro Papai Noel",
+    "faixa_preco": "R$ 20 a R$ 55 (R$ 100,81 os 3)"
+   },
+   "editoria": "Top 3 / presente por pessoa",
+   "adaptacao": "Estilo C (Top 3, formato vencedor): a contagem automática 3-2-1 vira 'Desejo 3, 2, 1' (por isso a ordem criançada, mãe, pai). O Papai realista de gorro e camiseta roxa, voz padrão, fundo violeta #5B2EFF, pílulas limão #C6F432 com contorno #1A0B5C, 1080x1920. Sem gênio, lâmpada ou personagem de filme na arte: quem 'concede' é o Papai Noel. O 4º desejo vira a chamada de comentário (alimenta a próxima pauta). #publi, 'preços podem mudar', rótulo de IA.",
+   "pedido_modelo": {
+    "nome": "<DD-MM>_4_desejos",
+    "estilo": "C",
+    "papai": [
+     "presentes_segurando_presentes_513da984",
+     2
+    ],
+    "gancho": {
+     "linhas": [
+      "PAPAI NOEL,",
+      "4 DESEJOS"
+     ]
+    },
+    "fala_gancho": "Papai Noel, você tem quatro desejos! O Papai já achou três.",
+    "fala_fecho": "E o quarto desejo é seu: comenta que o Papai procura!",
+    "itens": [
+     {
+      "chave": "magalu-magalu-180299500",
+      "nome_tela": "boneca Barbie Fashion and Beauty",
+      "nome_fala": "Barbie",
+      "rotulo": "DESEJO 3 · PRA CRIANÇADA"
+     },
+     {
+      "chave": "awin-108626-40352632440",
+      "nome_tela": "cafeteira Arno Preferita inox",
+      "nome_fala": "cafeteira Arno",
+      "rotulo": "DESEJO 2 · PRA MÃE"
+     },
+     {
+      "chave": "shopee-22796081311",
+      "nome_tela": "headphone sem fio P47",
+      "nome_fala": "headphone sem fio",
+      "rotulo": "DESEJO 1 · PRO PAI"
+     }
+    ]
+   },
+   "meta": "views acima da média dos últimos 5 (TikTok 73,2; IG 6,8) e 2+ comentários com o 4º desejo",
+   "prazo": "2026-12-24",
+   "status": "testar",
+   "resultado": null,
+   "criada": "2026-12-19",
+   "obs": "Preços de 19/12 06h (docs/ofertas.json): Barbie Fashion and Beauty R$ 24,49 (era R$ 59,90, Magalu); cafeteira Arno Preferita inox R$ 53,33 (era R$ 159,99, Arno); headphone sem fio P47 R$ 22,99 (era R$ 59,99, Shopee). Total R$ 100,81. Os 3 com foto. O feed gira (só os 300 mais novos): conferir as chaves no dia e trocar por item da mesma faixa se sumir. Depois do Natal vira 'Papai, 4 desejos pra 2027' (Réveillon)."
+  },
+  {
+   "id": "R26",
+   "nome": "Dica do Papai: o truque pra árvore sair de filme no celular (+ 3 achados até R$ 25)",
+   "tipo": "reels_tiktok",
+   "origem": "'Christmas Tree Filming Hack' nos Reels (apagar a luz do cômodo, filmar em modo vídeo e baixar a exposição ao mínimo): ~77 mil Reels e 52 dos 60 vídeos do topo do áudio são da última semana (fase de subida). Bate com nosso formato vencedor Dica do Papai (o Papai ensinando).",
+   "evidencia": "https://www.que.es/2026/12/01/tendencias-instagram-reels-audios/ (77 mil Reels, 52/60 top da última semana; 'Deck The Halls (Jazz)' 971 mil Reels no pico). Formato vencedor interno: Dica do Papai 4 a 10x mais views que lista de produto (REPLICAR.md). Sem número por post do concorrente: entra pela tendência em subida + formato vencedor.",
+   "receita": {
+    "gancho": "'Sua árvore sai feia no celular?' com a mesma árvore antes/depois em tela dividida no 0-2 s",
+    "estrutura": "0-2 s antes/depois | 2-6 s o truque em 3 passos rápidos (apaga a luz, modo vídeo, exposição no mínimo) | 6-14 s 3 achados de 2,5 s pra filmar a ceia (apoio, cabo, vela) | 2 s 'salva pra usar na ceia'",
+    "duracao_s": 16,
+    "texto_tela": "passo 1/2/3 em limão; preço grande nos achados",
+    "texto_capa": "TRUQUE DA ÁRVORE NO CELULAR · + suporte R$ 19,99",
+    "chamada": "Salva pra usar na ceia e manda pra quem filma tudo na família",
+    "formato": "Reels/TikTok",
+    "tema": "Natal em casa, filmar a árvore e a ceia",
+    "faixa_preco": "até R$ 25"
+   },
+   "editoria": "Dica do Papai + achado do dia",
+   "adaptacao": "Dica do Papai com estilo C (contagem dos 3 achados; o truque entra no gancho e no rótulo). Papai de gorro mostrando o celular; família toda (quem filma a ceia). Áudio natalino em alta só pela biblioteca do app na hora de postar, baixinho sob a voz padrão. Paleta violeta/limão; 1080x1920; #publi, 'preços podem mudar', rótulo de IA. Imagem de antes/depois da árvore: gerada/estúdio, nada de vídeo de terceiros.",
+   "pedido_modelo": {
+    "nome": "<DD-MM>_dica_arvore_celular",
+    "estilo": "C",
+    "papai": [
+     "presentes_segurando_presentes_513da984",
+     2
+    ],
+    "gancho": {
+     "linhas": [
+      "ÁRVORE FEIA",
+      "NO CELULAR?"
+     ]
+    },
+    "fala_gancho": "Apaga a luz e baixa a exposição. Pronto!",
+    "fala_fecho": "Salva pra filmar a ceia! Link na bio.",
+    "itens": [
+     {
+      "chave": "awin-17729-43030584326",
+      "nome_tela": "suporte Octoo pra celular e tablet",
+      "nome_fala": "suporte Octoo",
+      "rotulo": "PRA FILMAR SEM TREMER"
+     },
+     {
+      "chave": "shopee-22295740889",
+      "nome_tela": "cabo carregador USB-C",
+      "nome_fala": "cabo USB-C",
+      "rotulo": "BATERIA NA CEIA"
+     },
+     {
+      "chave": "shopee-58253948623",
+      "nome_tela": "vela decorativa girassol",
+      "nome_fala": "vela girassol",
+      "rotulo": "LUZ QUENTE NA FOTO"
+     }
+    ]
+   },
+   "meta": "views acima da média dos últimos 5 (TikTok 73,2; IG 7,6) e 3+ salvamentos",
+   "prazo": "2026-12-24",
+   "status": "testar",
+   "resultado": null,
+   "criada": "2026-12-17",
+   "obs": "Preços de 17/12: suporte Octoo R$ 19,99 (era 29,99), cabo USB-C R$ 21,52 (era 47,81), vela girassol R$ 23,34 (era 70,90); todos com foto. Suporte é de notebook/tablet: na tela dizer 'apoio pro tablet/celular' só se a foto mostrar; senão trocar por outro apoio do site."
+  },
+  {
+   "id": "R20",
+   "nome": "Presente de Natal até R$ 20 (pauta nº 1 do Google)",
+   "tipo": "reels_tiktok",
+   "origem": "Autocompletar do Google (13/12): 'presente de natal até 20 reais' é a 1ª sugestão para 'presente de natal até', à frente de 'até 50' e 'até 30'. No TikTok, perfis de comprinhas de Natal repetem o teto baixo no título ('achadinhos de Natal por menos de R$ 20', 'comprinhas até R$ 35', @acarolaynerocha_). No Pelando de hoje a oferta mais quente é um panetone a R$ 9,79 (4.479°, 3,3x a média do top 10 = 1.360°): o público está premiando preço muito baixo.",
+   "evidencia": "suggestqueries.google.com (q='presente de natal até', 13/12): 1º 'até 20 reais', 2º 'até 50 reais', 3º 'até 30 reais'; https://www.pelando.com.br/mais-quentes (13/12 07h: panetone R$ 9,79 4.479°, média top 10 1.360° = 3,3x); https://www.tiktok.com/@acarolaynerocha_/video/7662799265026133268 (títulos 'por menos de R$ 20' / 'até R$ 35', sem números por vídeo). Corte de 3x: só o Pelando passa; a pauta entra por ser a busca nº 1 e pelo formato vencedor (Top 3 até R$ 50 = 72 views IG, 2º melhor).",
+   "receita": {
+    "gancho": "'ATÉ R$ 20' gigante em limão no 0-1 s + Papai de gorro mostrando uma nota de 20 (só gesto, sem nota real na tela)",
+    "estrutura": "0-1,5 s gancho 'presente de Natal até 20 reais' | 3 presentes, 4 s cada, contagem 3-2-1 com preço de/por | 2 s 'os 3 juntos: R$ 51,29' | 2 s chamada",
+    "duracao_s": 20,
+    "texto_tela": "selo 'ATÉ R$ 20' fixo + PRA MÃE / PRO PAI / PRA CRIANÇADA + preço de/por",
+    "texto_capa": "PRESENTE ATÉ R$ 20 · LEGO DOTS R$ 19,99",
+    "chamada": "Salva e manda pra quem ainda não comprou nada",
+    "formato": "Reels/TikTok; título e 1ª linha da legenda = 'Presente de Natal até 20 reais'",
+    "tema": "presente barato pra família toda",
+    "faixa_preco": "R$ 11 a R$ 20"
+   },
+   "editoria": "presente por faixa de preço",
+   "adaptacao": "Estilo C (Top 3, vencedor). O Papai realista de gorro e camiseta roxa; voz padrão; fundo violeta #5B2EFF, selo limão #C6F432 com contorno #1A0B5C; 1080x1920; #publi, 'preços podem mudar', rótulo de IA. Mesmo vídeo serve de âncora para uma página 'até R$ 20' no site.",
+   "pedido_modelo": {
+    "nome": "<DD-MM>_natal_ate_20",
+    "estilo": "C",
+    "papai": [
+     "presentes_segurando_presentes_513da984",
+     2
+    ],
+    "gancho": {
+     "linhas": [
+      "PRESENTE",
+      "ATÉ R$ 20"
+     ]
+    },
+    "fala_gancho": "Presente de Natal até vinte reais? O Papai achou um pra cada um da família!",
+    "fala_fecho": "Salva e manda pra quem ainda não comprou nada!",
+    "itens": [
+     {
+      "chave": "shopee-22594194625",
+      "nome_tela": "kit 5 faixas elásticas",
+      "nome_fala": "pro pai, faixas elásticas pra treinar em casa",
+      "rotulo": "PRO PAI"
+     },
+     {
+      "chave": "shopee-58200478500",
+      "nome_tela": "bruma hidratante glow",
+      "nome_fala": "pra mãe, bruma hidratante",
+      "rotulo": "PRA MÃE"
+     },
+     {
+      "chave": "awin-30511-34318765967",
+      "nome_tela": "LEGO DOTS série esporte",
+      "nome_fala": "pra criançada, LEGO DOTS",
+      "rotulo": "PRA CRIANÇADA"
+     }
+    ]
+   },
+   "meta": "views acima da média dos últimos 5 (TikTok 76,6; IG 26,2) e 1+ salvamento ou compartilhamento",
+   "prazo": "2026-12-22",
+   "status": "testar",
+   "resultado": null,
+   "criada": "2026-12-13",
+   "atualizada": "2026-12-16: 2 produtos saíram; agora faixas elásticas R$ 11,99 e bruma R$ 15,90 (+ LEGO DOTS R$ 19,99)."
+  },
+  {
+   "id": "R19",
+   "nome": "Look da ceia até R$ 60: o Papai achou o da família (e o do Réveillon)",
+   "tipo": "reels_tiktok",
+   "origem": "Hashtag #achadinhos no TikTok: os vídeos mais vistos são de MODA (conjuntos, vestidos, look do dia), com 'link na bio' e Shopee/TikTok Shop. Casa, presente e eletrônico não aparecem no top 10.",
+   "evidencia": "https://www.shortsintel.com/trending/hashtags/achadinhos (checado 21/11, cópia lida 11/12): mediana 922 mil views em 17 vídeos; 1º lugar @dicasdahellen_ 5 mi (5,4x a mediana), 2º @achadosdaana12 3,9 mi (4,2x), 3º @anny_gabriiela conjuntos 3,1 mi (3,4x) = fora da curva. Amostra tem mais de 14 dias: sinal de categoria, não de post. Nunca testamos moda: 0 vídeos de roupa no nosso histórico.",
+   "receita": {
+    "gancho": "'LOOK DA CEIA ATÉ R$ 60?' + 3 cabides vazios no 0-1 s",
+    "estrutura": "0-1,5 s Papai de gorro com a arara vazia | 3 looks, 4 s cada, roupa 'cai' no cabide com o preço (pra ela / pra ela de novo ou pra ele / pra criança) | 2 s 'a família toda vestida por R$ X' | 2 s chamada 1, 2 ou 3",
+    "duracao_s": 20,
+    "texto_tela": "PRA ELA / PRA CRIANÇA + preço de/por + soma em limão",
+    "texto_capa": "LOOK DA CEIA ATÉ R$ 60 · vestido R$ 26,99",
+    "chamada": "Comenta 1, 2 ou 3: qual vai pra ceia? + link na bio",
+    "formato": "Reels/TikTok",
+    "tema": "roupa pra ceia de Natal; depois do dia 26 vira 'look claro do Réveillon'",
+    "faixa_preco": "R$ 27 a R$ 60"
+   },
+   "editoria": "achado do dia / Top 3",
+   "adaptacao": "Estilo B (objeto contínuo: a arara/cabide segue na tela) ou C; o Papai realista não prova roupa: ele 'pendura' os looks e reage ao preço. Voz padrão; paleta fixa (fundo violeta #5B2EFF, preço limão #C6F432, contorno #1A0B5C); 1080x1920; #publi, 'preços podem mudar', rótulo de IA. Família toda: sempre 1 item infantil. Versão Réveillon (27-30/12): trocar por peças brancas/claras do docs/ofertas.json (hoje só há saia infantil branca R$ 49,47 e vestido cotton natural R$ 53,95).",
+   "pedido_modelo": {
+    "nome": "<DD-MM>_look_da_ceia",
+    "estilo": "C",
+    "papai": [
+     "presentes_segurando_presentes_513da984",
+     2
+    ],
+    "gancho": {
+     "linhas": [
+      "LOOK DA CEIA",
+      "ATÉ R$ 60?"
+     ]
+    },
+    "fala_gancho": "Look da ceia pra família toda até sessenta reais? O Papai achou!",
+    "fala_fecho": "Comenta um, dois ou três: qual vai pra ceia? Link na bio!",
+    "itens": [
+     {
+      "chave": "awin-17634-34496878227",
+      "nome_tela": "vestido com faixa folhagem verde",
+      "nome_fala": "pra ela, vestido verde de folhagem",
+      "rotulo": "PRA ELA"
+     },
+     {
+      "chave": "awin-17634-42021402289",
+      "nome_tela": "vestido curto de algodão natural",
+      "nome_fala": "vestido de algodão, clarinho",
+      "rotulo": "SERVE NO RÉVEILLON"
+     },
+     {
+      "chave": "shopee-58251870203",
+      "nome_tela": "conjunto infantil regata e bermuda",
+      "nome_fala": "conjunto infantil de regata e bermuda",
+      "rotulo": "PRA CRIANÇADA"
+     }
+    ]
+   },
+   "meta": "views acima da média dos últimos 5 e 3+ comentários (1/2/3)",
+   "prazo": "2026-12-24 (versão Réveillon até 30/12)",
+   "status": "testar",
+   "resultado": null,
+   "criada": "2026-12-12",
+   "atualizada": "2026-12-13: camisa henley infantil saiu do site; trocada por conjunto infantil R$ 38,47."
+  },
+  {
+   "id": "R22",
+   "nome": "Mesa da ceia por menos de R$ 80: o Papai arrumou",
+   "tipo": "reels_tiktok",
+   "origem": "Pelando 'mais quentes' de hoje: o 1º lugar é comida de ceia (panetone/chocottone a R$ 9,79, 4.479°, 3,3x a média do top 10) e o 6º é azeite (986°): na semana do Natal, o que engaja é a CEIA, não só o presente. No TikTok, 'achadinhos para mesa posta' é um formato fixo de achadinhos (talheres natalinos, jogo de sobremesa; 2.589 curtidas num vídeo de mesa de Natal, sem seguidores visíveis). O Google já mostrou buscas de 'centro de mesa de natal simples e barato' +203% e 'ceia de natal simples e barata' +113%.",
+   "evidencia": "https://www.pelando.com.br/mais-quentes (13/12 07h); https://www.tiktok.com/discover/achadinhos-da-shopee-para-mesa-posta ; https://business.google.com/br/think/search-and-video/busca-natal-cpg/ (crescimentos de busca de anos anteriores). Fora da curva: Pelando 3,3x (passa no corte).",
+   "receita": {
+    "gancho": "mesa vazia -> 'MESA DA CEIA POR MENOS DE R$ 80?' no 0-1 s",
+    "estrutura": "0-1,5 s mesa vazia + Papai de gorro com a frigideira | objeto contínuo: cada item entra na mesa (toalha, faca de pão, pegador), 4 s cada, com preço | 2 s mesa pronta 'total R$ 77,99' | 2 s chamada",
+    "duracao_s": 20,
+    "texto_tela": "preço de cada peça entrando na mesa + total em limão",
+    "texto_capa": "MESA DA CEIA POR R$ 54,53 · bandeja de bambu R$ 29,99",
+    "chamada": "Salva pra arrumar a mesa no dia 24 + marca quem faz a ceia",
+    "formato": "Reels/TikTok; título 'Mesa de Natal simples e barata'",
+    "tema": "mesa posta da ceia",
+    "faixa_preco": "R$ 20 a R$ 30 por item"
+   },
+   "editoria": "achado do dia / Top 3",
+   "adaptacao": "Estilo B (objeto contínuo: a mesa) ou C. O Papai realista de gorro e camiseta roxa na cozinha (cena cozinha_frigideira); voz padrão; paleta violeta/limão; 1080x1920; #publi, 'preços podem mudar', rótulo de IA. Sem marca de alimento na tela (o panetone do Pelando é só sinal de tema).",
+   "pedido_modelo": {
+    "nome": "<DD-MM>_mesa_da_ceia",
+    "estilo": "C",
+    "papai": [
+     "cozinha_frigideira_66f542f3",
+     2
+    ],
+    "gancho": {
+     "linhas": [
+      "MESA DA CEIA",
+      "ATÉ R$ 60"
+     ]
+    },
+    "fala_gancho": "Mesa da ceia por menos de sessenta reais? O Papai arrumou!",
+    "fala_fecho": "Salva pra arrumar a mesa no dia vinte e quatro e marca quem faz a ceia!",
+    "itens": [
+     {
+      "chave": "shopee-22093203437",
+      "nome_tela": "bandeja de bambu",
+      "nome_fala": "bandeja de bambu",
+      "rotulo": "PRA SERVIR A CEIA"
+     },
+     {
+      "chave": "shopee-58271573187",
+      "nome_tela": "espátula de manteiga inox",
+      "nome_fala": "espátula de manteiga",
+      "rotulo": "PRO PÃO DA CEIA"
+     },
+     {
+      "chave": "shopee-58259051167",
+      "nome_tela": "kit 8 porta-copos de madeira",
+      "nome_fala": "porta-copos",
+      "rotulo": "PROS COPOS DA FAMÍLIA"
+     }
+    ]
+   },
+   "meta": "views acima da média dos últimos 5 (TikTok 76,6; IG 26,2) e 1+ salvamento ou compartilhamento",
+   "prazo": "2026-12-23",
+   "status": "testar",
+   "resultado": null,
+   "criada": "2026-12-13",
+   "atualizada": "2026-12-16: toalha, faca e pegador saíram do site; agora bandeja de bambu R$ 29,99 + espátula R$ 13,98 + porta-copos R$ 10,56 = R$ 54,53 (gancho vira 'ATÉ R$ 60'). Pelando 16/12: Nutella R$ 30 com 1.537° (5º) confirma o tema ceia."
+  },
+  {
+   "id": "R29",
+   "nome": "Sinto que o Papai não fez muita coisa em 2026… (só conferiu 25 mil preços por dia)",
+   "tipo": "reels_tiktok",
+   "origem": "Trend de retrospectiva com virada 'Sinto que não fiz muita coisa este ano': a pessoa diz que não fez nada e, na batida, mostra tudo o que fez. Áudio em 274 mil Reels em 15/12 (240 mil na semana anterior, +14%); exemplo @saniyafarrukh com 1,5 milhão de views. Prima do 'bolo de conquistas de 2026' (velas com conquistas do ano; exemplo com 558 mil views, citado pela NewEngen em 04/12). Padrão: falsa modéstia + prova numérica na batida.",
+   "evidencia": "https://chatfuel.com/pt/blog/instagram-reels-trends (semana 8-14/12: 274 mil Reels com o áudio em 15/12 x 240 mil; exemplo 1,5 M views; bolo de conquistas 558 mil views); https://chatfuel.com/pt/blog/instagram-reels-trends-2026-11-24 (passou de 150 mil Reels no fim de novembro, NapoleonCat/New Engen). Trend crescendo há 3 semanas, não pelo corte de 3x de um perfil. Entra porque é Dica do Papai/confiança (formato vencedor) e abre a semana do Réveillon.",
+   "receita": {
+    "gancho": "Papai de gorro, cara de cansado: 'Sinto que o Papai não fez muita coisa em 2026…' (0-2 s); na batida, contador '25 MIL PREÇOS POR DIA' em limão",
+    "estrutura": "0-2 s falsa modéstia | 2-4 s prova (robô conferiu 25 mil preços/dia, 50 mil produtos de marca) | 3 achados de 3,5 s com o desconto em % (o maior primeiro) | 2 s 'em 2027 tem mais: entra no grupo'",
+    "duracao_s": 18,
+    "texto_tela": "'SÓ CONFERIU…' + número gigante; pílula '72% MENOS' por item; preço por grande",
+    "texto_capa": "O PAPAI EM 2026 · liquidificador Arno R$ 55,99",
+    "chamada": "Entra no grupo pra 2027 começar com achado (opapaiachou.com.br/zap) e salva",
+    "formato": "Reels/TikTok; áudio em alta só pela biblioteca do app, por baixo da voz",
+    "tema": "retrospectiva do Papai + maiores descontos conferidos",
+    "faixa_preco": "R$ 45 a R$ 60 (R$ 153,47 os 3)"
+   },
+   "editoria": "confiança ou cilada (prova do robô) + achado do dia",
+   "adaptacao": "Estilo C com abertura de Dica do Papai (o Papai realista ensinando), voz padrão, paleta violeta/limão, 1080x1920. Número do robô só se o Gerente confirmar o valor do dia (o post de 18/12 usa 'mais de 25 mil preços por dia'). Sem áudio com direito embutido. #publi, 'preços podem mudar', rótulo de IA.",
+   "pedido_modelo": {
+    "nome": "<DD-MM>_papai_em_2026",
+    "estilo": "C",
+    "papai": [
+     "presentes_segurando_presentes_513da984",
+     2
+    ],
+    "gancho": {
+     "linhas": [
+      "O PAPAI NÃO FEZ",
+      "NADA EM 2026?"
+     ]
+    },
+    "fala_gancho": "Sinto que o Papai não fez muita coisa em 2026… só conferiu vinte e cinco mil preços por dia!",
+    "fala_fecho": "Em 2027 tem mais. Entra no grupo e salva!",
+    "itens": [
+     {
+      "chave": "awin-20946-45248480702",
+      "nome_tela": "bota infantil Molekinha",
+      "nome_fala": "bota Molekinha",
+      "rotulo": "70% MENOS · PRA CRIANÇADA"
+     },
+     {
+      "chave": "awin-17652-47180141162",
+      "nome_tela": "camiseta Nike Essentials feminina",
+      "nome_fala": "camiseta Nike",
+      "rotulo": "62% MENOS · PRA MÃE"
+     },
+     {
+      "chave": "awin-108626-40352632438",
+      "nome_tela": "liquidificador Arno Power Max",
+      "nome_fala": "liquidificador Arno",
+      "rotulo": "72% MENOS · PRA CASA"
+     }
+    ]
+   },
+   "meta": "views acima da média dos últimos 5 e 2+ salvamentos/compartilhamentos",
+   "prazo": "2026-12-31",
+   "status": "testar",
+   "resultado": null,
+   "criada": "2026-12-19",
+   "obs": "Testar entre 26 e 30/12 (semana do Réveillon; não competir com as pautas de presente até 24/12). Preços de 19/12 06h: bota infantil Molekinha onça R$ 47,49 (era R$ 159,99); camiseta Nike Essentials feminina R$ 49,99 (era R$ 129,99); liquidificador Arno Power Max R$ 55,99 (era R$ 199,99). Os 3 com foto, mas o feed gira: no dia, trocar pelos 3 maiores descontos com foto do docs/ofertas.json (um por pessoa da família)."
   },
   {
    "id": "R07",
@@ -192,39 +611,6 @@
    "nota_12-12": "Marcada no ar 11/12 12h30, mas o Metricool não mostra Reels nem TikTok de 11/12 (nem programado). Medir em 13/12 às 12h30; se continuar sem aparecer, o Gerente confirma o link do post."
   },
   {
-   "id": "R04",
-   "nome": "Chega antes do Natal?",
-   "tipo": "reels_tiktok",
-   "origem": "Varejo e achadinhos puxam urgência de entrega na 2ª semana de dezembro.",
-   "evidencia": "Benchmark 06/12: até ~15/12 é o prazo para chegar antes do Natal.",
-   "receita": {
-    "gancho": "pergunta 'Chega antes do Natal?'",
-    "estrutura": "selo limão 'CHEGA ANTES DO NATAL' + Top 3 com entrega rápida",
-    "duracao_s": 20,
-    "chamada": "Compra até 15/12"
-   },
-   "adaptacao": "Estilo C; conferir prazo de entrega de cada loja antes; não prometer data.",
-   "meta": "views acima da média dos últimos 5",
-   "prazo": "2026-12-15",
-   "status": "testar",
-   "resultado": {
-    "data": "2026-12-11",
-    "conclusao": "perdeu 1x (antecipado: números parados; se às 20h o TikTok passar de 81,8 views, virar empate). 2ª e última tentativa até 15/12 com outro tema (crianças/presente de última hora) e gancho de preço no 1º segundo (R01); se perder de novo -> descartado."
-   },
-   "no_ar": {
-    "data": "2026-12-09",
-    "hora": "20:00",
-    "video": "'Chega antes do Natal? O Papai separou 3 achados de loja oficial' (regata adidas infantil, sacola Nike, Horizon PS4)",
-    "redes": [
-     "tiktok",
-     "instagram"
-    ],
-    "obs": "Corrigido 11/12: o Reels do Instagram existe (09/12 20h01); não aparecia no Metricool em 10/12 08h30."
-   },
-   "medicao_10-12": "Parcial (~12 h, não conta): TikTok 53 views, 2 curtidas, 0 comentários, 0 compart. Média dos últimos 5 TikToks (03-08/12): 81,8 views. Medida oficial em 11/12 20h (48 h).",
-   "medicao_11-12": "Parcial ~36 h (48 h fecha hoje 20h; TikTok parado em 53 views desde 10/12). TikTok: 53 views, 2 curtidas, 0 coment., 0 compart. vs média dos 5 TikToks anteriores 81,8 (0,65x). Instagram: 7 views, pulo nos 3 s 80%, 0 salvos, 0 compart. vs média dos 5 Reels anteriores 53,2 (0,13x). Os dois abaixo da média."
-  },
-  {
    "id": "R10",
    "nome": "A cartinha da família: o Papai achou tudo",
    "tipo": "reels_tiktok",
@@ -314,6 +700,123 @@
    "nota_12-12": "Medição prévia com ~44 h (48 h fecha hoje 12h30): Instagram 5 views, 0 curtidas, 0 salvos, 0 compart., pulo 3 s 25% vs média dos 5 Reels anteriores 26,0 views e pulo 49,6% = 0,19x em views (pulo melhor). TikTok: Metricool sem dados (último TikTok lido é de 09/12); parcial do Gerente 11/12 7h = 78 views vs média 81,8 (0,95x). Tendência: perdeu 1x no IG, empate no TikTok. Fechar amanhã com o TikTok."
   },
   {
+   "id": "R16",
+   "nome": "Bom e barato: o guia do Papai (série numerada)",
+   "tipo": "reels_tiktok",
+   "origem": "Promobit, ofertas em destaque de 11/12: a mais votada do dia não é produto, é um GUIA ('placa de vídeo boa e barata em 2026', KaBuM!). Reforço: relatório lightreel (28/11-05/12) aponta 'utilidade específica antes da explicação' e 'séries numeradas de guia de presentes' entre as 6 trends que mais se espalham.",
+   "evidencia": "https://www.promobit.com.br/ (11/12 ~04h): 12 destaques, 687 votos, média 57,3. Guia 'boa e barata' 487 votos e 10 comentários = 8,5x a média e o mais comentado (fora da curva). Depois: iPhone 18 Pro Max 223 (3,9x, caro demais pro nosso público). https://lightreel.ai/blogs/viral-ugc-trends (sem números por post). Nosso dado: Dica do Papai já é formato vencedor; gamer foi um dos melhores TikToks (97 views, 04/12).",
+   "receita": {
+    "gancho": "'BOM E BARATO' gigante + 'Guia do Papai nº 1' no 0-1 s, já mostrando o 1º achado (resultado antes da explicação)",
+    "estrutura": "0-1,5 s título + achado | 3 regras do Papai, 4 s cada (1 regra = 1 produto: 'confere o preço de antes', 'serve pra mais de um', 'a família toda usa') | 2 s 'Guia nº 2 amanhã' | 2 s chamada",
+    "duracao_s": 20,
+    "texto_tela": "REGRA 1/2/3 em limão + preço de/por; selo 'GUIA DO PAPAI Nº 1'",
+    "chamada": "Salva o guia + comenta qual guia você quer amanhã (gamer, criança, casa) + grupo do Papai",
+    "formato": "Reels/TikTok, série diária numerada até o Natal",
+    "tema": "gamer da casa (nº 1); depois criança, casa, amigo secreto",
+    "faixa_preco": "R$ 25 a R$ 107"
+   },
+   "adaptacao": "Dica do Papai (vencedor) com cara de série: o Papai realista de gorro e camiseta roxa ensinando com o dedo levantado (1, 2, 3); voz padrão; fundo violeta #5B2EFF, regras em limão #C6F432 com contorno #1A0B5C; 1080x1920; #publi, 'preços podem mudar', rótulo de IA. Sem marca da loja na tela além do nome do produto. A numeração (nº 1, nº 2…) é a identidade da série: manter igual em todos os episódios.",
+   "pedido_modelo": {
+    "nome": "<DD-MM>_guia_bom_barato_01",
+    "estilo": "C",
+    "papai": [
+     "presentes_segurando_presentes_513da984",
+     2
+    ],
+    "gancho": {
+     "linhas": [
+      "BOM E BARATO",
+      "GUIA DO PAPAI Nº 1"
+     ]
+    },
+    "fala_gancho": "Bom e barato pro gamer da casa? Guia do Papai número um!",
+    "fala_fecho": "Salva o guia e comenta qual você quer amanhã! Entra no grupo do Papai!",
+    "itens": [
+     {
+      "chave": "shopee-22998719466",
+      "nome_tela": "fone gamer sem fio M90",
+      "nome_fala": "regra um: confere o preço de antes. Fone gamer sem fio",
+      "rotulo": "REGRA 1: PREÇO DE ANTES"
+     },
+     {
+      "chave": "awin-17729-44980103665",
+      "nome_tela": "jogo Death Stranding PS4",
+      "nome_fala": "regra dois: jogo bom não precisa ser lançamento",
+      "rotulo": "REGRA 2: NÃO PRECISA SER LANÇAMENTO"
+     },
+     {
+      "chave": "awin-17729-44980103672",
+      "nome_tela": "jogo Sackboy PS4",
+      "nome_fala": "regra três: um jogo que a família toda joga junto",
+      "rotulo": "REGRA 3: A FAMÍLIA TODA JOGA"
+     }
+    ]
+   },
+   "meta": "2+ salvamentos e 1+ comentário pedindo o próximo guia; views acima da média dos últimos 5 (TikTok 81,8; IG 53,2)",
+   "prazo": "2026-12-23",
+   "status": "testar",
+   "resultado": null
+  },
+  {
+   "id": "R13",
+   "nome": "Escada de preço: o mesmo presente pra 3 bolsos",
+   "tipo": "reels_tiktok",
+   "origem": "Promobit, ofertas em destaque de 09/12: a oferta 'guarda-chuva' da Amazon (Galaxy Watch8, iPhone e outros, 'a partir de R$ 799') teve 774 votos. O padrão é uma vitrine com várias faixas de preço do mesmo tipo de presente: cada pessoa acha o seu bolso.",
+   "evidencia": "https://www.promobit.com.br/ (09/12): 12 destaques, 1.042 votos, média 86,8. Guarda-chuva Amazon 774 = 8,9x a média (fora da curva). Depois: PS5 Slim 50, cupom Casa e Cozinha 48, Smart TV 43'' 45; Spider-Man PS5 foi o mais comentado (8). Relógio Casio segue em destaque (22 votos, reforça a R08).",
+   "receita": {
+    "gancho": "3 preços em escada no 0-1 s: 'R$ 19 / R$ 32 / R$ 56: qual é o seu bolso?'",
+    "estrutura": "0-1,5 s escada de preços + Papai de gorro | 3 degraus, 4 s cada, do mais barato ao mais caro, mesmo tipo de presente (som) | 2 s 'tem pra todo bolso' | 2 s chamada",
+    "duracao_s": 20,
+    "texto_tela": "degrau 1/2/3 com preço de/por e o que muda de um pro outro",
+    "chamada": "Comenta 1, 2 ou 3 (qual bolso) + grupo do Papai",
+    "formato": "Reels/TikTok",
+    "tema": "presente de som/tecnologia pra família toda",
+    "faixa_preco": "R$ 19 a R$ 56"
+   },
+   "adaptacao": "Estilo C com a contagem trocada por degraus (3 = mais barato... 1 = mais completo); o Papai realista de gorro subindo a escada no gancho; voz padrão; paleta fixa (degraus em violeta #5B2EFF, preço em limão #C6F432, contorno #1A0B5C); 1080x1920; #publi, 'preços podem mudar', rótulo de IA. Sem marca de terceiros na tela além do nome do produto.",
+   "pedido_modelo": {
+    "nome": "<DD-MM>_escada_de_preco",
+    "estilo": "C",
+    "papai": [
+     "presentes_entregando_caixa_fa818719",
+     2
+    ],
+    "gancho": {
+     "linhas": [
+      "QUAL É O",
+      "SEU BOLSO?"
+     ]
+    },
+    "fala_gancho": "Som pra todo bolso? O Papai achou!",
+    "fala_fecho": "Comenta seu bolso e entra no grupo!",
+    "itens": [
+     {
+      "chave": "shopee-18099964785",
+      "nome_tela": "fone bluetooth A31",
+      "nome_fala": "fone bluetooth",
+      "rotulo": "BOLSO APERTADO"
+     },
+     {
+      "chave": "shopee-58272890980",
+      "nome_tela": "fone bluetooth X55 com visor LED",
+      "nome_fala": "fone com visor",
+      "rotulo": "BOLSO MÉDIO"
+     },
+     {
+      "chave": "shopee-58207145524",
+      "nome_tela": "caixa de som à prova d'água",
+      "nome_fala": "caixa de som",
+      "rotulo": "BOLSO FOLGADO"
+     }
+    ]
+   },
+   "meta": "1+ comentário e views acima da média dos últimos 5 (31,8 no IG)",
+   "prazo": "2026-12-23",
+   "status": "testar",
+   "resultado": null,
+   "reforco_10-12": "Promobit 10/12: de novo a oferta 'guarda-chuva' lidera: 'Shopee com até 70% OFF' (a partir de R$ 53,87) com 1.380 votos vs ~22 das outras 10 ofertas do dia (média sem ela 17,1) = 60x+. 2º dia seguido em que a vitrine com várias faixas de preço é a mais votada: subir a R13 na fila."
+  },
+  {
    "id": "R12",
    "nome": "Amigo secreto da média: o Papai gastou menos que R$ 74",
    "tipo": "reels_tiktok",
@@ -372,25 +875,194 @@
    "resultado": null
   },
   {
-   "id": "R02",
-   "nome": "Shopee x Mercado Livre: o Papai comparou (12.12)",
+   "id": "R14",
+   "nome": "Querido Papai Noel, eu sou adulto: a lista útil do Papai",
    "tipo": "reels_tiktok",
-   "origem": "Vídeos de comparação de preço entre lojas estão entre os mais salvos/compartilhados nos perfis de ofertas em datas de cupom.",
-   "evidencia": "Benchmark 06/12: 12.12 na Shopee e no Mercado Livre; comparação gera salvamento (nosso ponto mais fraco: 0 salvos).",
+   "origem": "Trends de dezembro/2026 no Instagram e TikTok: 'Dear Santa, I'm a size…' (texto na tela 'Querido Papai Noel, meu tamanho é…' + desejo que não tem tamanho, 5-10 s, convite pra comentar o seu) e 'Christmas list as an adult' (lista de Natal de adulto com coisas úteis e chatas da casa, comentários enchem de pedidos). Gancho do tipo 'cena com que todo mundo se identifica' / 'referência a trend'.",
+   "evidencia": "newengen.com/insights/instagram-trends (dez/2026: 'Dear Santa, I'm a Size' em várias listas de trends da semana, usado por salões, lojas e concessionárias; sem contagem). lightreel.ai/blogs/viral-ugc-trends (28/11-05/12: 'adult Christmas list' de @chanbaker 'muito acima dos posts ao redor' do próprio perfil; comentários cheios de pedidos; Instagram premia 'guias puxados por comentário'). virlo.ai (snapshot 10/12, 1,46 mi TikToks): ganchos 'referência a trend' mediana 24.545 views e 30,4% de acerto; 'cena de identificação' 17.516 e 31,1%; 'pergunta' (o nosso padrão) só 15.188 e 26,9%. Sem números por post públicos: entra pelo 'muito acima do próprio perfil' + data, não pelo corte numérico de 3x.",
    "receita": {
-    "gancho": "pergunta 'Shopee ou Mercado Livre?'",
-    "estrutura": "tela dividida com o mesmo produto nas duas lojas, selo 'MAIS BARATO AQUI', 2 a 3 produtos",
-    "duracao_s": 25,
-    "chamada": "Manda pra quem vai comprar no 12.12 + cupons no grupo"
+    "gancho": "texto 'Querido Papai Noel, já sou adulto…' no 0-1 s com o Papai de gorro lendo a cartinha, cara de cansado",
+    "estrutura": "0-2 s 'QUERIDO PAPAI NOEL, JÁ SOU ADULTO' | 3 pedidos úteis, 4 s cada: 'quero…' + produto + preço de/por | 2 s 'O Papai achou tudo abaixo de R$ 51' | 2 s chamada",
+    "duracao_s": 18,
+    "texto_tela": "'EU QUERO:' + nome curto do item + preço em limão; selo 'ADULTO APROVA'",
+    "chamada": "Comenta o item da SUA lista de adulto + manda pra quem só pede coisa útil + grupo do Papai",
+    "formato": "Reels/TikTok",
+    "tema": "presente útil pra casa (pai, mãe, tio, sogra), humor de adulto",
+    "faixa_preco": "R$ 37 a R$ 51"
    },
-   "adaptacao": "Dica do Papai / estilo moderno; só produtos que existem nas duas lojas no docs/ofertas.json.",
-   "meta": "1º vídeo com 3+ salvamentos/compartilhamentos",
-   "prazo": "2026-12-12",
-   "postar_em": "2026-12-11",
+   "adaptacao": "Estilo C (Top 3, vencedor) com tom de Dica do Papai: o Papai realista de gorro e camiseta roxa segurando a cartinha; voz padrão do Papai Noel lendo os pedidos com humor; fundo violeta #5B2EFF, preço e selo em limão #C6F432 com contorno #1A0B5C; 1080x1920; #publi, 'preços podem mudar', rótulo de IA. Sem o áudio da Wham! nem texto em inglês; áudio em alta só pela biblioteca do app, baixinho. Rótulo de público no topo de cada item.",
+   "pedido_modelo": {
+    "nome": "<DD-MM>_lista_de_adulto",
+    "estilo": "C",
+    "papai": [
+     "presentes_segurando_presentes_513da984",
+     2
+    ],
+    "gancho": {
+     "linhas": [
+      "QUERIDO NOEL,",
+      "JÁ SOU ADULTO"
+     ]
+    },
+    "fala_gancho": "Querido Papai Noel, eu já sou adulto. Então eu quero coisa útil!",
+    "fala_fecho": "Comenta o que tem na sua lista e entra no grupo do Papai!",
+    "itens": [
+     {
+      "chave": "shopee-42834864063",
+      "nome_tela": "kit tira pelos 9 peças",
+      "nome_fala": "tira pelos pro sofá",
+      "rotulo": "PRA QUEM TEM PET"
+     },
+     {
+      "chave": "shopee-58273777928",
+      "nome_tela": "garrafa térmica com visor",
+      "nome_fala": "garrafa térmica com termômetro",
+      "rotulo": "PRA QUEM AMA CAFÉ"
+     },
+     {
+      "chave": "shopee-58251721345",
+      "nome_tela": "kit 6 potes de tempero",
+      "nome_fala": "potes de tempero de vidro",
+      "rotulo": "PRA QUEM COZINHA"
+     }
+    ]
+   },
+   "meta": "2+ comentários e views acima da média dos últimos 5 (TikTok 81,8; IG 46,8)",
+   "prazo": "2026-12-22",
    "status": "testar",
    "resultado": null,
-   "nota_11-12": "Não produzida: docs/ofertas.json não tem Mercado Livre (sem produto igual nas duas lojas). Prazo 12/12 vence; precisa de ofertas ML no robô para testar.",
-   "nota_12-12": "Prazo venceu (12.12) sem ir ao ar. Fica arquivada para o 1.1/Liquida de janeiro; não entra na ordem."
+   "nota_16-12": "Reforço: o formato 'What do you want for Christmas? Me:' (pergunta + 'Eu:' + 1 produto por batida, lista pronta pra print) teve 146 mil views em @dilya.ugc e ~10 mil Reels no áudio (chatfuel.com/blog/instagram-reels-trends, 15/12). Na versão do Papai: 'O que o Papai quer de Natal? Eu:' — usar como gancho alternativo desta receita. Produtos de R14 saíram do site: trocar antes de gerar."
+  },
+  {
+   "id": "R17",
+   "nome": "Presente que não vira tralha (o Papai só dá o que se usa todo dia)",
+   "tipo": "reels_tiktok",
+   "origem": "Relatório lightreel (semana 28/11-05/12): a crítica ao consumo de fim de ano ('anti-overconsumption') foi a reação mais clara da semana, ao lado de hauls e listas. O ângulo que viraliza: presente útil, de uso diário, contra a 'tralha' que vai pro armário.",
+   "evidencia": "https://lightreel.ai/blogs/viral-ugc-trends (6 trends da semana; reação ao consumo citada como 'a tensão mais clara', criadores @commonsearth e @llindseycooper; sem números por post). Sem números públicos: não passa no corte de 3x; entra porque casa com a honestidade do Papai e porque nossos posts de 'útil' na legenda (Amigo secreto sem errar, 69 views TikTok) ficaram na média, não abaixo.",
+   "receita": {
+    "gancho": "'NÃO DÁ TRALHA!' em limão + caixa de enfeite inútil sendo descartada no 0-1 s",
+    "estrutura": "0-1,5 s 'Não dá tralha' + Papai de gorro balançando a cabeça | 3 presentes de uso diário, 4 s cada, com 'usa X vezes por dia' | 2 s 'presente bom é o que se usa' | 2 s chamada",
+    "duracao_s": 20,
+    "texto_tela": "'USA TODO DIA' + preço de/por em limão",
+    "chamada": "Manda pra quem só dá tralha no Natal + grupo do Papai",
+    "formato": "Reels/TikTok",
+    "tema": "presente útil pra família toda",
+    "faixa_preco": "R$ 16 a R$ 55"
+   },
+   "adaptacao": "Estilo C (Top 3, vencedor) com tom de Dica do Papai, bem-humorado e sem julgar quem compra: o Papai realista de gorro e camiseta roxa; voz padrão; paleta fixa (fundo violeta #5B2EFF, selo limão #C6F432, contorno #1A0B5C); 1080x1920; #publi, 'preços podem mudar', rótulo de IA. Não mostrar marca ou produto real de terceiros como 'tralha' (usar objeto genérico desenhado).",
+   "pedido_modelo": {
+    "nome": "<DD-MM>_nao_da_tralha",
+    "estilo": "C",
+    "papai": [
+     "presentes_segurando_presentes_513da984",
+     2
+    ],
+    "gancho": {
+     "linhas": [
+      "NÃO DÁ",
+      "TRALHA!"
+     ]
+    },
+    "fala_gancho": "Esse Natal, não dá tralha! O Papai só dá o que se usa todo dia!",
+    "fala_fecho": "Manda pra quem só dá tralha e entra no grupo do Papai!",
+    "itens": [
+     {
+      "chave": "shopee-58216199655",
+      "nome_tela": "cabo carregador 3 em 1",
+      "nome_fala": "cabo carregador três em um",
+      "rotulo": "USA TODO DIA"
+     },
+     {
+      "chave": "shopee-58251774776",
+      "nome_tela": "copo térmico de café com visor",
+      "nome_fala": "copo térmico de café",
+      "rotulo": "PRA QUEM AMA CAFÉ"
+     },
+     {
+      "chave": "awin-108626-40352632316",
+      "nome_tela": "liquidificador Arno Power Mix",
+      "nome_fala": "liquidificador Arno",
+      "rotulo": "PRA CASA TODA"
+     }
+    ]
+   },
+   "meta": "2+ compartilhamentos e views acima da média dos últimos 5 (TikTok 81,8; IG 53,2)",
+   "prazo": "2026-12-23",
+   "status": "testar",
+   "resultado": null
+  },
+  {
+   "id": "R15",
+   "nome": "A árvore do Papai: cada enfeite é um achado (carrossel)",
+   "tipo": "carrossel",
+   "origem": "Trend 'My Kind of Christmas Tree' (Instagram, dez/2026): árvore desenhada em que os enfeites são produtos recortados, o campeão de vendas vira a estrela do topo; lâmina 2 com a árvore vazia pra pessoa montar a dela e marcar. Formato sem áudio, feito pra salvar e comentar (nossa dor: 0 salvamentos em quase todos os Reels).",
+   "evidencia": "newengen.com/insights/instagram-trends (dez/2026: aparece em 'várias listas de trends da semana'; sem contagem). Promobit 10/12: vitrine com várias faixas de preço segue a mais votada (1.380 votos, 60x+ as outras), o mesmo princípio de 'vários presentes numa peça só'. Sem números por post públicos: entra pela data e pelo formato que pede salvamento, não pelo corte de 3x.",
+   "receita": {
+    "gancho": "lâmina 1: árvore violeta com 7 achados como enfeites + título 'A ÁRVORE DO PAPAI' e 'tudo até R$ 60'",
+    "estrutura": "L1 árvore cheia (gancho) | L2-L4 zoom em 2-3 enfeites por lâmina com preço de/por e pra quem é | L5 árvore vazia 'MONTA A SUA: comenta 3 enfeites' | L6 'VER TODOS NO SITE' + grupo /zap",
+    "duracao_s": null,
+    "texto_tela": "preço em limão em cada bola; estrela do topo = o mais desejado",
+    "chamada": "Salva pra montar a sua + comenta os 3 enfeites da sua árvore + grupo do Papai",
+    "formato": "Carrossel Instagram (6 lâminas, 1080x1350) + versão foto no TikTok",
+    "tema": "presentes da família toda até R$ 60",
+    "faixa_preco": "R$ 20 a R$ 59"
+   },
+   "adaptacao": "Carrossel padrão do estúdio: fundo violeta #5B2EFF, árvore desenhada em violeta escuro #1A0B5C, preços em limão #C6F432; o Papai realista de gorro ao pé da árvore na L1 e na L6; última lâmina 'VER TODOS NO SITE' + 'GRUPO NO WHATSAPP: opapaiachou.com.br/zap'; #publi, 'preços podem mudar', rótulo de IA. Fotos dos produtos com fundo removido (só fotos das lojas). Se o Gerente só puder vídeo, vira estilo B: a câmera desce da estrela até a base, um enfeite por vez (20 s).",
+   "pedido_modelo": {
+    "nome": "<DD-MM>_arvore_do_papai",
+    "estilo": "carrossel",
+    "papai": [
+     "presentes_segurando_presentes_513da984",
+     2
+    ],
+    "gancho": {
+     "linhas": [
+      "A ÁRVORE",
+      "DO PAPAI"
+     ]
+    },
+    "estrela": {
+     "chave": "awin-108626-40352632434",
+     "nome_tela": "mixer Arno 3 em 1",
+     "rotulo": "A ESTRELA"
+    },
+    "itens": [
+     {
+      "chave": "awin-30511-34318765967",
+      "nome_tela": "LEGO DOTS",
+      "rotulo": "PRA CRIANÇADA"
+     },
+     {
+      "chave": "shopee-58205995847",
+      "nome_tela": "mini impressora de fotos",
+      "rotulo": "PRA ADOLESCENTE"
+     },
+     {
+      "chave": "awin-127159-45404638378",
+      "nome_tela": "lip oil Océane",
+      "rotulo": "PRA ELA"
+     },
+     {
+      "chave": "shopee-58201605532",
+      "nome_tela": "kit churrasco inox",
+      "rotulo": "PRO PAI"
+     },
+     {
+      "chave": "awin-17729-43030584324",
+      "nome_tela": "suporte de notebook",
+      "rotulo": "PRA QUEM TRABALHA"
+     },
+     {
+      "chave": "awin-30511-46878379552",
+      "nome_tela": "chaveiro LEGO dourado",
+      "rotulo": "AMIGO SECRETO"
+     }
+    ]
+   },
+   "meta": "3+ salvamentos e 2+ comentários (hoje: 0 salvamentos na maioria)",
+   "prazo": "2026-12-20",
+   "status": "testar",
+   "resultado": null
   },
   {
    "id": "R08",
@@ -522,122 +1194,6 @@
    "resultado": null
   },
   {
-   "id": "R13",
-   "nome": "Escada de preço: o mesmo presente pra 3 bolsos",
-   "tipo": "reels_tiktok",
-   "origem": "Promobit, ofertas em destaque de 09/12: a oferta 'guarda-chuva' da Amazon (Galaxy Watch8, iPhone e outros, 'a partir de R$ 799') teve 774 votos. O padrão é uma vitrine com várias faixas de preço do mesmo tipo de presente: cada pessoa acha o seu bolso.",
-   "evidencia": "https://www.promobit.com.br/ (09/12): 12 destaques, 1.042 votos, média 86,8. Guarda-chuva Amazon 774 = 8,9x a média (fora da curva). Depois: PS5 Slim 50, cupom Casa e Cozinha 48, Smart TV 43'' 45; Spider-Man PS5 foi o mais comentado (8). Relógio Casio segue em destaque (22 votos, reforça a R08).",
-   "receita": {
-    "gancho": "3 preços em escada no 0-1 s: 'R$ 19 / R$ 32 / R$ 56: qual é o seu bolso?'",
-    "estrutura": "0-1,5 s escada de preços + Papai de gorro | 3 degraus, 4 s cada, do mais barato ao mais caro, mesmo tipo de presente (som) | 2 s 'tem pra todo bolso' | 2 s chamada",
-    "duracao_s": 20,
-    "texto_tela": "degrau 1/2/3 com preço de/por e o que muda de um pro outro",
-    "chamada": "Comenta 1, 2 ou 3 (qual bolso) + grupo do Papai",
-    "formato": "Reels/TikTok",
-    "tema": "presente de som/tecnologia pra família toda",
-    "faixa_preco": "R$ 19 a R$ 56"
-   },
-   "adaptacao": "Estilo C com a contagem trocada por degraus (3 = mais barato... 1 = mais completo); o Papai realista de gorro subindo a escada no gancho; voz padrão; paleta fixa (degraus em violeta #5B2EFF, preço em limão #C6F432, contorno #1A0B5C); 1080x1920; #publi, 'preços podem mudar', rótulo de IA. Sem marca de terceiros na tela além do nome do produto.",
-   "pedido_modelo": {
-    "nome": "<DD-MM>_escada_de_preco",
-    "estilo": "C",
-    "papai": [
-     "presentes_entregando_caixa_fa818719",
-     2
-    ],
-    "gancho": {
-     "linhas": [
-      "QUAL É O",
-      "SEU BOLSO?"
-     ]
-    },
-    "fala_gancho": "Som pra todo bolso? O Papai achou!",
-    "fala_fecho": "Comenta seu bolso e entra no grupo!",
-    "itens": [
-     {
-      "chave": "shopee-18099964785",
-      "nome_tela": "fone bluetooth A31",
-      "nome_fala": "fone bluetooth",
-      "rotulo": "BOLSO APERTADO"
-     },
-     {
-      "chave": "shopee-58272890980",
-      "nome_tela": "fone bluetooth X55 com visor LED",
-      "nome_fala": "fone com visor",
-      "rotulo": "BOLSO MÉDIO"
-     },
-     {
-      "chave": "shopee-58207145524",
-      "nome_tela": "caixa de som à prova d'água",
-      "nome_fala": "caixa de som",
-      "rotulo": "BOLSO FOLGADO"
-     }
-    ]
-   },
-   "meta": "1+ comentário e views acima da média dos últimos 5 (31,8 no IG)",
-   "prazo": "2026-12-23",
-   "status": "testar",
-   "resultado": null,
-   "reforco_10-12": "Promobit 10/12: de novo a oferta 'guarda-chuva' lidera: 'Shopee com até 70% OFF' (a partir de R$ 53,87) com 1.380 votos vs ~22 das outras 10 ofertas do dia (média sem ela 17,1) = 60x+. 2º dia seguido em que a vitrine com várias faixas de preço é a mais votada: subir a R13 na fila."
-  },
-  {
-   "id": "R03",
-   "nome": "Contagem regressiva 12.12 (Story)",
-   "tipo": "story",
-   "origem": "Perfis de cupom fazem Story diário 'faltam X dias' com enquete.",
-   "evidencia": "'Faltam 7 dias pra Black Friday' foi nosso melhor TikTok (104 views).",
-   "receita": {
-    "gancho": "número gigante 'FALTAM X DIAS'",
-    "estrutura": "1 Story por dia de 08 a 12/12 + enquete 'Vai comprar o quê?'",
-    "duracao_s": 8,
-    "chamada": "adesivo de link para opapaiachou.com.br/zap?z=story"
-   },
-   "adaptacao": "Estilo story; Papai de gorro apontando para o número.",
-   "meta": "toques no adesivo do grupo",
-   "prazo": "2026-12-12",
-   "status": "testar",
-   "resultado": null,
-   "nota_09-12": "Sem Story de 08/12 confirmado. Restam 09 a 12/12: 'FALTAM 3 DIAS' hoje.",
-   "nota_11-12": "Sem Story registrado de 08 a 10/12. Último: 'AMANHÃ É 12.12' hoje 11/12 (adesivo /zap?z=story).",
-   "nota_12-12": "Prazo venceu (12.12) sem ir ao ar. Fica arquivada para o 1.1/Liquida de janeiro; não entra na ordem."
-  },
-  {
-   "id": "R06",
-   "nome": "Anúncio de pesquisa com preço e prazo",
-   "tipo": "anuncio_google",
-   "origem": "Anúncios de presentes de Natal que rodam há semanas na Central de Transparência do Google usam preço no título e prazo de entrega.",
-   "evidencia": "A conferir pelo Analista em adstransparency.google.com (anúncios ativos há 14+ dias). 07/12: a página não abre pela leitura automática (sem dados).",
-   "receita": {
-    "titulos": [
-     "Presentes até R$ 50",
-     "Chega Antes do Natal",
-     "Preço Conferido Hoje"
-    ],
-    "descricao": "padrão: benefício + prova + chamada"
-   },
-   "adaptacao": "Gestor de campanhas troca títulos/descrições sem aumentar verba; sem nome de loja de terceiros.",
-   "meta": "CTR acima do atual",
-   "status": "empate",
-   "no_ar": {
-    "data": "2026-12-07",
-    "onde": "Google Ads, anúncio responsivo da campanha 'Natal 2026 - Pesquisa - Presentes'",
-    "mudanca": "+3 títulos: 'Preço Conferido Hoje', 'Escolha Já Antes do Natal', 'Achados de Natal Conferidos' ('Presentes Até R$ 50' já existia; sem 'Chega Antes do Natal' para não prometer prazo); descrição 1 -> 'Presentes até R$ 50, 100 e 200 com preço conferido hoje no histórico. Veja as ideias!'",
-    "ctr_antes": "0,75% (01-06/12: 93 cliques / 12.366 impr., CPC méd. R$ 0,18)"
-   },
-   "resultado": {
-    "data": "2026-12-10",
-    "ctr_antes": "0,75%",
-    "ctr_depois": "0,74% (08-09/12: 60 cliques / 8.113 impr., CPC R$ 0,19, R$ 11,50)",
-    "conclusao": "empate: títulos de preço conferido não mudaram o CTR; manter os títulos (sem piora) e testar outro ângulo quando a campanha voltar."
-   },
-   "medicao_07-12": "Medir CTR do anúncio em 09-10/12 vs 0,75%. Obs.: no mesmo dia entraram 14 negativas e 4 palavras 'prendas' foram pausadas (também podem subir o CTR).",
-   "medicao_08-12": "Só ~24 h no ar: aguardando. Medir CTR em 09-10/12 vs 0,75%.",
-   "medicao_gestor_08-12": "Parcial (dados até 07/12): dia 07/12 = 68 cliques / 9.881 impr. = CTR 0,69% (abaixo de 0,75%, mas é o dia da troca; o Google ainda está aprendendo as combinações). Acumulado 01-07/12: 161 cliques, 22.247 impr., CTR 0,72%, CPC R$ 0,18, R$ 28,80. +9 negativas em 08/12 (navidad, [o natal], mickey, squishy, \"stuffed toy\", nestlé, nestle, \"feito em casa\", \"papai noel quero\"). Medida final segue para 09-10/12.",
-   "medicao_09-12": "Sem dados pelo Analista: o Google Ads não está ligado ao Metricool (consulta de campanhas 07-08/12 vazia). O Gestor de campanhas fecha a medida em 10/12 vs CTR 0,75%.",
-   "medicao_10-12": "Sem dados pelo Analista (Google Ads fora do Metricool). Hoje é o dia do Gestor fechar vs CTR 0,75%; registrar o resultado aqui.",
-   "medicao_gestor_10-12": "Fechado: CTR 08-09/12 = 0,74% vs 0,75% antes -> empate. Campanha PAROU: saldo pré-pago acabou (R$ 0,08 de R$ 40; gasto total R$ 39,92, ~221 cliques, CPC R$ 0,18). Volta só se o Bruno adicionar fundos."
-  },
-  {
    "id": "R09",
    "nome": "Anúncio Meta: 1 destinatário + prazo (Natal)",
    "tipo": "anuncio_meta",
@@ -669,24 +1225,20 @@
    "nota_10-12": "Meta sem campanha ativa (impulsionamento concluído). Aviso de verificação da conta no Gerenciador. Segue precisando de verba aprovada pelo Bruno."
   },
   {
-   "id": "R14",
-   "nome": "Querido Papai Noel, eu sou adulto: a lista útil do Papai",
+   "id": "R01",
+   "nome": "Preço no 1º segundo (anti-pulo)",
    "tipo": "reels_tiktok",
-   "origem": "Trends de dezembro/2026 no Instagram e TikTok: 'Dear Santa, I'm a size…' (texto na tela 'Querido Papai Noel, meu tamanho é…' + desejo que não tem tamanho, 5-10 s, convite pra comentar o seu) e 'Christmas list as an adult' (lista de Natal de adulto com coisas úteis e chatas da casa, comentários enchem de pedidos). Gancho do tipo 'cena com que todo mundo se identifica' / 'referência a trend'.",
-   "evidencia": "newengen.com/insights/instagram-trends (dez/2026: 'Dear Santa, I'm a Size' em várias listas de trends da semana, usado por salões, lojas e concessionárias; sem contagem). lightreel.ai/blogs/viral-ugc-trends (28/11-05/12: 'adult Christmas list' de @chanbaker 'muito acima dos posts ao redor' do próprio perfil; comentários cheios de pedidos; Instagram premia 'guias puxados por comentário'). virlo.ai (snapshot 10/12, 1,46 mi TikToks): ganchos 'referência a trend' mediana 24.545 views e 30,4% de acerto; 'cena de identificação' 17.516 e 31,1%; 'pergunta' (o nosso padrão) só 15.188 e 26,9%. Sem números por post públicos: entra pelo 'muito acima do próprio perfil' + data, não pelo corte numérico de 3x.",
+   "origem": "Padrão dos perfis de achadinhos que mais crescem: abrem com o preço gigante antes de qualquer título (benchmark 06/12).",
+   "evidencia": "Nossos Reels com título primeiro têm 50% a 86% de pulo nos 3 s; Top 3 até R$ 50 (preço no título) foi o melhor (65 views).",
    "receita": {
-    "gancho": "texto 'Querido Papai Noel, já sou adulto…' no 0-1 s com o Papai de gorro lendo a cartinha, cara de cansado",
-    "estrutura": "0-2 s 'QUERIDO PAPAI NOEL, JÁ SOU ADULTO' | 3 pedidos úteis, 4 s cada: 'quero…' + produto + preço de/por | 2 s 'O Papai achou tudo abaixo de R$ 51' | 2 s chamada",
-    "duracao_s": 18,
-    "texto_tela": "'EU QUERO:' + nome curto do item + preço em limão; selo 'ADULTO APROVA'",
-    "chamada": "Comenta o item da SUA lista de adulto + manda pra quem só pede coisa útil + grupo do Papai",
-    "formato": "Reels/TikTok",
-    "tema": "presente útil pra casa (pai, mãe, tio, sogra), humor de adulto",
-    "faixa_preco": "R$ 37 a R$ 51"
+    "gancho": "preço mais baixo gigante + '?!' no 0-1 s, rosto do Papai junto",
+    "estrutura": "0-1 s preço | 1-2 s 'O Papai achou!' | 3 produtos de 3-4 s | 2 s chamada",
+    "duracao_s": 20,
+    "chamada": "Salva pra lembrar no amigo secreto + grupo"
    },
-   "adaptacao": "Estilo C (Top 3, vencedor) com tom de Dica do Papai: o Papai realista de gorro e camiseta roxa segurando a cartinha; voz padrão do Papai Noel lendo os pedidos com humor; fundo violeta #5B2EFF, preço e selo em limão #C6F432 com contorno #1A0B5C; 1080x1920; #publi, 'preços podem mudar', rótulo de IA. Sem o áudio da Wham! nem texto em inglês; áudio em alta só pela biblioteca do app, baixinho. Rótulo de público no topo de cada item.",
+   "adaptacao": "Estilo C com gancho de 2 linhas: a 1ª é o menor preço do vídeo.",
    "pedido_modelo": {
-    "nome": "<DD-MM>_lista_de_adulto",
+    "nome": "<DD-MM>_preco_primeiro",
     "estilo": "C",
     "papai": [
      "presentes_segurando_presentes_513da984",
@@ -694,620 +1246,123 @@
     ],
     "gancho": {
      "linhas": [
-      "QUERIDO NOEL,",
-      "JÁ SOU ADULTO"
+      "R$ 19,99?!",
+      "O PAPAI ACHOU"
      ]
     },
-    "fala_gancho": "Querido Papai Noel, eu já sou adulto. Então eu quero coisa útil!",
-    "fala_fecho": "Comenta o que tem na sua lista e entra no grupo do Papai!",
+    "fala_gancho": "Dezenove e noventa e nove?! O Papai achou! Top 3 presentes baratinhos!",
+    "fala_fecho": "Salva pra lembrar! Link na bio e entra no grupo do Papai!",
     "itens": [
-     {
-      "chave": "shopee-42834864063",
-      "nome_tela": "kit tira pelos 9 peças",
-      "nome_fala": "tira pelos pro sofá",
-      "rotulo": "PRA QUEM TEM PET"
-     },
-     {
-      "chave": "shopee-58273777928",
-      "nome_tela": "garrafa térmica com visor",
-      "nome_fala": "garrafa térmica com termômetro",
-      "rotulo": "PRA QUEM AMA CAFÉ"
-     },
-     {
-      "chave": "shopee-58251721345",
-      "nome_tela": "kit 6 potes de tempero",
-      "nome_fala": "potes de tempero de vidro",
-      "rotulo": "PRA QUEM COZINHA"
-     }
+     "<3 chaves do docs/ofertas.json, a mais barata como nº 3, com foto>"
     ]
    },
-   "meta": "2+ comentários e views acima da média dos últimos 5 (TikTok 81,8; IG 46,8)",
-   "prazo": "2026-12-22",
-   "status": "testar",
-   "resultado": null,
-   "nota_16-12": "Reforço: o formato 'What do you want for Christmas? Me:' (pergunta + 'Eu:' + 1 produto por batida, lista pronta pra print) teve 146 mil views em @dilya.ugc e ~10 mil Reels no áudio (chatfuel.com/blog/instagram-reels-trends, 15/12). Na versão do Papai: 'O que o Papai quer de Natal? Eu:' — usar como gancho alternativo desta receita. Produtos de R14 saíram do site: trocar antes de gerar."
-  },
-  {
-   "id": "R15",
-   "nome": "A árvore do Papai: cada enfeite é um achado (carrossel)",
-   "tipo": "carrossel",
-   "origem": "Trend 'My Kind of Christmas Tree' (Instagram, dez/2026): árvore desenhada em que os enfeites são produtos recortados, o campeão de vendas vira a estrela do topo; lâmina 2 com a árvore vazia pra pessoa montar a dela e marcar. Formato sem áudio, feito pra salvar e comentar (nossa dor: 0 salvamentos em quase todos os Reels).",
-   "evidencia": "newengen.com/insights/instagram-trends (dez/2026: aparece em 'várias listas de trends da semana'; sem contagem). Promobit 10/12: vitrine com várias faixas de preço segue a mais votada (1.380 votos, 60x+ as outras), o mesmo princípio de 'vários presentes numa peça só'. Sem números por post públicos: entra pela data e pelo formato que pede salvamento, não pelo corte de 3x.",
-   "receita": {
-    "gancho": "lâmina 1: árvore violeta com 7 achados como enfeites + título 'A ÁRVORE DO PAPAI' e 'tudo até R$ 60'",
-    "estrutura": "L1 árvore cheia (gancho) | L2-L4 zoom em 2-3 enfeites por lâmina com preço de/por e pra quem é | L5 árvore vazia 'MONTA A SUA: comenta 3 enfeites' | L6 'VER TODOS NO SITE' + grupo /zap",
-    "duracao_s": null,
-    "texto_tela": "preço em limão em cada bola; estrela do topo = o mais desejado",
-    "chamada": "Salva pra montar a sua + comenta os 3 enfeites da sua árvore + grupo do Papai",
-    "formato": "Carrossel Instagram (6 lâminas, 1080x1350) + versão foto no TikTok",
-    "tema": "presentes da família toda até R$ 60",
-    "faixa_preco": "R$ 20 a R$ 59"
-   },
-   "adaptacao": "Carrossel padrão do estúdio: fundo violeta #5B2EFF, árvore desenhada em violeta escuro #1A0B5C, preços em limão #C6F432; o Papai realista de gorro ao pé da árvore na L1 e na L6; última lâmina 'VER TODOS NO SITE' + 'GRUPO NO WHATSAPP: opapaiachou.com.br/zap'; #publi, 'preços podem mudar', rótulo de IA. Fotos dos produtos com fundo removido (só fotos das lojas). Se o Gerente só puder vídeo, vira estilo B: a câmera desce da estrela até a base, um enfeite por vez (20 s).",
-   "pedido_modelo": {
-    "nome": "<DD-MM>_arvore_do_papai",
-    "estilo": "carrossel",
-    "papai": [
-     "presentes_segurando_presentes_513da984",
-     2
-    ],
-    "gancho": {
-     "linhas": [
-      "A ÁRVORE",
-      "DO PAPAI"
-     ]
-    },
-    "estrela": {
-     "chave": "awin-108626-40352632434",
-     "nome_tela": "mixer Arno 3 em 1",
-     "rotulo": "A ESTRELA"
-    },
-    "itens": [
-     {
-      "chave": "awin-30511-34318765967",
-      "nome_tela": "LEGO DOTS",
-      "rotulo": "PRA CRIANÇADA"
-     },
-     {
-      "chave": "shopee-58205995847",
-      "nome_tela": "mini impressora de fotos",
-      "rotulo": "PRA ADOLESCENTE"
-     },
-     {
-      "chave": "awin-127159-45404638378",
-      "nome_tela": "lip oil Océane",
-      "rotulo": "PRA ELA"
-     },
-     {
-      "chave": "shopee-58201605532",
-      "nome_tela": "kit churrasco inox",
-      "rotulo": "PRO PAI"
-     },
-     {
-      "chave": "awin-17729-43030584324",
-      "nome_tela": "suporte de notebook",
-      "rotulo": "PRA QUEM TRABALHA"
-     },
-     {
-      "chave": "awin-30511-46878379552",
-      "nome_tela": "chaveiro LEGO dourado",
-      "rotulo": "AMIGO SECRETO"
-     }
-    ]
-   },
-   "meta": "3+ salvamentos e 2+ comentários (hoje: 0 salvamentos na maioria)",
+   "meta": "pulo nos 3 s abaixo de 50%",
    "prazo": "2026-12-20",
    "status": "testar",
-   "resultado": null
-  },
-  {
-   "id": "R16",
-   "nome": "Bom e barato: o guia do Papai (série numerada)",
-   "tipo": "reels_tiktok",
-   "origem": "Promobit, ofertas em destaque de 11/12: a mais votada do dia não é produto, é um GUIA ('placa de vídeo boa e barata em 2026', KaBuM!). Reforço: relatório lightreel (28/11-05/12) aponta 'utilidade específica antes da explicação' e 'séries numeradas de guia de presentes' entre as 6 trends que mais se espalham.",
-   "evidencia": "https://www.promobit.com.br/ (11/12 ~04h): 12 destaques, 687 votos, média 57,3. Guia 'boa e barata' 487 votos e 10 comentários = 8,5x a média e o mais comentado (fora da curva). Depois: iPhone 18 Pro Max 223 (3,9x, caro demais pro nosso público). https://lightreel.ai/blogs/viral-ugc-trends (sem números por post). Nosso dado: Dica do Papai já é formato vencedor; gamer foi um dos melhores TikToks (97 views, 04/12).",
-   "receita": {
-    "gancho": "'BOM E BARATO' gigante + 'Guia do Papai nº 1' no 0-1 s, já mostrando o 1º achado (resultado antes da explicação)",
-    "estrutura": "0-1,5 s título + achado | 3 regras do Papai, 4 s cada (1 regra = 1 produto: 'confere o preço de antes', 'serve pra mais de um', 'a família toda usa') | 2 s 'Guia nº 2 amanhã' | 2 s chamada",
-    "duracao_s": 20,
-    "texto_tela": "REGRA 1/2/3 em limão + preço de/por; selo 'GUIA DO PAPAI Nº 1'",
-    "chamada": "Salva o guia + comenta qual guia você quer amanhã (gamer, criança, casa) + grupo do Papai",
-    "formato": "Reels/TikTok, série diária numerada até o Natal",
-    "tema": "gamer da casa (nº 1); depois criança, casa, amigo secreto",
-    "faixa_preco": "R$ 25 a R$ 107"
-   },
-   "adaptacao": "Dica do Papai (vencedor) com cara de série: o Papai realista de gorro e camiseta roxa ensinando com o dedo levantado (1, 2, 3); voz padrão; fundo violeta #5B2EFF, regras em limão #C6F432 com contorno #1A0B5C; 1080x1920; #publi, 'preços podem mudar', rótulo de IA. Sem marca da loja na tela além do nome do produto. A numeração (nº 1, nº 2…) é a identidade da série: manter igual em todos os episódios.",
-   "pedido_modelo": {
-    "nome": "<DD-MM>_guia_bom_barato_01",
-    "estilo": "C",
-    "papai": [
-     "presentes_segurando_presentes_513da984",
-     2
-    ],
-    "gancho": {
-     "linhas": [
-      "BOM E BARATO",
-      "GUIA DO PAPAI Nº 1"
-     ]
-    },
-    "fala_gancho": "Bom e barato pro gamer da casa? Guia do Papai número um!",
-    "fala_fecho": "Salva o guia e comenta qual você quer amanhã! Entra no grupo do Papai!",
-    "itens": [
-     {
-      "chave": "shopee-22998719466",
-      "nome_tela": "fone gamer sem fio M90",
-      "nome_fala": "regra um: confere o preço de antes. Fone gamer sem fio",
-      "rotulo": "REGRA 1: PREÇO DE ANTES"
-     },
-     {
-      "chave": "awin-17729-44980103665",
-      "nome_tela": "jogo Death Stranding PS4",
-      "nome_fala": "regra dois: jogo bom não precisa ser lançamento",
-      "rotulo": "REGRA 2: NÃO PRECISA SER LANÇAMENTO"
-     },
-     {
-      "chave": "awin-17729-44980103672",
-      "nome_tela": "jogo Sackboy PS4",
-      "nome_fala": "regra três: um jogo que a família toda joga junto",
-      "rotulo": "REGRA 3: A FAMÍLIA TODA JOGA"
-     }
+   "no_ar": {
+    "data": "2026-12-07",
+    "video": "07-12_preco_primeiro",
+    "redes": [
+     "instagram",
+     "tiktok"
     ]
    },
-   "meta": "2+ salvamentos e 1+ comentário pedindo o próximo guia; views acima da média dos últimos 5 (TikTok 81,8; IG 53,2)",
-   "prazo": "2026-12-23",
-   "status": "testar",
-   "resultado": null
-  },
-  {
-   "id": "R17",
-   "nome": "Presente que não vira tralha (o Papai só dá o que se usa todo dia)",
-   "tipo": "reels_tiktok",
-   "origem": "Relatório lightreel (semana 28/11-05/12): a crítica ao consumo de fim de ano ('anti-overconsumption') foi a reação mais clara da semana, ao lado de hauls e listas. O ângulo que viraliza: presente útil, de uso diário, contra a 'tralha' que vai pro armário.",
-   "evidencia": "https://lightreel.ai/blogs/viral-ugc-trends (6 trends da semana; reação ao consumo citada como 'a tensão mais clara', criadores @commonsearth e @llindseycooper; sem números por post). Sem números públicos: não passa no corte de 3x; entra porque casa com a honestidade do Papai e porque nossos posts de 'útil' na legenda (Amigo secreto sem errar, 69 views TikTok) ficaram na média, não abaixo.",
-   "receita": {
-    "gancho": "'NÃO DÁ TRALHA!' em limão + caixa de enfeite inútil sendo descartada no 0-1 s",
-    "estrutura": "0-1,5 s 'Não dá tralha' + Papai de gorro balançando a cabeça | 3 presentes de uso diário, 4 s cada, com 'usa X vezes por dia' | 2 s 'presente bom é o que se usa' | 2 s chamada",
-    "duracao_s": 20,
-    "texto_tela": "'USA TODO DIA' + preço de/por em limão",
-    "chamada": "Manda pra quem só dá tralha no Natal + grupo do Papai",
-    "formato": "Reels/TikTok",
-    "tema": "presente útil pra família toda",
-    "faixa_preco": "R$ 16 a R$ 55"
-   },
-   "adaptacao": "Estilo C (Top 3, vencedor) com tom de Dica do Papai, bem-humorado e sem julgar quem compra: o Papai realista de gorro e camiseta roxa; voz padrão; paleta fixa (fundo violeta #5B2EFF, selo limão #C6F432, contorno #1A0B5C); 1080x1920; #publi, 'preços podem mudar', rótulo de IA. Não mostrar marca ou produto real de terceiros como 'tralha' (usar objeto genérico desenhado).",
-   "pedido_modelo": {
-    "nome": "<DD-MM>_nao_da_tralha",
-    "estilo": "C",
-    "papai": [
-     "presentes_segurando_presentes_513da984",
-     2
-    ],
-    "gancho": {
-     "linhas": [
-      "NÃO DÁ",
-      "TRALHA!"
-     ]
-    },
-    "fala_gancho": "Esse Natal, não dá tralha! O Papai só dá o que se usa todo dia!",
-    "fala_fecho": "Manda pra quem só dá tralha e entra no grupo do Papai!",
-    "itens": [
-     {
-      "chave": "shopee-58216199655",
-      "nome_tela": "cabo carregador 3 em 1",
-      "nome_fala": "cabo carregador três em um",
-      "rotulo": "USA TODO DIA"
-     },
-     {
-      "chave": "shopee-58251774776",
-      "nome_tela": "copo térmico de café com visor",
-      "nome_fala": "copo térmico de café",
-      "rotulo": "PRA QUEM AMA CAFÉ"
-     },
-     {
-      "chave": "awin-108626-40352632316",
-      "nome_tela": "liquidificador Arno Power Mix",
-      "nome_fala": "liquidificador Arno",
-      "rotulo": "PRA CASA TODA"
-     }
-    ]
-   },
-   "meta": "2+ compartilhamentos e views acima da média dos últimos 5 (TikTok 81,8; IG 53,2)",
-   "prazo": "2026-12-23",
-   "status": "testar",
-   "resultado": null
-  },
-  {
-   "id": "R18",
-   "nome": "Amigo secreto de última hora até R$ 50 (pauta pesquisável)",
-   "tipo": "reels_tiktok",
-   "origem": "Pauta de busca que se repete em todos os portais nesta semana: 'presente de amigo secreto até R$ 50' (Fast Company, Elle, Shopee, Belezanaweb, Santander, Band, Folha Vitória com 'lista viral' até R$ 30). Ângulo que mais aparece: 'de última hora' + teto de preço + utilidade. No Promobit de hoje (12.12) o destaque com preço de presente é um perfume a R$ 49,80.",
-   "evidencia": "https://fastcompanybrasil.com/worklife/7-presentes-de-natal-por-ate-r-50-para-o-amigo-secreto-de-ultima-hora/ (7 tipos: vela, chinelo, caneca, kit banho, kit masculino, abridor de garrafa, marmiteira) e https://www.folhavitoria.com.br/viralizou/ideias-de-presente-de-amigo-oculto-de-natal-de-ate-r30-veja-lista-viral/ ; Promobit 12/12 ~08h: perfume a R$ 49,80 com 38 votos (média dos 10 destaques 17,2 = 2,2x). Sem números por post: é pauta de BUSCA (SEO do TikTok/Instagram e do site), não passa no corte de 3x; entra pelo prazo (amigo secreto até 23/12) e porque 'Top 3 até R$ 50' (05/12) teve 72 views no IG, 2º melhor da semana.",
-   "receita": {
-    "gancho": "'AMIGO SECRETO É AMANHÃ?' + 'até R$ 50' em limão no 0-1 s (frase igual à busca)",
-    "estrutura": "0-1,5 s Papai de gorro olhando o relógio + 'amigo secreto é amanhã?' | 3 presentes, 4 s cada, com 'serve pra qualquer pessoa' | 2 s 'chega rápido? confere o CEP' | 2 s chamada",
-    "duracao_s": 20,
-    "texto_tela": "'ATÉ R$ 50' fixo no canto + preço de/por de cada item + 'SERVE PRA QUALQUER UM'",
-    "texto_capa": "AMIGO SECRETO ATÉ R$ 50 · fone sem fio R$ 26,99",
-    "chamada": "Salva pra hora do sorteio + manda no grupo do amigo secreto",
-    "formato": "Reels/TikTok (legenda e 1ª linha com a frase exata da busca)",
-    "tema": "amigo secreto de última hora, presente neutro e útil",
-    "faixa_preco": "R$ 20 a R$ 50"
-   },
-   "editoria": "presente por faixa de preço",
-   "adaptacao": "Estilo C (Top 3, vencedor) com tom de Dica do Papai: o Papai realista de gorro e camiseta roxa; voz padrão; fundo violeta #5B2EFF, selo 'ATÉ R$ 50' limão #C6F432 com contorno #1A0B5C; 1080x1920; #publi, 'preços podem mudar', rótulo de IA. Título do post e 1ª linha da legenda = 'Presente de amigo secreto até R$ 50' (pesquisável). Mesma pauta vira página/âncora no site se o Dev quiser.",
-   "pedido_modelo": {
-    "nome": "<DD-MM>_amigo_secreto_ate_50",
-    "estilo": "C",
-    "papai": [
-     "presentes_segurando_presentes_513da984",
-     2
-    ],
-    "gancho": {
-     "linhas": [
-      "AMIGO SECRETO",
-      "ATÉ R$ 50"
-     ]
-    },
-    "fala_gancho": "Amigo secreto é amanhã e você ainda não comprou? O Papai achou três presentes até cinquenta reais!",
-    "fala_fecho": "Salva pra hora do sorteio e manda no grupo do amigo secreto!",
-    "itens": [
-     {
-      "chave": "shopee-20777097984",
-      "nome_tela": "fone sem fio bluetooth",
-      "nome_fala": "fone sem fio",
-      "rotulo": "SERVE PRA QUALQUER UM"
-     },
-     {
-      "chave": "shopee-23292991502",
-      "nome_tela": "pantufa peluciada",
-      "nome_fala": "pantufa quentinha",
-      "rotulo": "PRA QUEM AMA FICAR EM CASA"
-     },
-     {
-      "chave": "shopee-48265452514",
-      "nome_tela": "body splash masculino 200 ml",
-      "nome_fala": "body splash masculino",
-      "rotulo": "PRO AMIGO QUE NÃO SABE O QUE PEDIR"
-     }
-    ]
-   },
-   "meta": "views acima da média dos últimos 5 (TikTok 81,8; IG 26,0) e 2+ salvamentos",
-   "prazo": "2026-12-21",
-   "status": "em_teste",
-   "resultado": null,
-   "criada": "2026-12-12",
-   "atualizada": "2026-12-13: os 3 produtos de 12/12 saíram do docs/ofertas.json; trocados por fone R$ 21,99, garrafa térmica R$ 30,00 e power bank chaveiro R$ 29,99 (com foto). Não foi ao ar em 12/12. | 16/12: produtos de 13/12 saíram de novo; agora fone S20 R$ 26,99, pantufa R$ 29,00, body splash R$ 18,90 (com foto). Não foi ao ar em 14 nem 15/12 (nenhum vídeo). | 17/12 (Analista): marcada em_teste (programada pelo Gerente p/ 16/12 19h00). Às 08h20 de 17/12 o Metricool ainda não mostra Reels/TikTok de 16/12: conferir se publicou. Medir a partir de 18/12 19h. | 18/12 08h30 (Analista): leitura parcial (37 h no ar, ainda não fecha 48 h). IG Reels 16/12 19h01: 6 views, 0 curtidas, 0 comentários, 0 salvos, 0 compart. (média dos últimos 5 no IG = 7,6). TikTok: Metricool não mostra nenhum vídeo depois de 13/12 (R18 não aparece). Tendência: perder. Fechar em 19/12 08h.",
-   "em_teste": {
-    "data": "2026-12-16",
-    "hora": "19:00",
-    "video": "pedido 2026-12-16 (R18 amigo secreto até R$ 50)",
-    "onde": "IG (Meta Business Suite) e TikTok (TikTok Studio), fora do Metricool",
-    "medir_em": "2026-12-18 19h"
-   },
-   "medicao_parcial": {
-    "data": "2026-12-18 08:30",
-    "horas_no_ar": 37,
-    "ig": {
-     "views": 6,
-     "curtidas": 0,
-     "comentarios": 0,
+   "resultado": {
+    "leitura_informal": "2026-12-13",
+    "video": "Reels/TikTok 10/12 22h 'R$ 27,98?!'",
+    "instagram": {
+     "views": 9,
+     "pulo_3s_pct": 50.0,
      "salvos": 0,
-     "compart": 0
+     "x_media": 0.34
     },
-    "tiktok": "sem dados (Metricool sem vídeos após 13/12)",
-    "media_5_ig": 7.6,
-    "media_5_tiktok": 73.2
-   }
+    "tiktok": {
+     "views": 75,
+     "curtidas": 1,
+     "x_media": 0.98
+    },
+    "nota": "sem marcação oficial; empate no TikTok, perde no IG"
+   },
+   "medicao_07-12": "Aguardando 48 h (no ar 07/12). Medir em 09/12.",
+   "medicao_08-12": "Só ~24 h no ar: aguardando 48 h. Medir em 09/12 (meta: pulo nos 3 s < 50%).",
+   "medicao_09-12": "Sem dados (48 h+): o vídeo 07-12_preco_primeiro (fone, garrafa, God of War, gancho 'R$ 20,99?!') não aparece no Metricool. Os 2 Reels do IG com data 07/12 são outros (esporte Nike/adidas/Mizuno 15h31: 4 views, pulo 50%; dica amigo secreto 22h01: 3 views) e o TikTok não tem vídeo depois de 06/12. Se não foi ao ar, voltar para 'testar' e reprogramar. Referência (média dos últimos 5 Reels IG): 31,8 views, 0 salvos, 0,4 compart.",
+   "medicao_10-12": "Sem dados de novo: 07-12_preco_primeiro não aparece no Metricool (IG nem TikTok, 07 a 10/12). Volta para 'testar' (regra de 09/12).",
+   "nota_12-12": "Um Reels com o gancho da R01 foi ao ar sem marcação: 10/12 22h 'R$ 27,98?! Top 3 até R$ 60' -> IG 8 views, 1 curtida, pulo 40%, 0 salvos (0,31x a média de 26,0). Fica como 1ª leitura informal; 48 h fecha hoje 22h. Se o TikTok também ficar abaixo, conta como 1ª derrota."
   },
   {
-   "id": "R19",
-   "nome": "Look da ceia até R$ 60: o Papai achou o da família (e o do Réveillon)",
+   "id": "R02",
+   "nome": "Shopee x Mercado Livre: o Papai comparou (12.12)",
    "tipo": "reels_tiktok",
-   "origem": "Hashtag #achadinhos no TikTok: os vídeos mais vistos são de MODA (conjuntos, vestidos, look do dia), com 'link na bio' e Shopee/TikTok Shop. Casa, presente e eletrônico não aparecem no top 10.",
-   "evidencia": "https://www.shortsintel.com/trending/hashtags/achadinhos (checado 21/11, cópia lida 11/12): mediana 922 mil views em 17 vídeos; 1º lugar @dicasdahellen_ 5 mi (5,4x a mediana), 2º @achadosdaana12 3,9 mi (4,2x), 3º @anny_gabriiela conjuntos 3,1 mi (3,4x) = fora da curva. Amostra tem mais de 14 dias: sinal de categoria, não de post. Nunca testamos moda: 0 vídeos de roupa no nosso histórico.",
+   "origem": "Vídeos de comparação de preço entre lojas estão entre os mais salvos/compartilhados nos perfis de ofertas em datas de cupom.",
+   "evidencia": "Benchmark 06/12: 12.12 na Shopee e no Mercado Livre; comparação gera salvamento (nosso ponto mais fraco: 0 salvos).",
    "receita": {
-    "gancho": "'LOOK DA CEIA ATÉ R$ 60?' + 3 cabides vazios no 0-1 s",
-    "estrutura": "0-1,5 s Papai de gorro com a arara vazia | 3 looks, 4 s cada, roupa 'cai' no cabide com o preço (pra ela / pra ela de novo ou pra ele / pra criança) | 2 s 'a família toda vestida por R$ X' | 2 s chamada 1, 2 ou 3",
+    "gancho": "pergunta 'Shopee ou Mercado Livre?'",
+    "estrutura": "tela dividida com o mesmo produto nas duas lojas, selo 'MAIS BARATO AQUI', 2 a 3 produtos",
+    "duracao_s": 25,
+    "chamada": "Manda pra quem vai comprar no 12.12 + cupons no grupo"
+   },
+   "adaptacao": "Dica do Papai / estilo moderno; só produtos que existem nas duas lojas no docs/ofertas.json.",
+   "meta": "1º vídeo com 3+ salvamentos/compartilhamentos",
+   "prazo": "2026-12-12",
+   "postar_em": "2026-12-11",
+   "status": "testar",
+   "resultado": null,
+   "nota_11-12": "Não produzida: docs/ofertas.json não tem Mercado Livre (sem produto igual nas duas lojas). Prazo 12/12 vence; precisa de ofertas ML no robô para testar.",
+   "nota_12-12": "Prazo venceu (12.12) sem ir ao ar. Fica arquivada para o 1.1/Liquida de janeiro; não entra na ordem."
+  },
+  {
+   "id": "R03",
+   "nome": "Contagem regressiva 12.12 (Story)",
+   "tipo": "story",
+   "origem": "Perfis de cupom fazem Story diário 'faltam X dias' com enquete.",
+   "evidencia": "'Faltam 7 dias pra Black Friday' foi nosso melhor TikTok (104 views).",
+   "receita": {
+    "gancho": "número gigante 'FALTAM X DIAS'",
+    "estrutura": "1 Story por dia de 08 a 12/12 + enquete 'Vai comprar o quê?'",
+    "duracao_s": 8,
+    "chamada": "adesivo de link para opapaiachou.com.br/zap?z=story"
+   },
+   "adaptacao": "Estilo story; Papai de gorro apontando para o número.",
+   "meta": "toques no adesivo do grupo",
+   "prazo": "2026-12-12",
+   "status": "testar",
+   "resultado": null,
+   "nota_09-12": "Sem Story de 08/12 confirmado. Restam 09 a 12/12: 'FALTAM 3 DIAS' hoje.",
+   "nota_11-12": "Sem Story registrado de 08 a 10/12. Último: 'AMANHÃ É 12.12' hoje 11/12 (adesivo /zap?z=story).",
+   "nota_12-12": "Prazo venceu (12.12) sem ir ao ar. Fica arquivada para o 1.1/Liquida de janeiro; não entra na ordem."
+  },
+  {
+   "id": "R04",
+   "nome": "Chega antes do Natal?",
+   "tipo": "reels_tiktok",
+   "origem": "Varejo e achadinhos puxam urgência de entrega na 2ª semana de dezembro.",
+   "evidencia": "Benchmark 06/12: até ~15/12 é o prazo para chegar antes do Natal.",
+   "receita": {
+    "gancho": "pergunta 'Chega antes do Natal?'",
+    "estrutura": "selo limão 'CHEGA ANTES DO NATAL' + Top 3 com entrega rápida",
     "duracao_s": 20,
-    "texto_tela": "PRA ELA / PRA CRIANÇA + preço de/por + soma em limão",
-    "texto_capa": "LOOK DA CEIA ATÉ R$ 60 · vestido R$ 26,99",
-    "chamada": "Comenta 1, 2 ou 3: qual vai pra ceia? + link na bio",
-    "formato": "Reels/TikTok",
-    "tema": "roupa pra ceia de Natal; depois do dia 26 vira 'look claro do Réveillon'",
-    "faixa_preco": "R$ 27 a R$ 60"
+    "chamada": "Compra até 15/12"
    },
-   "editoria": "achado do dia / Top 3",
-   "adaptacao": "Estilo B (objeto contínuo: a arara/cabide segue na tela) ou C; o Papai realista não prova roupa: ele 'pendura' os looks e reage ao preço. Voz padrão; paleta fixa (fundo violeta #5B2EFF, preço limão #C6F432, contorno #1A0B5C); 1080x1920; #publi, 'preços podem mudar', rótulo de IA. Família toda: sempre 1 item infantil. Versão Réveillon (27-30/12): trocar por peças brancas/claras do docs/ofertas.json (hoje só há saia infantil branca R$ 49,47 e vestido cotton natural R$ 53,95).",
-   "pedido_modelo": {
-    "nome": "<DD-MM>_look_da_ceia",
-    "estilo": "C",
-    "papai": [
-     "presentes_segurando_presentes_513da984",
-     2
-    ],
-    "gancho": {
-     "linhas": [
-      "LOOK DA CEIA",
-      "ATÉ R$ 60?"
-     ]
-    },
-    "fala_gancho": "Look da ceia pra família toda até sessenta reais? O Papai achou!",
-    "fala_fecho": "Comenta um, dois ou três: qual vai pra ceia? Link na bio!",
-    "itens": [
-     {
-      "chave": "awin-17634-34496878227",
-      "nome_tela": "vestido com faixa folhagem verde",
-      "nome_fala": "pra ela, vestido verde de folhagem",
-      "rotulo": "PRA ELA"
-     },
-     {
-      "chave": "awin-17634-42021402289",
-      "nome_tela": "vestido curto de algodão natural",
-      "nome_fala": "vestido de algodão, clarinho",
-      "rotulo": "SERVE NO RÉVEILLON"
-     },
-     {
-      "chave": "shopee-58251870203",
-      "nome_tela": "conjunto infantil regata e bermuda",
-      "nome_fala": "conjunto infantil de regata e bermuda",
-      "rotulo": "PRA CRIANÇADA"
-     }
-    ]
-   },
-   "meta": "views acima da média dos últimos 5 e 3+ comentários (1/2/3)",
-   "prazo": "2026-12-24 (versão Réveillon até 30/12)",
+   "adaptacao": "Estilo C; conferir prazo de entrega de cada loja antes; não prometer data.",
+   "meta": "views acima da média dos últimos 5",
+   "prazo": "2026-12-15",
    "status": "testar",
-   "resultado": null,
-   "criada": "2026-12-12",
-   "atualizada": "2026-12-13: camisa henley infantil saiu do site; trocada por conjunto infantil R$ 38,47."
-  },
-  {
-   "id": "R20",
-   "nome": "Presente de Natal até R$ 20 (pauta nº 1 do Google)",
-   "tipo": "reels_tiktok",
-   "origem": "Autocompletar do Google (13/12): 'presente de natal até 20 reais' é a 1ª sugestão para 'presente de natal até', à frente de 'até 50' e 'até 30'. No TikTok, perfis de comprinhas de Natal repetem o teto baixo no título ('achadinhos de Natal por menos de R$ 20', 'comprinhas até R$ 35', @acarolaynerocha_). No Pelando de hoje a oferta mais quente é um panetone a R$ 9,79 (4.479°, 3,3x a média do top 10 = 1.360°): o público está premiando preço muito baixo.",
-   "evidencia": "suggestqueries.google.com (q='presente de natal até', 13/12): 1º 'até 20 reais', 2º 'até 50 reais', 3º 'até 30 reais'; https://www.pelando.com.br/mais-quentes (13/12 07h: panetone R$ 9,79 4.479°, média top 10 1.360° = 3,3x); https://www.tiktok.com/@acarolaynerocha_/video/7662799265026133268 (títulos 'por menos de R$ 20' / 'até R$ 35', sem números por vídeo). Corte de 3x: só o Pelando passa; a pauta entra por ser a busca nº 1 e pelo formato vencedor (Top 3 até R$ 50 = 72 views IG, 2º melhor).",
-   "receita": {
-    "gancho": "'ATÉ R$ 20' gigante em limão no 0-1 s + Papai de gorro mostrando uma nota de 20 (só gesto, sem nota real na tela)",
-    "estrutura": "0-1,5 s gancho 'presente de Natal até 20 reais' | 3 presentes, 4 s cada, contagem 3-2-1 com preço de/por | 2 s 'os 3 juntos: R$ 51,29' | 2 s chamada",
-    "duracao_s": 20,
-    "texto_tela": "selo 'ATÉ R$ 20' fixo + PRA MÃE / PRO PAI / PRA CRIANÇADA + preço de/por",
-    "texto_capa": "PRESENTE ATÉ R$ 20 · LEGO DOTS R$ 19,99",
-    "chamada": "Salva e manda pra quem ainda não comprou nada",
-    "formato": "Reels/TikTok; título e 1ª linha da legenda = 'Presente de Natal até 20 reais'",
-    "tema": "presente barato pra família toda",
-    "faixa_preco": "R$ 11 a R$ 20"
+   "resultado": {
+    "data": "2026-12-11",
+    "conclusao": "perdeu 1x (antecipado: números parados; se às 20h o TikTok passar de 81,8 views, virar empate). 2ª e última tentativa até 15/12 com outro tema (crianças/presente de última hora) e gancho de preço no 1º segundo (R01); se perder de novo -> descartado."
    },
-   "editoria": "presente por faixa de preço",
-   "adaptacao": "Estilo C (Top 3, vencedor). O Papai realista de gorro e camiseta roxa; voz padrão; fundo violeta #5B2EFF, selo limão #C6F432 com contorno #1A0B5C; 1080x1920; #publi, 'preços podem mudar', rótulo de IA. Mesmo vídeo serve de âncora para uma página 'até R$ 20' no site.",
-   "pedido_modelo": {
-    "nome": "<DD-MM>_natal_ate_20",
-    "estilo": "C",
-    "papai": [
-     "presentes_segurando_presentes_513da984",
-     2
+   "no_ar": {
+    "data": "2026-12-09",
+    "hora": "20:00",
+    "video": "'Chega antes do Natal? O Papai separou 3 achados de loja oficial' (regata adidas infantil, sacola Nike, Horizon PS4)",
+    "redes": [
+     "tiktok",
+     "instagram"
     ],
-    "gancho": {
-     "linhas": [
-      "PRESENTE",
-      "ATÉ R$ 20"
-     ]
-    },
-    "fala_gancho": "Presente de Natal até vinte reais? O Papai achou um pra cada um da família!",
-    "fala_fecho": "Salva e manda pra quem ainda não comprou nada!",
-    "itens": [
-     {
-      "chave": "shopee-22594194625",
-      "nome_tela": "kit 5 faixas elásticas",
-      "nome_fala": "pro pai, faixas elásticas pra treinar em casa",
-      "rotulo": "PRO PAI"
-     },
-     {
-      "chave": "shopee-58200478500",
-      "nome_tela": "bruma hidratante glow",
-      "nome_fala": "pra mãe, bruma hidratante",
-      "rotulo": "PRA MÃE"
-     },
-     {
-      "chave": "awin-30511-34318765967",
-      "nome_tela": "LEGO DOTS série esporte",
-      "nome_fala": "pra criançada, LEGO DOTS",
-      "rotulo": "PRA CRIANÇADA"
-     }
-    ]
+    "obs": "Corrigido 11/12: o Reels do Instagram existe (09/12 20h01); não aparecia no Metricool em 10/12 08h30."
    },
-   "meta": "views acima da média dos últimos 5 (TikTok 76,6; IG 26,2) e 1+ salvamento ou compartilhamento",
-   "prazo": "2026-12-22",
-   "status": "testar",
-   "resultado": null,
-   "criada": "2026-12-13",
-   "atualizada": "2026-12-16: 2 produtos saíram; agora faixas elásticas R$ 11,99 e bruma R$ 15,90 (+ LEGO DOTS R$ 19,99)."
-  },
-  {
-   "id": "R21",
-   "nome": "Presente pra professora e lembrancinha da equipe até R$ 15",
-   "tipo": "reels_tiktok",
-   "origem": "Autocompletar do Google (13/12) para 'presente de natal para': 'professora' (5º), 'funcionários barato' (7º), 'professora infantil' (9º); para 'lembrancinha de natal': 'para funcionários', 'para equipe', 'educação infantil'. É a compra que vence antes de todas: último dia de aula e confraternização da firma caem na semana de 15 a 19/12.",
-   "evidencia": "suggestqueries.google.com (q='presente de natal para' e 'lembrancinha de natal', 13/12; a 2ª veio de cópia guardada). Sem números de engajamento: pauta de BUSCA, não passa no corte de 3x; entra pelo prazo curto e por usar a categoria Escola do site (20 ofertas).",
-   "receita": {
-    "gancho": "'ÚLTIMO DIA DE AULA?' + 'presente pra professora até R$ 15' no 0-1 s",
-    "estrutura": "0-1,5 s Papai de gorro com uma maçã/caderno + pergunta | 3 lembrancinhas, 4 s cada, com 'cabe no cartãozinho' | 2 s 'as 3 por R$ 36,88: dá pra professora, pra auxiliar e pra equipe' | 2 s chamada",
-    "duracao_s": 20,
-    "texto_tela": "PRA PROFESSORA / PRA AUXILIAR / PRA EQUIPE + preço de/por",
-    "texto_capa": "PRESENTE PRA PROFESSORA ATÉ R$ 15 · lápis tons de pele R$ 10,99",
-    "chamada": "Manda no grupo da escola / da firma",
-    "formato": "Reels/TikTok; título 'Presente de Natal para professora até R$ 15'",
-    "tema": "lembrancinha de fim de ano (escola e trabalho)",
-    "faixa_preco": "R$ 10 a R$ 15"
-   },
-   "editoria": "presente por pessoa",
-   "adaptacao": "Dica do Papai + estilo C: o Papai realista de gorro e camiseta roxa, tom de pai que lembra da professora do filho; voz padrão; paleta violeta/limão; 1080x1920; #publi, 'preços podem mudar', rótulo de IA. Compartilhamento é a meta (grupo de pais), não views.",
-   "pedido_modelo": {
-    "nome": "<DD-MM>_presente_professora",
-    "estilo": "C",
-    "papai": [
-     "presentes_entregando_caixa_fa818719",
-     2
-    ],
-    "gancho": {
-     "linhas": [
-      "PRA PROFESSORA",
-      "ATÉ R$ 15"
-     ]
-    },
-    "fala_gancho": "Último dia de aula chegando? O Papai achou presente pra professora até quinze reais!",
-    "fala_fecho": "Manda no grupo da escola antes que acabe!",
-    "itens": [
-     {
-      "chave": "shopee-22593749855",
-      "nome_tela": "kit 2 caixas de lápis de cor tons de pele",
-      "nome_fala": "lápis de cor tons de pele",
-      "rotulo": "PRA PROFESSORA"
-     },
-     {
-      "chave": "shopee-58259051167",
-      "nome_tela": "kit 8 porta-copos de madeira",
-      "nome_fala": "porta-copos de madeira",
-      "rotulo": "PRA EQUIPE DA ESCOLA"
-     },
-     {
-      "chave": "shopee-58223836504",
-      "nome_tela": "kit 14 esponjas de maquiagem",
-      "nome_fala": "kit de esponjas",
-      "rotulo": "PRA AUXILIAR"
-     }
-    ]
-   },
-   "meta": "compartilhamentos acima da média (IG 0,2; TikTok 0,4 por vídeo) e views acima da média dos últimos 5",
-   "prazo": "2026-12-18",
-   "status": "testar",
-   "resultado": null,
-   "criada": "2026-12-13",
-   "atualizada": "2026-12-16: os 3 produtos saíram do site; agora lápis de cor tons de pele R$ 10,99, porta-copos R$ 10,56, esponjas R$ 14,99. Prazo 18/12 (último dia de aula): se não for ao ar até 17/12, arquivar.",
-   "obs_18-12": "Gerente gerou o pedido em 17/12 (estudio/pedidos/2026-12-17-v3.json, faixa subiu para ATÉ R$ 30). Às 08h30 de 18/12 o Metricool não mostra Reels nem TikTok de 17/12: se publicou, o Gerente marca em_teste (data 17/12 19h) e o Analista mede em 19/12."
-  },
-  {
-   "id": "R22",
-   "nome": "Mesa da ceia por menos de R$ 80: o Papai arrumou",
-   "tipo": "reels_tiktok",
-   "origem": "Pelando 'mais quentes' de hoje: o 1º lugar é comida de ceia (panetone/chocottone a R$ 9,79, 4.479°, 3,3x a média do top 10) e o 6º é azeite (986°): na semana do Natal, o que engaja é a CEIA, não só o presente. No TikTok, 'achadinhos para mesa posta' é um formato fixo de achadinhos (talheres natalinos, jogo de sobremesa; 2.589 curtidas num vídeo de mesa de Natal, sem seguidores visíveis). O Google já mostrou buscas de 'centro de mesa de natal simples e barato' +203% e 'ceia de natal simples e barata' +113%.",
-   "evidencia": "https://www.pelando.com.br/mais-quentes (13/12 07h); https://www.tiktok.com/discover/achadinhos-da-shopee-para-mesa-posta ; https://business.google.com/br/think/search-and-video/busca-natal-cpg/ (crescimentos de busca de anos anteriores). Fora da curva: Pelando 3,3x (passa no corte).",
-   "receita": {
-    "gancho": "mesa vazia -> 'MESA DA CEIA POR MENOS DE R$ 80?' no 0-1 s",
-    "estrutura": "0-1,5 s mesa vazia + Papai de gorro com a frigideira | objeto contínuo: cada item entra na mesa (toalha, faca de pão, pegador), 4 s cada, com preço | 2 s mesa pronta 'total R$ 77,99' | 2 s chamada",
-    "duracao_s": 20,
-    "texto_tela": "preço de cada peça entrando na mesa + total em limão",
-    "texto_capa": "MESA DA CEIA POR R$ 54,53 · bandeja de bambu R$ 29,99",
-    "chamada": "Salva pra arrumar a mesa no dia 24 + marca quem faz a ceia",
-    "formato": "Reels/TikTok; título 'Mesa de Natal simples e barata'",
-    "tema": "mesa posta da ceia",
-    "faixa_preco": "R$ 20 a R$ 30 por item"
-   },
-   "editoria": "achado do dia / Top 3",
-   "adaptacao": "Estilo B (objeto contínuo: a mesa) ou C. O Papai realista de gorro e camiseta roxa na cozinha (cena cozinha_frigideira); voz padrão; paleta violeta/limão; 1080x1920; #publi, 'preços podem mudar', rótulo de IA. Sem marca de alimento na tela (o panetone do Pelando é só sinal de tema).",
-   "pedido_modelo": {
-    "nome": "<DD-MM>_mesa_da_ceia",
-    "estilo": "C",
-    "papai": [
-     "cozinha_frigideira_66f542f3",
-     2
-    ],
-    "gancho": {
-     "linhas": [
-      "MESA DA CEIA",
-      "ATÉ R$ 60"
-     ]
-    },
-    "fala_gancho": "Mesa da ceia por menos de sessenta reais? O Papai arrumou!",
-    "fala_fecho": "Salva pra arrumar a mesa no dia vinte e quatro e marca quem faz a ceia!",
-    "itens": [
-     {
-      "chave": "shopee-22093203437",
-      "nome_tela": "bandeja de bambu",
-      "nome_fala": "bandeja de bambu",
-      "rotulo": "PRA SERVIR A CEIA"
-     },
-     {
-      "chave": "shopee-58271573187",
-      "nome_tela": "espátula de manteiga inox",
-      "nome_fala": "espátula de manteiga",
-      "rotulo": "PRO PÃO DA CEIA"
-     },
-     {
-      "chave": "shopee-58259051167",
-      "nome_tela": "kit 8 porta-copos de madeira",
-      "nome_fala": "porta-copos",
-      "rotulo": "PROS COPOS DA FAMÍLIA"
-     }
-    ]
-   },
-   "meta": "views acima da média dos últimos 5 (TikTok 76,6; IG 26,2) e 1+ salvamento ou compartilhamento",
-   "prazo": "2026-12-23",
-   "status": "testar",
-   "resultado": null,
-   "criada": "2026-12-13",
-   "atualizada": "2026-12-16: toalha, faca e pegador saíram do site; agora bandeja de bambu R$ 29,99 + espátula R$ 13,98 + porta-copos R$ 10,56 = R$ 54,53 (gancho vira 'ATÉ R$ 60'). Pelando 16/12: Nutella R$ 30 com 1.537° (5º) confirma o tema ceia."
-  },
-  {
-   "id": "R23",
-   "nome": "O cartão do Papai: pra onde foi o 13º? (1 presente por toque)",
-   "tipo": "reels_tiktok",
-   "origem": "Trend de Reels da semana 08-14/12 'Where did all your money go?': pergunta na tela, depois um cartão encosta em 1 produto a cada toque/chime e termina na sacola de presentes com os preços. Indicada para lojas de qualquer tipo.",
-   "evidencia": "https://chatfuel.com/blog/instagram-reels-trends (atualizado 15/12/2026): exemplo @ricothebullyrescue 45 mil curtidas; ~9.000 Reels no áudio original. Sem seguidores do exemplo: entra pela contagem de Reels do áudio (trend viva) + encaixe perfeito com preço, que é o nosso modelo. Não passa no corte numérico de 3x por falta de média do perfil.",
-   "receita": {
-    "gancho": "texto 'PRA ONDE FOI O 13º?' no 0-1 s, Papai de gorro com cara de susto segurando o cartão",
-    "estrutura": "0-1,5 s pergunta | 3 toques de 3 s: cartão encosta no presente + 'pai R$ 28,41', 'mãe R$ 20,50', 'criançada R$ 29,09' | 2 s sacola fechada 'TOTAL R$ 78,00 pra família toda' | 2 s chamada",
-    "duracao_s": 15,
-    "texto_tela": "preço gigante a cada toque + total em limão",
-    "texto_capa": "PRA ONDE FOI O 13º? · 3 presentes por R$ 78",
-    "chamada": "Marca quem já gastou o 13º todinho + salva a lista",
-    "formato": "Reels/TikTok; título 'presente de Natal barato pra família'",
-    "tema": "presente por pessoa da família",
-    "faixa_preco": "R$ 20 a R$ 30 por pessoa"
-   },
-   "editoria": "presente por pessoa",
-   "adaptacao": "Estilo C (contagem em 3 batidas) com o Papai realista de gorro e camiseta roxa; o 'toque do cartão' vira a transição entre itens (efeito do motor, sem cartão de banco real nem marca de banco na tela). Voz padrão do Papai Noel; paleta violeta/limão; 1080x1920; #publi, 'preços podem mudar', rótulo de IA. Áudio em alta só pela biblioteca do app, baixinho.",
-   "pedido_modelo": {
-    "nome": "<DD-MM>_cartao_do_papai",
-    "estilo": "C",
-    "papai": [
-     "presentes_segurando_presentes_513da984",
-     2
-    ],
-    "gancho": {
-     "linhas": [
-      "PRA ONDE FOI",
-      "O 13º?"
-     ]
-    },
-    "fala_gancho": "Pra onde foi o décimo terceiro? O Papai mostra: um presente pra cada um!",
-    "fala_fecho": "Setenta e oito reais pra família toda. Marca quem já gastou o décimo terceiro!",
-    "itens": [
-     {
-      "chave": "magalu-magalu-kh91h8gg65",
-      "nome_tela": "camiseta básica Hering",
-      "nome_fala": "pro pai, camiseta Hering",
-      "rotulo": "PRO PAI"
-     },
-     {
-      "chave": "shopee-58217590326",
-      "nome_tela": "creme corporal perfumado 250 ml",
-      "nome_fala": "pra mãe, creme perfumado",
-      "rotulo": "PRA MÃE"
-     },
-     {
-      "chave": "magalu-magalu-183870400",
-      "nome_tela": "massinha Play-Doh Tortas",
-      "nome_fala": "pra criançada, massinha",
-      "rotulo": "PRA CRIANÇADA"
-     }
-    ]
-   },
-   "meta": "views acima da média dos últimos 5 (TikTok 77; IG 6) e 2+ compartilhamentos",
-   "prazo": "2026-12-23",
-   "status": "testar",
-   "resultado": null,
-   "criada": "2026-12-16"
+   "medicao_10-12": "Parcial (~12 h, não conta): TikTok 53 views, 2 curtidas, 0 comentários, 0 compart. Média dos últimos 5 TikToks (03-08/12): 81,8 views. Medida oficial em 11/12 20h (48 h).",
+   "medicao_11-12": "Parcial ~36 h (48 h fecha hoje 20h; TikTok parado em 53 views desde 10/12). TikTok: 53 views, 2 curtidas, 0 coment., 0 compart. vs média dos 5 TikToks anteriores 81,8 (0,65x). Instagram: 7 views, pulo nos 3 s 80%, 0 salvos, 0 compart. vs média dos 5 Reels anteriores 53,2 (0,13x). Os dois abaixo da média."
   },
   {
    "id": "R24",
@@ -1452,29 +1507,79 @@
    "status": "testar",
    "resultado": null,
    "criada": "2026-12-17",
-   "obs": "Preços de 17/12 02h27 (docs/ofertas.json): Predator R$ 349,99 era 899,99 (61%); Asics Gel-Nagoya 8 R$ 227,99 era 549,99 (59%); adidas Lite Flow R$ 199,99 era 349,99 (43%). Todos com foto. Prazo 19/12 por causa da entrega antes do Natal."
+   "obs": "Preços de 17/12 02h27 (docs/ofertas.json): Predator R$ 349,99 era 899,99 (61%); Asics Gel-Nagoya 8 R$ 227,99 era 549,99 (59%); adidas Lite Flow R$ 199,99 era 349,99 (43%). Todos com foto. Prazo 19/12 por causa da entrega antes do Natal.",
+   "atualizada": "19/12 (Analista): não saiu em 18/12 (nenhum Reels às 19h no Metricool). Asics Nagoya e Lite Flow saíram do feed; só o Predator segue. Prazo de entrega (19/12) vence hoje: sai da semana. Depois do Natal pode voltar como 'tênis pra volta às aulas' com produtos novos."
   },
   {
-   "id": "R27",
-   "nome": "Os mais buscados do Google em 2026 que viram presente barato (o Papai achou 3)",
-   "tipo": "reels_tiktok",
-   "origem": "Ranking oficial 'Mais Buscados no Google 2026' (Google Brasil, publicado 02/12/2026): Creatina é o 16º produto mais buscado do ano (Whey é o 9º), Camisa da Seleção o 11º, Desenhos para Colorir o 20º. Mesma pesquisa: gasto médio de Natal R$ 550, 34% só começam a comprar em dezembro e quase metade não sabe o que dar. Padrão que se repete em portais (Showmetech, TNH1, Conversion) e nas trends de dezembro (New Engen: 'niche gift guides' e 'value checks'): lista curta + selo de autoridade ('o mais buscado do ano') + preço de verdade.",
-   "evidencia": "https://blog.google/intl/pt-br/do-minecraft-ao-crocs-do-relampago-mcqueen-os-produtos-mais-buscados-de-2026/ (ranking 1-30 e números da pesquisa de Natal); https://www.showmetech.com.br/guia-de-presentes-produtos-mais-buscados-no-google/ (portal reaproveitando a lista como guia de presentes); https://newengen.com/insights/christmas-tiktok-instagram-trends/ (trend 7 'niche gift guides' e 9 'value checks'). Sem números por post: é pauta de BUSCA com dado oficial, não passa no corte de 3x. Entra porque nenhum achado do dia ficou fora da curva na nossa faixa de preço e porque usa o formato vencedor (Top 3, estilo C).",
+   "id": "R05",
+   "nome": "Comenta PAPAI que eu te mando o link",
+   "tipo": "chamada",
+   "origem": "Chamada mais usada pelos maiores perfis de achadinhos (comentário + link na DM).",
+   "evidencia": "Nossos Reels têm 0 comentários com 'Comenta 1, 2 ou 3'.",
    "receita": {
-    "gancho": "'O MAIS BUSCADO DO ANO' em limão + número do ranking gigante ('16º no Google') no 0-1,5 s, Papai de gorro apontando pro celular",
-    "estrutura": "0-1,5 s 'os mais buscados do Google em 2026… cabem no presente?' | 3 itens de 4 s: posição no ranking + produto + preço de/por + pra quem | 2 s 'tudo junto: R$ 88,79' | 2 s chamada",
-    "duracao_s": 18,
-    "texto_tela": "selo '#16 NO GOOGLE' / '#11' / '#20' em pílula limão, preço por grande, 'era' riscado pequeno, rótulo PRO PAI / PRA QUEM TORCE / PRA CRIANÇADA",
-    "texto_capa": "OS MAIS BUSCADOS DE 2026 · creatina R$ 17,81",
-    "chamada": "Salva e manda pra quem ainda não sabe o que dar (comenta 1, 2 ou 3)",
-    "formato": "Reels/TikTok; legenda abre com 'Os produtos mais buscados no Google em 2026 que cabem no presente'",
-    "tema": "presente seguro baseado no que todo mundo procurou no ano, família toda",
-    "faixa_preco": "R$ 10 a R$ 60 (R$ 88,79 os 3)"
+    "chamada": "Comenta PAPAI que eu te mando o link"
    },
-   "editoria": "Top 3 / presente por pessoa (com selo de autoridade)",
-   "adaptacao": "Estilo C (Top 3, formato vencedor) com tom de Dica do Papai: o Papai realista de gorro e camiseta roxa; voz padrão; fundo violeta #5B2EFF, pílula do ranking em limão #C6F432 com contorno #1A0B5C; 1080x1920. Dizer 'mais buscados no Google' só como fato citado (fonte na legenda), sem logo do Google na arte. Camiseta = 'camiseta do Brasil', não 'camisa oficial da Seleção'. #publi, 'preços podem mudar', rótulo de IA.",
+   "adaptacao": "Só em 1 post e só se o Bruno puder responder à mão nas primeiras 2 h (não há automação grátis).",
+   "status": "precisa_bruno",
+   "resultado": null
+  },
+  {
+   "id": "R06",
+   "nome": "Anúncio de pesquisa com preço e prazo",
+   "tipo": "anuncio_google",
+   "origem": "Anúncios de presentes de Natal que rodam há semanas na Central de Transparência do Google usam preço no título e prazo de entrega.",
+   "evidencia": "A conferir pelo Analista em adstransparency.google.com (anúncios ativos há 14+ dias). 07/12: a página não abre pela leitura automática (sem dados).",
+   "receita": {
+    "titulos": [
+     "Presentes até R$ 50",
+     "Chega Antes do Natal",
+     "Preço Conferido Hoje"
+    ],
+    "descricao": "padrão: benefício + prova + chamada"
+   },
+   "adaptacao": "Gestor de campanhas troca títulos/descrições sem aumentar verba; sem nome de loja de terceiros.",
+   "meta": "CTR acima do atual",
+   "status": "empate",
+   "no_ar": {
+    "data": "2026-12-07",
+    "onde": "Google Ads, anúncio responsivo da campanha 'Natal 2026 - Pesquisa - Presentes'",
+    "mudanca": "+3 títulos: 'Preço Conferido Hoje', 'Escolha Já Antes do Natal', 'Achados de Natal Conferidos' ('Presentes Até R$ 50' já existia; sem 'Chega Antes do Natal' para não prometer prazo); descrição 1 -> 'Presentes até R$ 50, 100 e 200 com preço conferido hoje no histórico. Veja as ideias!'",
+    "ctr_antes": "0,75% (01-06/12: 93 cliques / 12.366 impr., CPC méd. R$ 0,18)"
+   },
+   "resultado": {
+    "data": "2026-12-10",
+    "ctr_antes": "0,75%",
+    "ctr_depois": "0,74% (08-09/12: 60 cliques / 8.113 impr., CPC R$ 0,19, R$ 11,50)",
+    "conclusao": "empate: títulos de preço conferido não mudaram o CTR; manter os títulos (sem piora) e testar outro ângulo quando a campanha voltar."
+   },
+   "medicao_07-12": "Medir CTR do anúncio em 09-10/12 vs 0,75%. Obs.: no mesmo dia entraram 14 negativas e 4 palavras 'prendas' foram pausadas (também podem subir o CTR).",
+   "medicao_08-12": "Só ~24 h no ar: aguardando. Medir CTR em 09-10/12 vs 0,75%.",
+   "medicao_gestor_08-12": "Parcial (dados até 07/12): dia 07/12 = 68 cliques / 9.881 impr. = CTR 0,69% (abaixo de 0,75%, mas é o dia da troca; o Google ainda está aprendendo as combinações). Acumulado 01-07/12: 161 cliques, 22.247 impr., CTR 0,72%, CPC R$ 0,18, R$ 28,80. +9 negativas em 08/12 (navidad, [o natal], mickey, squishy, \"stuffed toy\", nestlé, nestle, \"feito em casa\", \"papai noel quero\"). Medida final segue para 09-10/12.",
+   "medicao_09-12": "Sem dados pelo Analista: o Google Ads não está ligado ao Metricool (consulta de campanhas 07-08/12 vazia). O Gestor de campanhas fecha a medida em 10/12 vs CTR 0,75%.",
+   "medicao_10-12": "Sem dados pelo Analista (Google Ads fora do Metricool). Hoje é o dia do Gestor fechar vs CTR 0,75%; registrar o resultado aqui.",
+   "medicao_gestor_10-12": "Fechado: CTR 08-09/12 = 0,74% vs 0,75% antes -> empate. Campanha PAROU: saldo pré-pago acabou (R$ 0,08 de R$ 40; gasto total R$ 39,92, ~221 cliques, CPC R$ 0,18). Volta só se o Bruno adicionar fundos."
+  },
+  {
+   "id": "R18",
+   "nome": "Amigo secreto de última hora até R$ 50 (pauta pesquisável)",
+   "tipo": "reels_tiktok",
+   "origem": "Pauta de busca que se repete em todos os portais nesta semana: 'presente de amigo secreto até R$ 50' (Fast Company, Elle, Shopee, Belezanaweb, Santander, Band, Folha Vitória com 'lista viral' até R$ 30). Ângulo que mais aparece: 'de última hora' + teto de preço + utilidade. No Promobit de hoje (12.12) o destaque com preço de presente é um perfume a R$ 49,80.",
+   "evidencia": "https://fastcompanybrasil.com/worklife/7-presentes-de-natal-por-ate-r-50-para-o-amigo-secreto-de-ultima-hora/ (7 tipos: vela, chinelo, caneca, kit banho, kit masculino, abridor de garrafa, marmiteira) e https://www.folhavitoria.com.br/viralizou/ideias-de-presente-de-amigo-oculto-de-natal-de-ate-r30-veja-lista-viral/ ; Promobit 12/12 ~08h: perfume a R$ 49,80 com 38 votos (média dos 10 destaques 17,2 = 2,2x). Sem números por post: é pauta de BUSCA (SEO do TikTok/Instagram e do site), não passa no corte de 3x; entra pelo prazo (amigo secreto até 23/12) e porque 'Top 3 até R$ 50' (05/12) teve 72 views no IG, 2º melhor da semana.",
+   "receita": {
+    "gancho": "'AMIGO SECRETO É AMANHÃ?' + 'até R$ 50' em limão no 0-1 s (frase igual à busca)",
+    "estrutura": "0-1,5 s Papai de gorro olhando o relógio + 'amigo secreto é amanhã?' | 3 presentes, 4 s cada, com 'serve pra qualquer pessoa' | 2 s 'chega rápido? confere o CEP' | 2 s chamada",
+    "duracao_s": 20,
+    "texto_tela": "'ATÉ R$ 50' fixo no canto + preço de/por de cada item + 'SERVE PRA QUALQUER UM'",
+    "texto_capa": "AMIGO SECRETO ATÉ R$ 50 · fone sem fio R$ 26,99",
+    "chamada": "Salva pra hora do sorteio + manda no grupo do amigo secreto",
+    "formato": "Reels/TikTok (legenda e 1ª linha com a frase exata da busca)",
+    "tema": "amigo secreto de última hora, presente neutro e útil",
+    "faixa_preco": "R$ 20 a R$ 50"
+   },
+   "editoria": "presente por faixa de preço",
+   "adaptacao": "Estilo C (Top 3, vencedor) com tom de Dica do Papai: o Papai realista de gorro e camiseta roxa; voz padrão; fundo violeta #5B2EFF, selo 'ATÉ R$ 50' limão #C6F432 com contorno #1A0B5C; 1080x1920; #publi, 'preços podem mudar', rótulo de IA. Título do post e 1ª linha da legenda = 'Presente de amigo secreto até R$ 50' (pesquisável). Mesma pauta vira página/âncora no site se o Dev quiser.",
    "pedido_modelo": {
-    "nome": "<DD-MM>_mais_buscados_2026",
+    "nome": "<DD-MM>_amigo_secreto_ate_50",
     "estilo": "C",
     "papai": [
      "presentes_segurando_presentes_513da984",
@@ -1482,101 +1587,159 @@
     ],
     "gancho": {
      "linhas": [
-      "MAIS BUSCADOS",
-      "DE 2026"
+      "AMIGO SECRETO",
+      "ATÉ R$ 50"
      ]
     },
-    "fala_gancho": "Os produtos mais buscados do ano no Google cabem no presente? O Papai achou três!",
-    "fala_fecho": "Salva e manda pra quem ainda não sabe o que dar!",
+    "fala_gancho": "Amigo secreto é amanhã e você ainda não comprou? O Papai achou três presentes até cinquenta reais!",
+    "fala_fecho": "Salva pra hora do sorteio e manda no grupo do amigo secreto!",
     "itens": [
      {
-      "chave": "magalu-magalu-205109100",
-      "nome_tela": "creatina Integralmédica",
-      "nome_fala": "creatina",
-      "rotulo": "16º NO GOOGLE · PRO PAI"
+      "chave": "shopee-20777097984",
+      "nome_tela": "fone sem fio bluetooth",
+      "nome_fala": "fone sem fio",
+      "rotulo": "SERVE PRA QUALQUER UM"
      },
      {
-      "chave": "awin-17652-44337928784",
-      "nome_tela": "camiseta Brasil Nike",
-      "nome_fala": "camiseta do Brasil",
-      "rotulo": "11º NO GOOGLE · PRA QUEM TORCE"
+      "chave": "shopee-23292991502",
+      "nome_tela": "pantufa peluciada",
+      "nome_fala": "pantufa quentinha",
+      "rotulo": "PRA QUEM AMA FICAR EM CASA"
      },
      {
-      "chave": "shopee-23497890801",
-      "nome_tela": "lápis de cor apagável",
-      "nome_fala": "lápis de cor",
-      "rotulo": "20º NO GOOGLE · PRA CRIANÇADA"
+      "chave": "shopee-48265452514",
+      "nome_tela": "body splash masculino 200 ml",
+      "nome_fala": "body splash masculino",
+      "rotulo": "PRO AMIGO QUE NÃO SABE O QUE PEDIR"
      }
     ]
    },
-   "meta": "views acima da média dos últimos 5 (TikTok 73,2; IG 7,6) e 2+ salvamentos/compartilhamentos",
-   "prazo": "2026-12-24",
-   "status": "testar",
-   "resultado": null,
-   "criada": "2026-12-18",
-   "obs": "Preços de 18/12 (docs/ofertas.json): creatina Integralmédica Hardcore R$ 17,81 (era R$ 39,00, Magalu); camiseta Brasil Nike Crest masculina R$ 59,99 (era R$ 149,99, Nike); lápis de cor apagável 12 cores R$ 10,99 (era R$ 24,99, Shopee). Total R$ 88,79. Os 3 com foto. Reserva se sair: creatina Black Skull 300 g R$ 27,62 (magalu-magalu-230933800)."
+   "meta": "views acima da média dos últimos 5 (TikTok 81,8; IG 26,0) e 2+ salvamentos",
+   "prazo": "2026-12-21",
+   "status": "descartado",
+   "resultado": {
+    "data": "2026-12-19 08:30",
+    "horas_no_ar": 61,
+    "ig": {
+     "views": 6,
+     "curtidas": 0,
+     "comentarios": 0,
+     "salvos": 0,
+     "compart": 0,
+     "pulo_3s": null
+    },
+    "tiktok": "sem dados (Metricool sem nenhum vídeo do TikTok depois de 13/12)",
+    "media_5_ig": 7.6,
+    "media_5_tiktok": 73.2,
+    "veredito": "PERDEU: 6 views x média 7,6 no IG e 0 salvos/compart. Descartado sem 2ª tentativa porque a pauta (amigo secreto) acaba em 23/12."
+   },
+   "criada": "2026-12-12",
+   "atualizada": "2026-12-13: os 3 produtos de 12/12 saíram do docs/ofertas.json; trocados por fone R$ 21,99, garrafa térmica R$ 30,00 e power bank chaveiro R$ 29,99 (com foto). Não foi ao ar em 12/12. | 16/12: produtos de 13/12 saíram de novo; agora fone S20 R$ 26,99, pantufa R$ 29,00, body splash R$ 18,90 (com foto). Não foi ao ar em 14 nem 15/12 (nenhum vídeo). | 17/12 (Analista): marcada em_teste (programada pelo Gerente p/ 16/12 19h00). Às 08h20 de 17/12 o Metricool ainda não mostra Reels/TikTok de 16/12: conferir se publicou. Medir a partir de 18/12 19h. | 18/12 08h30 (Analista): leitura parcial (37 h no ar, ainda não fecha 48 h). IG Reels 16/12 19h01: 6 views, 0 curtidas, 0 comentários, 0 salvos, 0 compart. (média dos últimos 5 no IG = 7,6). TikTok: Metricool não mostra nenhum vídeo depois de 13/12 (R18 não aparece). Tendência: perder. Fechar em 19/12 08h. | 19/12 08h30 (Analista): fechado com 61 h. IG 6 views, 0 interações (média 7,6). PERDEU; descartado (pauta vence 23/12, sem tempo para repetir).",
+   "em_teste": {
+    "data": "2026-12-16",
+    "hora": "19:00",
+    "video": "pedido 2026-12-16 (R18 amigo secreto até R$ 50)",
+    "onde": "IG (Meta Business Suite) e TikTok (TikTok Studio), fora do Metricool",
+    "medir_em": "2026-12-18 19h"
+   },
+   "medicao_parcial": {
+    "data": "2026-12-18 08:30",
+    "horas_no_ar": 37,
+    "ig": {
+     "views": 6,
+     "curtidas": 0,
+     "comentarios": 0,
+     "salvos": 0,
+     "compart": 0
+    },
+    "tiktok": "sem dados (Metricool sem vídeos após 13/12)",
+    "media_5_ig": 7.6,
+    "media_5_tiktok": 73.2
+   }
   },
   {
-   "id": "R26",
-   "nome": "Dica do Papai: o truque pra árvore sair de filme no celular (+ 3 achados até R$ 25)",
+   "id": "R21",
+   "nome": "Presente pra professora e lembrancinha da equipe até R$ 15",
    "tipo": "reels_tiktok",
-   "origem": "'Christmas Tree Filming Hack' nos Reels (apagar a luz do cômodo, filmar em modo vídeo e baixar a exposição ao mínimo): ~77 mil Reels e 52 dos 60 vídeos do topo do áudio são da última semana (fase de subida). Bate com nosso formato vencedor Dica do Papai (o Papai ensinando).",
-   "evidencia": "https://www.que.es/2026/12/01/tendencias-instagram-reels-audios/ (77 mil Reels, 52/60 top da última semana; 'Deck The Halls (Jazz)' 971 mil Reels no pico). Formato vencedor interno: Dica do Papai 4 a 10x mais views que lista de produto (REPLICAR.md). Sem número por post do concorrente: entra pela tendência em subida + formato vencedor.",
+   "origem": "Autocompletar do Google (13/12) para 'presente de natal para': 'professora' (5º), 'funcionários barato' (7º), 'professora infantil' (9º); para 'lembrancinha de natal': 'para funcionários', 'para equipe', 'educação infantil'. É a compra que vence antes de todas: último dia de aula e confraternização da firma caem na semana de 15 a 19/12.",
+   "evidencia": "suggestqueries.google.com (q='presente de natal para' e 'lembrancinha de natal', 13/12; a 2ª veio de cópia guardada). Sem números de engajamento: pauta de BUSCA, não passa no corte de 3x; entra pelo prazo curto e por usar a categoria Escola do site (20 ofertas).",
    "receita": {
-    "gancho": "'Sua árvore sai feia no celular?' com a mesma árvore antes/depois em tela dividida no 0-2 s",
-    "estrutura": "0-2 s antes/depois | 2-6 s o truque em 3 passos rápidos (apaga a luz, modo vídeo, exposição no mínimo) | 6-14 s 3 achados de 2,5 s pra filmar a ceia (apoio, cabo, vela) | 2 s 'salva pra usar na ceia'",
-    "duracao_s": 16,
-    "texto_tela": "passo 1/2/3 em limão; preço grande nos achados",
-    "texto_capa": "TRUQUE DA ÁRVORE NO CELULAR · + suporte R$ 19,99",
-    "chamada": "Salva pra usar na ceia e manda pra quem filma tudo na família",
-    "formato": "Reels/TikTok",
-    "tema": "Natal em casa, filmar a árvore e a ceia",
-    "faixa_preco": "até R$ 25"
+    "gancho": "'ÚLTIMO DIA DE AULA?' + 'presente pra professora até R$ 15' no 0-1 s",
+    "estrutura": "0-1,5 s Papai de gorro com uma maçã/caderno + pergunta | 3 lembrancinhas, 4 s cada, com 'cabe no cartãozinho' | 2 s 'as 3 por R$ 36,88: dá pra professora, pra auxiliar e pra equipe' | 2 s chamada",
+    "duracao_s": 20,
+    "texto_tela": "PRA PROFESSORA / PRA AUXILIAR / PRA EQUIPE + preço de/por",
+    "texto_capa": "PRESENTE PRA PROFESSORA ATÉ R$ 15 · lápis tons de pele R$ 10,99",
+    "chamada": "Manda no grupo da escola / da firma",
+    "formato": "Reels/TikTok; título 'Presente de Natal para professora até R$ 15'",
+    "tema": "lembrancinha de fim de ano (escola e trabalho)",
+    "faixa_preco": "R$ 10 a R$ 15"
    },
-   "editoria": "Dica do Papai + achado do dia",
-   "adaptacao": "Dica do Papai com estilo C (contagem dos 3 achados; o truque entra no gancho e no rótulo). Papai de gorro mostrando o celular; família toda (quem filma a ceia). Áudio natalino em alta só pela biblioteca do app na hora de postar, baixinho sob a voz padrão. Paleta violeta/limão; 1080x1920; #publi, 'preços podem mudar', rótulo de IA. Imagem de antes/depois da árvore: gerada/estúdio, nada de vídeo de terceiros.",
+   "editoria": "presente por pessoa",
+   "adaptacao": "Dica do Papai + estilo C: o Papai realista de gorro e camiseta roxa, tom de pai que lembra da professora do filho; voz padrão; paleta violeta/limão; 1080x1920; #publi, 'preços podem mudar', rótulo de IA. Compartilhamento é a meta (grupo de pais), não views.",
    "pedido_modelo": {
-    "nome": "<DD-MM>_dica_arvore_celular",
+    "nome": "<DD-MM>_presente_professora",
     "estilo": "C",
     "papai": [
-     "presentes_segurando_presentes_513da984",
+     "presentes_entregando_caixa_fa818719",
      2
     ],
     "gancho": {
      "linhas": [
-      "ÁRVORE FEIA",
-      "NO CELULAR?"
+      "PRA PROFESSORA",
+      "ATÉ R$ 15"
      ]
     },
-    "fala_gancho": "Apaga a luz e baixa a exposição. Pronto!",
-    "fala_fecho": "Salva pra filmar a ceia! Link na bio.",
+    "fala_gancho": "Último dia de aula chegando? O Papai achou presente pra professora até quinze reais!",
+    "fala_fecho": "Manda no grupo da escola antes que acabe!",
     "itens": [
      {
-      "chave": "awin-17729-43030584326",
-      "nome_tela": "suporte Octoo pra celular e tablet",
-      "nome_fala": "suporte Octoo",
-      "rotulo": "PRA FILMAR SEM TREMER"
+      "chave": "shopee-22593749855",
+      "nome_tela": "kit 2 caixas de lápis de cor tons de pele",
+      "nome_fala": "lápis de cor tons de pele",
+      "rotulo": "PRA PROFESSORA"
      },
      {
-      "chave": "shopee-22295740889",
-      "nome_tela": "cabo carregador USB-C",
-      "nome_fala": "cabo USB-C",
-      "rotulo": "BATERIA NA CEIA"
+      "chave": "shopee-58259051167",
+      "nome_tela": "kit 8 porta-copos de madeira",
+      "nome_fala": "porta-copos de madeira",
+      "rotulo": "PRA EQUIPE DA ESCOLA"
      },
      {
-      "chave": "shopee-58253948623",
-      "nome_tela": "vela decorativa girassol",
-      "nome_fala": "vela girassol",
-      "rotulo": "LUZ QUENTE NA FOTO"
+      "chave": "shopee-58223836504",
+      "nome_tela": "kit 14 esponjas de maquiagem",
+      "nome_fala": "kit de esponjas",
+      "rotulo": "PRA AUXILIAR"
      }
     ]
    },
-   "meta": "views acima da média dos últimos 5 (TikTok 73,2; IG 7,6) e 3+ salvamentos",
-   "prazo": "2026-12-24",
-   "status": "testar",
+   "meta": "compartilhamentos acima da média (IG 0,2; TikTok 0,4 por vídeo) e views acima da média dos últimos 5",
+   "prazo": "2026-12-18",
+   "status": "em_teste",
    "resultado": null,
-   "criada": "2026-12-17",
-   "obs": "Preços de 17/12: suporte Octoo R$ 19,99 (era 29,99), cabo USB-C R$ 21,52 (era 47,81), vela girassol R$ 23,34 (era 70,90); todos com foto. Suporte é de notebook/tablet: na tela dizer 'apoio pro tablet/celular' só se a foto mostrar; senão trocar por outro apoio do site."
+   "criada": "2026-12-13",
+   "atualizada": "2026-12-16: os 3 produtos saíram do site; agora lápis de cor tons de pele R$ 10,99, porta-copos R$ 10,56, esponjas R$ 14,99. Prazo 18/12 (último dia de aula): se não for ao ar até 17/12, arquivar. | 19/12 (Analista): o Reels saiu em 17/12 19h01 (IG). Marcada em_teste. Parcial 37 h: 4 views, 0 interações, pulo 3 s 50% (média 7,8). Tendência: perder. Fecha em 20/12.",
+   "obs_18-12": "Gerente gerou o pedido em 17/12 (estudio/pedidos/2026-12-17-v3.json, faixa subiu para ATÉ R$ 30). Às 08h30 de 18/12 o Metricool não mostra Reels nem TikTok de 17/12: se publicou, o Gerente marca em_teste (data 17/12 19h) e o Analista mede em 19/12.",
+   "em_teste": {
+    "data": "2026-12-17",
+    "hora": "19:01",
+    "video": "pedido 2026-12-17-v3 (R21 professora até R$ 30)",
+    "onde": "IG (aparece no Metricool); TikTok sem dados",
+    "medir_em": "2026-12-19 19h"
+   },
+   "medicao_parcial": {
+    "data": "2026-12-19 08:30",
+    "horas_no_ar": 37,
+    "ig": {
+     "views": 4,
+     "curtidas": 0,
+     "comentarios": 0,
+     "salvos": 0,
+     "compart": 0,
+     "pulo_3s": "50%"
+    },
+    "tiktok": "sem dados (Metricool sem vídeos após 13/12)",
+    "media_5_ig": 7.8
+   }
   }
  ],
  "ordem_testar_09-12": "R07 (ainda não foi ao ar) > R04 (até 15/12, falta pedido_modelo) > R02 (postar 11/12) > R10 (até 18/12) > R12 (amigo secreto, até 20/12) > R08 > R11 > R13 > R03 (Story até 12/12, entra junto) > R06/R09 (anúncios). R01: reprogramar se não foi ao ar.",
@@ -1586,5 +1749,6 @@
  "ordem_testar_13-12": "1 vídeo por dia às 19h00. 12/12 NÃO teve vídeo (sem pedido em estudio/pedidos e nada no Metricool) e a programação de 13 a 16/12 está vazia. HOJE 13/12 19h = 'Como o Papai escolhe um achado? v2' (Diretor, item 15, para fixar). Ordem da fila: 14/12 R18 (amigo secreto até R$ 50, produtos trocados hoje, prazo 21/12) > 15/12 R21 (professora/equipe, prazo 18/12) > 16/12 R20 (até R$ 20, busca nº 1) > 17/12 R22 (mesa da ceia, prazo 23/12) > R19 (look da ceia até 24/12; Réveillon até 30/12) > R10 2ª tentativa (empate: cartinha com outro tema) > R16 > R13 > R12 (até 20/12) > R14 > R17 > R15 (carrossel) > R08 > R11 > R09 (anúncio, precisa verba). ATENÇÃO Gerente: R12, R08, R11, R13, R14, R15, R16, R17 têm produtos que saíram do docs/ofertas.json: trocar as chaves por ofertas atuais com foto antes de gerar. R04 perdeu na 1ª (09/12: IG 7, TikTok 64) e o prazo (15/12) não dá 2ª tentativa: arquivar. Em teste: R07 (prévia empate no TikTok 0,93x; fecha hoje 12h31), R10 = EMPATE, R01 informal (empate TikTok), R06 Google parado sem saldo.",
  "ordem_testar_16-12": "1 vídeo por dia às 19h00. 14/12 e 15/12 ficaram SEM vídeo (último Reels/TikTok: 13/12 19h10) e não há nada programado no Metricool até 20/12. Ordem: HOJE 16/12 R18 (amigo secreto até R$ 50, produtos trocados hoje, prazo 21/12; nosso formato campeão 'Top 3 até R$ 50') > 17/12 R21 (professora até R$ 15, prazo 18/12: último dia) > 18/12 R23 (cartão do Papai / 13º, trend da semana ~9 mil Reels) > 19/12 R24 (amigo das cores verde até R$ 30) > 20/12 R20 (até R$ 20) > 21/12 R22 (mesa da ceia até R$ 60) > 22/12 R19 (look da ceia; Réveillon até 30/12) > R07 2ª tentativa (empate: cesta com outro tema, até 22/12) > R10 2ª tentativa > R16 > R13 > R12 > R14 (gancho alternativo 'O que o Papai quer de Natal? Eu:') > R17 > R15 (carrossel) > R08 > R11 > R09 (anúncio, precisa verba). Produtos de R18, R20, R21 e R22 trocados hoje (todos com foto). R12, R08, R11, R13, R14, R15, R16, R17 e R19 têm produtos fora do docs/ofertas.json: trocar antes de gerar. Em teste: R07 fechada = EMPATE; R10 = EMPATE; R06 parado sem saldo.",
  "ordem_testar_17-12": "1 vídeo por dia às 19h00. R18 foi programada pelo Gerente para 16/12 19h00 (IG Business Suite + TikTok Studio) e está EM TESTE; medir em 18/12 19h (às 08h20 de 17/12 o Metricool ainda não mostrava o vídeo: conferir se publicou). Nada programado de 17 a 24/12. Ordem (1 por dia até o Natal): HOJE 17/12 R21 (professora até R$ 15, roteiro do Diretor pronto, último dia 18/12) > 18/12 R25 (tênis de marca pela metade: Promobit 4,8x, único achado fora da curva hoje; prazo 19/12 pela entrega) > 19/12 R23 (cartão do Papai / 13º) > 20/12 R24 (amigo das cores verde até R$ 30) > 21/12 R26 (Dica do Papai: truque da árvore + 3 achados até R$ 25; formato vencedor + trend em subida) > 22/12 R22 (mesa da ceia até R$ 60) > 23/12 R20 (até R$ 20, última hora) > 24/12 R19 (look da ceia/Réveillon) > depois do Natal: R07 2ª, R10 2ª, R16, R13, R12, R14, R17, R15, R08, R11, R09. R25 e R26 com produtos de 17/12, todos com foto.",
- "ordem_testar_18-12": "1 vídeo por dia às 19h00. R18 (16/12) em teste: parcial de 37 h no IG = 6 views (média 7,6), 0 salvos; TikTok sem dados no Metricool desde 13/12; fechar em 19/12. R21: pedido de 17/12 gerado (v3), ainda sem vídeo no Metricool: Gerente confirma se publicou. Ordem (1 por dia até o Natal): HOJE 18/12 R25 (tênis de marca pela metade; prazo 19/12 pela entrega; tênis no top do Pelando pelo 2º dia: Puma R$ 368 1.353°) > 19/12 R27 (mais buscados do Google 2026, Top 3 estilo C, R$ 88,79 os 3) > 20/12 R23 (cartão do 13º; Google: gasto médio R$ 550) > 21/12 R26 (truque da árvore) > 22/12 R22 (mesa da ceia) > 23/12 R20 (até R$ 20, última hora) > 24/12 R19 (look da ceia/Réveillon). R24 (amigo das cores) sai da semana: amigo secreto acaba até 23/12 e o R18 (mesma pauta) está abaixo da média. Depois do Natal: R07 2ª, R10 2ª, R16, R13, R12, R14, R17, R15, R08, R11, R09."
+ "ordem_testar_18-12": "1 vídeo por dia às 19h00. R18 (16/12) em teste: parcial de 37 h no IG = 6 views (média 7,6), 0 salvos; TikTok sem dados no Metricool desde 13/12; fechar em 19/12. R21: pedido de 17/12 gerado (v3), ainda sem vídeo no Metricool: Gerente confirma se publicou. Ordem (1 por dia até o Natal): HOJE 18/12 R25 (tênis de marca pela metade; prazo 19/12 pela entrega; tênis no top do Pelando pelo 2º dia: Puma R$ 368 1.353°) > 19/12 R27 (mais buscados do Google 2026, Top 3 estilo C, R$ 88,79 os 3) > 20/12 R23 (cartão do 13º; Google: gasto médio R$ 550) > 21/12 R26 (truque da árvore) > 22/12 R22 (mesa da ceia) > 23/12 R20 (até R$ 20, última hora) > 24/12 R19 (look da ceia/Réveillon). R24 (amigo das cores) sai da semana: amigo secreto acaba até 23/12 e o R18 (mesma pauta) está abaixo da média. Depois do Natal: R07 2ª, R10 2ª, R16, R13, R12, R14, R17, R15, R08, R11, R09.",
+ "ordem_testar_19-12": "1 vídeo por dia às 19h00. ATENÇÃO: o docs/ofertas.json agora guarda só os 300 achados mais novos e gira todo dia; quase todos os pedidos-modelo antigos estão com produto fora do feed. Conferir as chaves no dia (resultado.json 'ok': false = trocar). R18 FECHADA: perdeu (IG 6 views x média 7,6, 0 interações) e descartada. R21 em teste (saiu 17/12 19h01: 4 views em 37 h), fecha 20/12. R25 não saiu em 18/12 e perdeu o prazo de entrega: sai da semana. Ordem: HOJE 19/12 R23 (cartão do 13º; 2ª parcela caiu 18/12; trend 'pra onde foi o dinheiro?' com ~9 mil Reels; produtos trocados hoje, R$ 89,79) > 20/12 R27 (mais buscados 2026; produtos trocados, R$ 123,79) > 21/12 R28 NOVA (Papai Noel, 4 desejos; trend com 43,2 M de views em 230 vídeos) > 22/12 R26 (truque da árvore; trocar produtos) > 23/12 R20 (até R$ 20, última hora; trocar produtos) > 24/12 R19 (look da ceia). Reserva: R22 (mesa da ceia) se faltar produto. Depois do Natal: 26/12 R29 NOVA (o Papai em 2026, retrospectiva) > R19 versão Réveillon > R07 2ª, R10 2ª, R16, R13, R12, R14, R17, R15, R08, R11, R09."
 }
