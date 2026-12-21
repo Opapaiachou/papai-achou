@@ -1,5 +1,5 @@
 {
- "data": "2026-12-20",
+ "data": "2026-12-21",
  "blocos": [
   {
    "id": "8h",
@@ -7,55 +7,7 @@
    "tipo": "descontos",
    "titulo": "🔥 Maiores descontos",
    "qtd": 3,
-   "itens": [
-    {
-     "chave": "shopee-58223238067",
-     "nome": "Óculos de Sol Esportivo Ciclismo Pesca Trilha Design Envolvente",
-     "preco": 26.9,
-     "preco_antigo": 80.0,
-     "desconto": 66.0,
-     "categoria": "Moda",
-     "plataforma": "Shopee",
-     "foto": "https://cf.shopee.com.br/file/br-11134207-820lp-mvmo3473ym8049",
-     "foto_post": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/dados/fotos/e7935dd5747d3de5.jpg",
-     "foto_card": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/cartoes/cards/20261220-5867cd27e0588c.jpg",
-     "curto": "2i96v9m",
-     "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1842489734%2F58223238067&affiliate_id=18344371415",
-     "nota": 5.0,
-     "post": "🔥 *Preço baixo!*\n\n*Óculos de Sol Esportivo Ciclismo Pesca Trilha Design*\n\nDe ~R$80~\nPor *R$26,90* 🔥\n\n👉 *Pegar promoção:*\nhttps://opapaiachou.com.br/o/2i96v9m?z=8h\n\n🔎 Código: 2i96v9m\n\nAgora, na Shopee!\n\n_🔗 Link de afiliado · o preço pode mudar a qualquer momento_\n\n🛍️ Para mais ofertas acesse o site: www.opapaiachou.com.br/zap?b=8h"
-    },
-    {
-     "chave": "awin-17634-46858260325",
-     "nome": "Conjunto Bebê Menino Camiseta Azul",
-     "preco": 29.97,
-     "preco_antigo": 99.9,
-     "desconto": 70.0,
-     "categoria": "Crianças",
-     "plataforma": "Posthaus",
-     "foto": "https://www.posthaus.com.br/static/public/produtos/roupa-para-menino/conjunto-verao/conjunto-bebe-menino-camiseta-azul_885357_600_1.jpg?v=1794798000000",
-     "foto_post": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/dados/fotos/1afd719b3b4ba771.jpg",
-     "foto_card": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/cartoes/cards/20261220-9841dd89ca7380.jpg",
-     "curto": "aiow1z9",
-     "link": "https://www.awin1.com/pclick.php?p=46858260325&a=3160985&m=17634",
-     "post": "🔥 *Preço baixo!*\n\n*Conjunto Bebê Menino Camiseta Azul*\n\nDe ~R$99,90~\nPor *R$29,97* 🔥\n\n👉 *Pegar promoção:*\nhttps://opapaiachou.com.br/o/aiow1z9?z=8h\n\n🔎 Código: aiow1z9\n\nAgora, na Posthaus!\n\n_🔗 Link de afiliado · o preço pode mudar a qualquer momento_\n\n🛍️ Para mais ofertas acesse o site: www.opapaiachou.com.br/zap?b=8h"
-    },
-    {
-     "chave": "shopee-58222043662",
-     "nome": "Mini Grinch Computador Decoração Natal Enfeite Monitor Pc",
-     "preco": 24.99,
-     "preco_antigo": 69.99,
-     "desconto": 64.0,
-     "categoria": "Tecnologia útil",
-     "plataforma": "Shopee",
-     "foto": "https://cf.shopee.com.br/file/sg-11134201-82599-mv0yksi7abk45a",
-     "foto_post": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/dados/fotos/ad141e35fa3dfd37.jpg",
-     "foto_card": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/cartoes/cards/20261220-51dcf495889fce.jpg",
-     "curto": "1vgfhse",
-     "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1937076547%2F58222043662&affiliate_id=18344371415",
-     "nota": 5.0,
-     "post": "🚨 *64% OFF!*\n\n*Mini Grinch Computador Decoração Natal Enfeite Monitor Pc*\n\nDe ~R$69,99~\nPor *R$24,99* 🔥\n\n👉 *Pegar promoção:*\nhttps://opapaiachou.com.br/o/1vgfhse?z=8h\n\n🔎 Código: 1vgfhse\n\nAgora, na Shopee!\n\n_🔗 Link de afiliado · o preço pode mudar a qualquer momento_\n\n🛍️ Para mais ofertas acesse o site: www.opapaiachou.com.br/zap?b=8h"
-    }
-   ],
+   "itens": [],
    "avisado": false
   },
   {
@@ -64,55 +16,8 @@
    "tipo": "melhores",
    "titulo": "⭐ Melhores produtos",
    "qtd": 3,
-   "itens": [
-    {
-     "chave": "awin-17729-41412182548",
-     "nome": "Mousepad Gamer Rise Mode Speed, AK47, Estendido (900x300mm), Vermelho - RG-MP-0…",
-     "preco": 23.99,
-     "preco_mercado": 32.45,
-     "loja_mercado": "Magalu",
-     "categoria": "Gamer",
-     "plataforma": "Kabum",
-     "foto": "http://images9.kabum.com.br/produtos/fotos/100629/100629_1553779648_index_g.jpg",
-     "foto_post": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/dados/fotos/f2cd52aca8cf3588.jpg",
-     "foto_card": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/cartoes/cards/20261220-ef231650a846c7.jpg",
-     "curto": "2mmpezv",
-     "link": "https://www.awin1.com/pclick.php?p=41412182548&a=3160985&m=17729",
-     "post": "*Mousepad Gamer Rise Mode Speed, AK47*\n\n✅ Preço bom: na Magalu sai R$32,45\nPor *R$23,99* 🔥\n\n👉 *Pegar promoção:*\nhttps://opapaiachou.com.br/o/2mmpezv?z=12h\n\n🔎 Código: 2mmpezv\n\nAgora, na KaBuM!\n\n_🔗 Link de afiliado · o preço pode mudar a qualquer momento_\n\n🛍️ Para mais ofertas acesse o site: www.opapaiachou.com.br/zap?b=12h"
-    },
-    {
-     "chave": "shopee-58258354866",
-     "nome": "Conjunto Blusa Saia-Short Quimby",
-     "preco": 83.97,
-     "preco_antigo": 239.9,
-     "desconto": 65.0,
-     "categoria": "Crianças",
-     "plataforma": "Shopee",
-     "foto": "https://cf.shopee.com.br/file/sg-11134201-81zvu-mmrs14qlarr4ce",
-     "foto_post": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/dados/fotos/52b4f1533a9b8762.jpg",
-     "foto_card": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/cartoes/cards/20261220-51e7c4dd15113d.jpg",
-     "curto": "w8fxb8r",
-     "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F337974126%2F58258354866&affiliate_id=18344371415",
-     "nota": 5.0,
-     "post": "🔥 *Preço baixo!*\n\n*Conjunto Blusa Saia-Short Quimby*\n\nDe ~R$239,90~\nPor *R$83,97* 🔥\n\n👉 *Pegar promoção:*\nhttps://opapaiachou.com.br/o/w8fxb8r?z=12h\n\n🔎 Código: w8fxb8r\n\nAgora, na Shopee!\n\n_🔗 Link de afiliado · o preço pode mudar a qualquer momento_\n\n🛍️ Para mais ofertas acesse o site: www.opapaiachou.com.br/zap?b=12h"
-    },
-    {
-     "chave": "awin-17729-46031752123",
-     "nome": "Gabinete Gamer Cooler Master Elite 690 Wood, Mid Tower, ATX, Lateral e Frontal…",
-     "preco": 499.99,
-     "preco_mercado": 661.94,
-     "loja_mercado": "Magalu",
-     "categoria": "Gamer",
-     "plataforma": "Kabum",
-     "foto": "http://images9.kabum.com.br/produtos/fotos/1002929/gabinete-gamer-cooler-master-elite-690-wood-mid-tower-atx-lateral-e-frontal-em-vidro-3x-fan-argb-branco-e-madeira-e690-whnn-s00_1789737857_g.jpg",
-     "foto_post": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/dados/fotos/1fa16b8bdca68ed5.jpg",
-     "foto_card": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/cartoes/cards/20261220-93629d9fe4b728.jpg",
-     "curto": "cbsv39a",
-     "link": "https://www.awin1.com/pclick.php?p=46031752123&a=3160985&m=17729",
-     "post": "*Gabinete Gamer Cooler Master Elite 690 Wood, Mid Tower*\n\n✅ Preço bom: na Magalu sai R$661,94\nPor *R$499,99* 🔥\n\n👉 *Pegar promoção:*\nhttps://opapaiachou.com.br/o/cbsv39a?z=12h\n\n🔎 Código: cbsv39a\n\nAgora, na KaBuM!\n\n_🔗 Link de afiliado · o preço pode mudar a qualquer momento_\n\n🛍️ Para mais ofertas acesse o site: www.opapaiachou.com.br/zap?b=12h"
-    }
-   ],
-   "avisado": true
+   "itens": [],
+   "avisado": false
   },
   {
    "id": "18h",
@@ -122,61 +27,61 @@
    "qtd": 3,
    "itens": [
     {
-     "chave": "awin-17697-46785690126",
-     "nome": "Óculos de Sol Feminino Oversize Redondo Fashion UV400 Azul",
-     "preco": 59.39,
-     "preco_antigo": 199.99,
-     "desconto": 70.0,
+     "chave": "shopee-58265282493",
+     "nome": "Bolsa Feminina Vintage Casual de Ombro e Transversal Grande em Lona para Dia a…",
+     "preco": 25.99,
+     "preco_antigo": 80.0,
+     "desconto": 68.0,
      "categoria": "Moda",
-     "plataforma": "Dafiti",
-     "foto": "https://static.dafiti.com.br/p/-62015451-1-zoom.jpg",
-     "foto_post": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/dados/fotos/8a1fe3c5df4aee2e.jpg",
-     "foto_card": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/cartoes/cards/20261220-946cca9eb6eb37.jpg",
-     "curto": "1htzx0t",
-     "link": "https://www.awin1.com/pclick.php?p=46785690126&a=3160985&m=17697",
-     "post": "🔥 *Preço baixo!*\n\n*Óculos de Sol Feminino Oversize Redondo Fashion UV400 Azul*\n\nDe ~R$199,99~\nPor *R$59,39* 🔥\n\n👉 *Pegar promoção:*\nhttps://opapaiachou.com.br/o/1htzx0t?z=18h\n\n🔎 Código: 1htzx0t\n\nAgora, na Dafiti!\n\n_🔗 Link de afiliado · o preço pode mudar a qualquer momento_\n\n🛍️ Para mais ofertas acesse o site: www.opapaiachou.com.br/zap?b=18h"
+     "plataforma": "Shopee",
+     "foto": "https://cf.shopee.com.br/file/br-11134207-820m2-mra0a27z9nuud0",
+     "foto_post": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/dados/fotos/a7a4eb0dc8ae8c74.jpg",
+     "foto_card": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/cartoes/cards/20261221-4ac895d1b10887.jpg",
+     "curto": "1tc6jlq",
+     "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1820598106%2F58265282493&affiliate_id=18344371415",
+     "nota": 5.0,
+     "post": "🔥 *Preço baixo!*\n\n*Bolsa Feminina Vintage Casual de Ombro e Transversal Grande*\n\nDe ~R$80~\nPor *R$25,99* 🔥\n\n👉 *Pegar promoção:*\nhttps://opapaiachou.com.br/o/1tc6jlq?z=18h\n\n🔎 Código: 1tc6jlq\n\nAgora, na Shopee!\n\n_🔗 Link de afiliado · o preço pode mudar a qualquer momento_\n\n🛍️ Para mais ofertas acesse o site: www.opapaiachou.com.br/zap?b=18h"
     },
     {
-     "chave": "shopee-58271729336",
-     "nome": "Pulseira de Silicone Premium para Smartwatch Redmi Watch 6 5 4 e 6 Active 6 Lite",
-     "preco": 19.99,
-     "preco_antigo": 59.99,
+     "chave": "awin-108626-40352632359",
+     "nome": "Cafeteira Arno Linha Soleil com Jarra de 1,25L e Sistema Corta Gotas Marfim SFCM",
+     "preco": 66.66,
+     "preco_antigo": 199.99,
      "desconto": 67.0,
+     "categoria": "Casa e cozinha",
+     "plataforma": "Arno",
+     "foto": "https://lojaarno.vteximg.com.br/arquivos/ids/184157_2",
+     "foto_post": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/dados/fotos/820b428ce1bc028d.jpg",
+     "foto_card": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/cartoes/cards/20261221-c307504e0d078b.jpg",
+     "curto": "1eomcdh",
+     "link": "https://www.awin1.com/pclick.php?p=40352632359&a=3160985&m=108626",
+     "post": "🔥 *Preço baixo!*\n\n*Cafeteira Arno Linha Soleil com Jarra de 1,25L e Sistema*\n\nDe ~R$199,99~\nPor *R$66,66* 🔥\n\n👉 *Pegar promoção:*\nhttps://opapaiachou.com.br/o/1eomcdh?z=18h\n\n🔎 Código: 1eomcdh\n\nAgora, na Arno!\n\n_🔗 Link de afiliado · o preço pode mudar a qualquer momento_\n\n🛍️ Para mais ofertas acesse o site: www.opapaiachou.com.br/zap?b=18h"
+    },
+    {
+     "chave": "shopee-58270298895",
+     "nome": "Capinha Celular Transparente Desenho Da Minnie Para Samsung A17 A07 A15 A14 A26…",
+     "preco": 17.99,
+     "preco_antigo": 49.99,
+     "desconto": 64.0,
      "categoria": "Tecnologia útil",
      "plataforma": "Shopee",
-     "foto": "https://cf.shopee.com.br/file/br-11134207-820lr-muv5td9lgttt45",
-     "foto_post": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/dados/fotos/f60b19f2a2a8f411.jpg",
-     "foto_card": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/cartoes/cards/20261220-0dfc6ad4648641.jpg",
-     "curto": "2nw6mwq",
-     "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F976298064%2F58271729336&affiliate_id=18344371415",
+     "foto": "https://cf.shopee.com.br/file/sg-11134201-825b3-mu7g5eorzuh41c",
+     "foto_post": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/dados/fotos/ba352b29085d97a8.jpg",
+     "foto_card": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/cartoes/cards/20261221-d2cded4c9bfe4d.jpg",
+     "curto": "20kn49b",
+     "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1916963708%2F58270298895&affiliate_id=18344371415",
      "nota": 5.0,
-     "post": "🔥 *Preço baixo!*\n\n*Pulseira de Silicone Premium para Smartwatch Redmi Watch 6*\n\nDe ~R$59,99~\nPor *R$19,99* 🔥\n\n👉 *Pegar promoção:*\nhttps://opapaiachou.com.br/o/2nw6mwq?z=18h\n\n🔎 Código: 2nw6mwq\n\nAgora, na Shopee!\n\n_🔗 Link de afiliado · o preço pode mudar a qualquer momento_\n\n🛍️ Para mais ofertas acesse o site: www.opapaiachou.com.br/zap?b=18h"
-    },
-    {
-     "chave": "awin-17634-34496777515",
-     "nome": "Conjunto Infantil Menina Quadriculada Bege",
-     "preco": 59.99,
-     "preco_antigo": 199.99,
-     "desconto": 70.0,
-     "categoria": "Crianças",
-     "plataforma": "Posthaus",
-     "foto": "https://www.posthaus.com.br/static/public/produtos/roupa-para-menina/conjunto-inverno/conjunto-infantil-menina-quadriculada-bege_652381_600_1.jpg?v=1648090800000",
-     "foto_post": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/dados/fotos/323f4d7a5be367db.jpg",
-     "foto_card": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/cartoes/cards/20261220-39c99268836e63.jpg",
-     "curto": "jl0c1qe",
-     "link": "https://www.awin1.com/pclick.php?p=34496777515&a=3160985&m=17634",
-     "nota": 4.55,
-     "post": "🔥 *Preço baixo!*\n\n*Conjunto Infantil Menina Quadriculada Bege*\n\nDe ~R$199,99~\nPor *R$59,99* 🔥\n\n👉 *Pegar promoção:*\nhttps://opapaiachou.com.br/o/jl0c1qe?z=18h\n\n🔎 Código: jl0c1qe\n\nAgora, na Posthaus!\n\n_🔗 Link de afiliado · o preço pode mudar a qualquer momento_\n\n🛍️ Para mais ofertas acesse o site: www.opapaiachou.com.br/zap?b=18h"
+     "post": "🚨 *64% OFF!*\n\n*Capinha Celular Transparente Desenho Da Minnie Para Samsung*\n\nDe ~R$49,99~\nPor *R$17,99* 🔥\n\n👉 *Pegar promoção:*\nhttps://opapaiachou.com.br/o/20kn49b?z=18h\n\n🔎 Código: 20kn49b\n\nAgora, na Shopee!\n\n_🔗 Link de afiliado · o preço pode mudar a qualquer momento_\n\n🛍️ Para mais ofertas acesse o site: www.opapaiachou.com.br/zap?b=18h"
     }
    ],
    "avisado": false
   }
  ],
  "faixa": {
-  "de": 0,
-  "ate": 30,
-  "rotulo": "até R$ 30",
-  "atalho": "ate30"
+  "de": 30,
+  "ate": 60,
+  "rotulo": "de R$ 30 a R$ 60",
+  "atalho": "30a60"
  },
- "atualizado": "2026-12-20T22:23-03:00"
+ "atualizado": "2026-12-21T17:01-03:00"
 }
