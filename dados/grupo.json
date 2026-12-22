@@ -1,5 +1,5 @@
 {
- "data": "2026-12-21",
+ "data": "2026-12-22",
  "blocos": [
   {
    "id": "8h",
@@ -7,7 +7,55 @@
    "tipo": "descontos",
    "titulo": "🔥 Maiores descontos",
    "qtd": 3,
-   "itens": [],
+   "itens": [
+    {
+     "chave": "shopee-58253744834",
+     "nome": "Vestido Virginia Carnaval Tricot Colorido Tomara que Caia Modal Listrado Moda P…",
+     "preco": 44.79,
+     "preco_antigo": 149.29,
+     "desconto": 70.0,
+     "categoria": "Moda",
+     "plataforma": "Shopee",
+     "foto": "https://cf.shopee.com.br/file/br-11134207-81ztc-mk11noz78cg3d5",
+     "foto_post": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/dados/fotos/0e6fdd7986083ae7.jpg",
+     "foto_card": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/cartoes/cards/20261222-8916cf7bc6d947.jpg",
+     "curto": "5mk8nfp",
+     "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F652143864%2F58253744834&affiliate_id=18344371415",
+     "nota": 5.0,
+     "post": "🔥 *Preço baixo!*\n\n*Vestido Virginia Carnaval Tricot Colorido Tomara que Caia*\n\nDe ~R$149,29~\nPor *R$44,79* 🔥\n\n👉 *Pegar promoção:*\nhttps://opapaiachou.com.br/o/5mk8nfp?z=8h\n\n🔎 Código: 5mk8nfp\n\nAgora, na Shopee!\n\n_🔗 Link de afiliado · o preço pode mudar a qualquer momento_\n\n🛍️ Para mais ofertas acesse o site: www.opapaiachou.com.br/zap?b=8h"
+    },
+    {
+     "chave": "awin-79926-43947719607",
+     "nome": "Regata Club Infantil Kids adidas",
+     "preco": 49.99,
+     "preco_antigo": 149.99,
+     "desconto": 67.0,
+     "categoria": "Crianças",
+     "plataforma": "adidas",
+     "foto": "https://assets.adidas.com/images/w_1080,h_1080,f_auto,q_auto:sensitive,fl_lossy/7fb42afcfb9742ed8b06cb1cb560a337_9366/Regata_Club_Infantil_Rosa_JY2874_01_laydown.jpg",
+     "foto_post": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/dados/fotos/633a923d3b7e085c.jpg",
+     "foto_card": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/cartoes/cards/20261222-159ce3eee7cb2c.jpg",
+     "curto": "12o9bnw",
+     "link": "https://www.awin1.com/pclick.php?p=43947719607&a=3160985&m=79926",
+     "post": "🔥 *Preço baixo!*\n\n*Regata Club Infantil Kids adidas*\n\nDe ~R$149,99~\nPor *R$49,99* 🔥\n\n👉 *Pegar promoção:*\nhttps://opapaiachou.com.br/o/12o9bnw?z=8h\n\n🔎 Código: 12o9bnw\n\nAgora, na adidas!\n\n_🔗 Link de afiliado · o preço pode mudar a qualquer momento_\n\n🛍️ Para mais ofertas acesse o site: www.opapaiachou.com.br/zap?b=8h"
+    },
+    {
+     "chave": "shopee-47817850612",
+     "nome": "Nova Capa Tecnológica Magnética De Luxo 2026 Com Botão De Câmera AI Para iPhone…",
+     "preco": 98.6,
+     "preco_antigo": 328.8,
+     "desconto": 70.0,
+     "categoria": "Tecnologia útil",
+     "plataforma": "Shopee",
+     "foto": "https://cf.shopee.com.br/file/sg-11134201-825b6-mt40ix08wvm046",
+     "foto_post": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/dados/fotos/e2b656a6a3dd9c9e.jpg",
+     "foto_card": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/cartoes/cards/20261222-4aa5d2529c4bf1.jpg",
+     "curto": "2gcybsn",
+     "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F495530650%2F47817850612&affiliate_id=18344371415",
+     "nota": 5.0,
+     "post": "🔥 *Preço baixo!*\n\n*Nova Capa Tecnológica Magnética De Luxo 2026 Com Botão*\n\nDe ~R$328,80~\nPor *R$98,60* 🔥\n\n👉 *Pegar promoção:*\nhttps://opapaiachou.com.br/o/2gcybsn?z=8h\n\n🔎 Código: 2gcybsn\n\nAgora, na Shopee!\n\n_🔗 Link de afiliado · o preço pode mudar a qualquer momento_\n\n🛍️ Para mais ofertas acesse o site: www.opapaiachou.com.br/zap?b=8h"
+    }
+   ],
    "avisado": false
   },
   {
@@ -16,7 +64,53 @@
    "tipo": "melhores",
    "titulo": "⭐ Melhores produtos",
    "qtd": 3,
-   "itens": [],
+   "itens": [
+    {
+     "chave": "awin-108626-40352632407",
+     "nome": "Ferro a Seco Arno Drygliss com Base Antiaderente FS31",
+     "preco": 79.99,
+     "preco_mercado": 124.99,
+     "loja_mercado": "Magalu",
+     "categoria": "Casa e cozinha",
+     "plataforma": "Arno",
+     "foto": "https://lojaarno.vteximg.com.br/arquivos/ids/165618_2",
+     "foto_post": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/dados/fotos/0f4dc27fe20bb486.jpg",
+     "foto_card": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/cartoes/cards/20261222-5a78ad2dde3b6b.jpg",
+     "curto": "5yq20zs",
+     "link": "https://www.awin1.com/pclick.php?p=40352632407&a=3160985&m=108626",
+     "post": "*Ferro a Seco Arno Drygliss com Base Antiaderente FS31*\n\n✅ Preço bom: na Magalu sai R$124,99\nPor *R$79,99* 🔥\n\n👉 *Pegar promoção:*\nhttps://opapaiachou.com.br/o/5yq20zs?z=12h\n\n🔎 Código: 5yq20zs\n\nAgora, na Arno!\n\n_🔗 Link de afiliado · o preço pode mudar a qualquer momento_\n\n🛍️ Para mais ofertas acesse o site: www.opapaiachou.com.br/zap?b=12h"
+    },
+    {
+     "chave": "awin-17634-47015284658",
+     "nome": "Vestido em Malha Visco Azul",
+     "preco": 36.99,
+     "desconto": 0,
+     "categoria": "Moda",
+     "plataforma": "Posthaus",
+     "foto": "https://www.posthaus.com.br/static/public/produtos/moda-feminina/vestido-midi/vestido-em-malha-visco-azul_887208_600_1.jpg?v=1795662000000",
+     "foto_post": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/dados/fotos/97c3703e763bc3c4.jpg",
+     "foto_card": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/cartoes/cards/20261222-905a2e99456de5.jpg",
+     "link": "https://www.awin1.com/pclick.php?p=47015284658&a=3160985&m=17634",
+     "preco_cheio": true,
+     "curto": "1n5d0w6",
+     "post": "🏷️ *Original Posthaus*\n\n*Vestido em Malha Visco Azul*\n\n*R$36,99* na loja oficial\n\n👉 *Ver na loja oficial:*\nhttps://opapaiachou.com.br/o/1n5d0w6?z=12h\n\n🔎 Código: 1n5d0w6\n\n_🔗 Link de afiliado · o preço pode mudar a qualquer momento_\n\n🛍️ Para mais ofertas acesse o site: www.opapaiachou.com.br/zap?b=12h"
+    },
+    {
+     "chave": "awin-17729-46781607587",
+     "nome": "Câmera Analógica Kodak M35, Lente 31mm, Azul - CAK20006",
+     "preco": 229.9,
+     "preco_mercado": 355.0,
+     "loja_mercado": "Magalu",
+     "categoria": "Tecnologia útil",
+     "plataforma": "Kabum",
+     "foto": "http://images0.kabum.com.br/produtos/fotos/621150/camera-analogica-kodak-m35-lente-31mm-azul-cak20006_1794580800_g.jpg",
+     "foto_post": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/dados/fotos/d5ff3b070239cddb.jpg",
+     "foto_card": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/cartoes/cards/20261222-45b67ddec095d7.jpg",
+     "curto": "2bejqj3",
+     "link": "https://www.awin1.com/pclick.php?p=46781607587&a=3160985&m=17729",
+     "post": "*Câmera Analógica Kodak M35, Lente 31mm, Azul - CAK20006*\n\n✅ Preço bom: na Magalu sai R$355\nPor *R$229,90* 🔥\n\n👉 *Pegar promoção:*\nhttps://opapaiachou.com.br/o/2bejqj3?z=12h\n\n🔎 Código: 2bejqj3\n\nAgora, na KaBuM!\n\n_🔗 Link de afiliado · o preço pode mudar a qualquer momento_\n\n🛍️ Para mais ofertas acesse o site: www.opapaiachou.com.br/zap?b=12h"
+    }
+   ],
    "avisado": false
   },
   {
@@ -27,61 +121,61 @@
    "qtd": 3,
    "itens": [
     {
-     "chave": "shopee-23294554132",
-     "nome": "50 Forminhas para Docinhos Princesas Cute Aquarela Personalizadas Tema Festa In…",
-     "preco": 20.1,
-     "preco_antigo": 67.0,
-     "desconto": 70.0,
+     "chave": "shopee-58272036171",
+     "nome": "Sandália Babuche Infantil Menino Avião Azul BB Macio Leve Antiderrapante Envio…",
+     "preco": 19.9,
+     "preco_antigo": 60.0,
+     "desconto": 67.0,
      "categoria": "Crianças",
      "plataforma": "Shopee",
-     "foto": "https://cf.shopee.com.br/file/br-11134207-820lm-munzo1md7zep59",
-     "foto_post": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/dados/fotos/2bf3f47bfe4db1c0.jpg",
-     "foto_card": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/cartoes/cards/20261221-4741c1f45c0fee.jpg",
-     "curto": "h4p0kcf",
-     "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1301762741%2F23294554132&affiliate_id=18344371415",
+     "foto": "https://cf.shopee.com.br/file/br-11134207-820l9-muxmnekt39j768",
+     "foto_post": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/dados/fotos/a8fde51a93836c44.jpg",
+     "foto_card": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/cartoes/cards/20261222-4bf14401e64e5e.jpg",
+     "curto": "1tv37m6",
+     "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F376353192%2F58272036171&affiliate_id=18344371415",
      "nota": 5.0,
-     "post": "🔥 *Preço baixo!*\n\n*50 Forminhas para Docinhos Princesas Cute Aquarela*\n\nDe ~R$67~\nPor *R$20,10* 🔥\n\n👉 *Pegar promoção:*\nhttps://opapaiachou.com.br/o/h4p0kcf?z=18h\n\n🔎 Código: h4p0kcf\n\nAgora, na Shopee!\n\n_🔗 Link de afiliado · o preço pode mudar a qualquer momento_\n\n🛍️ Para mais ofertas acesse o site: www.opapaiachou.com.br/zap?b=18h"
+     "post": "🔥 *Preço baixo!*\n\n*Sandália Babuche Infantil Menino Avião Azul BB Macio Leve*\n\nDe ~R$60~\nPor *R$19,90* 🔥\n\n👉 *Pegar promoção:*\nhttps://opapaiachou.com.br/o/1tv37m6?z=18h\n\n🔎 Código: 1tv37m6\n\nAgora, na Shopee!\n\n_🔗 Link de afiliado · o preço pode mudar a qualquer momento_\n\n🛍️ Para mais ofertas acesse o site: www.opapaiachou.com.br/zap?b=18h"
     },
     {
-     "chave": "awin-17634-42827872602",
-     "nome": "Vestido Feminino Curto Floral Preto",
-     "preco": 89.95,
-     "preco_antigo": 299.99,
+     "chave": "awin-17697-41687871650",
+     "nome": "Bolsa de Couro Griffazzi Ombro Off White",
+     "preco": 449.0,
+     "preco_antigo": 1499.0,
      "desconto": 70.0,
      "categoria": "Moda",
-     "plataforma": "Posthaus",
-     "foto": "https://www.posthaus.com.br/static/public/produtos/moda-feminina/vestido-curto/vestido-feminino-curto-floral-preto_675503_600_1.jpg?v=1750647600000",
-     "foto_post": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/dados/fotos/0a7333522a85e501.jpg",
-     "foto_card": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/cartoes/cards/20261221-d1e3e8eb9168ff.jpg",
-     "curto": "42mdwxh",
-     "link": "https://www.awin1.com/pclick.php?p=42827872602&a=3160985&m=17634",
-     "post": "🔥 *Preço baixo!*\n\n*Vestido Feminino Curto Floral Preto*\n\nDe ~R$299,99~\nPor *R$89,95* 🔥\n\n👉 *Pegar promoção:*\nhttps://opapaiachou.com.br/o/42mdwxh?z=18h\n\n🔎 Código: 42mdwxh\n\nAgora, na Posthaus!\n\n_🔗 Link de afiliado · o preço pode mudar a qualquer momento_\n\n🛍️ Para mais ofertas acesse o site: www.opapaiachou.com.br/zap?b=18h"
+     "plataforma": "Dafiti",
+     "foto": "https://static.dafiti.com.br/p/-86657641-1-zoom.jpg",
+     "foto_post": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/dados/fotos/6026a2942173bc84.jpg",
+     "foto_card": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/cartoes/cards/20261222-6153d26057697c.jpg",
+     "curto": "11h2nuc",
+     "link": "https://www.awin1.com/pclick.php?p=41687871650&a=3160985&m=17697",
+     "post": "🔥 *Preço baixo!*\n\n*Bolsa de Couro Griffazzi Ombro Off White*\n\nDe ~R$1.499~\nPor *R$449* 🔥\n\n👉 *Pegar promoção:*\nhttps://opapaiachou.com.br/o/11h2nuc?z=18h\n\n🔎 Código: 11h2nuc\n\nAgora, na Dafiti!\n\n_🔗 Link de afiliado · o preço pode mudar a qualquer momento_\n\n🛍️ Para mais ofertas acesse o site: www.opapaiachou.com.br/zap?b=18h"
     },
     {
-     "chave": "shopee-52959671019",
-     "nome": "Senbenbao J117 Fones De Ouvido Invisíveis Com Galvanoplastia Premium LED Atmosf…",
-     "preco": 31.99,
-     "preco_antigo": 104.29,
-     "desconto": 69.0,
-     "categoria": "Gamer",
+     "chave": "shopee-58222412774",
+     "nome": "Capinha de Celular Grinch natal iPhone 13 15 11 12 14 16 17 18 Pro Max Plus XR…",
+     "preco": 19.9,
+     "preco_antigo": 60.0,
+     "desconto": 67.0,
+     "categoria": "Tecnologia útil",
      "plataforma": "Shopee",
-     "foto": "https://cf.shopee.com.br/file/sg-11134201-820oh-mnmlf8oqic5ka8",
-     "foto_post": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/dados/fotos/dafba742d91563d1.jpg",
-     "foto_card": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/cartoes/cards/20261221-13dd9362c86b46.jpg",
-     "curto": "2dci7zy",
-     "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1723929524%2F52959671019&affiliate_id=18344371415",
+     "foto": "https://cf.shopee.com.br/file/sg-11134202-8258v-mv7kveryuh39ae",
+     "foto_post": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/dados/fotos/19de8d7cf610cda9.jpg",
+     "foto_card": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/cartoes/cards/20261222-6fadc745d49ca4.jpg",
+     "curto": "a2ytx5m",
+     "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1629521186%2F58222412774&affiliate_id=18344371415",
      "nota": 5.0,
-     "post": "🔥 *Preço baixo!*\n\n*Senbenbao J117 Fones De Ouvido Invisíveis*\n\nDe ~R$104,29~\nPor *R$31,99* 🔥\n\n👉 *Pegar promoção:*\nhttps://opapaiachou.com.br/o/2dci7zy?z=18h\n\n🔎 Código: 2dci7zy\n\nAgora, na Shopee!\n\n_🔗 Link de afiliado · o preço pode mudar a qualquer momento_\n\n🛍️ Para mais ofertas acesse o site: www.opapaiachou.com.br/zap?b=18h"
+     "post": "🔥 *Preço baixo!*\n\n*Capinha de Celular Grinch natal iPhone 13 15 11 12 14 16 17*\n\nDe ~R$60~\nPor *R$19,90* 🔥\n\n👉 *Pegar promoção:*\nhttps://opapaiachou.com.br/o/a2ytx5m?z=18h\n\n🔎 Código: a2ytx5m\n\nAgora, na Shopee!\n\n_🔗 Link de afiliado · o preço pode mudar a qualquer momento_\n\n🛍️ Para mais ofertas acesse o site: www.opapaiachou.com.br/zap?b=18h"
     }
    ],
    "avisado": false
   }
  ],
  "faixa": {
-  "de": 30,
-  "ate": 60,
-  "rotulo": "de R$ 30 a R$ 60",
-  "atalho": "30a60"
+  "de": 60,
+  "ate": 100,
+  "rotulo": "de R$ 60 a R$ 100",
+  "atalho": "60a100"
  },
- "atualizado": "2026-12-21T23:41-03:00"
+ "atualizado": "2026-12-22T00:29-03:00"
 }
