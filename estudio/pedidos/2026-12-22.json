@@ -1,0 +1,17 @@
+{
+ "obs": "Gerente 22/12: receita R23 (cartão do Papai / pra onde foi o 13º?) da fila. Os 3 produtos do pedido_modelo saíram do docs/ofertas.json; trocados por garrafa térmica inox Shopee R$ 32,65 (pai), hidratante labial cereja Océane R$ 39,90 (mãe) e LEGO DOTS Série 7 R$ 19,99 (criançada), todos com foto fora da Magalu/Netshoes. Total R$ 92,54.",
+ "videos": [
+  {"nome": "22-12_cartao_do_papai", "estilo": "C",
+   "papai": ["presentes_segurando_presentes_513da984", 2],
+   "papai_fecho": ["presentes_entregando_caixa_fa818719", 2.0],
+   "gancho": {"linhas": ["PRA ONDE FOI", "O 13º?"]},
+   "fala_gancho": "Pra onde foi o décimo terceiro? O Papai mostra!",
+   "fala_fecho": "Marca quem já gastou o décimo terceiro!",
+   "pos": {"spin": true, "split": {"titulo": "1 PRA CADA UM", "sub": "OS 3 JUNTOS: R$ 92,54", "total": "FAMÍLIA TODA"}},
+   "itens": [
+    {"chave": "shopee-22699530209", "nome_tela": "Garrafa térmica inox", "nome_fala": "garrafa térmica", "prefixo_fala": "Pro pai:", "rotulo": "PRO PAI"},
+    {"chave": "awin-127159-45404638300", "nome_tela": "Hidratante labial cereja", "nome_fala": "hidratante labial", "prefixo_fala": "Pra mãe:", "rotulo": "PRA MÃE"},
+    {"chave": "awin-30511-34318765967", "nome_tela": "LEGO DOTS Série 7", "nome_fala": "LEGO DOTS", "prefixo_fala": "Pra criançada:", "rotulo": "PRA CRIANÇADA"}
+   ]}
+ ]
+}
