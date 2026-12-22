@@ -1,0 +1,18 @@
+[
+ {
+  "nome": "22-12_cartao_do_papai_pos",
+  "ok": true,
+  "formato": "1080x1920 9:16 H.264 30fps",
+  "cortes": [
+   4.5,
+   8.5,
+   12.5,
+   16.5
+  ],
+  "split": true,
+  "spin": true,
+  "glitch": false,
+  "arquivo": "midia/videos/22-12_cartao_do_papai_pos.mp4",
+  "url": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/midia/videos/22-12_cartao_do_papai_pos.mp4"
+ }
+]

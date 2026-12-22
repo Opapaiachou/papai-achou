@@ -1,0 +1,35 @@
+[
+ {
+  "nome": "22-12_cartao_do_papai",
+  "ok": true,
+  "formato": "1080x1920 9:16 H.264 30fps",
+  "arquivo": "midia/videos/22-12_cartao_do_papai.mp4",
+  "url": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/midia/videos/22-12_cartao_do_papai.mp4",
+  "produtos": [
+   {
+    "chave": "shopee-22699530209",
+    "nome": "Garrafa térmica inox",
+    "preco": 32.65,
+    "preco_antigo": 100.0,
+    "loja": "Shopee",
+    "curto": "1iqz1v6"
+   },
+   {
+    "chave": "awin-127159-45404638300",
+    "nome": "Hidratante labial cereja",
+    "preco": 39.9,
+    "preco_antigo": 66.9,
+    "loja": "Oceane",
+    "curto": "1ma74wf"
+   },
+   {
+    "chave": "awin-30511-34318765967",
+    "nome": "LEGO DOTS Série 7",
+    "preco": 19.99,
+    "preco_antigo": 39.99,
+    "loja": "Lego",
+    "curto": "1m7ii1h"
+   }
+  ]
+ }
+]
