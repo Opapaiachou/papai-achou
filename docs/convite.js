@@ -10,7 +10,7 @@
   function medir(local) {
     try { if (window.gtag) window.gtag("event", "clique_rede", { rede: "whatsapp", local: local, pagina: pagina }); } catch (e) {}
   }
-  var css = document.createElement("link"); css.rel = "stylesheet"; css.href = "convite.css?v=1";
+  var css = document.createElement("link"); css.rel = "stylesheet"; css.href = "convite.css?v=2";
   document.head.appendChild(css);
 
   var fechado = false;
@@ -24,7 +24,32 @@
       f.remove(); try { localStorage.setItem("papai_convite_fechado", hoje); } catch (e) {}
     });
     document.body.appendChild(f);
+    semCobrir(f);
   }, 4000);
+
+  // Item 8: o botão flutuante some enquanto estaria por cima de um "Comprar" (ou do compartilhar) e volta em seguida.
+  function semCobrir(f) {
+    var pendente = false;
+    function conferir() {
+      pendente = false;
+      // offset* ignora a animação de entrada: é a posição final do botão na tela.
+      var topo = f.offsetTop - 6, base = f.offsetTop + f.offsetHeight + 6;
+      var esq = f.offsetLeft - 6, dir = f.offsetLeft + f.offsetWidth + 6;
+      var cobre = Array.prototype.some.call(document.querySelectorAll(".acoes .botao, .acoes .compartilhar"), function (b) {
+        var r = b.getBoundingClientRect();
+        return r.bottom > topo && r.top < base && r.right > esq && r.left < dir;
+      });
+      f.classList.toggle("escondido", cobre);
+    }
+    function agendar() { if (!pendente) { pendente = true; requestAnimationFrame(conferir); } }
+    window.addEventListener("scroll", agendar, { passive: true });
+    window.addEventListener("resize", agendar);
+    // Cards redesenhados (busca, filtros) ou fotos carregando mudam a posição dos botões.
+    if (window.ResizeObserver) new ResizeObserver(agendar).observe(document.body);
+    var grade = document.getElementById("grade");
+    if (grade) new MutationObserver(agendar).observe(grade, { childList: true });
+    conferir();
+  }
 
   function noMeio() {
     var grade = document.getElementById("grade");

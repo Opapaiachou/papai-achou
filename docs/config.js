@@ -10,6 +10,6 @@ window.PAPAI_ACHOU = {
   natal: "2026-12-25T00:00:00-03:00"
 };
 // Convite para o grupo do WhatsApp (botão fixo + convite na vitrine).
-(function () { var s = document.createElement("script"); s.src = "convite.js?v=1"; s.defer = true; document.head.appendChild(s); })();
+(function () { var s = document.createElement("script"); s.src = "convite.js?v=2"; s.defer = true; document.head.appendChild(s); })();
 // Pop-up de cadastro "Ofertas exclusivas dos achados" (formulário do HubSpot).
 (function () { var s = document.createElement("script"); s.src = "popup.js?v=4"; s.defer = true; document.head.appendChild(s); })();
