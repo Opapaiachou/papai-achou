@@ -2,11 +2,13 @@
 
 Quatro temas: SALDÃO, ANO NOVO, FÉRIAS e VOLTA ÀS AULAS. Vale para vídeo, Stories, grupo, site e e-mail.
 
-## AVISOS DO BRUNO (23/12, 10h30) – valem acima de qualquer outra regra
-- **Hoje, 23/12, 19h:** o "Mesa da ceia" segue agendado no Instagram e no TikTok. Não trocar nem excluir sem o Bruno pedir.
+## AVISOS DO BRUNO (23/12, 11h50) – valem acima de qualquer outra regra
+- **Hoje, 23/12, 19h:** o "Mesa da ceia" foi EXCLUÍDO do Instagram e do TikTok a pedido do Bruno. Não reprogramar e não colocar outro no lugar: hoje fica sem vídeo.
 - **24/12, 12h30:** já está agendado nas duas redes o último vídeo de Natal, `24-12_obrigado_natal` (agradecimento, sem produtos). NÃO programar outro vídeo em 24/12 nem refazer este.
-- **VOZ:** nos vídeos novos, NÃO usar mais a voz de Papai Noel (`pm_santa`), nem a voz anterior. O Bruno quer um locutor novo e melhor, que ainda será escolhido. Até a voz nova estar registrada aqui, NÃO gerar nem programar vídeo novo com narração; Stories e grupo seguem normais. Avise no resumo que o vídeo aguarda a voz.
-- **CENAS:** o gorro é só do Natal. Vídeos novos usam cenas sem gorro (geradas no Flow em 23/12, a caminho de `midia/cenas`: cozinha abrindo caixa, piscina com boia, mochila escolar; e uma imagem com lupa para o saldão). O vídeo do Flow vem sem áudio útil: a narração é do locutor, anunciando produtos do site.
+- **VOZ NOVA:** o Bruno escolheu o locutor **Finn** (Google AI Studio, aistudio.google.com/generate-speech, modelo Gemini 3.8 Flash TTS, sem custo). Estilo usado: "Brazilian Portuguese (São Paulo accent). Friendly dad telling a friend about a great deal: warm, smiling, natural, lively pace, not a radio ad. One-second pause between lines." NUNCA mais usar a voz de Papai Noel (`pm_santa`) nem outra voz. O gerador do estúdio ainda usa a voz antiga: até ele aceitar a narração do Finn, os agentes NÃO geram nem programam vídeo narrado. Stories e grupo seguem normais.
+- **26/12:** o vídeo `26-12_saldao_ou_cilada` (voz Finn, Papai sem gorro) está pronto e aguarda o OK do Bruno. Produtos: awin-79926-43947719607 (R$ 49,99), awin-17652-47180141162 (R$ 49,99) e awin-108626-40352632420 (R$ 59,99). Na manhã de 26/12, conferir se os três seguem no site com o mesmo preço; se mudou, avisar o Bruno. NÃO criar outro vídeo para 26/12.
+- **CENAS:** o gorro é só do Natal. Vídeos novos usam as cenas sem gorro feitas em 23/12 (cozinha abrindo caixa, piscina com boia, mochila escolar, lupa), que ainda serão enviadas para `midia/cenas`.
+- **LINK DO GRUPO:** para convidar para o grupo, usar sempre opapaiachou.com.br/grupo. O /zap leva ao site.
 
 ## Regra do prazo (vale para toda data)
 Começar cedo e parar a tempo de a compra chegar. Últimos 10 dias antes da data: não vender "para a data"; só tema sem prazo (casa, uso próprio, saldão). Nunca prometer entrega: "confira o prazo no seu CEP".
