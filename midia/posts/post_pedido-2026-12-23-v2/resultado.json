@@ -1,0 +1,35 @@
+[
+ {
+  "nome": "23-12_ano_novo_casa_nova",
+  "ok": true,
+  "formato": "1080x1920 9:16 H.264 30fps",
+  "arquivo": "midia/videos/23-12_ano_novo_casa_nova.mp4",
+  "url": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/midia/videos/23-12_ano_novo_casa_nova.mp4",
+  "produtos": [
+   {
+    "chave": "shopee-58214019587",
+    "nome": "Porta-travesseiro",
+    "preco": 13.99,
+    "preco_antigo": 42.18,
+    "loja": "Shopee",
+    "curto": "2ifxsm0"
+   },
+   {
+    "chave": "shopee-55102358997",
+    "nome": "Corredor de mesa boho",
+    "preco": 22.81,
+    "preco_antigo": 69.12,
+    "loja": "Shopee",
+    "curto": "fanlbs9"
+   },
+   {
+    "chave": "awin-108626-40352632440",
+    "nome": "Cafeteira Arno inox",
+    "preco": 53.33,
+    "preco_antigo": 159.99,
+    "loja": "Arno",
+    "curto": "2rfb8kp"
+   }
+  ]
+ }
+]
