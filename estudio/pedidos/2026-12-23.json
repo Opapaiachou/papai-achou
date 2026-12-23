@@ -1,5 +1,5 @@
 {
- "obs": "Gerente 23/12 (quarta = faixa de preço): receita R22 (mesa da ceia, prazo hoje) da fila. Os 3 produtos do pedido_modelo saíram do docs/ofertas.json; trocados por corredor de mesa Shopee R$ 22,81, descanso de panela coração R$ 19,95 e kit peneira inox R$ 21,98, todos com foto Shopee (fora da Magalu/Netshoes). Total R$ 64,74.",
+ "obs": "Gerente 23/12 (quarta = faixa de preço): receita R22 (mesa da ceia, prazo hoje) da fila. Os 3 produtos do pedido_modelo saíram do docs/ofertas.json; trocados por corredor de mesa Shopee R$ 22,81, descanso de panela coração R$ 19,95 e kit peneira inox R$ 21,98, todos com foto Shopee (fora da Magalu/Netshoes). Total R$ 64,74. Reenvio: o run #223 renderizou mas falhou no 'Publicar na pasta midia/' (conflito de rebase com o run #222 dos Stories).",
  "videos": [
   {"nome": "23-12_mesa_da_ceia", "estilo": "C",
    "papai": ["cozinha_frigideira_66f542f3", 2],
