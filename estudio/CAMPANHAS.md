@@ -1,0 +1,28 @@
+# Plano de campanhas: 23/12/2026 a 10/02/2027 (pedido do Bruno em 23/12)
+
+Quatro temas: SALDÃO, ANO NOVO, FÉRIAS e VOLTA ÀS AULAS. Vale para vídeo, Stories, grupo, site e e-mail.
+
+## Regra do prazo (vale para toda data)
+Começar cedo e parar a tempo de a compra chegar. Últimos 10 dias antes da data: não vender "para a data"; só tema sem prazo (casa, uso próprio, saldão). Nunca prometer entrega: "confira o prazo no seu CEP".
+
+| Período | Tema principal | Apoio | Ângulo do Papai | Categorias do site |
+|---|---|---|---|---|
+| 23 a 25/12 | Ano novo, casa nova | confiança | "Pra começar 2027 com a casa em ordem" (sem prazo) | Casa e cozinha |
+| 26/12 a 03/01 | Saldão | ano novo | "Saldão de verdade ou cilada?": só desconto conferido; 26/12 também dica de troca de presente; R29 (retrospectiva do Papai) até 31/12 | Casa, Moda, Tecnologia, Beleza |
+| 04 a 10/01 | Férias | volta às aulas (aquecimento) | "Criançada em casa": brincar, praia e piscina, viagem | Crianças, Moda, Fitness, Casa |
+| 11 a 31/01 | Volta às aulas | férias | "Lista de material sem susto": mochila, lancheira, estojo, tênis; "o que NÃO precisa comprar de novo" | Escola, Crianças |
+| 01 a 05/02 | Volta às aulas, última chamada | saldão | "Faltou alguma coisa da lista?" | Escola |
+
+Carnaval (09/02/2027): posts de fantasia de 15 a 29/01, 1 ou 2 por semana, para dar tempo de chegar.
+
+## Semana-tipo (1 vídeo por dia, 19h)
+- 4 vídeos do tema principal, 2 do apoio, 1 de confiança ou cilada.
+- Faixa de preço: até R$ 40 por item como padrão (o de R$ 16 a R$ 28 fez 8.121 views no TikTok; o de R$ 199 a R$ 349 fez 69). Um item até R$ 60 pode entrar como destaque.
+- Desde 26/12: abaixo de R$ 100, desconto em %; de R$ 100 para cima, em reais (teste já aprovado).
+
+## O que não usar
+- Depois de 25/12: gorro, árvore, "Natal", "presente de Natal". ATENÇÃO: as cenas atuais de midia/cenas têm gorro; até existirem cenas novas, abrir com produto/texto.
+- "Saldão" sem preço antigo conferido; escassez ou estoque inventado.
+
+## Páginas do site (aguardando OK do Bruno)
+/saldao (26/12), /ferias (04/01), /voltaasaulas (05/01).

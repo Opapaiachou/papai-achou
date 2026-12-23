@@ -1,0 +1,17 @@
+{
+ "obs": "23/12, pedido do Bruno: tema virou ANO NOVO (compra de hoje não chega a tempo do Natal). Substitui 23-12_mesa_da_ceia no Reel e TikTok das 19h. Sem promessa de entrega. Total R$ 90,13.",
+ "videos": [
+  {"nome": "23-12_ano_novo_casa_nova", "estilo": "C",
+   "papai": ["cozinha_frigideira_66f542f3", 2],
+   "papai_fecho": ["cozinha_frigideira_66f542f3", 2.5],
+   "gancho": {"linhas": ["ANO NOVO,", "CASA NOVA"], "reenquadra": true},
+   "fala_gancho": "Ano novo, casa nova, sem gastar muito!",
+   "fala_fecho": "Qual vai pra sua casa? Comenta aí!",
+   "pos": {"spin": true, "split": {"titulo": "ANO NOVO, CASA NOVA", "sub": "OS 3 JUNTOS: R$ 90,13", "total": "FAMÍLIA TODA"}},
+   "itens": [
+    {"chave": "shopee-58214019587", "nome_tela": "Porta-travesseiro", "nome_fala": "porta-travesseiro", "prefixo_fala": "Pro quarto:", "rotulo": "PRO QUARTO"},
+    {"chave": "shopee-55102358997", "nome_tela": "Corredor de mesa boho", "nome_fala": "corredor de mesa", "prefixo_fala": "Pra mesa:", "rotulo": "PRA MESA"},
+    {"chave": "awin-108626-40352632440", "nome_tela": "Cafeteira Arno inox", "nome_fala": "cafeteira Arno", "prefixo_fala": "Pra cozinha:", "rotulo": "PRA COZINHA"}
+   ]}
+ ]
+}
