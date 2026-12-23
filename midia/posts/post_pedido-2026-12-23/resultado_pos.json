@@ -1,0 +1,18 @@
+[
+ {
+  "nome": "23-12_mesa_da_ceia_pos",
+  "ok": true,
+  "formato": "1080x1920 9:16 H.264 30fps",
+  "cortes": [
+   4.5,
+   8.5,
+   13.5,
+   17.5
+  ],
+  "split": true,
+  "spin": true,
+  "glitch": false,
+  "arquivo": "midia/videos/23-12_mesa_da_ceia_pos.mp4",
+  "url": "https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/midia/videos/23-12_mesa_da_ceia_pos.mp4"
+ }
+]
