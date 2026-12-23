@@ -1,0 +1,17 @@
+{
+ "obs": "Gerente 23/12 (quarta = faixa de preço): receita R22 (mesa da ceia, prazo hoje) da fila. Os 3 produtos do pedido_modelo saíram do docs/ofertas.json; trocados por corredor de mesa Shopee R$ 22,81, descanso de panela coração R$ 19,95 e kit peneira inox R$ 21,98, todos com foto Shopee (fora da Magalu/Netshoes). Total R$ 64,74.",
+ "videos": [
+  {"nome": "23-12_mesa_da_ceia", "estilo": "C",
+   "papai": ["cozinha_frigideira_66f542f3", 2],
+   "papai_fecho": ["presentes_entregando_caixa_fa818719", 2.0],
+   "gancho": {"linhas": ["MESA DA CEIA", "ATÉ R$ 70"], "reenquadra": true},
+   "fala_gancho": "Mesa da ceia até setenta reais? O Papai arrumou!",
+   "fala_fecho": "Salva pra amanhã e marca quem faz a ceia!",
+   "pos": {"spin": true, "split": {"titulo": "MESA DA CEIA", "sub": "OS 3 JUNTOS: R$ 64,74", "total": "FAMÍLIA TODA"}},
+   "itens": [
+    {"chave": "shopee-55102358997", "nome_tela": "Corredor de mesa boho", "nome_fala": "corredor de mesa", "prefixo_fala": "Pra mesa:", "rotulo": "PRA ENFEITAR A MESA"},
+    {"chave": "shopee-23796503995", "nome_tela": "Descanso de panela coração", "nome_fala": "descanso de panela", "prefixo_fala": "Pras travessas:", "rotulo": "PRAS TRAVESSAS"},
+    {"chave": "shopee-22398155200", "nome_tela": "Kit peneira inox", "nome_fala": "peneira inox", "prefixo_fala": "Pro preparo:", "rotulo": "PRO PREPARO DA CEIA"}
+   ]}
+ ]
+}
