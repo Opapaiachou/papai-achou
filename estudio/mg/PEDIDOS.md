@@ -1,5 +1,9 @@
 # Vídeos por pedido (sem navegador, sem créditos do Flow)
 
+## TEMA DA VEZ (OBRIGATÓRIO desde 23/12/2026, pedido do Bruno): leia `estudio/CAMPANHAS.md`
+O tema do dia (vídeo, Stories, grupo) sai da tabela de `estudio/CAMPANHAS.md`: ano novo, saldão, férias e volta às aulas. Ela vale acima da ordem da fila de receitas.
+Não use mais receita de Natal ou de ceia. Nunca prometa entrega. Em 23/12, o vídeo das 19h é `23-12_ano_novo_casa_nova` (pedido 2026-12-23-v2), NÃO o `23-12_mesa_da_ceia`.
+
 1. Crie `estudio/pedidos/<AAAA-MM-DD>.json` (formato completo no topo de `estudio/mg/gerar.py`) e faça commit pela API do GitHub.
 2. O workflow "Estúdio de vídeos" roda sozinho (~5-10 min) e publica:
    - `midia/videos/<nome>.mp4` → URL pública `https://raw.githubusercontent.com/Opapaiachou/papai-achou/main/midia/videos/<nome>.mp4` (use no Metricool);
