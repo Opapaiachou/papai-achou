@@ -5,7 +5,8 @@ Gerente, 24/12/2026. Capas 1080x1920 em SVG (abrem no navegador e no Canva; o ap
 | Arquivo | Destaque | Ícone |
 |---|---|---|
 | como-funciona.svg | Como funciona | lupa |
-| natal.svg | Natal | estrela (trocar por Saldão depois de 25/12, se o Bruno quiser) |
+| natal.svg | Natal | estrela (só até 25/12) |
+| saldao.svg | Saldão (25/12) | etiqueta com % (substitui o Natal a partir de 26/12, tema de CAMPANHAS.md) |
 | ate-50.svg | Até R$ 50 | R$ 50 |
 | grupo-vip.svg | Grupo VIP | balão |
 
