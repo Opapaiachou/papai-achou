@@ -13,3 +13,5 @@ window.PAPAI_ACHOU = {
 (function () { var s = document.createElement("script"); s.src = "convite.js?v=2"; s.defer = true; document.head.appendChild(s); })();
 // Pop-up de cadastro "Ofertas exclusivas dos achados" (formulário do HubSpot).
 (function () { var s = document.createElement("script"); s.src = "popup.js?v=4"; s.defer = true; document.head.appendChild(s); })();
+// Eventos do GA4 (clique_whatsapp, busca, filtro).
+(function () { var s = document.createElement("script"); s.src = "medicao.js?v=1"; s.defer = true; document.head.appendChild(s); })();
