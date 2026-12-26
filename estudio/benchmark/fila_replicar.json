@@ -1,158 +1,20 @@
-{
- "como_usar": "Fila de receitas tiradas do que mais engaja. Método em estudio/benchmark/REPLICAR.md. status: testar -> em_teste -> vencedor | empate | descartado | arquivada (prazo vencido). O Gerente pega a primeira 'testar' com prazo válido; o Analista mede 48 h depois. Fila completa até 19/12 (textos e pedidos das receitas arquivadas): mesmo arquivo no commit 89b9888.",
- "atualizado": "2026-12-24",
- "regras_desde_23-12": "Ver estudio/CAMPANHAS.md: voz Finn (nunca pm_santa); sem gorro depois do Natal; o gerador ainda usa a voz antiga, então não gerar vídeo narrado até aceitar o Finn; de 26/12 em diante, item abaixo de R$ 100 mostra desconto em %; 26/12 e 27/12 já têm vídeo (não criar outro).",
- "ordem_testar_24-12": "28/12 R30 > 29/12 R29 > 04/01 R31 (aquecimento de volta às aulas)",
- "receitas": [
-  {
-   "id": "R30",
-   "nome": "O Papai vai deixar em 2026… (e o que entra no lugar)",
-   "tipo": "reels_tiktok",
-   "origem": "Trend de Reels 'coisas que vamos deixar em 2026' (vista em 18/12) somada ao tema organização da casa, que lidera a amostra de #achadinhosdodia no TikTok.",
-   "evidencia": "https://chatfuel.com/pt/blog/instagram-reels-trends (exemplo com 1,2 mi de views); https://newengen.com/insights/instagram-trends/ (mesmo formato, 3 a 6 itens, 6 a 10 s); https://www.shortsintel.com/trending/hashtags/achadinhosdodia (@achadinhosyuka 2,2 mi e @patyindicachados 1,3 mi, organização; amostra de 15/11, fora dos 14 dias). Sem média dos perfis: o corte de 3x não pôde ser conferido.",
-   "receita": {
-    "gancho": "'O PAPAI VAI DEIXAR EM 2026:' no 0-1,5 s",
-    "estrutura": "0-1,5 s gancho | 3 trocas de 4 s (o problema riscado, o achado entra) | 2 s 'as 3 por R$ 84,47' | 2 s chamada",
-    "duracao_s": 16,
-    "texto_tela": "'TCHAU, POTE SEM TAMPA' / 'TCHAU, PAPELADA' / 'TCHAU, MARMITA SOLTA' + preço grande e desconto em %",
-    "texto_capa": "DEIXANDO EM 2026 · 10 potes R$ 33,90",
-    "chamada": "Comenta o que VOCÊ vai deixar em 2026 e salva a lista",
-    "formato": "Reels/TikTok; 1ª linha da legenda 'Organizar a casa em 2027 gastando pouco'",
-    "tema": "casa em ordem para 2027",
-    "faixa_preco": "R$ 20 a R$ 35"
-   },
-   "editoria": "achado do dia / Top 3",
-   "adaptacao": "Estilo C, Papai sem gorro, voz Finn, paleta violeta/limão, 1080x1920, #publi, 'preços podem mudar', rótulo de IA.",
-   "pedido_modelo": {
-    "nome": "<DD-MM>_deixar_em_2026",
-    "estilo": "C",
-    "papai": ["<cena sem gorro em midia/cenas>", 2],
-    "gancho": {"linhas": ["VOU DEIXAR", "EM 2026"]},
-    "fala_gancho": "O que o Papai vai deixar em 2026? A bagunça! Olha o que entra no lugar.",
-    "fala_fecho": "E você, vai deixar o quê? Comenta e salva a lista!",
-    "itens": [
-     {"chave": "shopee-23294385840", "nome_tela": "jogo de 10 potes organizadores", "nome_fala": "potes organizadores", "rotulo": "TCHAU, POTE SEM TAMPA"},
-     {"chave": "shopee-58222203583", "nome_tela": "pasta sanfonada de documentos", "nome_fala": "pasta de documentos", "rotulo": "TCHAU, PAPELADA"},
-     {"chave": "shopee-23498691144", "nome_tela": "lancheira térmica com porta-talher", "nome_fala": "lancheira térmica", "rotulo": "TCHAU, MARMITA SOLTA"}
-    ]
-   },
-   "meta": "views acima da mediana dos últimos 5 (TikTok 98; IG 7) e 1+ compartilhamento ou salvamento",
-   "prazo": "2027-01-03",
-   "status": "testar",
-   "resultado": null,
-   "criada": "2026-12-24"
-  },
-  {
-   "id": "R29",
-   "nome": "Sinto que o Papai não fez muita coisa em 2026… (só conferiu 25 mil preços por dia)",
-   "tipo": "reels_tiktok",
-   "origem": "Trend de retrospectiva 'Sinto que não fiz muita coisa este ano': falsa modéstia + prova na batida.",
-   "evidencia": "https://chatfuel.com/pt/blog/instagram-reels-trends (atualizado 22/12: exemplo com 1,5 mi de views; 303 mil Reels no áudio, contra 274 mil).",
-   "receita": {
-    "gancho": "'Sinto que o Papai não fez muita coisa em 2026…' (0-2 s), depois contador '25 MIL PREÇOS POR DIA'",
-    "estrutura": "0-2 s falsa modéstia | 2-4 s prova | 3 achados de 3,5 s com desconto em % | 2 s 'em 2027 tem mais'",
-    "duracao_s": 18,
-    "texto_tela": "'SÓ CONFERIU…' + número; pílula de % por item",
-    "texto_capa": "O PAPAI EM 2026 · carrinho de controle remoto R$ 47,41",
-    "chamada": "Entra no grupo (opapaiachou.com.br/grupo) e salva",
-    "formato": "Reels/TikTok; áudio em alta só pela biblioteca do app",
-    "tema": "retrospectiva do Papai + maiores descontos conferidos",
-    "faixa_preco": "R$ 35 a R$ 55"
-   },
-   "editoria": "confiança ou cilada + achado do dia",
-   "adaptacao": "Estilo C, Papai sem gorro, voz Finn, paleta violeta/limão, 1080x1920. Confirmar o número do robô no dia. #publi, 'preços podem mudar', rótulo de IA.",
-   "pedido_modelo": {
-    "nome": "<DD-MM>_papai_em_2026",
-    "estilo": "C",
-    "papai": ["<cena sem gorro em midia/cenas>", 2],
-    "gancho": {"linhas": ["O PAPAI NÃO FEZ", "NADA EM 2026?"]},
-    "fala_gancho": "Sinto que o Papai não fez muita coisa em 2026… só conferiu vinte e cinco mil preços por dia!",
-    "fala_fecho": "Em 2027 tem mais. Entra no grupo e salva!",
-    "itens": [
-     {"chave": "magalu-magalu-kf027dckf8", "nome_tela": "carrinho de controle remoto 360º", "nome_fala": "carrinho de controle remoto", "rotulo": "79% MENOS · PRA CRIANÇADA"},
-     {"chave": "awin-17697-40555159187", "nome_tela": "blusa feminina Rovitex", "nome_fala": "blusa feminina", "rotulo": "70% MENOS · PRA MÃE"},
-     {"chave": "magalu-magalu-gd071fcgbb", "nome_tela": "10 potes de vidro herméticos", "nome_fala": "potes de vidro", "rotulo": "72% MENOS · PRA CASA"}
-    ]
-   },
-   "meta": "views acima da mediana dos últimos 5 e 2+ salvamentos/compartilhamentos",
-   "prazo": "2026-12-31",
-   "status": "testar",
-   "resultado": null,
-   "criada": "2026-12-19",
-   "atualizada": "24/12: os 3 produtos de 19/12 saíram do feed; trocados por itens de 24/12."
-  },
-  {
-   "id": "R31",
-   "nome": "Material escolar sem susto: 3 itens (repete a fórmula da R21)",
-   "tipo": "reels_tiktok",
-   "origem": "Repetição do nosso vídeo da professora (R21, 17/12) com outro tema, como manda a regra de empate: pergunta pesquisável + teto de preço + 3 itens por uso.",
-   "evidencia": "R21 no TikTok: 8.121 views e 30 curtidas, contra mediana de 75 nos 5 anteriores (cerca de 108x); 0 compartilhamentos. No IG, 6 views. Pauta: estudio/benchmark/calendario_pos_natal.md ('lista de material escolar barata').",
-   "receita": {
-    "gancho": "'LISTA DE MATERIAL CHEGOU?' + 'sem susto' em limão no 0-1,5 s",
-    "estrutura": "0-1,5 s pergunta | 3 itens de 4 s | 2 s 'os 3 por R$ 83,97' | 2 s chamada",
-    "duracao_s": 20,
-    "texto_tela": "preço grande + desconto em % + 'PRA ESCOLA'",
-    "texto_capa": "MATERIAL ESCOLAR BARATO · lápis apagável R$ 10,99",
-    "chamada": "Manda no grupo da escola",
-    "formato": "Reels/TikTok; título 'Lista de material escolar barata'",
-    "tema": "volta às aulas",
-    "faixa_preco": "R$ 10 a R$ 50"
-   },
-   "editoria": "presente/achado por faixa de preço",
-   "adaptacao": "Estilo C, Papai sem gorro (cena mochila), voz Finn, paleta violeta/limão, 1080x1920, #publi, 'preços podem mudar', rótulo de IA.",
-   "pedido_modelo": {
-    "nome": "<DD-MM>_material_sem_susto",
-    "estilo": "C",
-    "papai": ["<cena mochila escolar, sem gorro>", 2],
-    "gancho": {"linhas": ["LISTA CHEGOU?", "SEM SUSTO"]},
-    "fala_gancho": "A lista de material chegou? Calma, que o Papai já conferiu três preços!",
-    "fala_fecho": "Manda no grupo da escola!",
-    "itens": [
-     {"chave": "shopee-23497890801", "nome_tela": "lápis de cor apagável 12 cores", "nome_fala": "lápis de cor apagável", "rotulo": "PRO ESTOJO"},
-     {"chave": "shopee-58269190462", "nome_tela": "caderno Tilibra 10 matérias", "nome_fala": "caderno de dez matérias", "rotulo": "PRA AULA"},
-     {"chave": "shopee-18999847169", "nome_tela": "mochila escolar 20 L", "nome_fala": "mochila", "rotulo": "PRAS COSTAS"}
-    ]
-   },
-   "meta": "views do TikTok acima da mediana dos últimos 5 e 1+ compartilhamento",
-   "prazo": "2027-01-31",
-   "status": "testar",
-   "resultado": null,
-   "criada": "2026-12-24",
-   "obs": "Publicar a partir de 04/01. Conferir as chaves no dia: o feed gira."
-  },
-  {
-   "id": "R23",
-   "nome": "O cartão do Papai: pra onde foi o 13º?",
-   "tipo": "reels_tiktok",
-   "status": "em_teste",
-   "em_teste": {"data": "2026-12-22", "hora": "19:01", "medir_em": "2026-12-24 19h"},
-   "medicao_parcial": {"data": "2026-12-24 08:30", "horas_no_ar": 37, "ig": {"views": 11, "pulo_3s": "66,7%", "salvos": 0, "compart": 0}, "tiktok": {"views": 71, "curtidas": 1, "compart": 1}},
-   "resultado": null
-  },
-  {
-   "id": "R21",
-   "nome": "Presente pra professora (saiu como 'até R$ 30')",
-   "tipo": "reels_tiktok",
-   "status": "empate",
-   "resultado": {"data": "2026-12-24", "ig": {"views": 6, "salvos": 0, "compart": 0, "media_5_antes": 9}, "tiktok": {"views": 8121, "curtidas": 30, "compart": 0, "salvos": "não informado", "mediana_5_antes": 75}, "veredito": "EMPATE pela regra: views do TikTok muito acima, sem compartilhamentos. Repetir com outro tema = R31."}
-  },
-  {
-   "id": "R25",
-   "nome": "Tênis de marca com até 61% OFF",
-   "tipo": "reels_tiktok",
-   "status": "arquivada",
-   "resultado": {"data": "2026-12-24", "no_ar": "2026-12-18 19:00", "ig": {"views": 7, "interacoes": 0}, "tiktok": {"views": 70, "interacoes": 0}, "veredito": "Perdeu a 1ª (abaixo da mediana recente); prazo de entrega vencido, sem 2ª tentativa."}
-  },
-  {"id": "R18", "nome": "Amigo secreto até R$ 50", "status": "descartado", "resultado": "IG 7 views, TikTok 98, 0 compartilhamentos; pauta vencida."},
-  {"id": "R07", "nome": "Cesta do Papai", "status": "empate", "resultado": "Fechado 16/12. Pauta de Natal vencida."},
-  {"id": "R10", "nome": "Cartinha da família", "status": "empate", "resultado": "Pauta de Natal vencida."},
-  {"id": "R05", "nome": "Comenta PAPAI que eu te mando o link", "tipo": "chamada", "status": "precisa_bruno", "obs": "Só se o Bruno puder responder à mão nas primeiras 2 h.", "resultado": null},
-  {"id": "R06", "nome": "Anúncio de pesquisa com preço e prazo", "tipo": "anuncio_google", "status": "empate", "resultado": "CTR 0,74% x 0,75% antes (10/12). Campanha parada sem saldo."},
-  {"id": "R01", "status": "arquivada"}, {"id": "R02", "status": "arquivada"}, {"id": "R03", "status": "arquivada"}, {"id": "R04", "status": "arquivada"},
-  {"id": "R08", "status": "arquivada"}, {"id": "R09", "status": "arquivada"}, {"id": "R11", "status": "arquivada"}, {"id": "R12", "status": "arquivada"},
-  {"id": "R13", "status": "arquivada"}, {"id": "R14", "status": "arquivada"}, {"id": "R15", "status": "arquivada"}, {"id": "R16", "status": "arquivada"},
-  {"id": "R17", "status": "arquivada"}, {"id": "R19", "status": "arquivada", "resultado": "Versão Réveillon também sai: faltam menos de 10 dias (regra do prazo)."},
-  {"id": "R20", "status": "arquivada"}, {"id": "R22", "status": "arquivada"}, {"id": "R24", "status": "arquivada"}, {"id": "R26", "status": "arquivada"},
-  {"id": "R27", "status": "arquivada"}, {"id": "R28", "status": "arquivada"}
- ]
-}
+{"como_usar":"Fila de receitas tiradas do que mais engaja. Método em estudio/benchmark/REPLICAR.md. status: testar -> em_teste -> vencedor | empate | descartado | arquivada (prazo vencido). O Gerente pega a primeira 'testar' com prazo válido; o Analista mede 48 h depois. Fila completa até 19/12 (textos e pedidos das receitas arquivadas): mesmo arquivo no commit 89b9888.",
+"atualizado":"2026-12-26",
+"regras_desde_23-12":"Ver estudio/CAMPANHAS.md: voz Finn (nunca pm_santa); sem gorro depois do Natal; o gerador ainda usa a voz antiga, então não gerar vídeo narrado até aceitar o Finn; de 26/12 em diante, item abaixo de R$ 100 mostra desconto em %; 26/12 e 27/12 já têm vídeo (não criar outro).",
+"ordem_testar_26-12":"Carrossel/story (sem voz): R32 até 29/12; R33 a partir de 04/01. Vídeo (depende da voz Finn): 28/12 R30 > 29/12 R29 > 04/01 R31.",
+"receitas":[
+{"id":"R32","nome":"Ganhou presente errado? O prazo que quase ninguém sabe","tipo":"carrossel_story","origem":"Pauta pesquisável do pós-Natal (troca de presente), pedida no plano de campanhas para 26/12; padrão de confiança/cilada.","evidencia":"https://www.band.com.br/nacional/sp/vai-trocar-presentes-procon-explica-direitos-e-cuidados-no-pos-natal (regras do Procon); https://chatfuel.com/pt/blog/instagram-reels-trends (cita 26/12 como início das trocas). Não há número de engajamento: é pauta de busca, o corte de 3x não se aplica.","receita":{"gancho":"'GANHOU PRESENTE ERRADO?' + 'olha o prazo'","estrutura":"Capa | Loja física: trocar por gosto ou tamanho só é obrigatório se a loja prometeu | Internet: 7 dias desde o recebimento para desistir | Defeito: 30 dias (não durável) ou 90 (durável) | Guarde nota e etiqueta | site e grupo","duracao_s":null,"texto_tela":"'COMPROU NA INTERNET? 7 DIAS' em limão","texto_capa":"GANHOU PRESENTE ERRADO? · 7 dias na compra online","chamada":"Manda pra quem ganhou roupa no tamanho errado e salva","formato":"Carrossel 6 lâminas (IG), foto-carrossel no TikTok e 1 Story; sem narração, pode sair já","tema":"troca de presente","faixa_preco":"sem produto"},"editoria":"confiança ou cilada","adaptacao":"Carrossel padrão da marca; última lâmina 'VER TODOS NO SITE' + opapaiachou.com.br/zap. Não prometer troca: 'confira a regra da loja'. Sem gorro, paleta violeta/limão, 1080x1920, #publi, 'preços podem mudar', rótulo de IA.","meta":"salvamentos + compartilhamentos acima da média dos últimos 5 posts","prazo":"2026-12-31","status":"testar","resultado":null,"criada":"2026-12-26"},
+{"id":"R30","nome":"O Papai vai deixar em 2026… (e o que entra no lugar)","tipo":"reels_tiktok","origem":"Trend de Reels 'coisas que vamos deixar em 2026' (vista em 18/12) somada ao tema organização da casa, que lidera a amostra de #achadinhosdodia no TikTok.","evidencia":"https://chatfuel.com/pt/blog/instagram-reels-trends (exemplo com 1,2 mi de views); https://newengen.com/insights/instagram-trends/ (mesmo formato, 3 a 6 itens, 6 a 10 s); https://www.shortsintel.com/trending/hashtags/achadinhosdodia (@achadinhosyuka 2,2 mi e @patyindicachados 1,3 mi, organização; amostra de 15/11, fora dos 14 dias). Sem média dos perfis: o corte de 3x não pôde ser conferido.","receita":{"gancho":"'O PAPAI VAI DEIXAR EM 2026:' no 0-1,5 s","estrutura":"0-1,5 s gancho | 3 trocas de 4 s | 2 s 'as 3 por R$ 81,97' | 2 s chamada","duracao_s":16,"texto_tela":"'TCHAU, BAGUNÇA' / 'TCHAU, TRALHA SOLTA' / 'TCHAU, BANCADA FEIA' + desconto em %","texto_capa":"DEIXANDO EM 2026 · cesto organizador R$ 35,99","chamada":"Comenta o que VOCÊ vai deixar em 2026 e salva a lista","formato":"Reels/TikTok; 1ª linha da legenda 'Organizar a casa em 2027 gastando pouco'","tema":"casa em ordem para 2027","faixa_preco":"R$ 20 a R$ 35"},"editoria":"achado do dia / Top 3","adaptacao":"Estilo C, Papai sem gorro, voz Finn, paleta violeta/limão, 1080x1920, #publi, 'preços podem mudar', rótulo de IA.","pedido_modelo":{"nome":"<DD-MM>_deixar_em_2026","estilo":"C","papai":["<cena sem gorro em midia/cenas>",2],"gancho":{"linhas":["VOU DEIXAR","EM 2026"]},"fala_gancho":"O que o Papai vai deixar em 2026? A bagunça! Olha o que entra no lugar.","fala_fecho":"E você, vai deixar o quê? Comenta e salva a lista!","itens":[{"chave":"shopee-41083169157","nome_tela":"cesto organizador empilhável","nome_fala":"cesto organizador","rotulo":"TCHAU, BAGUNÇA"},{"chave":"shopee-58272801305","nome_tela":"estojo organizador com divisórias","nome_fala":"estojo organizador","rotulo":"TCHAU, TRALHA SOLTA"},{"chave":"shopee-22898152233","nome_tela":"adesivo mármore de cozinha","nome_fala":"adesivo de cozinha","rotulo":"TCHAU, BANCADA FEIA"}]},"meta":"views acima da mediana dos últimos 5 (TikTok 98; IG 7) e 1+ compartilhamento ou salvamento","prazo":"2027-01-03","status":"testar","resultado":null,"criada":"2026-12-24","atualizada":"26/12: os 3 produtos de 24/12 saíram do feed; trocados."},
+{"id":"R29","nome":"Sinto que o Papai não fez muita coisa em 2026… (só conferiu 25 mil preços por dia)","tipo":"reels_tiktok","origem":"Trend de retrospectiva 'Sinto que não fiz muita coisa este ano': falsa modéstia + prova na batida.","evidencia":"https://chatfuel.com/pt/blog/instagram-reels-trends (atualizado 22/12: exemplo com 1,5 mi de views; 303 mil Reels no áudio, contra 274 mil).","receita":{"gancho":"'Sinto que o Papai não fez muita coisa em 2026…' (0-2 s), depois contador '25 MIL PREÇOS POR DIA'","estrutura":"0-2 s falsa modéstia | 2-4 s prova | 3 achados de 3,5 s com desconto em % | 2 s 'em 2027 tem mais'","duracao_s":18,"texto_tela":"'SÓ CONFERIU…' + número; pílula de % por item","texto_capa":"O PAPAI EM 2026 · blusa R$ 35,99","chamada":"Entra no grupo (opapaiachou.com.br/grupo) e salva","formato":"Reels/TikTok; áudio em alta só pela biblioteca do app","tema":"retrospectiva do Papai + maiores descontos conferidos","faixa_preco":"R$ 35 a R$ 55"},"editoria":"confiança ou cilada + achado do dia","adaptacao":"Estilo C, Papai sem gorro, voz Finn, paleta violeta/limão, 1080x1920. Confirmar o número do robô no dia. #publi, 'preços podem mudar', rótulo de IA.","pedido_modelo":{"nome":"<DD-MM>_papai_em_2026","estilo":"C","papai":["<cena sem gorro em midia/cenas>",2],"gancho":{"linhas":["O PAPAI NÃO FEZ","NADA EM 2026?"]},"fala_gancho":"Sinto que o Papai não fez muita coisa em 2026… só conferiu vinte e cinco mil preços por dia!","fala_fecho":"Em 2027 tem mais. Entra no grupo e salva!","itens":[{"chave":"awin-20946-45248480702","nome_tela":"bota infantil Molekinha","nome_fala":"bota infantil","rotulo":"70% MENOS · PRA CRIANÇADA"},{"chave":"awin-17697-40555159187","nome_tela":"blusa feminina Rovitex","nome_fala":"blusa feminina","rotulo":"70% MENOS · PRA MÃE"},{"chave":"shopee-58261999277","nome_tela":"garrafa térmica de inox 200 ml","nome_fala":"garrafa térmica","rotulo":"66% MENOS · PRA CASA"}]},"meta":"views acima da mediana dos últimos 5 e 2+ salvamentos/compartilhamentos","prazo":"2026-12-31","status":"testar","resultado":null,"criada":"2026-12-19","atualizada":"26/12: 2 produtos saíram do feed; trocados pelos de hoje."},
+{"id":"R31","nome":"Material escolar sem susto: 3 itens (repete a fórmula da R21)","tipo":"reels_tiktok","origem":"Repetição do nosso vídeo da professora (R21, 17/12) com outro tema, como manda a regra de empate: pergunta pesquisável + teto de preço + 3 itens por uso.","evidencia":"R21 no TikTok: 8.121 views e 30 curtidas, contra mediana de 75 nos 5 anteriores (cerca de 108x); 0 compartilhamentos. No IG, 6 views. Pauta: estudio/benchmark/calendario_pos_natal.md ('lista de material escolar barata').","receita":{"gancho":"'LISTA DE MATERIAL CHEGOU?' + 'sem susto' em limão no 0-1,5 s","estrutura":"0-1,5 s pergunta | 3 itens de 4 s | 2 s 'os 3 por R$ 88,94' | 2 s chamada","duracao_s":20,"texto_tela":"preço grande + desconto em % + 'PRA ESCOLA'","texto_capa":"MATERIAL ESCOLAR BARATO · estojo R$ 19,99","chamada":"Manda no grupo da escola","formato":"Reels/TikTok; título 'Lista de material escolar barata'","tema":"volta às aulas","faixa_preco":"R$ 10 a R$ 50"},"editoria":"presente/achado por faixa de preço","adaptacao":"Estilo C, Papai sem gorro (cena mochila), voz Finn, paleta violeta/limão, 1080x1920, #publi, 'preços podem mudar', rótulo de IA.","pedido_modelo":{"nome":"<DD-MM>_material_sem_susto","estilo":"C","papai":["<cena mochila escolar, sem gorro>",2],"gancho":{"linhas":["LISTA CHEGOU?","SEM SUSTO"]},"fala_gancho":"A lista de material chegou? Calma, que o Papai já conferiu três preços!","fala_fecho":"Manda no grupo da escola!","itens":[{"chave":"shopee-58215924897","nome_tela":"estojo de lápis com duas camadas","nome_fala":"estojo","rotulo":"PRO ESTOJO"},{"chave":"shopee-22299470487","nome_tela":"caderno Capivara A4","nome_fala":"caderno capivara","rotulo":"PRA AULA"},{"chave":"shopee-58252340877","nome_tela":"mochila impermeável","nome_fala":"mochila","rotulo":"PRAS COSTAS"}]},"meta":"views do TikTok acima da mediana dos últimos 5 e 1+ compartilhamento","prazo":"2027-01-31","status":"testar","resultado":null,"criada":"2026-12-24","obs":"Publicar a partir de 04/01. Conferir as chaves no dia: o feed gira. Abrir com 'o que dá pra reaproveitar' como variação de gancho."},
+{"id":"R33","nome":"A mesma cola: R$ 0,69 ou R$ 11,60","tipo":"carrossel_story","origem":"Gancho de número/comparação com pesquisa oficial do Procon-RJ (material escolar 2027).","evidencia":"https://sitedabaixada.com.br/geral/2026/12/15/pesquisa-do-procon-aponta-variacao-de-ate-1-581-em-material-escolar-para-2027 (coleta 10 e 11/12: variação de até 1.581,2%; lista de 23 itens de R$ 247,32 a R$ 631,25). Sem engajamento medido: pauta de busca.","receita":{"gancho":"'A MESMA COLA: R$ 0,69 OU R$ 11,60'","estrutura":"Capa | a lista de 23 itens: R$ 247 a R$ 631 | o que dá pra reaproveitar (mochila, estojo, tesoura, régua) | material de uso coletivo a escola não pode pedir (Lei 12.886) | compare antes | grupo","duracao_s":null,"texto_tela":"os dois preços gigantes lado a lado + 'fonte: Procon-RJ, dez/2026'","texto_capa":"MESMA COLA · R$ 0,69 ou R$ 11,60","chamada":"Manda no grupo da escola","formato":"Carrossel 6 lâminas + Story com enquete 'você reaproveita material?'","tema":"volta às aulas","faixa_preco":"sem produto"},"editoria":"confiança ou cilada","adaptacao":"Carrossel padrão; citar a fonte e a data na lâmina; não dizer que o preço é nosso. Sem gorro, paleta violeta/limão, 1080x1920, #publi, 'preços podem mudar', rótulo de IA.","meta":"salvamentos + compartilhamentos acima da média dos últimos 5 posts","prazo":"2027-01-31","status":"testar","resultado":null,"criada":"2026-12-26","obs":"Publicar a partir de 04/01."},
+{"id":"R23","nome":"O cartão do Papai: pra onde foi o 13º?","tipo":"reels_tiktok","status":"arquivada","em_teste":{"data":"2026-12-22","hora":"19:01","medir_em":"2026-12-24 19h"},"medicao_parcial":{"data":"2026-12-24 08:30","horas_no_ar":37,"ig":{"views":11,"pulo_3s":"66,7%","salvos":0,"compart":0},"tiktok":{"views":71,"curtidas":1,"compart":1}},"resultado":{"data":"2026-12-26","horas_no_ar":">48","ig":{"views":11,"pulo_3s":"66,7%","salvos":0,"compart":0,"media_5_antes":26.2,"mediana_5_antes":7},"tiktok":{"views":71,"curtidas":1,"compart":1,"media_5_antes":1777,"mediana_5_antes":98},"veredito":"Perdeu 1 vez (views abaixo); tema de Natal/13º vencido, não repetir."}},
+{"id":"R21","nome":"Presente pra professora (saiu como 'até R$ 30')","tipo":"reels_tiktok","status":"empate","resultado":{"data":"2026-12-24","ig":{"views":6,"salvos":0,"compart":0,"media_5_antes":9},"tiktok":{"views":8121,"curtidas":30,"compart":0,"salvos":"não informado","mediana_5_antes":75},"veredito":"EMPATE pela regra: views do TikTok muito acima, sem compartilhamentos. Repetir com outro tema = R31."}},
+{"id":"R25","nome":"Tênis de marca com até 61% OFF","tipo":"reels_tiktok","status":"arquivada","resultado":{"data":"2026-12-24","no_ar":"2026-12-18 19:00","ig":{"views":7,"interacoes":0},"tiktok":{"views":70,"interacoes":0},"veredito":"Perdeu a 1ª (abaixo da mediana recente); prazo de entrega vencido, sem 2ª tentativa."}},
+{"id":"R18","nome":"Amigo secreto até R$ 50","status":"descartado","resultado":"IG 7 views, TikTok 98, 0 compartilhamentos; pauta vencida."},
+{"id":"R07","nome":"Cesta do Papai","status":"empate","resultado":"Fechado 16/12. Pauta de Natal vencida."},
+{"id":"R10","nome":"Cartinha da família","status":"empate","resultado":"Pauta de Natal vencida."},
+{"id":"R05","nome":"Comenta PAPAI que eu te mando o link","tipo":"chamada","status":"precisa_bruno","obs":"Só se o Bruno puder responder à mão nas primeiras 2 h.","resultado":null},
+{"id":"R06","nome":"Anúncio de pesquisa com preço e prazo","tipo":"anuncio_google","status":"empate","resultado":"CTR 0,74% x 0,75% antes (10/12). Campanha parada sem saldo."},
+{"id":"R01","status":"arquivada"},{"id":"R02","status":"arquivada"},{"id":"R03","status":"arquivada"},{"id":"R04","status":"arquivada"},{"id":"R08","status":"arquivada"},{"id":"R09","status":"arquivada"},{"id":"R11","status":"arquivada"},{"id":"R12","status":"arquivada"},{"id":"R13","status":"arquivada"},{"id":"R14","status":"arquivada"},{"id":"R15","status":"arquivada"},{"id":"R16","status":"arquivada"},{"id":"R17","status":"arquivada"},{"id":"R19","status":"arquivada","resultado":"Versão Réveillon também sai: faltam menos de 10 dias (regra do prazo)."},{"id":"R20","status":"arquivada"},{"id":"R22","status":"arquivada"},{"id":"R24","status":"arquivada"},{"id":"R26","status":"arquivada"},{"id":"R27","status":"arquivada"},{"id":"R28","status":"arquivada"}
+]}
