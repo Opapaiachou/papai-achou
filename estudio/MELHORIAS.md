@@ -38,10 +38,10 @@ Prioridades: P0 = antes do Natal (até 20/12) · P1 = semana seguinte · P2 = ja
 
 ## Agente Dados e medição (novo, semanal)
 
-- [ ] P1 · 42. Painel semanal de 15 minutos: cliques por loja e categoria, entradas no grupo, seguidores ganhos, vídeo com mais views, o que saiu do catálogo. Arquivo estudio/dados/<AAAA-MM-DD>.md.
-- [ ] P1 · 43. Testes A/B, um fator por vez: horário de postagem, capa com e sem preço, CTA site x grupo. Registrar hipótese, período e resultado.
-- [ ] P2 · 44. Funil medido (visitante → clique na loja → entrada no grupo → venda por afiliado), primeiro a linha de base, sem meta inventada.
-- [ ] P1 · 41 (conferência). Conferir no GA4 se os eventos novos do Agente Site chegam.
+- [x] P1 · 42. Painel semanal de 15 minutos: cliques por loja e categoria, entradas no grupo, seguidores ganhos, vídeo com mais views, o que saiu do catálogo. Arquivo estudio/dados/<AAAA-MM-DD>.md. ✅ 28/12/2026: 1º painel (21–27/12) em estudio/dados/2026-12-28.md; usuários 85 (239), cliques na loja 1 (22), WhatsApp 3, TikTok +65 seguidores. Segue toda segunda.
+- [x] P1 · 43. Testes A/B, um fator por vez: horário de postagem, capa com e sem preço, CTA site x grupo. Registrar hipótese, período e resultado. ✅ 28/12/2026: estudio/dados/testes.md criado; T1 (CTA dos Stories site x grupo, com UTM) proposto ao Gerente para 29/12–11/01.
+- [x] P2 · 44. Funil medido (visitante → clique na loja → entrada no grupo → venda por afiliado), primeiro a linha de base, sem meta inventada. ✅ 28/12/2026: linha de base 21–27/12: 85 → 1 → 3 → sem dado de venda (no painel).
+- [x] P1 · 41 (conferência). Conferir no GA4 se os eventos novos do Agente Site chegam. ✅ 28/12/2026: clique_comprar e clique_whatsapp chegam; busca e filtro NÃO (0, com 2 search e 25 filtro_* na semana); causa provável descrita para o Site no painel 2026-12-28.md.
 
 ## Gerente de marketing (Instagram, TikTok, programação)
 
