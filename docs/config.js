@@ -15,3 +15,12 @@ window.PAPAI_ACHOU = {
 (function () { var s = document.createElement("script"); s.src = "popup.js?v=4"; s.defer = true; document.head.appendChild(s); })();
 // Eventos do GA4 (clique_whatsapp, busca, filtro).
 (function () { var s = document.createElement("script"); s.src = "medicao.js?v=1"; s.defer = true; document.head.appendChild(s); })();
+// Fim do Natal (28/12): tira gorro, luzinhas, neve e o link de Natal das páginas que ainda têm.
+(function () {
+  var s = document.createElement("style");
+  s.textContent = ".topo::after,.heroi::before,.heroi::after{content:none!important}";
+  document.head.appendChild(s);
+  document.querySelectorAll('img[src*="-natal.png"]').forEach(function (i) { i.src = i.src.replace("-natal.png", ".png"); });
+  document.querySelectorAll('link[rel="icon"]').forEach(function (l) { l.href = l.href.replace("-natal.png", ".png"); });
+  document.querySelectorAll('a[href*="natal.html"]').forEach(function (a) { (a.closest("li") || a).remove(); });
+})();

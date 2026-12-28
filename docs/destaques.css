@@ -1,0 +1,58 @@
+/* Bloco de destaques do topo da página inicial: banner + carrossel das grandes marcas. */
+.topo{border-bottom:1px solid var(--borda)}
+.topo::after{content:none}
+.banner{background:var(--violeta);color:#fff;position:relative}
+.banner-trilho,.marcas-trilho{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0;padding:0;list-style:none}
+.banner-trilho::-webkit-scrollbar,.marcas-trilho::-webkit-scrollbar{display:none}
+.lamina{flex:0 0 100%;min-width:0;scroll-snap-align:start;display:grid;grid-template-columns:1fr 1fr;height:440px}
+.lamina-foto{background:#fff;display:flex;align-items:center;justify-content:center;padding:24px;min-width:0}
+.lamina-foto img{width:100%;height:392px;object-fit:contain}
+.lamina-papai{padding:0}
+.lamina-papai img{height:440px;object-fit:cover;object-position:50% 28%}
+.lamina-papai.sem img{object-fit:contain;padding:32px}
+.lamina-texto{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px;padding:32px 72px 48px 48px;max-width:620px;min-width:0}
+.lamina h1,.lamina h2{font-family:Outfit,sans-serif;font-weight:800;font-size:clamp(34px,4vw,54px);line-height:1.02;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.lamina p{margin:0;font-size:18px;max-width:42ch}
+.lamina .lamina-nome{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.etiqueta{background:var(--limao);color:var(--violeta-escuro);border-radius:10px;padding:8px 18px 10px;transform:rotate(-2deg);display:flex;flex-direction:column;line-height:1}
+.etiqueta s{font-size:16px;font-weight:600;margin-bottom:4px}
+.etiqueta b{font-family:Outfit,sans-serif;font-weight:800;font-size:clamp(40px,4.6vw,62px);letter-spacing:-.03em;white-space:nowrap}
+.etiqueta b small{font-size:.5em;letter-spacing:0;margin-right:4px}
+.banner-pe{position:absolute;left:50%;right:0;bottom:12px;display:flex;align-items:center;gap:4px;padding-left:36px}
+.ponto{width:28px;height:28px;border:0;background:none;padding:0;cursor:pointer}
+.ponto::before{content:"";display:block;width:10px;height:10px;margin:auto;border-radius:5px;background:#fff;opacity:.5}
+.ponto[aria-current="true"]::before{width:24px;opacity:1;background:var(--limao)}
+.seta{width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--violeta);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 10px rgba(26,11,92,.25)}
+.banner .seta{position:absolute;top:50%;margin-top:-22px;right:16px}
+.banner .seta.volta{right:auto;left:16px}
+.seta:focus-visible,.ponto:focus-visible,.marca-grande a:focus-visible{outline:3px solid var(--limao);outline-offset:2px}
+
+.marcas-grandes{max-width:1120px;margin:0 auto;padding:28px 16px 4px}
+.marcas-topo{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.marcas-topo h2{font-family:Outfit,sans-serif;font-weight:800;font-size:clamp(22px,3vw,30px);letter-spacing:-.02em;line-height:1.1;margin:0 auto 0 0}
+.marcas-trilho{gap:14px;scroll-snap-type:none;padding-bottom:12px}
+.marca-grande{flex:0 0 262px;min-width:0;background:#fff;border-radius:var(--raio);overflow:hidden;display:flex;flex-direction:column}
+.marca-grande .nome-marca{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;font-family:Outfit,sans-serif;font-weight:800;font-size:20px;color:#fff;background:var(--violeta-escuro);text-decoration:none}
+.marca-grande .nome-marca span{font-family:Inter,sans-serif;font-weight:700;font-size:14px;color:var(--limao)}
+.marca-grande img{width:100%;height:230px;object-fit:contain;padding:12px}
+.marca-grande .corpo{padding:0 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.marca-grande h3{font-size:15px;font-weight:600;line-height:1.3;height:2.6em;margin:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.marca-grande s,.marca-grande .da-loja{font-size:14px;color:var(--cinza)}
+.marca-grande .preco{font-family:Outfit,sans-serif;font-weight:800;font-size:30px;line-height:1;color:var(--violeta);margin-bottom:8px}
+.marca-grande .botao{justify-content:center;margin-top:auto}
+#grade .ver-mais{display:none}
+.mais-achados{display:flex;margin:24px auto 0}
+.mais-achados[hidden]{display:none}
+@media (max-width:760px){
+.lamina{grid-template-columns:1fr;grid-template-rows:230px 1fr;height:auto}
+.lamina-foto{padding:12px}.lamina-foto img{height:206px}
+.lamina-papai{padding:0}.lamina-papai img{height:230px;object-position:50% 24%}
+.lamina-texto{padding:16px 16px 48px;gap:10px;justify-content:flex-start;max-width:none}
+.lamina h1,.lamina h2{font-size:30px}.lamina p{font-size:16px}
+.etiqueta b{font-size:42px}
+.banner-pe{left:0;padding-left:8px;bottom:8px}
+.banner .seta{display:none}
+.marcas-grandes{padding-top:20px}
+.marca-grande{flex-basis:212px}.marca-grande img{height:180px}
+.marca-grande .preco{font-size:26px}
+}
