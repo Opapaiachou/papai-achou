@@ -12,10 +12,10 @@
   var NO_BANNER = 5;
   // Campanha do banner pela data (estudio/CAMPANHAS.md). Categorias: o que combina com a época vem primeiro.
   var CAMPANHAS = [
-    { ate: "2027-01-03", titulo: "Saldão ou cilada? O Papai conferiu", texto: "Só entra aqui desconto que passou pela lupa, de loja confiável.", foto: "img/papai-saldao.jpg", cats: [] },
-    { ate: "2027-01-10", titulo: "Férias com a criançada em casa", texto: "Brincar, viajar e refrescar, com preço conferido.", foto: "img/papai-ferias.jpg", cats: ["Crianças", "Moda", "Fitness"] },
-    { ate: "2027-02-05", titulo: "Volta às aulas sem susto na lista", texto: "Mochila, estojo, tênis e o que mais faltar, com preço conferido.", foto: "img/papai-escola.jpg", cats: ["Escola", "Crianças"] },
-    { ate: "9999", titulo: "Achados conferidos por um pai, todo dia", texto: "Preço checado e loja confiável. Se não vale a pena, não entra aqui.", foto: "img/papai-saldao.jpg", cats: [] }
+    { ate: "2027-01-03", titulo: "Saldão ou cilada? O Papai conferiu", texto: "Só entra aqui desconto que passou pela lupa, de loja confiável.", foto: "img/papai-recorte.png", cats: [] },
+    { ate: "2027-01-10", titulo: "Férias com a criançada em casa", texto: "Brincar, viajar e refrescar, com preço conferido.", foto: "img/papai-recorte.png", cats: ["Crianças", "Moda", "Fitness"] },
+    { ate: "2027-02-05", titulo: "Volta às aulas sem susto na lista", texto: "Mochila, estojo, tênis e o que mais faltar, com preço conferido.", foto: "img/papai-recorte.png", cats: ["Escola", "Crianças"] },
+    { ate: "9999", titulo: "Achados conferidos por um pai, todo dia", texto: "Preço checado e loja confiável. Se não vale a pena, não entra aqui.", foto: "img/papai-recorte.png", cats: [] }
   ];
   // Não vira vitrine grande: time de futebol, suplemento, bebida, lingerie, item avulso.
   var FORA = /clareamento|press[aã]o|capinha|botafogo|internacional|torcedor|mei[aã]o|corinthians|palmeiras|flamengo|vasco|santos fc|são paulo fc|torcedor|suplement|magn[eé]sio|whey|creatina|vinho|cerveja|whisky|gin |calcinha|suti[aã]|lingerie|cueca|t[eé]rmica efeito|ampolas|ghk|s[eé]rum|gertec|refil|pel[ií]cula/i;
@@ -42,6 +42,67 @@
     var img = el("img"); img.alt = o.nome; img.src = o.foto_post || o.foto; var tentou = !o.foto_post;
     img.onerror = function () { if (!tentou) { tentou = true; img.src = o.foto; } else { item.remove(); item.dispatchEvent(new Event("saiu")); } };
     return img;
+  }
+
+  // Tira o fundo liso (branco ou cinza claro) da foto, no próprio navegador: pinta de transparente o que
+  // liga com a borda. Devolve null quando o fundo não é liso ou a loja não deixa ler a imagem.
+  // toca = o produto (ou a pessoa) encosta na borda da foto, então o recorte ficaria com um corte reto.
+  function recortar(url) {
+    return new Promise(function (pronto) {
+      var img = new Image(); img.crossOrigin = "anonymous"; img.onerror = function () { pronto(null); };
+      img.onload = function () {
+        try {
+          var k = Math.min(1, 640 / Math.max(img.naturalWidth, img.naturalHeight)), w = Math.round(img.naturalWidth * k), h = Math.round(img.naturalHeight * k);
+          var c = el("canvas"); c.width = w; c.height = h; var x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(img, 0, 0, w, h);
+          var q = x.getImageData(0, 0, w, h), d = q.data, borda = [], i, j;
+          for (i = 0; i < w; i++) borda.push(i, (h - 1) * w + i);
+          for (j = 1; j < h - 1; j++) borda.push(j * w, j * w + w - 1);
+          function meio(n) { var v = borda.map(function (p) { return d[p * 4 + n]; }).filter(function (z) { return z > 195; }).sort(function (a, b) { return a - b; }); return v.length < borda.length * .3 ? -1 : v[v.length >> 1]; }
+          var R = meio(0), G = meio(1), B = meio(2); if (R < 0 || G < 0 || B < 0) return pronto(null);
+          function longe(p) { p *= 4; return Math.max(Math.abs(d[p] - R), Math.abs(d[p + 1] - G), Math.abs(d[p + 2] - B)); }
+          var tol = Math.min(R, G, B) > 249 ? 7 : 13, fora = new Uint8Array(w * h), fila = [], toca = 0;
+          borda.forEach(function (p) { if (longe(p) <= tol) { if (!fora[p]) { fora[p] = 1; fila.push(p); } } else toca++; });
+          function ver(p) { if (!fora[p] && longe(p) <= tol) { fora[p] = 1; fila.push(p); } }
+          while (fila.length) { i = fila.pop(); j = i % w; if (j) ver(i - 1); if (j < w - 1) ver(i + 1); if (i >= w) ver(i - w); if (i < w * (h - 1)) ver(i + w); }
+          // Fundo cinza preso no meio (entre as pernas, dentro da alça) também sai; manchinha pequena fica.
+          if (tol > 7) {
+            var visto = new Uint8Array(w * h);
+            for (var o = 0; o < w * h; o++) {
+              if (fora[o] || visto[o] || longe(o) > 6) continue;
+              var ilha = [o]; visto[o] = 1;
+              for (var n = 0; n < ilha.length; n++) { i = ilha[n]; j = i % w; [j ? i - 1 : -1, j < w - 1 ? i + 1 : -1, i - w, i + w].forEach(function (z) { if (z >= 0 && z < w * h && !visto[z] && !fora[z] && longe(z) <= 6) { visto[z] = 1; ilha.push(z); } }); }
+              if (ilha.length > w * h * .004) ilha.forEach(function (z) { fora[z] = 1; });
+            }
+          }
+          var x0 = w, y0 = h, x1 = 0, y1 = 0, fica = 0, contorno = 0;
+          for (i = 0; i < w * h; i++) {
+            if (fora[i]) { d[i * 4 + 3] = 0; continue; }
+            var viz = (i % w && fora[i - 1] ? 1 : 0) + (i % w < w - 1 && fora[i + 1] ? 1 : 0) + (i >= w && fora[i - w] ? 1 : 0) + (i < w * (h - 1) && fora[i + w] ? 1 : 0);
+            fica++; if (viz) { contorno++; d[i * 4 + 3] = viz > 1 ? 60 : 130; }
+            var a = i % w, b = (i / w) | 0; if (a < x0) x0 = a; if (a > x1) x1 = a; if (b < y0) y0 = b; if (b > y1) y1 = b;
+          }
+          // Quase tudo sumiu, quase nada sumiu ou contorno esfarelado: melhor a foto original.
+          if (fica < w * h * .04 || fica > w * h * .94 || contorno * contorno / fica > 260) return pronto(null);
+          x.putImageData(q, 0, 0);
+          var s = el("canvas"); toca = toca > borda.length * .03;
+          if (toca) { x0 = y0 = 0; x1 = w - 1; y1 = h - 1; }
+          s.width = x1 - x0 + 1; s.height = y1 - y0 + 1; s.getContext("2d").drawImage(c, -x0, -y0);
+          pronto({ url: s.toDataURL("image/png"), toca: toca });
+        } catch (e) { pronto(null); }
+      };
+      img.src = url;
+    });
+  }
+  // No banner recorta logo (ja); nos cartões, só quando a foto aparece.
+  function soltar(o, img, caixa, ja) {
+    function fazer() {
+      recortar(o.foto_post || o.foto).then(function (r) {
+        if (r) { img.onerror = null; img.src = r.url; }
+        caixa.classList.add(!r ? "inteira" : r.toca ? "encosta" : "solta");
+      });
+    }
+    if (ja || !("IntersectionObserver" in window)) return fazer();
+    var ob = new IntersectionObserver(function (l) { if (l.some(function (e) { return e.isIntersecting; })) { ob.disconnect(); fazer(); } }, { rootMargin: "600px" }); ob.observe(caixa);
   }
 
   function escolher(ofertas) {
@@ -86,20 +147,22 @@
 
   function montarBanner(sel) {
     var trilho = el("ul", "banner-trilho"); trilho.tabIndex = 0; trilho.setAttribute("aria-label", "Destaques de hoje");
-    var li = el("li", "lamina"), f = el("div", "lamina-foto lamina-papai"), img = el("img");
-    img.src = camp.foto; img.alt = "O Papai"; img.onerror = function () { img.onerror = null; img.src = "img/mascote.png"; f.classList.add("sem"); };
+    var li = el("li", "lamina"), f = el("div", "lupa lupa-papai"), img = el("img");
+    img.src = camp.foto; img.alt = "O Papai, pensando com a lupa";
     f.appendChild(img); li.appendChild(f);
     var t = el("div", "lamina-texto"); t.appendChild(el("h1", "", camp.titulo)); t.appendChild(el("p", "", camp.texto));
     var a = el("a", "botao limao", "Ver os achados"); a.href = "#vitrine"; t.appendChild(a); li.appendChild(t); trilho.appendChild(li);
     sel.slice(0, NO_BANNER).forEach(function (s) {
       var o = s.lista.filter(function (x) { return x.desconto; })[0] ? doDia(s, 0).desconto ? doDia(s, 0) : s.lista[0] : null; if (!o) return;
-      var li = el("li", "lamina"), f = el("div", "lamina-foto"), t = el("div", "lamina-texto");
-      f.appendChild(foto(o, li)); li.appendChild(f);
-      t.appendChild(el("h2", "", rotulo(o.plataforma) + " com " + Math.round(o.desconto) + "% de desconto"));
+      var li = el("li", "lamina"), f = el("div", "lupa"), t = el("div", "lamina-texto"), im = foto(o, li);
+      f.appendChild(im); li.appendChild(f); soltar(o, im, f, true);
+      // Regra dos 100: até R$ 100 chama pela porcentagem; daí para cima, pelos reais a menos.
+      var h = el("h2"); h.appendChild(el("span", "lamina-marca", rotulo(o.plataforma)));
+      h.appendChild(document.createTextNode(" ")); h.appendChild(el("span", "lamina-ganho", o.preco < 100 ? Math.round(o.desconto) + "% OFF" : "R$\u00a0" + Math.floor(o.preco_antigo - o.preco).toLocaleString("pt-BR") + " a\u00a0menos")); t.appendChild(h);
       t.appendChild(el("p", "lamina-nome", o.nome));
-      var e = el("div", "etiqueta"); e.appendChild(el("s", "", moeda(o.preco_antigo)));
+      var e = el("div", "lamina-preco"); e.appendChild(el("s", "", "de " + moeda(o.preco_antigo)));
       var b = el("b"); b.appendChild(el("small", "", "R$")); b.appendChild(document.createTextNode(Number(o.preco).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }))); e.appendChild(b); t.appendChild(e);
-      t.appendChild(comprar(o, "banner", "claro")); li.appendChild(t); trilho.appendChild(li);
+      t.appendChild(comprar(o, "banner", "limao")); li.appendChild(t); trilho.appendChild(li);
       li.addEventListener("saiu", pontos);
     });
     banner.innerHTML = ""; banner.appendChild(trilho);
@@ -130,7 +193,7 @@
     var li = el("li", "marca-grande"), a = el("a", "nome-marca", rotulo(s.marca));
     a.href = "marca.html?m=" + encodeURIComponent(s.marca); a.setAttribute("aria-label", "Ver tudo de " + rotulo(s.marca));
     if (o.desconto) a.appendChild(el("span", "", "-" + Math.round(o.desconto) + "%"));
-    li.appendChild(a); li.appendChild(foto(o, li));
+    li.appendChild(a); var cx = el("div", "marca-foto"), im = foto(o, li); cx.appendChild(im); li.appendChild(cx); soltar(o, im, cx);
     var c = el("div", "corpo"); c.appendChild(el("h3", "", o.nome));
     c.appendChild(o.preco_antigo ? el("s", "", moeda(o.preco_antigo)) : el("span", "da-loja", "Preço da loja"));
     c.appendChild(el("div", "preco", moeda(o.preco))); c.appendChild(comprar(o, "marcas", "violeta")); li.appendChild(c);
