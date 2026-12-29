@@ -40,7 +40,7 @@ Baseado no doc "Benchmark de concorrentes – Papai Achou" (https://claude.ai/ar
 - Legenda de Reels/TikTok: gancho → preços → "👉 Link na bio: opapaiachou.com.br" → "💬 Grupo de ofertas no WhatsApp: opapaiachou.com.br/zap" → pergunta que gere comentário (ex.: "Qual desses você dava de presente? Comenta 1, 2 ou 3 👇") → #publi e "preços podem mudar".
 - Primeiro comentário no Instagram (firstCommentText): "Os links estão no site 👉 opapaiachou.com.br · Grupo: opapaiachou.com.br/zap".
 - Fim do vídeo: cartão "Link na bio" + "Grupo no WhatsApp" com @opapaiachou; a locução fecha com "Link na bio e entra no grupo do Papai!".
-- Stories (por dia): 1 com adesivo para o produto no site (UTM) + 1 "Entra no grupo" com adesivo para https://opapaiachou.com.br/zap?z=story; 1 enquete ou caixinha por dia ("Qual presente falta pra você?").
+- Stories (por dia): 1 com adesivo para o produto no site (UTM) + 1 "Entra no grupo" com adesivo para https://opapaiachou.com.br/grupo?o=story; 1 enquete ou caixinha por dia ("Qual presente falta pra você?").
 - Carrossel: última lâmina "VER TODOS NO SITE" + "GRUPO NO WHATSAPP: opapaiachou.com.br/zap".
 - Grupo do WhatsApp: 1 vez por dia "Chama alguém pro grupo do Papai 👇 opapaiachou.com.br/zap".
 - O site já tem botão fixo do grupo e convite no meio da vitrine (docs/convite.js); medir clique_rede (rede=whatsapp, local=flutuante|vitrine) no GA4.
@@ -72,7 +72,7 @@ Pedido do Bruno: pegar o que mais engaja nos concorrentes e replicar no nosso mo
 Economia de créditos: os Stories de produto são imagens 1080x1920 geradas pelo estúdio (`estudio/stories_dia.py`), sem vídeo e sem Flow.
 1. Logo cedo, crie `estudio/stories/<AAAA-MM-DD>.json` com `{"qtd": 10}` (ou `"chaves": [...]` para escolher produtos; o resto é completado sozinho) e faça commit pela API.
 2. Em ~10 min sai `midia/posts/post_stories-<data>/`: `01.jpg`…`10.jpg` (produtos, lojas intercaladas) + `11.jpg` (entra no grupo) e `links.json` (horário e o link com UTM de cada um).
-3. Programe no **Meta Business Suite** pelo Chrome do Bruno: Criar story → imagem → **adesivo de Link** com o `link` do links.json, posicionado logo abaixo da seta do "TOQUE NO LINK" → Programar no `horario` (blocos 8h30, 12h30, 19h30; o do grupo às 19h50). Horário que já passou: use o próximo bloco.
+3. Programe no **Meta Business Suite** pelo Chrome do Bruno: Criar story → imagem → **adesivo de Link** com o `link` do links.json, **SEM ARRASTAR** (Bruno, 29/12): aplique e deixe no centro, onde ele nasce; a seta "TOQUE NO LINK" da arte já aponta para esse ponto. Antes de programar, confira na prévia que ele está logo abaixo da seta e não cobre foto, nome nem preço → Programar no `horario` (blocos 8h30, 12h30, 19h30; o do grupo às 19h50). Horário que já passou: use o próximo bloco.
 4. Se o Business Suite não oferecer o adesivo de link ao programar, NÃO poste sem link: avise o Bruno com a página `https://opapaiachou.com.br/stories.html?d=<data>` (ele baixa e cola o link pelo celular).
 5. Enquete/caixinha: 1 por dia, só pelo app (Bruno). Stories em vídeo só quando forem receita da fila de replicação.
 6. No relatório, liste os 11 horários programados e, no dia seguinte, os toques no link (Insights do Story) e as sessões com utm_medium=story no GA4.
