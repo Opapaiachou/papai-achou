@@ -3,7 +3,8 @@
 // Os dois passam sozinhos e param com o mouse em cima (ou o dedo, ou o foco do teclado).
 (function () {
   // Ordem pedida pelo Bruno em 28/12: marcas mais buscadas e conhecidas primeiro.
-  var MARCAS = ["Nike", "adidas", "Olympikus", "Mizuno", "Magalu", "Shopee", "Kabum", "Lego", "Dafiti", "Arno", "Guess", "Oceane"];
+  var MARCAS = ["Nike", "adidas", "Olympikus", "Mizuno", "Lego", "Arno", "Guess", "Oceane"];
+  // Só marca própria (Bruno, 29/12): lojas que vendem de tudo (Magalu, Shopee, KaBuM!, Dafiti) ficam na vitrine.
   var ROTULO = { Lego: "LEGO", Oceane: "Océane", Kabum: "KaBuM!" };
   // O que mais se procura em cada marca vem na frente.
   var PROCURA = { Nike: /t[eê]nis|dri-fit|mochila|brasil/i, adidas: /t[eê]nis|chuteira|camiseta|shorts/i, Olympikus: /t[eê]nis/i, Mizuno: /t[eê]nis|chuteira|corrida/i, Magalu: /headset|mochila|electrolux|rel[oó]gio|perfume|air ?fryer|mouse gamer/i, Shopee: /garrafa|utens[ií]lios|liquidificador|jaqueta|conjunto/i, Kabum: /headset|headphone|teclado|caixa de som|fone/i };
@@ -18,7 +19,7 @@
     { ate: "9999", titulo: "Achados conferidos por um pai, todo dia", texto: "Preço checado e loja confiável. Se não vale a pena, não entra aqui.", foto: "img/papai-recorte.png", cats: [] }
   ];
   // Não vira vitrine grande: time de futebol, suplemento, bebida, lingerie, item avulso.
-  var FORA = /clareamento|press[aã]o|capinha|botafogo|internacional|torcedor|mei[aã]o|corinthians|palmeiras|flamengo|vasco|santos fc|são paulo fc|torcedor|suplement|magn[eé]sio|whey|creatina|vinho|cerveja|whisky|gin |calcinha|suti[aã]|lingerie|cueca|t[eé]rmica efeito|ampolas|ghk|s[eé]rum|gertec|refil|pel[ií]cula/i;
+  var FORA = /spider|homem.?aranha|clareamento|press[aã]o|capinha|botafogo|internacional|torcedor|mei[aã]o|corinthians|palmeiras|flamengo|vasco|santos fc|são paulo fc|torcedor|suplement|magn[eé]sio|whey|creatina|vinho|cerveja|whisky|gin |calcinha|suti[aã]|lingerie|cueca|t[eé]rmica efeito|ampolas|ghk|s[eé]rum|gertec|refil|pel[ií]cula/i;
 
   var banner = document.getElementById("banner"), marcas = document.getElementById("marcas-grandes");
   if (!banner || !marcas) return;
