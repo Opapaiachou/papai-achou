@@ -1,16 +1,16 @@
 [
  {
-  "chave": "awin-17634-44291418400",
-  "nome": "Camisa Polo para Menino em Algodão Verde",
-  "preco": 71.92,
+  "chave": "awin-17634-46826865175",
+  "nome": "Vestido Infantil Flores na Barra Alça com Babado Rosa",
+  "preco": 124.9,
   "preco_antigo": null,
   "desconto": 0,
   "categoria": "Crianças",
-  "foto": "https://www.posthaus.com.br/static/public/produtos/roupa-para-menino/camisa-polo/camisa-polo-para-menino-em-algodao-verde_846126_600_1.jpg?v=1786650808000",
-  "link": "https://www.awin1.com/pclick.php?p=44291418400&a=3160985&m=17634",
+  "foto": "https://www.posthaus.com.br/static/public/produtos/roupa-para-menina/vestido-infantil/vestido-rosa_881569_600_1.jpg?v=1797908400000",
+  "link": "https://www.awin1.com/pclick.php?p=46826865175&a=3160985&m=17634",
   "plataforma": "Posthaus",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-17634-47040610740",
@@ -23,7 +23,7 @@
   "link": "https://www.awin1.com/pclick.php?p=47040610740&a=3160985&m=17634",
   "plataforma": "Posthaus",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-17634-37732768152",
@@ -36,12 +36,12 @@
   "link": "https://www.awin1.com/pclick.php?p=37732768152&a=3160985&m=17634",
   "plataforma": "Posthaus",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-17634-46184877686",
   "nome": "Jaqueta Feminina com Capuz em Microfibra Bege",
-  "preco": 103.54,
+  "preco": 101.36,
   "preco_antigo": null,
   "desconto": 0,
   "categoria": "Moda",
@@ -49,20 +49,7 @@
   "link": "https://www.awin1.com/pclick.php?p=46184877686&a=3160985&m=17634",
   "plataforma": "Posthaus",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
- },
- {
-  "chave": "awin-17634-46826864674",
-  "nome": "Blusa Regata Viscose Estampada Rosa",
-  "preco": 239.9,
-  "preco_antigo": null,
-  "desconto": 0,
-  "categoria": "Moda",
-  "foto": "https://www.posthaus.com.br/static/public/produtos/moda-feminina/regata/blusa-regata-viscose-estampada-rosa_881449_600_1.jpg?v=1794834708000",
-  "link": "https://www.awin1.com/pclick.php?p=46826864674&a=3160985&m=17634",
-  "plataforma": "Posthaus",
-  "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-17634-46392085505",
@@ -75,7 +62,7 @@
   "link": "https://www.awin1.com/pclick.php?p=46392085505&a=3160985&m=17634",
   "plataforma": "Posthaus",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-17634-47075082049",
@@ -88,12 +75,25 @@
   "link": "https://www.awin1.com/pclick.php?p=47075082049&a=3160985&m=17634",
   "plataforma": "Posthaus",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
+ },
+ {
+  "chave": "awin-17634-43349113863",
+  "nome": "Vestido Feminino Canelado Preto",
+  "preco": 38.12,
+  "preco_antigo": null,
+  "desconto": 0,
+  "categoria": "Moda",
+  "foto": "https://www.posthaus.com.br/static/public/produtos/moda-feminina/vestido-midi/vestido-feminino-canelado-preto_826052_600_1.jpg?v=1790173845000",
+  "link": "https://www.awin1.com/pclick.php?p=43349113863&a=3160985&m=17634",
+  "plataforma": "Posthaus",
+  "preco_cheio": true,
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-17634-43961962298",
   "nome": "Blusa de Alça Feminina em Viscotorcion Verde",
-  "preco": 37.32,
+  "preco": 36.53,
   "preco_antigo": null,
   "desconto": 0,
   "categoria": "Moda",
@@ -101,12 +101,12 @@
   "link": "https://www.awin1.com/pclick.php?p=43961962298&a=3160985&m=17634",
   "plataforma": "Posthaus",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-17634-46184874610",
   "nome": "Vestido Curto Feminino com Decote V Azul",
-  "preco": 41.79,
+  "preco": 40.91,
   "preco_antigo": null,
   "desconto": 0,
   "categoria": "Moda",
@@ -114,7 +114,7 @@
   "link": "https://www.awin1.com/pclick.php?p=46184874610&a=3160985&m=17634",
   "plataforma": "Posthaus",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-17634-46971031378",
@@ -127,7 +127,7 @@
   "link": "https://www.awin1.com/pclick.php?p=46971031378&a=3160985&m=17634",
   "plataforma": "Posthaus",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-17648-46375950216",
@@ -140,7 +140,7 @@
   "link": "https://www.awin1.com/pclick.php?p=46375950216&a=3160985&m=17648",
   "plataforma": "C&A",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-17648-44705864587",
@@ -153,7 +153,7 @@
   "link": "https://www.awin1.com/pclick.php?p=44705864587&a=3160985&m=17648",
   "plataforma": "C&A",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-17648-46006676917",
@@ -166,7 +166,7 @@
   "link": "https://www.awin1.com/pclick.php?p=46006676917&a=3160985&m=17648",
   "plataforma": "C&A",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-17648-41627187965",
@@ -179,7 +179,7 @@
   "link": "https://www.awin1.com/pclick.php?p=41627187965&a=3160985&m=17648",
   "plataforma": "C&A",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-17648-47287557585",
@@ -192,7 +192,7 @@
   "link": "https://www.awin1.com/pclick.php?p=47287557585&a=3160985&m=17648",
   "plataforma": "C&A",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-17648-47196923190",
@@ -205,7 +205,7 @@
   "link": "https://www.awin1.com/pclick.php?p=47196923190&a=3160985&m=17648",
   "plataforma": "C&A",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-17648-44548342597",
@@ -218,7 +218,7 @@
   "link": "https://www.awin1.com/pclick.php?p=44548342597&a=3160985&m=17648",
   "plataforma": "C&A",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-17648-43609598029",
@@ -231,7 +231,7 @@
   "link": "https://www.awin1.com/pclick.php?p=43609598029&a=3160985&m=17648",
   "plataforma": "C&A",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-17648-43199314271",
@@ -244,7 +244,7 @@
   "link": "https://www.awin1.com/pclick.php?p=43199314271&a=3160985&m=17648",
   "plataforma": "C&A",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-17648-44621363769",
@@ -257,7 +257,7 @@
   "link": "https://www.awin1.com/pclick.php?p=44621363769&a=3160985&m=17648",
   "plataforma": "C&A",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-17652-47180146171",
@@ -270,7 +270,7 @@
   "link": "https://www.awin1.com/pclick.php?p=47180146171&a=3160985&m=17652",
   "plataforma": "Nike",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-17697-45909792303",
@@ -283,7 +283,7 @@
   "link": "https://www.awin1.com/pclick.php?p=45909792303&a=3160985&m=17697",
   "plataforma": "Dafiti",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-17697-46430040369",
@@ -296,7 +296,7 @@
   "link": "https://www.awin1.com/pclick.php?p=46430040369&a=3160985&m=17697",
   "plataforma": "Dafiti",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-17697-45748330664",
@@ -309,7 +309,7 @@
   "link": "https://www.awin1.com/pclick.php?p=45748330664&a=3160985&m=17697",
   "plataforma": "Dafiti",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-17697-46019965862",
@@ -322,7 +322,7 @@
   "link": "https://www.awin1.com/pclick.php?p=46019965862&a=3160985&m=17697",
   "plataforma": "Dafiti",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-17697-46923121233",
@@ -335,7 +335,7 @@
   "link": "https://www.awin1.com/pclick.php?p=46923121233&a=3160985&m=17697",
   "plataforma": "Dafiti",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-17697-47173385624",
@@ -348,7 +348,7 @@
   "link": "https://www.awin1.com/pclick.php?p=47173385624&a=3160985&m=17697",
   "plataforma": "Dafiti",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-17697-44508423831",
@@ -361,7 +361,7 @@
   "link": "https://www.awin1.com/pclick.php?p=44508423831&a=3160985&m=17697",
   "plataforma": "Dafiti",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-17697-46950422464",
@@ -374,7 +374,7 @@
   "link": "https://www.awin1.com/pclick.php?p=46950422464&a=3160985&m=17697",
   "plataforma": "Dafiti",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-17697-46019956732",
@@ -387,7 +387,7 @@
   "link": "https://www.awin1.com/pclick.php?p=46019956732&a=3160985&m=17697",
   "plataforma": "Dafiti",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-17697-42018374677",
@@ -400,7 +400,7 @@
   "link": "https://www.awin1.com/pclick.php?p=42018374677&a=3160985&m=17697",
   "plataforma": "Dafiti",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-17698-40324946093",
@@ -413,7 +413,7 @@
   "link": "https://www.awin1.com/pclick.php?p=40324946093&a=3160985&m=17698",
   "plataforma": "Olympikus",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-17698-44260722716",
@@ -426,7 +426,7 @@
   "link": "https://www.awin1.com/pclick.php?p=44260722716&a=3160985&m=17698",
   "plataforma": "Olympikus",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-17698-42067506564",
@@ -439,7 +439,7 @@
   "link": "https://www.awin1.com/pclick.php?p=42067506564&a=3160985&m=17698",
   "plataforma": "Olympikus",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-17698-40468633954",
@@ -452,7 +452,7 @@
   "link": "https://www.awin1.com/pclick.php?p=40468633954&a=3160985&m=17698",
   "plataforma": "Olympikus",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-17698-37453885485",
@@ -465,7 +465,7 @@
   "link": "https://www.awin1.com/pclick.php?p=37453885485&a=3160985&m=17698",
   "plataforma": "Olympikus",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-17698-41182790257",
@@ -478,7 +478,20 @@
   "link": "https://www.awin1.com/pclick.php?p=41182790257&a=3160985&m=17698",
   "plataforma": "Olympikus",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
+ },
+ {
+  "chave": "awin-17698-47327062613",
+  "nome": "Camiseta Ultra Olympikus GG Verde",
+  "preco": 169.99,
+  "preco_antigo": null,
+  "desconto": 0,
+  "categoria": "Moda",
+  "foto": "https://vulcabras.vteximg.com.br/arquivos/ids/359700_2",
+  "link": "https://www.awin1.com/pclick.php?p=47327062613&a=3160985&m=17698",
+  "plataforma": "Olympikus",
+  "preco_cheio": true,
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-17698-44667068855",
@@ -491,20 +504,20 @@
   "link": "https://www.awin1.com/pclick.php?p=44667068855&a=3160985&m=17698",
   "plataforma": "Olympikus",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
-  "chave": "awin-17698-40468633970",
-  "nome": "Camiseta Runner Manga Curta 2.0 Feminina G Laranja",
-  "preco": 119.99,
+  "chave": "awin-17698-47176031932",
+  "nome": "Tênis Olympikus Nyx Feminino 34 Laranja",
+  "preco": 199.99,
   "preco_antigo": null,
   "desconto": 0,
   "categoria": "Moda",
-  "foto": "https://vulcabras.vteximg.com.br/arquivos/ids/365748_2",
-  "link": "https://www.awin1.com/pclick.php?p=40468633970&a=3160985&m=17698",
+  "foto": "https://vulcabras.vteximg.com.br/arquivos/ids/288279_2",
+  "link": "https://www.awin1.com/pclick.php?p=47176031932&a=3160985&m=17698",
   "plataforma": "Olympikus",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-17698-47181818846",
@@ -517,20 +530,7 @@
   "link": "https://www.awin1.com/pclick.php?p=47181818846&a=3160985&m=17698",
   "plataforma": "Olympikus",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
- },
- {
-  "chave": "awin-17698-44716907558",
-  "nome": "Tênis Olympikus Proof 3 Infantil 28 Azul",
-  "preco": 229.99,
-  "preco_antigo": null,
-  "desconto": 0,
-  "categoria": "Crianças",
-  "foto": "https://vulcabras.vteximg.com.br/arquivos/ids/367347_2",
-  "link": "https://www.awin1.com/pclick.php?p=44716907558&a=3160985&m=17698",
-  "plataforma": "Olympikus",
-  "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-17729-42717238314",
@@ -543,7 +543,7 @@
   "link": "https://www.awin1.com/pclick.php?p=42717238314&a=3160985&m=17729",
   "plataforma": "Kabum",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-17729-45699899820",
@@ -556,7 +556,7 @@
   "link": "https://www.awin1.com/pclick.php?p=45699899820&a=3160985&m=17729",
   "plataforma": "Kabum",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-17729-27555009045",
@@ -569,7 +569,7 @@
   "link": "https://www.awin1.com/pclick.php?p=27555009045&a=3160985&m=17729",
   "plataforma": "Kabum",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-17729-41889789200",
@@ -582,7 +582,7 @@
   "link": "https://www.awin1.com/pclick.php?p=41889789200&a=3160985&m=17729",
   "plataforma": "Kabum",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-17729-42901972829",
@@ -595,7 +595,7 @@
   "link": "https://www.awin1.com/pclick.php?p=42901972829&a=3160985&m=17729",
   "plataforma": "Kabum",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-17729-44174481758",
@@ -608,7 +608,7 @@
   "link": "https://www.awin1.com/pclick.php?p=44174481758&a=3160985&m=17729",
   "plataforma": "Kabum",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-17729-42278661314",
@@ -621,7 +621,7 @@
   "link": "https://www.awin1.com/pclick.php?p=42278661314&a=3160985&m=17729",
   "plataforma": "Kabum",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-17729-43578162168",
@@ -634,7 +634,7 @@
   "link": "https://www.awin1.com/pclick.php?p=43578162168&a=3160985&m=17729",
   "plataforma": "Kabum",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-17729-47286606881",
@@ -647,7 +647,7 @@
   "link": "https://www.awin1.com/pclick.php?p=47286606881&a=3160985&m=17729",
   "plataforma": "Kabum",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-17729-46934358638",
@@ -660,7 +660,7 @@
   "link": "https://www.awin1.com/pclick.php?p=46934358638&a=3160985&m=17729",
   "plataforma": "Kabum",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-20946-47012097291",
@@ -673,7 +673,7 @@
   "link": "https://www.awin1.com/pclick.php?p=47012097291&a=3160985&m=20946",
   "plataforma": "StudioZ",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-20946-46329446530",
@@ -686,7 +686,7 @@
   "link": "https://www.awin1.com/pclick.php?p=46329446530&a=3160985&m=20946",
   "plataforma": "StudioZ",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-20946-46494303132",
@@ -699,7 +699,7 @@
   "link": "https://www.awin1.com/pclick.php?p=46494303132&a=3160985&m=20946",
   "plataforma": "StudioZ",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-20946-46080159803",
@@ -712,7 +712,7 @@
   "link": "https://www.awin1.com/pclick.php?p=46080159803&a=3160985&m=20946",
   "plataforma": "StudioZ",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-20946-41738778625",
@@ -725,20 +725,7 @@
   "link": "https://www.awin1.com/pclick.php?p=41738778625&a=3160985&m=20946",
   "plataforma": "StudioZ",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
- },
- {
-  "chave": "awin-20946-45997970885",
-  "nome": "Sandália Feminina Gabriela Essenciais Salto Bloco Médio Metalizada Ouro",
-  "preco": 99.99,
-  "preco_antigo": null,
-  "desconto": 0,
-  "categoria": "Moda",
-  "foto": "https://d87n9o45kphpy.cloudfront.net/Custom/Content/Products/27/16/2716165_sandalia-gabriela-salto-grosso-metalizada-dourada-5184971_m1_638043885872345704.webp",
-  "link": "https://www.awin1.com/pclick.php?p=45997970885&a=3160985&m=20946",
-  "plataforma": "StudioZ",
-  "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-20946-46867974500",
@@ -751,7 +738,7 @@
   "link": "https://www.awin1.com/pclick.php?p=46867974500&a=3160985&m=20946",
   "plataforma": "StudioZ",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-20946-41909198483",
@@ -764,7 +751,7 @@
   "link": "https://www.awin1.com/pclick.php?p=41909198483&a=3160985&m=20946",
   "plataforma": "StudioZ",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-20946-46590696281",
@@ -777,7 +764,7 @@
   "link": "https://www.awin1.com/pclick.php?p=46590696281&a=3160985&m=20946",
   "plataforma": "StudioZ",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-20946-45545555397",
@@ -790,7 +777,20 @@
   "link": "https://www.awin1.com/pclick.php?p=45545555397&a=3160985&m=20946",
   "plataforma": "StudioZ",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
+ },
+ {
+  "chave": "awin-20946-46590696277",
+  "nome": "Sandália Feminina Penélope Salto Geométrico Detalhe Laço Preto",
+  "preco": 99.99,
+  "preco_antigo": null,
+  "desconto": 0,
+  "categoria": "Moda",
+  "foto": "https://d87n9o45kphpy.cloudfront.net/Custom/Content/Products/29/24/2924072_sandal-fem-penelope-1055018-5215557_m1_639294127211163693.webp",
+  "link": "https://www.awin1.com/pclick.php?p=46590696277&a=3160985&m=20946",
+  "plataforma": "StudioZ",
+  "preco_cheio": true,
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-28161-40089790340",
@@ -803,7 +803,7 @@
   "link": "https://www.awin1.com/pclick.php?p=40089790340&a=3160985&m=28161",
   "plataforma": "Technos",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-28161-40360373644",
@@ -816,7 +816,7 @@
   "link": "https://www.awin1.com/pclick.php?p=40360373644&a=3160985&m=28161",
   "plataforma": "Technos",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-28161-40292834679",
@@ -829,7 +829,7 @@
   "link": "https://www.awin1.com/pclick.php?p=40292834679&a=3160985&m=28161",
   "plataforma": "Technos",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-28161-44499961799",
@@ -842,7 +842,7 @@
   "link": "https://www.awin1.com/pclick.php?p=44499961799&a=3160985&m=28161",
   "plataforma": "Technos",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-28161-44092855178",
@@ -855,7 +855,7 @@
   "link": "https://www.awin1.com/pclick.php?p=44092855178&a=3160985&m=28161",
   "plataforma": "Technos",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-28161-44550787674",
@@ -868,7 +868,7 @@
   "link": "https://www.awin1.com/pclick.php?p=44550787674&a=3160985&m=28161",
   "plataforma": "Technos",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-28161-41522164961",
@@ -881,7 +881,7 @@
   "link": "https://www.awin1.com/pclick.php?p=41522164961&a=3160985&m=28161",
   "plataforma": "Technos",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-28161-45882895174",
@@ -894,7 +894,7 @@
   "link": "https://www.awin1.com/pclick.php?p=45882895174&a=3160985&m=28161",
   "plataforma": "Technos",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-28161-44550787690",
@@ -907,7 +907,7 @@
   "link": "https://www.awin1.com/pclick.php?p=44550787690&a=3160985&m=28161",
   "plataforma": "Technos",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-28161-45203730322",
@@ -920,20 +920,7 @@
   "link": "https://www.awin1.com/pclick.php?p=45203730322&a=3160985&m=28161",
   "plataforma": "Technos",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
- },
- {
-  "chave": "awin-28167-47278102185",
-  "nome": "Relógio Euro Feminino Mini Bicolor - EU2035ZAJ/4A",
-  "preco": 399.0,
-  "preco_antigo": null,
-  "desconto": 0,
-  "categoria": "Moda",
-  "foto": "https://timecenter.vteximg.com.br/arquivos/ids/234816_2",
-  "link": "https://www.awin1.com/pclick.php?p=47278102185&a=3160985&m=28167",
-  "plataforma": "Eurorelogios",
-  "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-28167-44428104190",
@@ -946,7 +933,7 @@
   "link": "https://www.awin1.com/pclick.php?p=44428104190&a=3160985&m=28167",
   "plataforma": "Eurorelogios",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-28167-40479406359",
@@ -959,7 +946,7 @@
   "link": "https://www.awin1.com/pclick.php?p=40479406359&a=3160985&m=28167",
   "plataforma": "Eurorelogios",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-28167-38913284039",
@@ -972,7 +959,7 @@
   "link": "https://www.awin1.com/pclick.php?p=38913284039&a=3160985&m=28167",
   "plataforma": "Eurorelogios",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-28167-46794436934",
@@ -985,7 +972,20 @@
   "link": "https://www.awin1.com/pclick.php?p=46794436934&a=3160985&m=28167",
   "plataforma": "Eurorelogios",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
+ },
+ {
+  "chave": "awin-28167-46307101470",
+  "nome": "Relógio Euro Feminino Mini Lux Bicolor - EU2035ZCR/5K",
+  "preco": 439.0,
+  "preco_antigo": null,
+  "desconto": 0,
+  "categoria": "Moda",
+  "foto": "https://timecenter.vteximg.com.br/arquivos/ids/236331_2",
+  "link": "https://www.awin1.com/pclick.php?p=46307101470&a=3160985&m=28167",
+  "plataforma": "Eurorelogios",
+  "preco_cheio": true,
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-28167-46307101468",
@@ -998,7 +998,7 @@
   "link": "https://www.awin1.com/pclick.php?p=46307101468&a=3160985&m=28167",
   "plataforma": "Eurorelogios",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-28167-44508543948",
@@ -1011,7 +1011,7 @@
   "link": "https://www.awin1.com/pclick.php?p=44508543948&a=3160985&m=28167",
   "plataforma": "Eurorelogios",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-28167-43492580888",
@@ -1024,7 +1024,7 @@
   "link": "https://www.awin1.com/pclick.php?p=43492580888&a=3160985&m=28167",
   "plataforma": "Eurorelogios",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-28167-44733478945",
@@ -1037,7 +1037,7 @@
   "link": "https://www.awin1.com/pclick.php?p=44733478945&a=3160985&m=28167",
   "plataforma": "Eurorelogios",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-28167-42732713662",
@@ -1050,7 +1050,7 @@
   "link": "https://www.awin1.com/pclick.php?p=42732713662&a=3160985&m=28167",
   "plataforma": "Eurorelogios",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-30511-46828802582",
@@ -1063,7 +1063,7 @@
   "link": "https://www.awin1.com/pclick.php?p=46828802582&a=3160985&m=30511",
   "plataforma": "Lego",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-30511-35640148859",
@@ -1076,7 +1076,7 @@
   "link": "https://www.awin1.com/pclick.php?p=35640148859&a=3160985&m=30511",
   "plataforma": "Lego",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-30511-44635236247",
@@ -1089,7 +1089,7 @@
   "link": "https://www.awin1.com/pclick.php?p=44635236247&a=3160985&m=30511",
   "plataforma": "Lego",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-30511-44635236389",
@@ -1102,7 +1102,7 @@
   "link": "https://www.awin1.com/pclick.php?p=44635236389&a=3160985&m=30511",
   "plataforma": "Lego",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-30511-46883223974",
@@ -1115,7 +1115,7 @@
   "link": "https://www.awin1.com/pclick.php?p=46883223974&a=3160985&m=30511",
   "plataforma": "Lego",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-30511-44635236683",
@@ -1128,7 +1128,7 @@
   "link": "https://www.awin1.com/pclick.php?p=44635236683&a=3160985&m=30511",
   "plataforma": "Lego",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-30511-44635236270",
@@ -1141,7 +1141,7 @@
   "link": "https://www.awin1.com/pclick.php?p=44635236270&a=3160985&m=30511",
   "plataforma": "Lego",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-30511-44635236352",
@@ -1154,7 +1154,7 @@
   "link": "https://www.awin1.com/pclick.php?p=44635236352&a=3160985&m=30511",
   "plataforma": "Lego",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-30511-44635236496",
@@ -1167,7 +1167,7 @@
   "link": "https://www.awin1.com/pclick.php?p=44635236496&a=3160985&m=30511",
   "plataforma": "Lego",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-30511-44635236362",
@@ -1180,7 +1180,7 @@
   "link": "https://www.awin1.com/pclick.php?p=44635236362&a=3160985&m=30511",
   "plataforma": "Lego",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-30615-43958122674",
@@ -1193,7 +1193,7 @@
   "link": "https://www.awin1.com/pclick.php?p=43958122674&a=3160985&m=30615",
   "plataforma": "Spicy",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-30615-35576616652",
@@ -1206,7 +1206,7 @@
   "link": "https://www.awin1.com/pclick.php?p=35576616652&a=3160985&m=30615",
   "plataforma": "Spicy",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-30615-41951057731",
@@ -1219,7 +1219,7 @@
   "link": "https://www.awin1.com/pclick.php?p=41951057731&a=3160985&m=30615",
   "plataforma": "Spicy",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-30615-33152872057",
@@ -1232,7 +1232,7 @@
   "link": "https://www.awin1.com/pclick.php?p=33152872057&a=3160985&m=30615",
   "plataforma": "Spicy",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-30615-35629881054",
@@ -1245,7 +1245,7 @@
   "link": "https://www.awin1.com/pclick.php?p=35629881054&a=3160985&m=30615",
   "plataforma": "Spicy",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-30615-35979066192",
@@ -1258,7 +1258,7 @@
   "link": "https://www.awin1.com/pclick.php?p=35979066192&a=3160985&m=30615",
   "plataforma": "Spicy",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-30615-35979066248",
@@ -1271,7 +1271,7 @@
   "link": "https://www.awin1.com/pclick.php?p=35979066248&a=3160985&m=30615",
   "plataforma": "Spicy",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-30615-38972376112",
@@ -1284,7 +1284,7 @@
   "link": "https://www.awin1.com/pclick.php?p=38972376112&a=3160985&m=30615",
   "plataforma": "Spicy",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-30615-44729655260",
@@ -1297,7 +1297,7 @@
   "link": "https://www.awin1.com/pclick.php?p=44729655260&a=3160985&m=30615",
   "plataforma": "Spicy",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-30615-44692281451",
@@ -1310,7 +1310,7 @@
   "link": "https://www.awin1.com/pclick.php?p=44692281451&a=3160985&m=30615",
   "plataforma": "Spicy",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-51271-44706921017",
@@ -1323,7 +1323,7 @@
   "link": "https://www.awin1.com/pclick.php?p=44706921017&a=3160985&m=51271",
   "plataforma": "Mizuno",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-51271-46744592884",
@@ -1336,7 +1336,7 @@
   "link": "https://www.awin1.com/pclick.php?p=46744592884&a=3160985&m=51271",
   "plataforma": "Mizuno",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-51271-44212997717",
@@ -1349,7 +1349,7 @@
   "link": "https://www.awin1.com/pclick.php?p=44212997717&a=3160985&m=51271",
   "plataforma": "Mizuno",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-51271-46580423296",
@@ -1362,7 +1362,7 @@
   "link": "https://www.awin1.com/pclick.php?p=46580423296&a=3160985&m=51271",
   "plataforma": "Mizuno",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-51271-44789162089",
@@ -1375,7 +1375,7 @@
   "link": "https://www.awin1.com/pclick.php?p=44789162089&a=3160985&m=51271",
   "plataforma": "Mizuno",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-51271-45520107760",
@@ -1388,7 +1388,7 @@
   "link": "https://www.awin1.com/pclick.php?p=45520107760&a=3160985&m=51271",
   "plataforma": "Mizuno",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-51271-43949973054",
@@ -1401,7 +1401,7 @@
   "link": "https://www.awin1.com/pclick.php?p=43949973054&a=3160985&m=51271",
   "plataforma": "Mizuno",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-51271-41160870182",
@@ -1414,7 +1414,7 @@
   "link": "https://www.awin1.com/pclick.php?p=41160870182&a=3160985&m=51271",
   "plataforma": "Mizuno",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-51271-44781171082",
@@ -1427,7 +1427,7 @@
   "link": "https://www.awin1.com/pclick.php?p=44781171082&a=3160985&m=51271",
   "plataforma": "Mizuno",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-51271-46580423135",
@@ -1440,7 +1440,7 @@
   "link": "https://www.awin1.com/pclick.php?p=46580423135&a=3160985&m=51271",
   "plataforma": "Mizuno",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-70963-46434001976",
@@ -1453,7 +1453,7 @@
   "link": "https://www.awin1.com/pclick.php?p=46434001976&a=3160985&m=70963",
   "plataforma": "Calzedonia",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-70963-46434000113",
@@ -1466,7 +1466,7 @@
   "link": "https://www.awin1.com/pclick.php?p=46434000113&a=3160985&m=70963",
   "plataforma": "Calzedonia",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-70963-46433999950",
@@ -1479,7 +1479,7 @@
   "link": "https://www.awin1.com/pclick.php?p=46433999950&a=3160985&m=70963",
   "plataforma": "Calzedonia",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-70963-46434002640",
@@ -1492,7 +1492,7 @@
   "link": "https://www.awin1.com/pclick.php?p=46434002640&a=3160985&m=70963",
   "plataforma": "Calzedonia",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-70963-46433999753",
@@ -1505,7 +1505,7 @@
   "link": "https://www.awin1.com/pclick.php?p=46433999753&a=3160985&m=70963",
   "plataforma": "Calzedonia",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-70963-46434001089",
@@ -1518,7 +1518,7 @@
   "link": "https://www.awin1.com/pclick.php?p=46434001089&a=3160985&m=70963",
   "plataforma": "Calzedonia",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-70963-46434001891",
@@ -1531,7 +1531,7 @@
   "link": "https://www.awin1.com/pclick.php?p=46434001891&a=3160985&m=70963",
   "plataforma": "Calzedonia",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-70963-46434001168",
@@ -1544,7 +1544,7 @@
   "link": "https://www.awin1.com/pclick.php?p=46434001168&a=3160985&m=70963",
   "plataforma": "Calzedonia",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-70963-47163768986",
@@ -1557,7 +1557,7 @@
   "link": "https://www.awin1.com/pclick.php?p=47163768986&a=3160985&m=70963",
   "plataforma": "Calzedonia",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-70963-47163768981",
@@ -1570,7 +1570,7 @@
   "link": "https://www.awin1.com/pclick.php?p=47163768981&a=3160985&m=70963",
   "plataforma": "Calzedonia",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-79926-46586698765",
@@ -1583,7 +1583,7 @@
   "link": "https://www.awin1.com/pclick.php?p=46586698765&a=3160985&m=79926",
   "plataforma": "adidas",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-79926-45961794850",
@@ -1596,20 +1596,7 @@
   "link": "https://www.awin1.com/pclick.php?p=45961794850&a=3160985&m=79926",
   "plataforma": "adidas",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
- },
- {
-  "chave": "awin-79926-46385845713",
-  "nome": "Tênis Breakbase Infantil Kids adidas",
-  "preco": 349.99,
-  "preco_antigo": null,
-  "desconto": 0,
-  "categoria": "Crianças",
-  "foto": "https://assets.adidas.com/images/w_1080,h_1080,f_auto,q_auto:sensitive,fl_lossy/a5d86011170342d8b65a3e40b089c8ec_9366/Tenis_Breakbase_Infantil_Branco_KJ9594_01_00_standard.jpg",
-  "link": "https://www.awin1.com/pclick.php?p=46385845713&a=3160985&m=79926",
-  "plataforma": "adidas",
-  "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-79926-47038583635",
@@ -1622,7 +1609,7 @@
   "link": "https://www.awin1.com/pclick.php?p=47038583635&a=3160985&m=79926",
   "plataforma": "adidas",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-79926-47109967467",
@@ -1635,7 +1622,7 @@
   "link": "https://www.awin1.com/pclick.php?p=47109967467&a=3160985&m=79926",
   "plataforma": "adidas",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-79926-47171487819",
@@ -1648,7 +1635,20 @@
   "link": "https://www.awin1.com/pclick.php?p=47171487819&a=3160985&m=79926",
   "plataforma": "adidas",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
+ },
+ {
+  "chave": "awin-79926-46083870699",
+  "nome": "Jaqueta  Pokémon SST Kids adidas",
+  "preco": 499.99,
+  "preco_antigo": null,
+  "desconto": 0,
+  "categoria": "Crianças",
+  "foto": "https://assets.adidas.com/images/w_1080,h_1080,f_auto,q_auto:sensitive,fl_lossy/aa5ba0e475fb413c9629346746f9ab14_9366/Jaqueta_adidas_Pokemon_SST_Azul_KS7116_20_01_model.jpg",
+  "link": "https://www.awin1.com/pclick.php?p=46083870699&a=3160985&m=79926",
+  "plataforma": "adidas",
+  "preco_cheio": true,
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-79926-47171487803",
@@ -1661,7 +1661,7 @@
   "link": "https://www.awin1.com/pclick.php?p=47171487803&a=3160985&m=79926",
   "plataforma": "adidas",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-79926-43853975378",
@@ -1674,7 +1674,7 @@
   "link": "https://www.awin1.com/pclick.php?p=43853975378&a=3160985&m=79926",
   "plataforma": "adidas",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-79926-47171488731",
@@ -1687,7 +1687,7 @@
   "link": "https://www.awin1.com/pclick.php?p=47171488731&a=3160985&m=79926",
   "plataforma": "adidas",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-79926-45848951510",
@@ -1700,7 +1700,7 @@
   "link": "https://www.awin1.com/pclick.php?p=45848951510&a=3160985&m=79926",
   "plataforma": "adidas",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-106763-47137893133",
@@ -1713,7 +1713,7 @@
   "link": "https://www.awin1.com/pclick.php?p=47137893133&a=3160985&m=106763",
   "plataforma": "Shark-Ninja",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-106763-40334708285",
@@ -1726,7 +1726,7 @@
   "link": "https://www.awin1.com/pclick.php?p=40334708285&a=3160985&m=106763",
   "plataforma": "Shark-Ninja",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-108626-40352632417",
@@ -1739,7 +1739,7 @@
   "link": "https://www.awin1.com/pclick.php?p=40352632417&a=3160985&m=108626",
   "plataforma": "Arno",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-108626-40352632438",
@@ -1752,7 +1752,7 @@
   "link": "https://www.awin1.com/pclick.php?p=40352632438&a=3160985&m=108626",
   "plataforma": "Arno",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-108626-40352632416",
@@ -1765,12 +1765,25 @@
   "link": "https://www.awin1.com/pclick.php?p=40352632416&a=3160985&m=108626",
   "plataforma": "Arno",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
+ },
+ {
+  "chave": "awin-108626-40352632404",
+  "nome": "Ventilador Arno Eole Ultra de Torre NEO2",
+  "preco": 89.99,
+  "preco_antigo": null,
+  "desconto": 0,
+  "categoria": "Casa e cozinha",
+  "foto": "https://lojaarno.vteximg.com.br/arquivos/ids/166873_2",
+  "link": "https://www.awin1.com/pclick.php?p=40352632404&a=3160985&m=108626",
+  "plataforma": "Arno",
+  "preco_cheio": true,
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-108626-40352632400",
   "nome": "Ventilador Arno X-treme 9 Mesa Repelente 40cm VE95",
-  "preco": 52.22,
+  "preco": 58.49,
   "preco_antigo": null,
   "desconto": 0,
   "categoria": "Casa e cozinha",
@@ -1778,12 +1791,12 @@
   "link": "https://www.awin1.com/pclick.php?p=40352632400&a=3160985&m=108626",
   "plataforma": "Arno",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-108626-40920010773",
   "nome": "Ventilador Arno Xtreme Force Breeze Parede 50cm VB51",
-  "preco": 56.24,
+  "preco": 55.99,
   "preco_antigo": null,
   "desconto": 0,
   "categoria": "Casa e cozinha",
@@ -1791,7 +1804,7 @@
   "link": "https://www.awin1.com/pclick.php?p=40920010773&a=3160985&m=108626",
   "plataforma": "Arno",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-108626-40352632430",
@@ -1804,12 +1817,12 @@
   "link": "https://www.awin1.com/pclick.php?p=40352632430&a=3160985&m=108626",
   "plataforma": "Arno",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-108626-47011634679",
   "nome": "Ventilador de Torre Arno Eole Infinite NEOL",
-  "preco": 52.22,
+  "preco": 96.49,
   "preco_antigo": null,
   "desconto": 0,
   "categoria": "Casa e cozinha",
@@ -1817,7 +1830,7 @@
   "link": "https://www.awin1.com/pclick.php?p=47011634679&a=3160985&m=108626",
   "plataforma": "Arno",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-108626-40352632409",
@@ -1830,7 +1843,7 @@
   "link": "https://www.awin1.com/pclick.php?p=40352632409&a=3160985&m=108626",
   "plataforma": "Arno",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-108626-47011634685",
@@ -1843,20 +1856,7 @@
   "link": "https://www.awin1.com/pclick.php?p=47011634685&a=3160985&m=108626",
   "plataforma": "Arno",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
- },
- {
-  "chave": "awin-108626-40352632365",
-  "nome": "Ferro a Vapor Elétrico Arno Steamgliss Base Ampla de Cerâmica e Ponta de Precisão FSGC",
-  "preco": 53.74,
-  "preco_antigo": null,
-  "desconto": 0,
-  "categoria": "Maquiagem e beleza",
-  "foto": "https://lojaarno.vteximg.com.br/arquivos/ids/165360_2",
-  "link": "https://www.awin1.com/pclick.php?p=40352632365&a=3160985&m=108626",
-  "plataforma": "Arno",
-  "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-109298-44007788045",
@@ -1869,7 +1869,7 @@
   "link": "https://www.awin1.com/pclick.php?p=44007788045&a=3160985&m=109298",
   "plataforma": "Legale Lover",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-109298-45826269353",
@@ -1882,7 +1882,7 @@
   "link": "https://www.awin1.com/pclick.php?p=45826269353&a=3160985&m=109298",
   "plataforma": "Legale Lover",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-109298-47085494117",
@@ -1895,7 +1895,7 @@
   "link": "https://www.awin1.com/pclick.php?p=47085494117&a=3160985&m=109298",
   "plataforma": "Legale Lover",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-109298-45826269300",
@@ -1908,7 +1908,7 @@
   "link": "https://www.awin1.com/pclick.php?p=45826269300&a=3160985&m=109298",
   "plataforma": "Legale Lover",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-115463-44619301056",
@@ -1921,7 +1921,7 @@
   "link": "https://www.awin1.com/pclick.php?p=44619301056&a=3160985&m=115463",
   "plataforma": "Gigantec",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-115463-42135498514",
@@ -1934,7 +1934,7 @@
   "link": "https://www.awin1.com/pclick.php?p=42135498514&a=3160985&m=115463",
   "plataforma": "Gigantec",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-115463-42135499366",
@@ -1947,7 +1947,7 @@
   "link": "https://www.awin1.com/pclick.php?p=42135499366&a=3160985&m=115463",
   "plataforma": "Gigantec",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-115463-42135497493",
@@ -1960,7 +1960,7 @@
   "link": "https://www.awin1.com/pclick.php?p=42135497493&a=3160985&m=115463",
   "plataforma": "Gigantec",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-115463-42135498735",
@@ -1973,7 +1973,7 @@
   "link": "https://www.awin1.com/pclick.php?p=42135498735&a=3160985&m=115463",
   "plataforma": "Gigantec",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-115463-42135498319",
@@ -1986,7 +1986,7 @@
   "link": "https://www.awin1.com/pclick.php?p=42135498319&a=3160985&m=115463",
   "plataforma": "Gigantec",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-115463-42135500952",
@@ -1999,7 +1999,7 @@
   "link": "https://www.awin1.com/pclick.php?p=42135500952&a=3160985&m=115463",
   "plataforma": "Gigantec",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-115463-44873894722",
@@ -2012,7 +2012,7 @@
   "link": "https://www.awin1.com/pclick.php?p=44873894722&a=3160985&m=115463",
   "plataforma": "Gigantec",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-115463-42135500917",
@@ -2025,7 +2025,7 @@
   "link": "https://www.awin1.com/pclick.php?p=42135500917&a=3160985&m=115463",
   "plataforma": "Gigantec",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-115463-42135499375",
@@ -2038,7 +2038,7 @@
   "link": "https://www.awin1.com/pclick.php?p=42135499375&a=3160985&m=115463",
   "plataforma": "Gigantec",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-117795-42681655098",
@@ -2051,7 +2051,7 @@
   "link": "https://www.awin1.com/pclick.php?p=42681655098&a=3160985&m=117795",
   "plataforma": "VX Case",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-117795-42279153670",
@@ -2064,7 +2064,7 @@
   "link": "https://www.awin1.com/pclick.php?p=42279153670&a=3160985&m=117795",
   "plataforma": "VX Case",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-117795-42279153162",
@@ -2077,7 +2077,7 @@
   "link": "https://www.awin1.com/pclick.php?p=42279153162&a=3160985&m=117795",
   "plataforma": "VX Case",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-117795-42279153775",
@@ -2090,7 +2090,7 @@
   "link": "https://www.awin1.com/pclick.php?p=42279153775&a=3160985&m=117795",
   "plataforma": "VX Case",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-117795-43760047299",
@@ -2103,7 +2103,7 @@
   "link": "https://www.awin1.com/pclick.php?p=43760047299&a=3160985&m=117795",
   "plataforma": "VX Case",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-117795-44994318242",
@@ -2116,7 +2116,7 @@
   "link": "https://www.awin1.com/pclick.php?p=44994318242&a=3160985&m=117795",
   "plataforma": "VX Case",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-117795-44504518118",
@@ -2129,7 +2129,7 @@
   "link": "https://www.awin1.com/pclick.php?p=44504518118&a=3160985&m=117795",
   "plataforma": "VX Case",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-117795-42279152300",
@@ -2142,7 +2142,7 @@
   "link": "https://www.awin1.com/pclick.php?p=42279152300&a=3160985&m=117795",
   "plataforma": "VX Case",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-117795-44885565202",
@@ -2155,7 +2155,7 @@
   "link": "https://www.awin1.com/pclick.php?p=44885565202&a=3160985&m=117795",
   "plataforma": "VX Case",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-117795-42279153126",
@@ -2168,7 +2168,7 @@
   "link": "https://www.awin1.com/pclick.php?p=42279153126&a=3160985&m=117795",
   "plataforma": "VX Case",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-124520-47001069263",
@@ -2181,7 +2181,7 @@
   "link": "https://www.awin1.com/pclick.php?p=47001069263&a=3160985&m=124520",
   "plataforma": "Guess",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-124520-46313421218",
@@ -2194,7 +2194,7 @@
   "link": "https://www.awin1.com/pclick.php?p=46313421218&a=3160985&m=124520",
   "plataforma": "Guess",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-124520-44251439357",
@@ -2207,7 +2207,7 @@
   "link": "https://www.awin1.com/pclick.php?p=44251439357&a=3160985&m=124520",
   "plataforma": "Guess",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-124520-46313421190",
@@ -2220,7 +2220,7 @@
   "link": "https://www.awin1.com/pclick.php?p=46313421190&a=3160985&m=124520",
   "plataforma": "Guess",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-124520-47216730667",
@@ -2233,7 +2233,7 @@
   "link": "https://www.awin1.com/pclick.php?p=47216730667&a=3160985&m=124520",
   "plataforma": "Guess",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-124520-44251439191",
@@ -2246,7 +2246,7 @@
   "link": "https://www.awin1.com/pclick.php?p=44251439191&a=3160985&m=124520",
   "plataforma": "Guess",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-124520-46868725954",
@@ -2259,7 +2259,7 @@
   "link": "https://www.awin1.com/pclick.php?p=46868725954&a=3160985&m=124520",
   "plataforma": "Guess",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-124520-45864596805",
@@ -2272,7 +2272,7 @@
   "link": "https://www.awin1.com/pclick.php?p=45864596805&a=3160985&m=124520",
   "plataforma": "Guess",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-124520-47216730639",
@@ -2285,7 +2285,7 @@
   "link": "https://www.awin1.com/pclick.php?p=47216730639&a=3160985&m=124520",
   "plataforma": "Guess",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-124520-44251439582",
@@ -2298,7 +2298,7 @@
   "link": "https://www.awin1.com/pclick.php?p=44251439582&a=3160985&m=124520",
   "plataforma": "Guess",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-125582-44530642467",
@@ -2311,7 +2311,7 @@
   "link": "https://www.awin1.com/pclick.php?p=44530642467&a=3160985&m=125582",
   "plataforma": "Evas",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-125582-44530645124",
@@ -2324,7 +2324,7 @@
   "link": "https://www.awin1.com/pclick.php?p=44530645124&a=3160985&m=125582",
   "plataforma": "Evas",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-125582-46732730970",
@@ -2337,7 +2337,7 @@
   "link": "https://www.awin1.com/pclick.php?p=46732730970&a=3160985&m=125582",
   "plataforma": "Evas",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-125582-46760847708",
@@ -2350,7 +2350,7 @@
   "link": "https://www.awin1.com/pclick.php?p=46760847708&a=3160985&m=125582",
   "plataforma": "Evas",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-125582-44614918468",
@@ -2363,7 +2363,7 @@
   "link": "https://www.awin1.com/pclick.php?p=44614918468&a=3160985&m=125582",
   "plataforma": "Evas",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-125582-44530641428",
@@ -2376,7 +2376,7 @@
   "link": "https://www.awin1.com/pclick.php?p=44530641428&a=3160985&m=125582",
   "plataforma": "Evas",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-125582-44530643790",
@@ -2389,7 +2389,7 @@
   "link": "https://www.awin1.com/pclick.php?p=44530643790&a=3160985&m=125582",
   "plataforma": "Evas",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-125582-44530643142",
@@ -2402,7 +2402,7 @@
   "link": "https://www.awin1.com/pclick.php?p=44530643142&a=3160985&m=125582",
   "plataforma": "Evas",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-125582-44530646032",
@@ -2415,7 +2415,7 @@
   "link": "https://www.awin1.com/pclick.php?p=44530646032&a=3160985&m=125582",
   "plataforma": "Evas",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-125582-46207534094",
@@ -2428,7 +2428,7 @@
   "link": "https://www.awin1.com/pclick.php?p=46207534094&a=3160985&m=125582",
   "plataforma": "Evas",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-127159-47153025106",
@@ -2441,7 +2441,7 @@
   "link": "https://www.awin1.com/pclick.php?p=47153025106&a=3160985&m=127159",
   "plataforma": "Oceane",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-127159-45404638628",
@@ -2454,7 +2454,7 @@
   "link": "https://www.awin1.com/pclick.php?p=45404638628&a=3160985&m=127159",
   "plataforma": "Oceane",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-127159-45404638900",
@@ -2467,7 +2467,7 @@
   "link": "https://www.awin1.com/pclick.php?p=45404638900&a=3160985&m=127159",
   "plataforma": "Oceane",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-127159-45520079275",
@@ -2480,7 +2480,7 @@
   "link": "https://www.awin1.com/pclick.php?p=45520079275&a=3160985&m=127159",
   "plataforma": "Oceane",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-127159-45404638872",
@@ -2493,7 +2493,7 @@
   "link": "https://www.awin1.com/pclick.php?p=45404638872&a=3160985&m=127159",
   "plataforma": "Oceane",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-127159-45404638475",
@@ -2506,7 +2506,7 @@
   "link": "https://www.awin1.com/pclick.php?p=45404638475&a=3160985&m=127159",
   "plataforma": "Oceane",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-127159-45404638780",
@@ -2519,7 +2519,7 @@
   "link": "https://www.awin1.com/pclick.php?p=45404638780&a=3160985&m=127159",
   "plataforma": "Oceane",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-127159-45404638368",
@@ -2532,7 +2532,7 @@
   "link": "https://www.awin1.com/pclick.php?p=45404638368&a=3160985&m=127159",
   "plataforma": "Oceane",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-127159-45404638448",
@@ -2545,7 +2545,7 @@
   "link": "https://www.awin1.com/pclick.php?p=45404638448&a=3160985&m=127159",
   "plataforma": "Oceane",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  },
  {
   "chave": "awin-127159-45404638331",
@@ -2558,6 +2558,6 @@
   "link": "https://www.awin1.com/pclick.php?p=45404638331&a=3160985&m=127159",
   "plataforma": "Oceane",
   "preco_cheio": true,
-  "data": "2026-12-29T01:26:54.728485-03:00"
+  "data": "2026-12-29T15:03:40.026729-03:00"
  }
 ]
