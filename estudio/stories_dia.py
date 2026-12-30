@@ -10,9 +10,9 @@ Página para postar pelo celular, se precisar: https://opapaiachou.com.br/storie
 
 Regras: só oferta com foto já baixada pelo robô (foto_post), desconto entre 15% e 70%, preço de R$ 15 a R$ 400,
 no máximo 3 por loja e 3 por categoria, lojas intercaladas, sem repetir produto dos stories dos últimos 3 dias.
-Preço cheio (desde 07/12): CHEIO_POR_DIA dos stories são originais de marca sem desconto (dados/preco_cheio.json),
+Preço cheio (DESLIGADO em 30/12, a pedido do Bruno): quando ligado, CHEIO_POR_DIA dos stories são originais de marca sem desconto (dados/preco_cheio.json),
 com o selo "ORIGINAL DE MARCA", sem "de/por" e com o link curto /o/<código> (o produto não fica na vitrine).
-No pedido, {"cheio": 0} desliga e {"cheio": 5} muda a quantidade.
+Só entra se o Bruno pedir: {"cheio": 2} no pedido liga para aquele dia.
 Adesivo de link (Bruno, 29/12): no Business Suite ele nasce sempre no CENTRO da arte (medido: y 899 a 1035) e
 o arraste falha. Por isso a seta do "TOQUE NO LINK" aponta para o centro e a faixa ADESIVO fica vazia:
 é só NÃO arrastar o adesivo.
@@ -35,7 +35,7 @@ RAIZ = os.path.abspath(os.path.join(AQUI, ".."))
 W, H = 1080, 1920
 SITE = "https://opapaiachou.com.br/"
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36"}
-CHEIO_POR_DIA = 3
+CHEIO_POR_DIA = 0  # desligado pelo Bruno em 30/12: Story só com produto que está na vitrine
 ADESIVO = (880, 1056)  # faixa livre, centrada em y=967
 ALFABETO = "0123456789abcdefghijklmnopqrstuvwxyz"
 HORARIOS = ["08:30", "08:35", "08:40", "12:30", "12:35", "12:40", "12:45", "19:30", "19:35", "19:40", "19:45"]
