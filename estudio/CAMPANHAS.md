@@ -2,14 +2,13 @@
 
 Quatro temas: SALDÃO, ANO NOVO, FÉRIAS e VOLTA ÀS AULAS. Vale para vídeo, Stories, grupo, site e e-mail.
 
-## AVISOS DO BRUNO (23/12, 12h20) – valem acima de qualquer outra regra
-- **Hoje, 23/12, 19h:** o "Mesa da ceia" foi EXCLUÍDO do Instagram e do TikTok a pedido do Bruno. Não reprogramar e não colocar outro no lugar: hoje fica sem vídeo.
-- **24/12, 12h30:** já está agendado nas duas redes o último vídeo de Natal, `24-12_obrigado_natal` (agradecimento, sem produtos). NÃO programar outro vídeo em 24/12 nem refazer este.
-- **VOZ NOVA:** o Bruno escolheu o locutor **Finn** (Google AI Studio, aistudio.google.com/generate-speech, modelo Gemini 3.8 Flash TTS, sem custo) para todas as próximas campanhas. Não perguntar de novo sobre a voz. Estilo usado: "Brazilian Portuguese (São Paulo accent). Friendly dad telling a friend about a great deal: warm, smiling, natural, lively pace, not a radio ad. One-second pause between lines." NUNCA mais usar a voz de Papai Noel (`pm_santa`) nem outra voz. O gerador do estúdio ainda usa a voz antiga: até ele aceitar a narração do Finn, os agentes NÃO geram nem programam vídeo narrado. Stories e grupo seguem normais.
-- **26/12, 19h:** o vídeo `26-12_saldao_ou_cilada` (voz Finn, Papai sem gorro) JÁ ESTÁ PROGRAMADO no Instagram e no TikTok. Produtos: awin-79926-43947719607 (R$ 49,99), awin-17652-47180141162 (R$ 49,99) e awin-108626-40352632420 (R$ 59,99). Na manhã de 26/12, conferir se os três seguem no site com o mesmo preço; se mudou, avisar o Bruno. NÃO criar outro vídeo para 26/12.
-- **27/12, 19h:** o vídeo `27-12_ano_novo_casa_nova` (voz Finn) está pronto e aguarda o OK do Bruno. Produtos: shopee-58214019587 (R$ 13,99), shopee-55102358997 (R$ 22,81) e awin-108626-40352632440 (R$ 53,33). NÃO programar este nem criar outro vídeo para 27/12.
-- **CENAS:** o gorro é só do Natal. Vídeos novos usam as cenas sem gorro feitas em 23/12 (cozinha abrindo caixa, piscina com boia, mochila escolar, lupa), que ainda serão enviadas para `midia/cenas`.
-- **LINK DO GRUPO:** para convidar para o grupo, usar sempre opapaiachou.com.br/grupo. O /zap leva ao site.
+## AVISOS DO BRUNO (atualizado em 30/12) – valem acima de qualquer outra regra
+- **VOZ:** só o **Finn** (Google AI Studio, aistudio.google.com/generate-speech, sem custo). Estilo: "Brazilian Portuguese (São Paulo accent). Friendly dad telling a friend about a great deal: warm, smiling, natural, lively pace, not a radio ad. One-second pause between lines." Nunca a voz de Papai Noel nem outra.
+- **O ESTÚDIO JÁ ACEITA O FINN** (30/12): "narracao" no pedido, com os áudios em midia/voz/<nome>/. **Sem áudio do Finn, NÃO fique sem vídeo:** use "sem_voz": true (só trilha e texto na tela). A trava de 23/12 acabou.
+- **CENAS:** gorro só no Natal. Use midia/cenas/confianca_lupa_sem_gorro.mp4 e a foto midia/papai/lupa_sem_gorro.jpg. As outras cenas têm gorro: não use fora do Natal.
+- **CARROSSEL:** estudio/carrossel_marcas.py (capa e fecho com o Papai sem gorro).
+- **LINK DO GRUPO:** sempre opapaiachou.com.br/grupo. O /zap leva ao site.
+- **STORIES:** não arrastar o adesivo de link; ele fica no centro da arte.
 
 ## Regra do prazo (vale para toda data)
 Começar cedo e parar a tempo de a compra chegar. Últimos 10 dias antes da data: não vender "para a data"; só tema sem prazo (casa, uso próprio, saldão). Nunca prometer entrega: "confira o prazo no seu CEP".
@@ -30,7 +29,7 @@ Carnaval (09/02/2027): posts de fantasia de 15 a 29/01, 1 ou 2 por semana, para 
 - Desde 26/12: abaixo de R$ 100, desconto em %; de R$ 100 para cima, em reais (teste já aprovado).
 
 ## O que não usar
-- Depois de 25/12: gorro, árvore, "Natal", "presente de Natal". As cenas antigas de midia/cenas têm gorro.
+- Depois de 25/12: gorro, árvore, "Natal", "presente de Natal". Cenas com gorro.
 - "Saldão" sem preço antigo conferido; escassez ou estoque inventado.
 
 ## Páginas do site (aguardando OK do Bruno)

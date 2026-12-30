@@ -19,7 +19,7 @@ Método em `estudio/benchmark/REPLICAR.md`; receitas em `estudio/benchmark/fila_
 
 ## Público e voz
 - O Papai Achou é para a **família toda** (mãe, pai, filhos, avós, quem cozinha, quem treina, o gamer da casa), não só para pais. Nada de títulos "pai atleta", "pai gamer": use "pra quem ama esporte", "pro gamer da casa", "presente pra família toda".
-- **Voz padrão das campanhas (a mesma de 01/12): Papai Noel do Kokoro** — voz `pm_santa`, `speed=1.12`, `lang="pt-br"` (kokoro-onnx, o estúdio já baixa o modelo no workflow). Tratamento: reamostrar para 44,1 kHz, `highpass=f=70`, `acompressor=threshold=0.08:ratio=3:attack=5:release=80`, `volume=6dB`. Gere uma frase por cartão (pausa de 0,2 s entre frases) para sincronizar os preços com a fala. NÃO trocar por outra voz (neural/edge-tts, Antonio, voz feminina) sem o Bruno pedir.
+- **Voz: SÓ o Finn** (Google AI Studio, decisão do Bruno em 23/12). A voz de Papai Noel (Kokoro) foi desligada em 30/12. O estúdio usa a narração pronta em `midia/voz/<nome>/` ("narracao" no pedido) ou, sem ela, o modo "sem_voz": true, só com trilha e texto na tela. Nunca use outra voz.
 
 ## Produção do dia a dia: vídeos por pedido (OBRIGATÓRIO para economizar)
 - Vídeos de achados, Reels/TikTok e Stories são feitos pelo **gerador por pedido** (`estudio/mg/`, instruções em `estudio/mg/PEDIDOS.md`): crie `estudio/pedidos/<AAAA-MM-DD>.json` pela API do GitHub e o próprio workflow renderiza tudo (voz padrão, trilha na batida, preços do `docs/ofertas.json`) em `midia/videos/<nome>.mp4`. Sem navegador e sem créditos.
@@ -29,10 +29,10 @@ Método em `estudio/benchmark/REPLICAR.md`; receitas em `estudio/benchmark/fila_
 
 ## Chamadas para o site e o grupo do WhatsApp (OBRIGATÓRIO desde 05/12)
 Baseado no doc "Benchmark de concorrentes – Papai Achou" (https://claude.ai/artifact/2nW5g6rJQh1Fa1L7CMFsau). Todo conteúdo leva a pessoa para o SITE ou para o GRUPO:
-- Legenda de Reels/TikTok: gancho → preços → "👉 Link na bio: opapaiachou.com.br" → "💬 Grupo de ofertas no WhatsApp: opapaiachou.com.br/zap" → pergunta que gere comentário (ex.: "Qual desses você dava de presente? Comenta 1, 2 ou 3 👇") → #publi e "preços podem mudar".
+- Legenda de Reels/TikTok: gancho → preços → "👉 Link na bio: opapaiachou.com.br" → "💬 Grupo de ofertas no WhatsApp: opapaiachou.com.br/grupo" → pergunta que gere comentário (ex.: "Qual desses você dava de presente? Comenta 1, 2 ou 3 👇") → #publi e "preços podem mudar".
 - Fim do vídeo: cartão "Link na bio" + "Grupo no WhatsApp" com @opapaiachou; a locução fecha com "Link na bio e entra no grupo do Papai!".
-- Stories (por dia): 1 com adesivo para o produto no site (UTM) + 1 "Entra no grupo" com adesivo para https://opapaiachou.com.br/zap?z=story; 1 enquete ou caixinha por dia.
-- Carrossel: última lâmina "VER TODOS NO SITE" + "GRUPO NO WHATSAPP: opapaiachou.com.br/zap".
+- Stories (por dia): 1 com adesivo para o produto no site (UTM) + 1 "Entra no grupo" com adesivo para https://opapaiachou.com.br/grupo?o=story; 1 enquete ou caixinha por dia.
+- Carrossel: última lâmina "VER TODOS NO SITE" + "GRUPO NO WHATSAPP: opapaiachou.com.br/grupo".
 - O site tem botão fixo do grupo e convite na vitrine (docs/convite.js). Detalhes completos em estudio/mg/PEDIDOS.md.
 
 ## Carrossel do Instagram (padrão aprovado – OBRIGATÓRIO)
@@ -44,7 +44,7 @@ Nunca publicar carrossel só com as fotos dos produtos. Todo carrossel segue o p
 - Só use produtos que ainda estão no `docs/ofertas.json` na hora de gerar (o robô tira do site o que saiu do ar ou subiu de preço).
 
 ## Estrutura de um vídeo (ritmo)
-- **0 a 1,5 s – gancho:** o Papai realista (rosto do Bruno, físico atlético, gorro de Natal, camiseta roxa) em movimento + 1 frase forte com palavra-destaque (ex.: "Presente de MARCA por menos de R$ 100").
+- **0 a 1,5 s – gancho:** o Papai realista (rosto do Bruno, físico atlético, camiseta roxa; gorro só no Natal) em movimento + 1 frase forte com palavra-destaque (ex.: "Presente de MARCA por menos de R$ 100").
 - **1,5 a 20 s – produtos:** 3 a 5 produtos, cada um com 3 a 5 s; cartão de preço entra junto com a fala do locutor.
 - **Últimos 3 s – chamada:** "Link na bio / opapaiachou.com.br" + handle @opapaiachou.
 - Troca de plano a cada 1,5 a 3 s. O Papai não fala na tela; quem anuncia é o locutor.
@@ -70,7 +70,7 @@ A paleta é fixa. Toda arte, vídeo, carrossel e página usa SÓ estas cores:
 ## Cenas do Papai por segmento (cada vídeo em um ambiente diferente)
 Nada de repetir o mesmo cenário e o mesmo gesto. O ambiente e a ação do Papai seguem o tipo de produto do vídeo.
 Padrão do personagem em todas: o Papai realista (rosto do Bruno), físico atlético, camiseta roxa (no esporte pode ser
-camiseta/regata roxa esportiva), gorro de Papai Noel em dezembro, sem falar na tela. Vertical 9:16, câmera com movimento
+camiseta/regata roxa esportiva), gorro só no Natal, até 25/12, sem falar na tela. Vertical 9:16, câmera com movimento
 (travelling, drone, câmera na mão, slow motion), luz natural bonita.
 
 | Segmento | Ambientes | Ações do Papai (variar a cada vídeo) |
@@ -87,7 +87,7 @@ camiseta/regata roxa esportiva), gorro de Papai Noel em dezembro, sem falar na t
 Regras:
 - Gere no Flow 1 cena por segmento do vídeo (2 a 4 cenas curtas por vídeo), cada uma com movimento de câmera diferente.
 - Guarde as cenas boas em `midia/cenas/<segmento>/` no repositório e anote em `estudio/cenas.json` (segmento, ambiente, ação, arquivo, data). Reaproveite cenas para economizar créditos, mas nunca a mesma cena em dois vídeos seguidos.
-- Prompt base para o Flow (Veo, 9:16): "Homem brasileiro de óculos, barba, físico atlético, camiseta roxa, gorro de Papai Noel, [AÇÃO] em [AMBIENTE], câmera [MOVIMENTO], luz natural, realista, sem texto, sem falas."
+- Prompt base para o Flow (Veo, 9:16): "Homem brasileiro de óculos, barba, físico atlético, camiseta roxa, [AÇÃO] em [AMBIENTE], câmera [MOVIMENTO], luz natural, realista, sem texto, sem falas."
 
 ## Transições (escolha 2 ou 3 por vídeo)
 | Nome | O que é | Quando usar |
