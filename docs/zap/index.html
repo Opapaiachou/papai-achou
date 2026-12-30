@@ -8,8 +8,9 @@
 <meta property="og:description" content="Achados conferidos por um pai, todo dia.">
 <meta property="og:image" content="https://opapaiachou.com.br/img/compartilhar.png">
 <link rel="canonical" href="https://opapaiachou.com.br/">
-<meta http-equiv="refresh" content="1; url=/?utm_source=whatsapp&utm_medium=canal">
-<script>var b = new URLSearchParams(location.search).get("b"); b = b && /^[0-9a-z]{1,12}$/i.test(b) ? b : ""; location.replace((b ? "/?utm_source=whatsapp&utm_medium=grupo&utm_campaign=grupo-" + b : "/?utm_source=whatsapp&utm_medium=canal") + (location.hash || ""));</script>
+<!-- Desde 30/12/2026 (Bruno): /zap abre o GRUPO. Só /zap?b=<horário>, usado nos posts do robô, continua levando ao site. -->
+<meta http-equiv="refresh" content="2; url=/grupo">
+<script>var b = new URLSearchParams(location.search).get("b"); b = b && /^[0-9a-z]{1,12}$/i.test(b) ? b : ""; location.replace(b ? "/?utm_source=whatsapp&utm_medium=grupo&utm_campaign=grupo-" + b + (location.hash || "") : "/grupo" + location.search);</script>
 </head>
-<body><p><a href="/?utm_source=whatsapp&utm_medium=canal">Abrir o Papai Achou</a></p></body>
+<body><p><a href="/grupo">Entrar no grupo do Papai Achou</a></p></body>
 </html>
