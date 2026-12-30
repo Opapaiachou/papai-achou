@@ -33,8 +33,8 @@ ONDE = {"Magalu": "Agora, no Magalu!", "Mercado Livre": "Agora, no Mercado Livre
         "Olympikus": "Agora, na Olympikus!", "Lego": "Agora, na LEGO!", "Arno": "Agora, na Arno!",
         "Mizuno": "Agora, na Mizuno!", "Spicy": "Agora, na Spicy!", "Oceane": "Agora, na Océane!",
         "Posthaus": "Agora, na Posthaus!", "Calzedonia": "Agora, na Calzedonia!"}
-# /zap leva ao site com utm_source=whatsapp (docs/zap/index.html), para o Analytics contar o Canal.
-CHAMADA_SITE = "🛍️ Para mais ofertas acesse o site: www.opapaiachou.com.br/zap"
+# /zap?b=... leva ao site com utm_source=whatsapp (docs/zap/index.html). Sem o "b", o /zap abre o grupo (30/12).
+CHAMADA_SITE = "🛍️ Para mais ofertas acesse o site: www.opapaiachou.com.br/zap?b=canal"
 
 
 def _moeda_curta(valor):

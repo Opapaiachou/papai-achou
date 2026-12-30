@@ -61,6 +61,12 @@ AVISO_SUPLEMENTO = "💊 Suplemento não é remédio. Siga a dose do rótulo e, 
 AVISO_AFILIADO = "🔗 Link de afiliado: você não paga nada a mais."
 
 
+# Produtos retirados à mão: não voltam ao site nas próximas rodadas.
+CHAVES_BLOQUEADAS = {
+    "shopee-58274436680",  # cuba inox: a foto da loja avisa "produto com arranhões e amassados" (Bruno, 30/12)
+}
+
+
 def motivo_bloqueio(nome):
     """Devolve o motivo se o produto não pode ser divulgado, ou None se está liberado."""
     texto = _sem_acento(nome)

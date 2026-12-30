@@ -159,7 +159,7 @@ def _url_curta(o, bloco):
 def texto_post(o, bloco):
     """Post individual no padrão aprovado, com o link curto marcado com o horário (?z=8h)."""
     texto = post.texto_canal(o).replace(links.url(o), _url_curta(o, bloco), 1)
-    return texto.replace("opapaiachou.com.br/zap", f"opapaiachou.com.br/zap?b={bloco}")  # site com UTM do horário
+    return texto.replace("opapaiachou.com.br/zap?b=canal", f"opapaiachou.com.br/zap?b={bloco}")  # site com UTM do horário
 
 
 def texto_lista(itens, faixa, bloco="21h"):

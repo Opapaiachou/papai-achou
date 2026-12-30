@@ -5,7 +5,7 @@ import os
 import time
 from datetime import datetime, timedelta, timezone
 
-from robo import cartao, awin, config, curadoria, fotos, links, post, semelhanca
+from robo import cartao, awin, config, curadoria, fotos, links, post, regras, semelhanca
 
 TEMPO_CARTOES = 5 * 60  # segundos por rodada fazendo os cartões que faltam
 
@@ -121,7 +121,8 @@ def atualizar(escolhidas, arquivo=ARQUIVO, agora=None, vivos=None):
     antigas = [o for o in map(_revisar_antiga, antigas) if o]
     if vivos is not None:
         antigas = conferir(antigas, vivos)
-    todas = sorted(novas + antigas, key=lambda o: o.get("data", ""), reverse=True)
+    todas = [o for o in novas + antigas if o.get("chave") not in regras.CHAVES_BLOQUEADAS]
+    todas = sorted(todas, key=lambda o: o.get("data", ""), reverse=True)
     unicas = semelhanca.sem_repetidos(todas)
     # Marcas (Awin) têm vaga garantida até MARCAS_MAXIMO; o resto do limite vai para os mais novos.
     marcas = _rodizio([o for o in unicas if str(o.get("chave", "")).startswith("awin-")], MARCAS_MAXIMO)
