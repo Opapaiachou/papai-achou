@@ -25,7 +25,8 @@
   if (!banner || !marcas) return;
   var dia = Math.floor((Date.now() - 3 * 36e5) / 864e5);
   var hoje = new Date(Date.now() - 3 * 36e5).toISOString().slice(0, 10);
-  var camp = CAMPANHAS.filter(function (c) { return hoje <= c.ate; })[0];
+  var tema = window.PAPAI_TEMA;  // página de campanha (tema.js): banner e marcas só com o tema dela
+  var camp = tema || CAMPANHAS.filter(function (c) { return hoje <= c.ate; })[0];
 
   function el(tag, classe, texto) { var e = document.createElement(tag); if (classe) e.className = classe; if (texto != null) e.textContent = texto; return e; }
   function moeda(v) { return Number(v).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); }
@@ -243,6 +244,8 @@
   })();
 
   fetch("ofertas.json").then(function (r) { return r.json(); }).then(function (l) {
-    return completar(escolher(l || []));
+    l = l || [];
+    if (tema) return escolher(l.filter(tema.filtro)).filter(function (s) { return s.lista.length >= 2; });
+    return completar(escolher(l));
   }).then(function (sel) { montarBanner(sel); if (sel.length) montarMarcas(sel); }).catch(function () { montarBanner([]); });
 })();

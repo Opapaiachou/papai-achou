@@ -186,6 +186,8 @@
     estado.ofertas.forEach(function (o) { if (gamer.test(o.nome || "")) o.categoria = "Gamer"; });
     // Marcas da Awin com desconto acima de 70% costumam ter "preço de" inflado: não aparecem.
     estado.ofertas = estado.ofertas.filter(function (o) { return !(/awin1\.com/.test(o.link || "") && (o.desconto || 0) > 70); });
+    // Página de campanha (tema.js): só os achados do tema.
+    if (window.PAPAI_TEMA) estado.ofertas = estado.ofertas.filter(window.PAPAI_TEMA.filtro);
     // Natal: só o que serve de presente, e cada presente ganha "pra quem" (mãe, pai, criança).
     if (pagina === "natal") {
       estado.ofertas = estado.ofertas.filter(ehPresente);
