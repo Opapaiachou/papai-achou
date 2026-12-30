@@ -77,7 +77,7 @@ function cta(t,t0){ // fecho comum
   if(x>.15)txt('Link na bio',W/2,680,62,BR,900,'center',0);
   if(x>.3){const e=oBack((x-.3)/.4);const pulso=1+.04*Math.sin(t*2*Math.PI*2);pilula('opapaiachou.com.br',W/2,780,42,LIM,ESC,e*pulso)}
   if(x>.55){const e=oBack((x-.55)/.4);g.save();g.translate(W/2,905);g.scale(e,e);txt('GRUPO NO WHATSAPP',0,0,caber('GRUPO NO WHATSAPP',54,620,900),LIM,900,'center',6);g.restore()}
-  if(x>.7){const e=oBack((x-.7)/.4);pilula('opapaiachou.com.br/zap',W/2,985,36,LIL,ESC,e)}
+  if(x>.7){const e=oBack((x-.7)/.4);pilula('opapaiachou.com.br/grupo',W/2,985,36,LIL,ESC,e)}
   if(x>.9)txt('@opapaiachou',W/2,1075,32,LIL,700,'center',0,false);
   if(x>1.0)txt('Preços de hoje, podem mudar • links de afiliado',W/2,1160,20,LIL,500,'center',0,false)}
 
@@ -152,7 +152,7 @@ function C3(t){
     marca();
     if(t>.4){const e=oBack((t-.4)/.35);g.save();g.translate(W/2,820);g.rotate(-.06);g.scale(e*1.0,e);pilula((CFG.gancho2||['TOP 3'])[0],0,0,96,LIM,ESC);g.restore()}
     if(t>.9){const e=oElas((t-.9)/.7);g.save();g.translate(W/2,960);g.scale(e,e);{const l2=(CFG.gancho2||['','ACHADOS DO DIA'])[1],d2=/[0-9?!]/.test(l2);txt(l2,0,0,caber(l2,d2?104:72,660,900),d2?LIM:BR,900,'center',d2?9:7)};g.restore()}
-    if(t>2.3)txt('O Papai achou!',W/2,190,50,LIM,900,'center',6);
+    if(t>1.5)txt(CFG.sub||'O Papai achou!',W/2,1050,54,LIM,900,'center',6);
     g.restore();grao(t);return}
   for(let k=0;k<3;k++){const c=C[k+1];if(t>=c.ini&&t<c.fim){const p=PROD[k],x=t-c.ini;
     const[sx,sy]=shake(t,c.ini+.15,18,.35);g.save();g.translate(sx,sy);
@@ -200,7 +200,7 @@ window.draw=function(t){g.setTransform(ESCALA,0,0,ESCALA,0,0);g.clearRect(0,0,W,
 window.ready=(async()=>{
   const D=Q.get('d');CFG=await (await fetch(D+'/cfg.json')).json();LINHA=await (await fetch(D+'/linha.json')).json();
   PROD=CFG.itens.map((p,i)=>Object.assign({i},p));CFG.nomes=PROD.map(p=>p.nome_tela);CFG.rotulos=PROD.map(p=>p.rotulo);
-  IMG.mascote=await load(CFG.base+'/mascote-natal.png');IMG.icone=await load(CFG.base+'/icone-natal.png');IMG.papai=CFG.papai?await load(D+'/papai.jpg'):null;IMG.papai2=CFG.papai?await load(D+'/papai2.jpg'):null;
+  IMG.mascote=await load(CFG.base+'/mascote.png');IMG.icone=await load(CFG.base+'/icone.png');IMG.papai=CFG.papai?await load(D+'/papai.jpg'):null;IMG.papai2=CFG.papai?await load(D+'/papai2.jpg'):null;
   IMG.pp=[];for(let i=1;i<=(CFG.papai_frames||0);i++){const im=await load(D+'/pp/'+String(i).padStart(3,'0')+'.jpg');if(im)IMG.pp.push(im)}
   for(let i=0;i<PROD.length;i++)IMG['p'+i]=await load(D+'/p'+i+'.jpg');
   await document.fonts.load('900 40px Outfit');await document.fonts.load('600 40px Outfit');return LINHA.total})();

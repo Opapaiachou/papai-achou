@@ -13,7 +13,7 @@ Não use mais receita de Natal ou de ceia. Nunca prometa entrega. Em 23/12, o v�
 
 Estilos: `moderno` (legendas editoriais: serifa itálica + sans, cotelê/quadriculado), `A` (tipografia cinética), `B` (objeto contínuo),
 `C` (top 3 com contagem), `story` (1 achado, 8 s, área segura do Instagram, "TOQUE NO LINK").
-Voz padrão (Kokoro pm_santa 1.12 tratada), trilha 120 BPM e preços SEMPRE do docs/ofertas.json na hora do render.
+Voz: SÓ o Finn, em arquivos ("narracao") ou, sem narração, "sem_voz": true (só trilha e texto; ver o topo do gerar.py). A voz antiga foi desligada em 30/12. Trilha 120 BPM e preços SEMPRE do docs/ofertas.json na hora do render.
 Cenas do Papai para "papai"/"papai_fecho": nomes dos arquivos em midia/cenas (sem .mp4) + segundo do quadro.
 Nos estilos A/B/C o gancho usa 3 s da cena a partir desse segundo (o Papai se mexe); escolha um segundo com gesto.
 
@@ -33,16 +33,16 @@ Nos estilos A/B/C o gancho usa 3 s da cena a partir desse segundo (o Papai se me
 - Falas curtas: `fala_gancho` até 8 palavras, `nome_fala` até 3 palavras, `fala_fecho` até 8 palavras. O gerador fala só o preço "por" (com centavos); o "de" aparece pequeno e riscado na tela.
 - Marcas: a pronúncia vem de `estudio/mg/pronuncia.py` (Nike = "Náiqui"). Escreva a marca normal na fala; se for uma marca nova, acrescente na tabela antes.
 - Estilo C: a contagem 3-2-1 é automática; `rotulo` é o público ("PRA QUEM TREINA"), curto, e vai na pílula do topo.
-- O fecho dos estilos A/B/C e moderno já mostra o Papai, o site e o GRUPO NO WHATSAPP /zap.
+- O fecho dos estilos A/B/C e moderno já mostra o Papai, o site e o GRUPO NO WHATSAPP /grupo.
 
 ## Chamadas para o site e o grupo do WhatsApp (OBRIGATÓRIO desde 05/12)
 Baseado no doc "Benchmark de concorrentes – Papai Achou" (https://claude.ai/artifact/2nW5g6rJQh1Fa1L7CMFsau). Todo conteúdo leva a pessoa para o SITE ou para o GRUPO:
-- Legenda de Reels/TikTok: gancho → preços → "👉 Link na bio: opapaiachou.com.br" → "💬 Grupo de ofertas no WhatsApp: opapaiachou.com.br/zap" → pergunta que gere comentário (ex.: "Qual desses você dava de presente? Comenta 1, 2 ou 3 👇") → #publi e "preços podem mudar".
-- Primeiro comentário no Instagram (firstCommentText): "Os links estão no site 👉 opapaiachou.com.br · Grupo: opapaiachou.com.br/zap".
+- Legenda de Reels/TikTok: gancho → preços → "👉 Link na bio: opapaiachou.com.br" → "💬 Grupo de ofertas no WhatsApp: opapaiachou.com.br/grupo" → pergunta que gere comentário (ex.: "Qual desses você dava de presente? Comenta 1, 2 ou 3 👇") → #publi e "preços podem mudar".
+- Primeiro comentário no Instagram (firstCommentText): "Os links estão no site 👉 opapaiachou.com.br · Grupo: opapaiachou.com.br/grupo".
 - Fim do vídeo: cartão "Link na bio" + "Grupo no WhatsApp" com @opapaiachou; a locução fecha com "Link na bio e entra no grupo do Papai!".
 - Stories (por dia): 1 com adesivo para o produto no site (UTM) + 1 "Entra no grupo" com adesivo para https://opapaiachou.com.br/grupo?o=story; 1 enquete ou caixinha por dia ("Qual presente falta pra você?").
-- Carrossel: última lâmina "VER TODOS NO SITE" + "GRUPO NO WHATSAPP: opapaiachou.com.br/zap".
-- Grupo do WhatsApp: 1 vez por dia "Chama alguém pro grupo do Papai 👇 opapaiachou.com.br/zap".
+- Carrossel: última lâmina "VER TODOS NO SITE" + "GRUPO NO WHATSAPP: opapaiachou.com.br/grupo".
+- Grupo do WhatsApp: 1 vez por dia "Chama alguém pro grupo do Papai 👇 opapaiachou.com.br/grupo".
 - O site já tem botão fixo do grupo e convite no meio da vitrine (docs/convite.js); medir clique_rede (rede=whatsapp, local=flutuante|vitrine) no GA4.
 
 ## Antes de planejar (OBRIGATÓRIO desde 05/12)

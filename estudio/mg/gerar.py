@@ -23,10 +23,16 @@ Formato do pedido:
 - O preço e o desconto vêm SEMPRE do docs/ofertas.json na hora de renderizar (a fala do preço é gerada sozinha).
 - Produto fora do site: o vídeo não é gerado e o motivo vai no resultado.json.
 - Estilo A/B/C: use "gancho" {"palavras": [["PRESENTE",0],["ÚTIL",1],...]} (A) ou {"linhas": ["PRO GAMER","DA CASA"]} (B/C).
+- (C) "sub": linha em limão embaixo do gancho (ex.: "até R$ 70").
 - Story: 1 item, sem gancho/fecho (fala só do produto).
 - (moderno) "marcas": [["Nike","adidas"],["LEGO","KaBuM"]] = linhas de marcas na abertura; cada marca acende
   (pop + brilho limão + sublinhado) na hora em que a "fala_gancho" a cita. A narração não muda: as marcas precisam
   estar escritas na fala_gancho; "marcas_fala": {"C&A": "C e A"} diz como a marca aparece na fala.
+- VOZ (Bruno, 23/12): SÓ o Finn (Google AI Studio). A voz antiga foi desligada em 30/12. Cada vídeo diz de onde vem a voz:
+    "narracao": "31-12_nome"  -> usa midia/voz/31-12_nome/0.wav, 1.wav... (uma por frase, na ordem) e falas.json
+                                 (lista com o texto exato de cada frase). Se um preço mudou, o texto não bate e o vídeo não sai.
+    "sem_voz": true           -> só trilha e texto na tela, sem narração.
+  Sem nenhum dos dois, o vídeo não é gerado e o resultado.json traz em "falas" o texto exato para gravar com o Finn.
 - FORMATO (trava desde 06/12, ver estudio/FORMATO_VIDEO.md): todo vídeo sai em 1080x1920 (9:16), H.264, yuv420p,
   30 fps; depois do render o validar_video.py confere e, se reprovar, o vídeo não é publicado ("ok": false).
 """
@@ -112,21 +118,31 @@ def foto(url, destino, chave=None):
     return False
 
 
-# ---------- áudio: voz padrão (Kokoro pm_santa 1.12 tratada) + trilha 120 BPM ----------
-_kokoro = None
-
-
+# ---------- áudio: narração do Finn (arquivos prontos) ou só trilha + trilha 120 BPM ----------
 def voz(frase, arq):
-    global _kokoro
-    if _kokoro is None:
-        from kokoro_onnx import Kokoro
-        _kokoro = Kokoro(os.path.join(VOZ, "kokoro-v1.0.onnx"), os.path.join(VOZ, "voices-v1.0.bin"))
-    a, sr = _kokoro.create(falar(frase), voice="pm_santa", speed=1.12, lang="pt-br")
-    sf.write(arq + ".raw.wav", a, sr)
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", arq + ".raw.wav", "-af",
-                    f"aresample={SR},highpass=f=70,acompressor=threshold=0.08:ratio=3:attack=5:release=80,volume=6dB",
-                    "-ac", "1", arq], check=True)
+    raise RuntimeError("a voz antiga foi desligada (Bruno, 23/12): use a narração do Finn")
+
+
+def ler_finn(pasta_voz, i, arq):
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", os.path.join(pasta_voz, f"{i}.wav"), "-af",
+                    f"aresample={SR},highpass=f=70,silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
+                    "silenceremove=start_periods=1:start_threshold=-45dB,areverse", "-ac", "1", arq], check=True)
     return sf.read(arq)[0]
+
+
+def conferir_narracao(v, falas):
+    """None se está tudo certo; senão, o motivo para não gerar."""
+    if v.get("sem_voz"):
+        return None
+    if not v.get("narracao"):
+        return "falta a narração do Finn (ou use \"sem_voz\": true)"
+    p = os.path.join(RAIZ, "midia", "voz", v["narracao"])
+    if not os.path.exists(os.path.join(p, "falas.json")):
+        return f"não achei midia/voz/{v['narracao']}/falas.json"
+    if json.load(open(os.path.join(p, "falas.json"), encoding="utf-8")) != falas:
+        return "a narração gravada não bate com o texto ou o preço de agora: grave de novo"
+    faltam = [i for i in range(len(falas)) if not os.path.exists(os.path.join(p, f"{i}.wav"))]
+    return f"faltam áudios do Finn: {faltam}" if faltam else None
 
 
 def trilha(dur):
@@ -156,9 +172,8 @@ def trilha(dur):
 
 
 def _fonemas(texto):
-    """Quantos fonemas o Kokoro fala no texto (pontuação e espaços não contam)."""
-    voz("a", os.path.join(VOZ, "_aquecer.wav")) if _kokoro is None else None
-    return len(re.sub(r"[\s,.;:!?ˈˌ]", "", _kokoro.tokenizer.phonemize(falar(texto), lang="pt-br")))
+    """Tamanho aproximado da fala: letras e números, sem pontuação nem espaços."""
+    return len(re.sub(r"[\W_]", "", falar(texto)))
 
 
 def tempos_marcas(fala, marcas, a):
@@ -204,9 +219,12 @@ def tempos_marcas(fala, marcas, a):
     return tempos
 
 
-def audio(falas, pasta, minimo=2.0, marcas=None):
-    partes = [voz(f, os.path.join(pasta, f"v{i}.wav")) for i, f in enumerate(falas)]
-    marcas_t = tempos_marcas(falas[0], marcas, partes[0]) if marcas else None
+def audio(falas, pasta, minimo=2.0, marcas=None, narracao=None):
+    if narracao:
+        partes = [ler_finn(os.path.join(RAIZ, "midia", "voz", narracao), i, os.path.join(pasta, f"v{i}.wav")) for i in range(len(falas))]
+    else:  # sem voz: o tempo de cada cartão é o de leitura do texto
+        partes = [np.zeros(int(SR * max(1.4, 0.3 * len(f.split())))) for f in falas]
+    marcas_t = tempos_marcas(falas[0], marcas, partes[0]) if marcas and narracao else None
     cenas, t = [], 0.5
     for a in partes:
         d = len(a) / SR
@@ -290,7 +308,7 @@ def gerar_video(v, ofertas, data):
         o = ofertas.get(it["chave"])
         if not o or not o.get("preco") or not o.get("preco_antigo"):
             return {"nome": nome, "ok": False, "motivo": f"produto fora do site: {it['chave']}"}
-        if not foto(o["foto"], os.path.join(pasta, f"p{i}.jpg"), it["chave"]):
+        if not foto(o.get("foto_post") or o["foto"], os.path.join(pasta, f"p{i}.jpg"), it["chave"]):
             return {"nome": nome, "ok": False, "motivo": f"foto não baixou: {it['chave']}"}
         itens.append(dict(it, preco=o["preco"], preco_antigo=o["preco_antigo"], desconto=o.get("desconto") or 0,
                           plataforma=o["plataforma"], nome_tela=it.get("nome_tela") or o["nome"][:40], curto=o.get("curto")))
@@ -303,6 +321,9 @@ def gerar_video(v, ofertas, data):
         falas = [falas_itens[0].rstrip(".") + "!"]
     else:
         falas = [v["fala_gancho"]] + falas_itens + [v["fala_fecho"]]
+    motivo = conferir_narracao(v, falas)
+    if motivo:
+        return {"nome": nome, "ok": False, "motivo": motivo, "falas": falas}
     if v.get("papai"):
         quadro(v["papai"][0], v["papai"][1], os.path.join(pasta, "papai.jpg"))
     n_quadros = 0
@@ -320,9 +341,10 @@ def gerar_video(v, ofertas, data):
     if v.get("marcas") and estilo != "story":
         fala_m = v.get("marcas_fala", {})
         marcas_faladas = [fala_m.get(m, m) for linha in v["marcas"] for m in linha]
-    audio(falas, pasta, minimo=7.5 if estilo == "story" else 2.0, marcas=marcas_faladas)
+    audio(falas, pasta, minimo=7.5 if estilo == "story" else 2.0, marcas=marcas_faladas,
+          narracao=None if v.get("sem_voz") else v["narracao"])
     cfg = {"estilo": {"A": "A", "B": "B", "C": "C", "story": "S"}.get(estilo, "M"), "base": "../../docs/img",
-           "papai": bool(v.get("papai")), "itens": itens, "gancho": v.get("gancho", {}), "fecho": v.get("fecho", {}), "data": data,
+           "sub": v.get("sub"), "papai": bool(v.get("papai")), "itens": itens, "gancho": v.get("gancho", {}), "fecho": v.get("fecho", {}), "data": data,
            "marcas": v.get("marcas") or [], "papai_frames": n_quadros}
     if estilo in ("A",):
         cfg["gancho"] = [[p, d_] for p, d_ in v["gancho"]["palavras"]]
