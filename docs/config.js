@@ -17,6 +17,8 @@ window.PAPAI_ACHOU = {
 (function () { var s = document.createElement("script"); s.src = "medicao.js?v=1"; s.defer = true; document.head.appendChild(s); })();
 // Cupom da loja inteira no card (item 33).
 (function () { var s = document.createElement("script"); s.src = "cupom-loja.js?v=1"; s.defer = true; document.head.appendChild(s); })();
+// Código do achado no card e link para a página dele (itens 12 e 19).
+(function () { var s = document.createElement("script"); s.src = "codigo-card.js?v=1"; s.defer = true; document.head.appendChild(s); })();
 // Fim do Natal (28/12): tira gorro, luzinhas, neve e o link de Natal das páginas que ainda têm.
 (function () {
   var s = document.createElement("style");

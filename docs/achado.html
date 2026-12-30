@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<!-- Google tag (Google Analytics) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XDB9LPF2DB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XDB9LPF2DB');
+  gtag('config', 'AW-18606822299');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Achado | Papai Achou</title>
+<meta name="description" content="Um achado conferido pelo Papai Achou: preço, loja, por que ele escolheu e produtos parecidos.">
+<meta property="og:site_name" content="Papai Achou">
+<meta property="og:title" content="Papai Achou | Achado conferido por um pai">
+<meta property="og:description" content="Toque para ver o preço, a loja e achados parecidos.">
+<meta property="og:image" content="https://opapaiachou.com.br/img/compartilhar.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#5B2EFF">
+<link rel="icon" href="img/icone.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Outfit:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css?v=13">
+<style>
+#titulo-achado{font-family:Outfit,sans-serif;font-weight:800;font-size:clamp(22px,4vw,32px);line-height:1.15;margin:0 0 16px;overflow-wrap:anywhere}
+.achado{display:grid;gap:16px;margin-bottom:32px;align-items:start}
+#principal{list-style:none;margin:0;padding:0;width:100%;max-width:420px}
+#principal .atual{font-size:30px}
+.info h3 a{color:inherit;text-decoration:none}
+.checado,.codigo{margin:0;font-size:12px;color:var(--cinza)}
+.porque,.saiu{background:#fff;border:1px solid var(--borda);border-radius:var(--raio);padding:20px}
+.porque h2,#titulo-parecidos{font-family:Outfit,sans-serif;font-size:22px;margin:0 0 12px}
+.porque ul{margin:0;padding-left:20px}.porque li{margin-bottom:8px}
+.saiu{margin-bottom:24px}.saiu p{margin:0}
+#principal:empty,[hidden]{display:none!important}
+@media (min-width:768px){.achado{grid-template-columns:minmax(0,380px) minmax(0,1fr)}}
+</style>
+</head>
+<body data-pagina="achado">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo"><div class="dentro">
+<a class="marca" href="index.html"><img src="img/icone.png" alt="" width="44" height="44"><span>papai <b>achou</b></span></a>
+<nav class="menu" aria-label="Menu principal">
+<a href="index.html">Achados</a>
+<a href="sobre.html">Sobre o Papai</a>
+</nav>
+</div></header>
+<main id="conteudo">
+<p><a href="index.html">← Todos os achados</a></p>
+<h1 id="titulo-achado">Abrindo o achado…</h1>
+<div id="saiu" class="saiu" hidden><p>O preço mudou ou o estoque acabou. Olha o que o Papai achou agora 👇</p></div>
+<div class="achado">
+<ul id="principal"></ul>
+<section id="porque" class="porque" hidden><h2>Por que o Papai escolheu</h2><ul id="motivos"></ul></section>
+</div>
+<h2 id="titulo-parecidos" hidden>Achados parecidos</h2>
+<ul id="grade" class="grade"></ul>
+</main>
+<footer class="rodape"><div class="dentro">
+<div class="redes"><a data-link="whatsapp" href="#">WhatsApp</a><a data-link="telegram" href="#">Telegram</a><a data-link="instagram" href="#">Instagram</a><a data-link="tiktok" href="#">TikTok</a></div>
+<p>Os links deste site são de afiliado: você não paga nada a mais e ajuda o Papai Achou a continuar. Preços e estoque mudam rápido; confira na loja antes de finalizar a compra.</p>
+<p class="privacidade">Usamos o Google Analytics e cookies para medir visitas e cliques. Saiba como tratamos seus dados na <a href="privacidade.html">Política de Privacidade</a>.</p>
+<p class="legal"><a href="privacidade.html">Privacidade</a> · <a href="termos.html">Termos</a></p>
+<p>© <span id="ano">2026</span> Papai Achou</p>
+</div></footer>
+<script src="config.js"></script>
+<script src="app.js?v=17"></script>
+<script src="achado.js?v=1"></script>
+</body>
+</html>
